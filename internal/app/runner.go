@@ -191,6 +191,8 @@ func Run(resources EmbeddedResources) error {
 	var updateManager *updater.Manager
 
 	var mainWindow *application.WebviewWindow
+	// 唤起主窗口；在窗口创建完成前注册的回调（OnSecondInstanceLaunch）只能拿到 nil。
+	var activateMainWindow func()
 	adRefreshCtx, stopAdRefresh := context.WithCancel(context.Background())
 
 	app := application.New(application.Options{
@@ -219,8 +221,12 @@ func Run(resources EmbeddedResources) error {
 		SingleInstance: &application.SingleInstanceOptions{
 			UniqueID: "com.cursor-assistant.single-instance",
 			OnSecondInstanceLaunch: func(data application.SecondInstanceData) {
-				logger.Infof("检测到实例请求，已忽略")
-				// 不激活窗口，避免干扰用户工作
+				// 用户再次双击应用图标：唤起已驻留托盘/最小化的主窗口。
+				// 只在前台时退化为聚焦，不重载页面，避免打断正在进行的操作。
+				logger.Infof("检测到二次启动请求，唤起主窗口")
+				if activateMainWindow != nil {
+					activateMainWindow()
+				}
 			},
 		},
 	})
@@ -344,6 +350,16 @@ func Run(resources EmbeddedResources) error {
 		// 托盘恢复始终回到固定主页，避免复用主窗口当前的子路由。
 		window.SetURL("/#/")
 		window.Show().Focus()
+	}
+	// activateMainWindow 供二次启动（双击图标）回调使用：窗口已可见时只聚焦/还原，
+	// 不重载页面；驻留托盘（隐藏）时与托盘「显示主窗口」一致回到主页。
+	activateMainWindow = func() {
+		if !window.IsVisible() {
+			showMainWindow()
+			return
+		}
+		window.UnMinimise()
+		window.Focus()
 	}
 	toggleMainWindow := func() {
 		if window.IsVisible() {
