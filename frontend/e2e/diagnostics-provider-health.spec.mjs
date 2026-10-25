@@ -95,6 +95,8 @@ test("供应商诊断只读展示冷却状态且不泄漏秘密", async ({ page 
   await expect(panel).toContainText("Safe Ready");
   await expect.poll(() => providerDiagnosticsCalls(page)).toHaveLength(3);
 
+  // 协议诊断已拆分为独立 tab：重新扫描按钮在「协议诊断」tab 下。
+  await page.getByRole("tab", { name: "协议诊断" }).click();
   const rescan = page.getByRole("button", { name: "重新扫描" });
   await rescan.scrollIntoViewIfNeeded();
   await expect(rescan).toBeVisible();

@@ -169,6 +169,18 @@
         }
       ]
     },
+    "014e12f1add2b24a": {
+      "source": "写入缓存的内容",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/views/MetricsDetail.vue",
+          "line": 592,
+          "column": 46
+        }
+      ]
+    },
     "0164f80178a2f12a": {
       "source": "全部模型",
       "kind": "text",
@@ -176,7 +188,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 547,
+          "line": 552,
           "column": 30
         }
       ]
@@ -526,7 +538,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 508,
+          "line": 513,
           "column": 127
         }
       ]
@@ -917,7 +929,12 @@
       "refs": [
         {
           "file": "src/components/charts/UsageHeatmapCalendar.vue",
-          "line": 139,
+          "line": 151,
+          "column": 51
+        },
+        {
+          "file": "src/components/charts/UsageHeatmapCalendar.vue",
+          "line": 168,
           "column": 51
         }
       ]
@@ -1504,8 +1521,8 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 262,
-          "column": 104
+          "line": 353,
+          "column": 108
         }
       ]
     },
@@ -1872,7 +1889,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 117,
+          "line": 122,
           "column": 24
         }
       ]
@@ -1920,8 +1937,8 @@
       "refs": [
         {
           "file": "src/components/model-editor/ModelCapabilitiesSection.vue",
-          "line": 90,
-          "column": 1
+          "line": 89,
+          "column": 179
         }
       ]
     },
@@ -2456,7 +2473,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 634,
+          "line": 650,
           "column": 46
         }
       ]
@@ -2648,7 +2665,7 @@
       "refs": [
         {
           "file": "src/components/charts/UsageHeatmapCalendar.vue",
-          "line": 190,
+          "line": 219,
           "column": 13
         }
       ]
@@ -3217,18 +3234,23 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 414,
+          "line": 419,
           "column": 26
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 454,
+          "line": 459,
           "column": 15
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 563,
+          "line": 568,
           "column": 75
+        },
+        {
+          "file": "src/views/MetricsDetail.vue",
+          "line": 591,
+          "column": 109
         }
       ]
     },
@@ -3372,18 +3394,6 @@
         }
       ]
     },
-    "1fab8f3e3cb808f7": {
-      "source": "缓存写入（写入缓存的内容）",
-      "kind": "text",
-      "placeholders": 0,
-      "refs": [
-        {
-          "file": "src/views/MetricsDetail.vue",
-          "line": 591,
-          "column": 94
-        }
-      ]
-    },
     "1fdbb1a93a6f6889": {
       "source": "次 ·",
       "kind": "text",
@@ -3432,18 +3442,23 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 414,
+          "line": 419,
           "column": 14
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 452,
+          "line": 457,
           "column": 15
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 555,
+          "line": 560,
           "column": 75
+        },
+        {
+          "file": "src/views/MetricsDetail.vue",
+          "line": 589,
+          "column": 108
         },
         {
           "file": "src/views/RequestMetrics.vue",
@@ -3716,6 +3731,18 @@
           "file": "src/views/ModelEditor.vue",
           "line": 1185,
           "column": 60
+        }
+      ]
+    },
+    "23f7aa10fa92b094": {
+      "source": "{0} 个站点",
+      "kind": "template",
+      "placeholders": 1,
+      "refs": [
+        {
+          "file": "src/views/MetricsDetail.vue",
+          "line": 612,
+          "column": 54
         }
       ]
     },
@@ -4114,8 +4141,13 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 249,
+          "line": 15,
           "column": 49
+        },
+        {
+          "file": "src/views/Diagnostics.vue",
+          "line": 341,
+          "column": 46
         }
       ]
     },
@@ -4382,8 +4414,13 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 575,
+          "line": 580,
           "column": 75
+        },
+        {
+          "file": "src/views/MetricsDetail.vue",
+          "line": 594,
+          "column": 110
         },
         {
           "file": "src/views/RequestMetrics.vue",
@@ -4423,7 +4460,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 542,
+          "line": 547,
           "column": 111
         }
       ]
@@ -5186,8 +5223,8 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 615,
-          "column": 57
+          "line": 630,
+          "column": 59
         }
       ]
     },
@@ -5865,7 +5902,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 97,
+          "line": 102,
           "column": 68
         },
         {
@@ -5904,6 +5941,18 @@
         }
       ]
     },
+    "398ecdb5ea081019": {
+      "source": "从缓存复用的内容",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/views/MetricsDetail.vue",
+          "line": 591,
+          "column": 46
+        }
+      ]
+    },
     "3995561a1c7d3d52": {
       "source": "所选账号",
       "kind": "text",
@@ -5935,8 +5984,8 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 183,
-          "column": 11
+          "line": 277,
+          "column": 15
         }
       ]
     },
@@ -6022,8 +6071,8 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 190,
-          "column": 11
+          "line": 284,
+          "column": 15
         }
       ]
     },
@@ -6280,18 +6329,6 @@
           "file": "src/views/ModelCatalog.vue",
           "line": 129,
           "column": 42
-        }
-      ]
-    },
-    "3d7d3eeb7b3407da": {
-      "source": "缓存率（缓存读取占输入比例）",
-      "kind": "text",
-      "placeholders": 0,
-      "refs": [
-        {
-          "file": "src/views/MetricsDetail.vue",
-          "line": 593,
-          "column": 94
         }
       ]
     },
@@ -6619,11 +6656,6 @@
           "file": "src/router/index.js",
           "line": 71,
           "column": 39
-        },
-        {
-          "file": "src/views/Diagnostics.vue",
-          "line": 156,
-          "column": 43
         }
       ]
     },
@@ -6634,7 +6666,7 @@
       "refs": [
         {
           "file": "src/components/charts/UsageHeatmapCalendar.vue",
-          "line": 103,
+          "line": 109,
           "column": 10
         }
       ]
@@ -7045,8 +7077,8 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 214,
-          "column": 181
+          "line": 308,
+          "column": 185
         }
       ]
     },
@@ -7390,8 +7422,8 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 174,
-          "column": 16
+          "line": 268,
+          "column": 20
         }
       ]
     },
@@ -7838,7 +7870,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 122,
+          "line": 127,
           "column": 27
         },
         {
@@ -8034,7 +8066,7 @@
       "refs": [
         {
           "file": "src/components/charts/UsageHeatmapCalendar.vue",
-          "line": 118,
+          "line": 124,
           "column": 25
         }
       ]
@@ -8486,18 +8518,6 @@
         }
       ]
     },
-    "54749388c36fc651": {
-      "source": "模型协议诊断",
-      "kind": "text",
-      "placeholders": 0,
-      "refs": [
-        {
-          "file": "src/views/Diagnostics.vue",
-          "line": 248,
-          "column": 43
-        }
-      ]
-    },
     "54930c4a50ac0df9": {
       "source": "保存策略",
       "kind": "text",
@@ -8738,18 +8758,6 @@
           "file": "src/components/control-center/RoutingPanel.vue",
           "line": 124,
           "column": 31
-        }
-      ]
-    },
-    "576ca8801eba605f": {
-      "source": "图例说明",
-      "kind": "text",
-      "placeholders": 0,
-      "refs": [
-        {
-          "file": "src/views/MetricsDetail.vue",
-          "line": 586,
-          "column": 52
         }
       ]
     },
@@ -9075,8 +9083,8 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 262,
-          "column": 47
+          "line": 353,
+          "column": 51
         }
       ]
     },
@@ -9213,7 +9221,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 121,
+          "line": 126,
           "column": 24
         }
       ]
@@ -9353,7 +9361,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 536,
+          "line": 541,
           "column": 15
         }
       ]
@@ -9449,17 +9457,17 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 414,
+          "line": 419,
           "column": 49
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 439,
+          "line": 444,
           "column": 15
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 457,
+          "line": 462,
           "column": 15
         }
       ]
@@ -9471,7 +9479,12 @@
       "refs": [
         {
           "file": "src/components/charts/UsageHeatmapCalendar.vue",
-          "line": 141,
+          "line": 154,
+          "column": 90
+        },
+        {
+          "file": "src/components/charts/UsageHeatmapCalendar.vue",
+          "line": 170,
           "column": 88
         }
       ]
@@ -9623,18 +9636,23 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 414,
+          "line": 419,
           "column": 34
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 455,
+          "line": 460,
           "column": 15
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 567,
+          "line": 572,
           "column": 75
+        },
+        {
+          "file": "src/views/MetricsDetail.vue",
+          "line": 592,
+          "column": 108
         }
       ]
     },
@@ -9645,7 +9663,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 119,
+          "line": 124,
           "column": 23
         }
       ]
@@ -9679,7 +9697,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 508,
+          "line": 513,
           "column": 127
         }
       ]
@@ -9811,8 +9829,8 @@
       "refs": [
         {
           "file": "src/components/model-editor/ModelCapabilitiesSection.vue",
-          "line": 135,
-          "column": 1
+          "line": 134,
+          "column": 71
         }
       ]
     },
@@ -9895,8 +9913,8 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 263,
-          "column": 126
+          "line": 354,
+          "column": 130
         }
       ]
     },
@@ -9984,7 +10002,7 @@
       "refs": [
         {
           "file": "src/components/charts/UsageHeatmapCalendar.vue",
-          "line": 183,
+          "line": 212,
           "column": 13
         }
       ]
@@ -10135,6 +10153,18 @@
         }
       ]
     },
+    "6350e1705fb7139a": {
+      "source": "诊断模块",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/views/Diagnostics.vue",
+          "line": 210,
+          "column": 7
+        }
+      ]
+    },
     "636e3deffc1e960a": {
       "source": "模型 {0}",
       "kind": "template",
@@ -10193,7 +10223,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 540,
+          "line": 545,
           "column": 66
         }
       ]
@@ -10399,8 +10429,8 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 262,
-          "column": 70
+          "line": 353,
+          "column": 74
         }
       ]
     },
@@ -10727,6 +10757,18 @@
           "file": "src/views/ModelGroups.vue",
           "line": 67,
           "column": 43
+        }
+      ]
+    },
+    "69d68baa05383371": {
+      "source": "以上四项之和",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/views/MetricsDetail.vue",
+          "line": 593,
+          "column": 46
         }
       ]
     },
@@ -11087,8 +11129,8 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 231,
-          "column": 68
+          "line": 325,
+          "column": 72
         }
       ]
     },
@@ -11254,8 +11296,8 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 603,
-          "column": 57
+          "line": 611,
+          "column": 59
         }
       ]
     },
@@ -11350,8 +11392,8 @@
       "refs": [
         {
           "file": "src/components/model-editor/ModelCapabilitiesSection.vue",
-          "line": 76,
-          "column": 1
+          "line": 75,
+          "column": 144
         }
       ]
     },
@@ -11427,8 +11469,8 @@
       "refs": [
         {
           "file": "src/components/model-editor/ModelCapabilitiesSection.vue",
-          "line": 94,
-          "column": 1
+          "line": 93,
+          "column": 175
         }
       ]
     },
@@ -12121,8 +12163,8 @@
       "refs": [
         {
           "file": "src/components/model-editor/ModelCapabilitiesSection.vue",
-          "line": 85,
-          "column": 1
+          "line": 84,
+          "column": 139
         }
       ]
     },
@@ -12341,7 +12383,7 @@
       "refs": [
         {
           "file": "src/components/charts/UsageHeatmapCalendar.vue",
-          "line": 113,
+          "line": 119,
           "column": 53
         }
       ]
@@ -13249,7 +13291,7 @@
       "refs": [
         {
           "file": "src/components/charts/UsageHeatmapCalendar.vue",
-          "line": 118,
+          "line": 124,
           "column": 52
         }
       ]
@@ -13273,8 +13315,8 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 613,
-          "column": 62
+          "line": 628,
+          "column": 64
         }
       ]
     },
@@ -13692,6 +13734,18 @@
           "file": "src/components/CursorAccountCard.vue",
           "line": 405,
           "column": 134
+        }
+      ]
+    },
+    "8944fc13e542aede": {
+      "source": "模型生成的内容",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/views/MetricsDetail.vue",
+          "line": 590,
+          "column": 46
         }
       ]
     },
@@ -14679,23 +14733,23 @@
         },
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 198,
-          "column": 14
+          "line": 292,
+          "column": 18
         },
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 205,
-          "column": 14
+          "line": 299,
+          "column": 18
         },
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 235,
-          "column": 20
+          "line": 329,
+          "column": 24
         },
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 259,
-          "column": 14
+          "line": 350,
+          "column": 18
         },
         {
           "file": "src/views/Home.vue",
@@ -14966,8 +15020,8 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 268,
-          "column": 105
+          "line": 359,
+          "column": 109
         }
       ]
     },
@@ -15101,7 +15155,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 116,
+          "line": 121,
           "column": 26
         }
       ]
@@ -15276,8 +15330,8 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 238,
-          "column": 131
+          "line": 332,
+          "column": 135
         }
       ]
     },
@@ -15740,7 +15794,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 118,
+          "line": 123,
           "column": 23
         }
       ]
@@ -15805,8 +15859,8 @@
         },
         {
           "file": "src/components/model-editor/ModelCapabilitiesSection.vue",
-          "line": 67,
-          "column": 1
+          "line": 66,
+          "column": 9
         }
       ]
     },
@@ -15831,6 +15885,18 @@
           "file": "src/views/RequestMetrics.vue",
           "line": 441,
           "column": 67
+        }
+      ]
+    },
+    "9d0727ec653c843c": {
+      "source": "缓存读取占输入比例",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/views/MetricsDetail.vue",
+          "line": 594,
+          "column": 46
         }
       ]
     },
@@ -15889,13 +15955,13 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 171,
-          "column": 16
+          "line": 265,
+          "column": 20
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 604,
-          "column": 69
+          "line": 612,
+          "column": 54
         },
         {
           "file": "src/views/ModelCatalog.vue",
@@ -16458,6 +16524,18 @@
         }
       ]
     },
+    "a408c5c4aaa13ae1": {
+      "source": "协议诊断",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/views/Diagnostics.vue",
+          "line": 15,
+          "column": 28
+        }
+      ]
+    },
     "a417d619087b0ed4": {
       "source": "第一步：配置模型",
       "kind": "text",
@@ -16494,7 +16572,7 @@
       "refs": [
         {
           "file": "src/components/charts/UsageHeatmapCalendar.vue",
-          "line": 118,
+          "line": 124,
           "column": 34
         }
       ]
@@ -16542,8 +16620,8 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 209,
-          "column": 139
+          "line": 303,
+          "column": 143
         }
       ]
     },
@@ -16678,8 +16756,8 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 611,
-          "column": 51
+          "line": 626,
+          "column": 53
         }
       ]
     },
@@ -17183,8 +17261,8 @@
       "refs": [
         {
           "file": "src/components/ui/ModelTreeMultiSelect.vue",
-          "line": 537,
-          "column": 1
+          "line": 536,
+          "column": 13
         }
       ]
     },
@@ -17301,8 +17379,13 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 167,
-          "column": 50
+          "line": 14,
+          "column": 49
+        },
+        {
+          "file": "src/views/Diagnostics.vue",
+          "line": 262,
+          "column": 47
         }
       ]
     },
@@ -17421,7 +17504,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 543,
+          "line": 548,
           "column": 42
         }
       ]
@@ -17689,7 +17772,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 120,
+          "line": 125,
           "column": 24
         }
       ]
@@ -18184,7 +18267,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 635,
+          "line": 651,
           "column": 35
         }
       ]
@@ -18445,23 +18528,23 @@
         },
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 198,
-          "column": 14
+          "line": 292,
+          "column": 18
         },
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 205,
-          "column": 14
+          "line": 299,
+          "column": 18
         },
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 235,
-          "column": 20
+          "line": 329,
+          "column": 24
         },
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 259,
-          "column": 14
+          "line": 350,
+          "column": 18
         },
         {
           "file": "src/views/Home.vue",
@@ -18511,8 +18594,8 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 166,
-          "column": 43
+          "line": 14,
+          "column": 28
         }
       ]
     },
@@ -18600,8 +18683,8 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 213,
-          "column": 80
+          "line": 307,
+          "column": 84
         }
       ]
     },
@@ -18648,8 +18731,8 @@
       "refs": [
         {
           "file": "src/components/model-editor/ModelCapabilitiesSection.vue",
-          "line": 100,
-          "column": 1
+          "line": 99,
+          "column": 9
         }
       ]
     },
@@ -19009,7 +19092,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 97,
+          "line": 102,
           "column": 30
         },
         {
@@ -19028,18 +19111,6 @@
           "file": "src/utils/errorContract.js",
           "line": 4,
           "column": 83
-        }
-      ]
-    },
-    "bec6840dba23b1f1": {
-      "source": "缓存读取（从缓存复用的内容）",
-      "kind": "text",
-      "placeholders": 0,
-      "refs": [
-        {
-          "file": "src/views/MetricsDetail.vue",
-          "line": 590,
-          "column": 94
         }
       ]
     },
@@ -19163,7 +19234,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 531,
+          "line": 536,
           "column": 21
         }
       ]
@@ -19465,8 +19536,8 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 612,
-          "column": 51
+          "line": 627,
+          "column": 53
         },
         {
           "file": "src/views/ModelGroups.vue",
@@ -19636,8 +19707,8 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 171,
-          "column": 16
+          "line": 265,
+          "column": 20
         }
       ]
     },
@@ -19650,18 +19721,6 @@
           "file": "src/views/RequestMetrics.vue",
           "line": 398,
           "column": 34
-        }
-      ]
-    },
-    "c64dd65e401fb1c7": {
-      "source": "总消耗（以上四项之和）",
-      "kind": "text",
-      "placeholders": 0,
-      "refs": [
-        {
-          "file": "src/views/MetricsDetail.vue",
-          "line": 592,
-          "column": 94
         }
       ]
     },
@@ -19855,7 +19914,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 97,
+          "line": 102,
           "column": 46
         },
         {
@@ -19923,7 +19982,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 233,
+          "line": 238,
           "column": 26
         }
       ]
@@ -20037,7 +20096,7 @@
       "refs": [
         {
           "file": "src/components/charts/UsageHeatmapCalendar.vue",
-          "line": 118,
+          "line": 124,
           "column": 43
         }
       ]
@@ -20148,7 +20207,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 97,
+          "line": 102,
           "column": 85
         },
         {
@@ -20218,18 +20277,6 @@
         }
       ]
     },
-    "caab76524958ada3": {
-      "source": "输入 Token（用户发送的内容）",
-      "kind": "text",
-      "placeholders": 0,
-      "refs": [
-        {
-          "file": "src/views/MetricsDetail.vue",
-          "line": 588,
-          "column": 94
-        }
-      ]
-    },
     "caefe2da6c912d4e": {
       "source": "读取站点余额失败",
       "kind": "text",
@@ -20287,6 +20334,18 @@
           "file": "src/views/ModelConfig.vue",
           "line": 565,
           "column": 32
+        }
+      ]
+    },
+    "cc705160aa1123a9": {
+      "source": "只读查看实际渠道、协议和冷却状态。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/views/Diagnostics.vue",
+          "line": 13,
+          "column": 48
         }
       ]
     },
@@ -20526,8 +20585,8 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 614,
-          "column": 62
+          "line": 629,
+          "column": 64
         },
         {
           "file": "src/views/RequestMetrics.vue",
@@ -20617,6 +20676,18 @@
           "file": "src/views/ModelConfig.vue",
           "line": 461,
           "column": 40
+        }
+      ]
+    },
+    "d06b661888aa4457": {
+      "source": "用户发送的内容",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/views/MetricsDetail.vue",
+          "line": 589,
+          "column": 46
         }
       ]
     },
@@ -20753,7 +20824,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 80,
+          "line": 85,
           "column": 50
         }
       ]
@@ -21254,8 +21325,8 @@
       "refs": [
         {
           "file": "src/components/model-editor/ModelCapabilitiesSection.vue",
-          "line": 79,
-          "column": 1
+          "line": 78,
+          "column": 144
         }
       ]
     },
@@ -21739,8 +21810,8 @@
         },
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 252,
-          "column": 71
+          "line": 343,
+          "column": 75
         }
       ]
     },
@@ -21751,7 +21822,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 635,
+          "line": 651,
           "column": 68
         }
       ]
@@ -21850,8 +21921,8 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 174,
-          "column": 16
+          "line": 268,
+          "column": 20
         },
         {
           "file": "src/views/Home.vue",
@@ -22189,8 +22260,8 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 607,
-          "column": 99
+          "line": 622,
+          "column": 101
         }
       ]
     },
@@ -22666,6 +22737,18 @@
         }
       ]
     },
+    "e46b0272bd641090": {
+      "source": "运行状态",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/views/Diagnostics.vue",
+          "line": 13,
+          "column": 27
+        }
+      ]
+    },
     "e46e1f61ff7d7c47": {
       "source": "本地缓存：已启用（等待命中）",
       "kind": "text",
@@ -23067,8 +23150,8 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 267,
-          "column": 150
+          "line": 358,
+          "column": 154
         }
       ]
     },
@@ -23192,7 +23275,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 89,
+          "line": 94,
           "column": 62
         }
       ]
@@ -23206,18 +23289,6 @@
           "file": "src/components/DelegationRuntimePanel.vue",
           "line": 409,
           "column": 13
-        }
-      ]
-    },
-    "ea42f655421727a4": {
-      "source": "模型协议诊断与会话排查证据。",
-      "kind": "text",
-      "placeholders": 0,
-      "refs": [
-        {
-          "file": "src/views/Diagnostics.vue",
-          "line": 157,
-          "column": 47
         }
       ]
     },
@@ -23310,18 +23381,23 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 414,
+          "line": 419,
           "column": 42
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 456,
+          "line": 461,
           "column": 15
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 571,
+          "line": 576,
           "column": 75
+        },
+        {
+          "file": "src/views/MetricsDetail.vue",
+          "line": 593,
+          "column": 107
         }
       ]
     },
@@ -23455,7 +23531,12 @@
       "refs": [
         {
           "file": "src/components/charts/UsageHeatmapCalendar.vue",
-          "line": 141,
+          "line": 154,
+          "column": 36
+        },
+        {
+          "file": "src/components/charts/UsageHeatmapCalendar.vue",
+          "line": 170,
           "column": 34
         }
       ]
@@ -24482,8 +24563,8 @@
       "refs": [
         {
           "file": "src/views/Diagnostics.vue",
-          "line": 253,
-          "column": 93
+          "line": 344,
+          "column": 97
         }
       ]
     },
@@ -24743,35 +24824,28 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 414,
+          "line": 419,
           "column": 20
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 453,
+          "line": 458,
           "column": 15
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 559,
+          "line": 564,
           "column": 75
+        },
+        {
+          "file": "src/views/MetricsDetail.vue",
+          "line": 590,
+          "column": 108
         },
         {
           "file": "src/views/RequestMetrics.vue",
           "line": 429,
           "column": 62
-        }
-      ]
-    },
-    "fb395420843545cd": {
-      "source": "输出 Token（模型生成的内容）",
-      "kind": "text",
-      "placeholders": 0,
-      "refs": [
-        {
-          "file": "src/views/MetricsDetail.vue",
-          "line": 589,
-          "column": 94
         }
       ]
     },
@@ -25121,7 +25195,7 @@
       "refs": [
         {
           "file": "src/components/charts/UsageHeatmapCalendar.vue",
-          "line": 102,
+          "line": 108,
           "column": 32
         }
       ]
