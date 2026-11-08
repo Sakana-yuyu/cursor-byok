@@ -9,6 +9,7 @@ import (
 	"net/url"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"cursor/internal/ads"
@@ -31,7 +32,33 @@ import (
 
 const healthPath = "/healthz"
 
-const tabServerBaseURL = "https://tab.leokun.cn"
+// defaultTabServerBaseURL 是 tab 补全转发的内置官方地址；可通过配置
+// tabServer.baseURL 覆盖（上游 issue #254）。
+const defaultTabServerBaseURL = "https://tab.leokun.cn"
+
+// tabServerBaseURLConfig 保存当前生效的 tab 服务地址。路由 handler 每请求
+// 读取，配置订阅写回——用 atomic.Value 避免读写竞争（本机无 -race，读写点
+// 配对：唯一写点 applyTabServerBaseURL，读点 currentTabServerBaseURL）。
+var tabServerBaseURLConfig atomic.Value
+
+func applyTabServerBaseURL(cfg serverconfig.Config) {
+	baseURL := strings.TrimSpace(cfg.TabServer.BaseURL)
+	if baseURL == "" {
+		baseURL = defaultTabServerBaseURL
+	}
+	tabServerBaseURLConfig.Store(baseURL)
+}
+
+// currentTabServerBaseURL 返回当前生效的 tab 服务地址；尚未应用过配置时
+// 回退内置默认（单测直接构造 handler 的场景）。
+func currentTabServerBaseURL() string {
+	if value := tabServerBaseURLConfig.Load(); value != nil {
+		if text, ok := value.(string); ok && strings.TrimSpace(text) != "" {
+			return text
+		}
+	}
+	return defaultTabServerBaseURL
+}
 
 // delegationExecutorProbeConcurrency 限制手工刷新时同时启动的外部 CLI，
 // 避免多个执行器的超时按注册顺序线性叠加。
@@ -85,10 +112,12 @@ func NewHost(store *serverconfig.Store, controlPlaneAuth upstream.AuthorizationP
 	if err := host.syncDelegationExecutors(cfg); err != nil {
 		return nil, err
 	}
+	applyTabServerBaseURL(cfg)
 	configs.Subscribe(func(next serverconfig.Config) {
 		if err := host.syncDelegationExecutors(next); err != nil {
 			logger.Errorf("同步 delegation executor 配置失败 err=%v", err)
 		}
+		applyTabServerBaseURL(next)
 	})
 	if err := host.rebuild(cfg); err != nil {
 		return nil, err
@@ -1171,7 +1200,7 @@ func tabServerProcedure(pattern string, name string, protocol server.RouteOption
 	forward := upstream.ForwardAction(deps, upstream.CompatRouteConfig{Name: name})
 	action := func(ctx *server.Context) error {
 		if ctx != nil && ctx.Request != nil && ctx.Request.URL != nil {
-			baseURL, err := url.Parse(tabServerBaseURL)
+			baseURL, err := url.Parse(currentTabServerBaseURL())
 			if err != nil {
 				return fmt.Errorf("解析 tab server 地址失败: %w", err)
 			}
@@ -1229,13 +1258,13 @@ func writeGitCommitMessageDispatchProcedure(
 	)
 }
 
-// tabServerForwardAction 转发到 tabServerBaseURL（tab.leokun.cn）。
+// tabServerForwardAction 转发到当前配置的 tab 服务地址（默认 tab.leokun.cn）。
 // 抽取自 tabServerProcedure 内部闭包，供分发 handler 与 cursor 未登录回退共用。
 func tabServerForwardAction(name string, deps upstream.Dependencies) server.HandlerFunc {
 	forward := upstream.ForwardAction(deps, upstream.CompatRouteConfig{Name: name})
 	return func(ctx *server.Context) error {
 		if ctx != nil && ctx.Request != nil && ctx.Request.URL != nil {
-			baseURL, err := url.Parse(tabServerBaseURL)
+			baseURL, err := url.Parse(currentTabServerBaseURL())
 			if err != nil {
 				return fmt.Errorf("解析 tab server 地址失败: %w", err)
 			}

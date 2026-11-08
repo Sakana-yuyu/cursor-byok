@@ -489,6 +489,30 @@ function applyUpdateSnapshot(raw) {
   }
 }
 
+// 「跳过此版本」记忆（上游 issue #119）：用户关闭更新提示后，同版本的自动
+// 提示不再弹出；手动「检查更新」永远展示。仅存 localStorage，无后端持久化。
+const UPDATE_SKIPPED_VERSION_KEY = "update:skippedVersion";
+
+function skippedUpdateVersion() {
+  try {
+    return String(window.localStorage.getItem(UPDATE_SKIPPED_VERSION_KEY) || "").trim();
+  } catch (_error) {
+    return "";
+  }
+}
+
+function rememberSkippedUpdateVersion(version) {
+  const text = String(version || "").trim();
+  if (!text) {
+    return;
+  }
+  try {
+    window.localStorage.setItem(UPDATE_SKIPPED_VERSION_KEY, text);
+  } catch (_error) {
+    // 隐私模式等 localStorage 不可用场景：跳过记忆退化为「仅本次会话不重复弹」。
+  }
+}
+
 function openUpdatePrompt(kind, payload = {}) {
   appState.updatePromptKind = asString(kind) || "idle";
   appState.updatePromptVisible = true;
@@ -523,9 +547,15 @@ function handleUpdateReadyEvent(event) {
     ...data,
     state: "ready",
   });
-  if (data.prompt !== false) {
-    openUpdatePrompt("ready", data);
+  if (data.prompt === false) {
+    return;
   }
+  // 用户主动检查更新（manual=true）永远弹出；自动触发的提示在用户已对该
+  // 版本点过「关闭/跳过」时静默（上游 issue #119）。
+  if (data.manual !== true && asString(data.version) && asString(data.version) === skippedUpdateVersion()) {
+    return;
+  }
+  openUpdatePrompt("ready", data);
 }
 
 function handleUpdateErrorEvent(event) {
@@ -1685,6 +1715,11 @@ export async function checkForAppUpdates() {
 }
 
 export function dismissUpdatePrompt() {
+  // 关闭「有新版本」提示时记住版本号：同版本的后续自动提示不再弹出，
+  // 手动「检查更新」仍会展示（上游 issue #119）。
+  if (appState.updatePromptKind === "ready") {
+    rememberSkippedUpdateVersion(appState.updateVersion);
+  }
   appState.updatePromptVisible = false;
   appState.updatePromptBusy = false;
 }

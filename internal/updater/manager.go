@@ -17,6 +17,8 @@ import (
 	"sync"
 	"time"
 
+	"cursor/internal/safego"
+
 	"cursor/internal/buildinfo"
 	"cursor/internal/logger"
 	"cursor/internal/netproxy"
@@ -98,7 +100,7 @@ func NewManager(app *application.App) *Manager {
 
 func (m *Manager) Start() {
 	m.emitState(StateIdle, nil, "", "", false, "")
-	go m.loop()
+	safego.Go("updater:loop", m.loop)
 }
 
 func (m *Manager) Shutdown() {
@@ -106,7 +108,7 @@ func (m *Manager) Shutdown() {
 }
 
 func (m *Manager) CheckNow(manual bool) {
-	go m.checkNow(manual)
+	safego.Go("updater:check-now", func() { m.checkNow(manual) })
 }
 
 func (m *Manager) InstallReadyUpdate() error {
@@ -139,7 +141,10 @@ func (m *Manager) checkNow(manual bool) {
 	case StateReady:
 		info := m.readyInfo
 		m.mu.Unlock()
-		m.emitReady(info, true)
+		// ready 态首次出现时已弹过一次提示；这里按触发来源区分——手动检查
+		// 无条件再弹（用户主动查看），自动巡检也重发但带 manual=false，由
+		// 前端的「跳过此版本」记忆决定是否展示（上游 issue #119）。
+		m.emitReady(info, true, manual)
 		return
 	case StateChecking, StateDownloading, StateInstalling:
 		state := m.state
@@ -192,7 +197,7 @@ func (m *Manager) checkNow(manual bool) {
 
 	m.setState(StateReady, info, archivePath)
 	m.emitState(StateReady, info, "", "", false, "")
-	m.emitReady(info, true)
+	m.emitReady(info, true, manual)
 }
 
 func (m *Manager) fetchUpdateInfo(ctx context.Context) (*UpdateInfo, error) {
@@ -520,7 +525,7 @@ func (m *Manager) emitProgress(info *UpdateInfo, downloaded, total int64) {
 	m.app.Event.Emit(EventProgress, payload)
 }
 
-func (m *Manager) emitReady(info *UpdateInfo, prompt bool) {
+func (m *Manager) emitReady(info *UpdateInfo, prompt bool, manual bool) {
 	if m.app == nil || info == nil {
 		return
 	}
@@ -532,6 +537,7 @@ func (m *Manager) emitReady(info *UpdateInfo, prompt bool) {
 		ReleaseNotes: info.ReleaseNotes,
 		Prompt:       prompt,
 		PromptKind:   "ready",
+		Manual:       manual,
 	}
 	m.app.Event.Emit(EventReady, payload)
 }

@@ -16,6 +16,8 @@ import (
 	"strings"
 	"time"
 
+	"cursor/internal/safego"
+
 	modeladapter "cursor/internal/backend/agent/model"
 	serverconfig "cursor/internal/backend/server/config"
 	"cursor/internal/logger"
@@ -471,10 +473,10 @@ func readWithIdle(body io.ReadCloser, buffer []byte, idle time.Duration) ([]byte
 		err  error
 	}
 	resultCh := make(chan result, 1)
-	go func() {
+	safego.Go("externalapi:idle-read", func() {
 		n, err := body.Read(buffer)
 		resultCh <- result{data: buffer[:n], err: err}
-	}()
+	})
 	timer := time.NewTimer(idle)
 	defer timer.Stop()
 	select {

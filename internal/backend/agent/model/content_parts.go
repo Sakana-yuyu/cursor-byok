@@ -109,6 +109,9 @@ func openAIContentValue(message Message) (any, error) {
 				"type": "image_url",
 				"image_url": map[string]any{
 					"url": dataURL,
+					// 严格校验后端（如 vLLM）要求 image_url 必填 detail 字段
+					//（上游 issue #318）。auto 与官方默认行为一致。
+					"detail": "auto",
 				},
 			})
 		default:

@@ -674,7 +674,12 @@ func shouldIncludeAnthropicThinkingBlock(message Message, thinkingEnabled bool) 
 	if strings.TrimSpace(message.ReasoningContent) == "" {
 		return false
 	}
-	return true
+	// 官方 Anthropic 与严格网关要求回放的 thinking 块必须携带有效签名，缺失即 400
+	// 硬报错（上游 issue #290）。签名缺失或来源不符的思考内容整块丢弃——请求可以
+	// 继续，代价仅是该轮思考不进入上下文；无签名（或非 anthropic 来源签名）的
+	// thinking 一定不是当前 anthropic 渠道的官方产物，保留只会把可继续的会话变成
+	// 不可恢复的报错。
+	return anthropicThinkingSignature(message) != ""
 }
 
 func decodeAnthropicToolInput(arguments string) (any, error) {
