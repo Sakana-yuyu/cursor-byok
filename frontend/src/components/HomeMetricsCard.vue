@@ -57,10 +57,12 @@ const customStart = ref("");
 const customEnd = ref("");
 const rangeNow = ref(Date.now());
 
-// 与控制中心 tab 一致的胶囊选中态（active-bg/active-text），避免高饱和实心绿突兀
-const chipBaseClass = "rounded-full px-3 py-1 text-xs transition-colors";
+// dir-1「仪器面板」：直角分段选择器，选中格用 accent 淡底 + mono 字距
+const chipBaseClass =
+  "border-[var(--border-1)] px-3 py-1.5 font-[family-name:var(--font-num)] text-[12px] tracking-[0.06em] transition-colors";
 const chipActiveClass = "bg-[var(--active-bg)] text-[var(--active-text)]";
-const chipIdleClass = "text-[#9a9a9a] hover:bg-[var(--bg-hover)] hover:text-[#e5e5e5]";
+const chipIdleClass =
+  "text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]";
 
 const rangeStart = computed(() => {
   const now = new Date(rangeNow.value);
@@ -483,35 +485,34 @@ usePolling(() => {
 <template>
   <div>
     <div class="flex flex-col gap-4">
-      <!-- 标题行 + 刷新/详情按钮 -->
-      <div class="flex items-center justify-between gap-4 h-[36px]">
-        <div class="flex flex-col gap-1 w-[200px] shrink-0">
-          <h2 class="text-[14px] font-medium text-white/80">会话统计</h2>
-        </div>
-        <div class="flex-1 center-row justify-end shrink-0 gap-2 text-xs text-[#6f6f6f] pr-4 w-[200px]">
+      <!-- SEC 头：mono 编号 + 操作按钮 -->
+      <div class="flex items-center justify-between gap-4 border-b border-[var(--border-1)] px-[14px] py-[10px]">
+        <h2 class="font-[family-name:var(--font-num)] text-[12px] uppercase tracking-[0.16em] text-[var(--text-secondary)]">
+          <span class="text-[var(--text-faint)]">SEC.02</span> 会话统计
+        </h2>
+        <div class="center-row shrink-0 gap-2 text-[12px] text-[var(--text-faint)]">
           <button
             type="button"
-            class="center-row justify-center h-[24px] px-2 rounded-[6px] border border-[#3b3b3b] bg-[#242424] text-[#9d9d9d] transition-colors duration-150 hover:border-[#4c4c4c] hover:text-white"
+            class="center-row justify-center border border-[var(--border-1)] bg-transparent px-[10px] py-[4px] text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--border-2)] hover:text-[var(--text-primary)]"
             title="会话分析"
             @click="handleOpenDetail"
           >
             <span class="icon-[mdi--chart-line] text-[14px]"></span>
-            <span class="ml-1 text-xs">详情</span>
+            <span class="ml-1">详情</span>
           </button>
           <button
             type="button"
-            class="center-row justify-center h-[24px] px-2 rounded-[6px] border border-[#3b3b3b] bg-[#242424] text-[#9d9d9d] transition-colors duration-150 hover:border-[#6b3b3b] hover:text-[#f87171] disabled:cursor-not-allowed disabled:opacity-60"
+            class="center-row justify-center border border-[var(--border-1)] bg-transparent px-[10px] py-[4px] text-[var(--text-secondary)] transition-colors duration-150 hover:border-[#5c2626] hover:text-[#f0b0a8] disabled:cursor-not-allowed disabled:opacity-60"
             :disabled="clearing"
             :title="clearing ? '清空中...' : '清空所有会话统计（不可恢复）'"
             @click="handleClear"
           >
             <span class="icon-[mdi--trash-can-outline] text-[14px]" :class="{ '!animate-spin': clearing }"></span>
-            <span class="ml-1 text-xs">清空</span>
+            <span class="ml-1">清空</span>
           </button>
-          <span>刷新统计</span>
           <button
             type="button"
-            class="center-row justify-center h-[24px] w-[24px] rounded-[6px] border border-[#3b3b3b] bg-[#242424] text-[#9d9d9d] transition-colors duration-150 hover:border-[#4c4c4c] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+            class="center-row justify-center border border-[var(--border-1)] bg-transparent px-[8px] py-[4px] text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--border-2)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-60"
             :disabled="eventsLoading"
             :title="eventsLoading ? '刷新中' : '刷新统计'"
             @click="handleRefresh"
@@ -521,37 +522,39 @@ usePolling(() => {
         </div>
       </div>
 
-      <!-- 时间范围选择器 -->
-      <div class="flex flex-wrap items-center gap-1.5 -mt-2">
-        <button
-          v-for="r in timeRanges"
-          :key="r.key"
-          type="button"
-          :class="[chipBaseClass, selectedRange === r.key ? chipActiveClass : chipIdleClass]"
-          @click="selectedRange = r.key"
-        >
-          {{ r.label }}
-        </button>
-        <div v-if="selectedRange === 'custom'" class="flex items-center gap-1 text-xs text-[#a0a0a0] ml-1">
-          <input v-model="customStart" type="date" class="h-7 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-xs text-white outline-none focus:border-[#10AD5D]" />
+      <!-- 时间范围：直角分段选择器 -->
+      <div class="flex flex-wrap items-center border-b border-[var(--border-1)] px-[14px] py-[10px]">
+        <div class="flex flex-wrap items-center border border-[var(--border-1)]">
+          <button
+            v-for="(r, ri) in timeRanges"
+            :key="r.key"
+            type="button"
+            :class="[chipBaseClass, ri > 0 ? 'border-l' : '', selectedRange === r.key ? chipActiveClass : chipIdleClass]"
+            @click="selectedRange = r.key"
+          >
+            {{ r.label }}
+          </button>
+        </div>
+        <div v-if="selectedRange === 'custom'" class="flex items-center gap-1 text-[12px] text-[var(--text-secondary)] ml-2">
+          <input v-model="customStart" type="date" class="h-7 border border-[var(--border-1)] bg-[var(--bg-app)] px-2 text-[12px] text-[var(--text-primary)] outline-none focus:border-[#10AD5D]" />
           <span>~</span>
-          <input v-model="customEnd" type="date" class="h-7 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-xs text-white outline-none focus:border-[#10AD5D]" />
+          <input v-model="customEnd" type="date" class="h-7 border border-[var(--border-1)] bg-[var(--bg-app)] px-2 text-[12px] text-[var(--text-primary)] outline-none focus:border-[#10AD5D]" />
         </div>
       </div>
 
-      <div v-if="eventsError" class="text-xs text-[#f87171]">{{ eventsError }}</div>
+      <div v-if="eventsError" class="border-b border-[var(--border-1)] px-[14px] py-[8px] text-[12px] text-[#f0b0a8]">{{ eventsError }}</div>
 
-      <!-- 4 个指标卡片 -->
+      <!-- 4 个指标格：无外框圆角，发丝线分格 -->
       <div
-        class="mt-[-4px] grid grid-cols-4 gap-0 rounded-[8px] border border-[#343434] bg-[var(--bg-card,#232323)] min-h-[110px]"
+        class="grid grid-cols-4 gap-0 min-h-[110px]"
       >
         <!-- 缓存命中率 -->
-        <div class="min-w-0 px-3 py-2.5 flex flex-col justify-between">
-          <div class="center-row justify-start gap-1 text-xs text-[#7f7f7f]">
+        <div class="min-w-0 px-[14px] py-[12px] flex flex-col justify-between">
+          <div class="center-row justify-start gap-1 font-[family-name:var(--font-num)] text-[12px] tracking-[0.06em] text-[var(--text-faint)]">
             <span>缓存命中率</span>
             <Tooltip>
               <div class="w-[280px] space-y-3">
-                <div class="border-b border-[#343434] pb-3">
+                <div class="border-b border-[var(--border-1)] pb-3">
                   <Switch
                     compact
                     label="计入缓存创建"
@@ -565,15 +568,15 @@ usePolling(() => {
                   />
                 </div>
                 <div class="whitespace-pre-wrap">{{ cacheTooltipContent }}</div>
-                <div v-if="homeMetricsConfigError" class="text-[11px] text-[#f87171]">
+                <div v-if="homeMetricsConfigError" class="text-[12px] text-[#f0b0a8]">
                   {{ homeMetricsConfigError }}
                 </div>
               </div>
             </Tooltip>
           </div>
           <CacheHitRateChart :rate="selectedCacheHitRate" />
-          <div class="center-row justify-start gap-1 text-[11px] leading-4 text-[#6f6f6f]">
-            <span class="whitespace-nowrap" :class="{ 'text-[#7f7f7f]': localCacheHasData }" :title="localCacheLine">
+          <div class="center-row justify-start gap-1 text-[12px] leading-4 text-[var(--text-faint)]">
+            <span class="whitespace-nowrap" :class="{ 'text-[var(--text-secondary)]': localCacheHasData }" :title="localCacheLine">
               {{ localCacheLine }}
             </span>
             <Tooltip :content="localCacheTooltipContent" />
@@ -596,27 +599,27 @@ usePolling(() => {
         </div>
 
         <!-- 对话轮次 -->
-        <div class="min-w-0 border-l border-[#343434] px-3 py-2.5 flex flex-col justify-between">
-          <div class="center-row justify-start gap-1 text-xs text-[#7f7f7f]">
+        <div class="min-w-0 border-l border-[var(--border-1)] px-[14px] py-[12px] flex flex-col justify-between">
+          <div class="center-row justify-start gap-1 font-[family-name:var(--font-num)] text-[12px] tracking-[0.06em] text-[var(--text-faint)]">
             <span>对话轮次</span>
             <Tooltip :content="turnsTooltipContent" />
           </div>
           <div>
             <div
-              class="text-[24px] leading-none text-white"
+              class="text-[28px] leading-none text-[var(--text-primary)] tabular-nums"
               style="font-family: var(--font-num)"
               :title="formatTurnsValue(summary.turnsTotal)"
             >
               {{ summary.turnsTotal == null ? "—" : formatCompactInteger(summary.turnsTotal) }}
             </div>
-            <div class="mt-3 text-xs leading-5 text-[#8c8c8c]">
-              <span v-if="estimatedCostSourceDisplay" class="mr-2 text-[#737373]">{{ estimatedCostSourceDisplay }}</span>
+            <div class="mt-3 font-[family-name:var(--font-num)] text-[12px] leading-5 text-[var(--text-faint)]">
+              <span v-if="estimatedCostSourceDisplay" class="mr-2">{{ estimatedCostSourceDisplay }}</span>
               有效
-              <span :title="formatTurnsValue(summary.validTurnsTotal)">
+              <span class="text-[var(--text-secondary)]" :title="formatTurnsValue(summary.validTurnsTotal)">
                 {{ summary.validTurnsTotal == null ? "—" : formatCompactInteger(summary.validTurnsTotal) }}
               </span>
               / 异常
-              <span :title="formatTurnsValue(summary.invalidTurnsTotal)">
+              <span class="text-[var(--text-secondary)]" :title="formatTurnsValue(summary.invalidTurnsTotal)">
                 {{ summary.invalidTurnsTotal == null ? "—" : formatCompactInteger(summary.invalidTurnsTotal) }}
               </span>
             </div>
@@ -624,22 +627,22 @@ usePolling(() => {
         </div>
 
         <!-- Token 消耗 -->
-        <div class="min-w-0 border-l border-[#343434] px-3 py-2.5 flex flex-col justify-between">
-          <div class="center-row justify-start gap-1 text-xs text-[#7f7f7f]">
+        <div class="min-w-0 border-l border-[var(--border-1)] px-[14px] py-[12px] flex flex-col justify-between">
+          <div class="center-row justify-start gap-1 font-[family-name:var(--font-num)] text-[12px] tracking-[0.06em] text-[var(--text-faint)]">
             <span>Token 消耗</span>
             <Tooltip :content="tokensTooltipContent" />
           </div>
           <div>
             <div
-              class="truncate text-[24px] leading-none text-white"
+              class="truncate text-[28px] leading-none text-[var(--text-primary)] tabular-nums"
               style="font-family: var(--font-num)"
               :title="formatInteger(summary.requestTokensTotal)"
             >
               {{ formatCompactInteger(summary.requestTokensTotal) }}
             </div>
-            <div class="mt-3 text-xs leading-5 text-[#8c8c8c]">
+            <div class="mt-3 font-[family-name:var(--font-num)] text-[12px] leading-5 text-[var(--text-faint)]">
               Prompt
-              <span :title="formatInteger(summary.promptTokensTotal)">
+              <span class="text-[var(--text-secondary)]" :title="formatInteger(summary.promptTokensTotal)">
                 {{ formatCompactInteger(summary.promptTokensTotal) }}
               </span>
             </div>
@@ -647,21 +650,21 @@ usePolling(() => {
         </div>
 
         <!-- 价值估算 -->
-        <div class="min-w-0 border-l border-[#343434] px-3 py-2.5 flex flex-col justify-between">
-          <div class="center-row justify-start gap-1 text-xs text-[#7f7f7f]">
+        <div class="min-w-0 border-l border-[var(--border-1)] px-[14px] py-[12px] flex flex-col justify-between">
+          <div class="center-row justify-start gap-1 font-[family-name:var(--font-num)] text-[12px] tracking-[0.06em] text-[var(--text-faint)]">
             <span>价值估算</span>
             <Tooltip :content="costTooltipContent" />
           </div>
           <div>
             <div
-              class="truncate text-[24px] leading-none text-white"
+              class="truncate text-[28px] leading-none text-[var(--text-primary)] tabular-nums"
               style="font-family: var(--font-num)"
               :title="estimatedCostDisplay"
             >
               {{ estimatedCostDisplay }}
             </div>
-            <div class="mt-3 text-xs leading-5 text-[#8c8c8c]">
-              <span v-if="rangeCostSummary.unpricedRows > 0" class="text-[#c99a4a]">
+            <div class="mt-3 font-[family-name:var(--font-num)] text-[12px] leading-5 text-[var(--text-faint)]">
+              <span v-if="rangeCostSummary.unpricedRows > 0" class="text-[#e0b341]">
                 {{ formatCompactInteger(rangeCostSummary.unpricedRows) }} 条未计价
               </span>
               <span v-else-if="rangeCostSummary.hasPriced">

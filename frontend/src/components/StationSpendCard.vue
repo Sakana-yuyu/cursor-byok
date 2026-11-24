@@ -245,23 +245,25 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <Card>
-    <div class="flex h-[280px] min-h-0 min-w-0 flex-col gap-3 max-h-[calc(100vh-260px)]">
-      <div class="flex items-start justify-between gap-3">
+  <section class="border border-[var(--border-1)] bg-[var(--bg-card)]">
+    <div class="flex h-[280px] min-h-0 min-w-0 flex-col max-h-[calc(100vh-260px)]">
+      <div class="flex items-center justify-between gap-3 border-b border-[var(--border-1)] px-[14px] py-[10px]">
         <div class="min-w-0">
-          <h2 class="text-sm font-medium text-white">站点消耗</h2>
-          <div class="text-[11px] text-[#8f8f8f]">
+          <h2 class="font-[family-name:var(--font-num)] text-[12px] uppercase tracking-[0.16em] text-[var(--text-secondary)]">
+            <span class="text-[var(--text-faint)]">SEC.03</span> 站点消耗
+          </h2>
+          <div class="mt-1 text-[12px] text-[var(--text-faint)]">
             按站点汇总用量与预估花费，清除后重新累计
           </div>
         </div>
-        <div class="flex shrink-0 items-start gap-3">
+        <div class="flex shrink-0 items-center gap-3">
           <button
             v-if="billingQueryEnabled"
             type="button"
-            class="flex items-center gap-1.5 rounded-[5px] border px-2 py-1 text-[11px] transition-colors"
+            class="flex items-center gap-1.5 border px-2 py-1 font-[family-name:var(--font-num)] text-[12px] tracking-[0.06em] transition-colors"
             :class="balanceVisible
-              ? 'border-[#10AD5D]/30 bg-[#10AD5D]/10 text-[#6ee7a5]'
-              : 'border-[#2d2d2d] bg-[#202020]/40 text-[#8d8d8d] hover:border-[#10AD5D]/30 hover:text-[#6ee7a5]'"
+              ? 'border-[var(--brand)]/40 bg-[var(--active-bg)] text-[#6ee7a5]'
+              : 'border-[var(--border-1)] text-[var(--text-secondary)] hover:border-[var(--border-2)] hover:text-[var(--text-primary)]'"
             :title="balanceVisible ? '已显示站点余额，点击隐藏' : '已隐藏站点余额，点击显示'"
             @click="toggleBalanceVisible"
           >
@@ -269,8 +271,8 @@ onBeforeUnmount(() => {
             {{ balanceVisible ? "余额：开" : "余额：关" }}
           </button>
           <div class="text-right">
-            <div class="text-[10px] uppercase tracking-wide text-[#737373]">合计花费</div>
-            <div class="text-sm font-semibold text-[#6ee7a5]" style="font-family: var(--font-num)">
+            <div class="font-[family-name:var(--font-num)] text-[12px] uppercase tracking-[0.1em] text-[var(--text-faint)]">合计花费</div>
+            <div class="text-[14px] font-semibold text-[#6ee7a5] tabular-nums" style="font-family: var(--font-num)">
               <template v-if="hasCost">
                 <span v-for="item in currencyTotals" :key="item.currency" class="ml-2 first:ml-0">
                   {{ item.currency }} {{ formatTotalCost(item.total) }}
@@ -284,63 +286,63 @@ onBeforeUnmount(() => {
 
       <div
         v-if="error"
-        class="rounded-[8px] border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-xs text-[#fca5a5]"
+        class="border-b border-[var(--border-1)] bg-[#2a1313] px-[14px] py-[10px] text-[12px] text-[#f0b0a8]"
       >
         {{ error }}
       </div>
 
       <div
-        class="grid min-h-0 flex-1 gap-3 overflow-hidden"
+        class="grid min-h-0 flex-1 overflow-hidden"
         :class="showBalancePanel ? 'grid-cols-1 grid-rows-2 md:grid-cols-2 md:grid-rows-1' : 'grid-cols-1 grid-rows-1'"
       >
-        <section v-if="showBalancePanel" class="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-[6px] bg-[#252525]/20 p-2">
+        <section v-if="showBalancePanel" class="flex min-h-0 min-w-0 flex-col overflow-hidden border-b border-[var(--border-1)] md:border-b-0 md:border-r p-[10px]">
           <div class="mb-2 flex shrink-0 items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <div class="text-[10px] uppercase tracking-wide text-[#8d8d8d]">站点余额</div>
+              <div class="font-[family-name:var(--font-num)] text-[12px] uppercase tracking-[0.1em] text-[var(--text-faint)]">站点余额</div>
               <button
                 type="button"
-                class="rounded-[4px] border border-[#2d2d2d] bg-[#202020]/40 px-1.5 py-0.5 text-[10px] text-[#a3a3a3] transition-colors hover:border-[#10AD5D]/30 hover:text-[#6ee7a5]"
+                class="border border-[var(--border-1)] px-1.5 py-0.5 font-[family-name:var(--font-num)] text-[12px] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-2)] hover:text-[var(--text-primary)]"
                 :title="balanceGroupMode === SUPPLIER_GROUP_MODE_CONNECTION ? '当前按连接分组，点击切换为名称分组' : '当前按名称分组，点击切换为连接分组'"
                 @click="toggleBalanceGroupMode"
               >
-                <span class="icon-[mdi--link-variant] text-[11px] align-[-2px]" v-if="balanceGroupMode === SUPPLIER_GROUP_MODE_CONNECTION" />
-                <span class="icon-[mdi--tag-outline] text-[11px] align-[-2px]" v-else />
+                <span class="icon-[mdi--link-variant] text-[12px] align-[-2px]" v-if="balanceGroupMode === SUPPLIER_GROUP_MODE_CONNECTION" />
+                <span class="icon-[mdi--tag-outline] text-[12px] align-[-2px]" v-else />
                 {{ balanceGroupMode === SUPPLIER_GROUP_MODE_CONNECTION ? "连接" : "名称" }}
               </button>
             </div>
-            <div v-if="balanceGroups.length" class="text-[10px] text-[#666]">{{ balanceGroups.length }} 个站点</div>
+            <div v-if="balanceGroups.length" class="font-[family-name:var(--font-num)] text-[12px] text-[var(--text-faint)]">{{ balanceGroups.length }} 个站点</div>
           </div>
           <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain pr-1">
-        <div v-if="balancesLoading && !balanceGroups.length" class="py-4 text-center text-xs text-[#777]">
+        <div v-if="balancesLoading && !balanceGroups.length" class="py-4 text-center text-[12px] text-[var(--text-faint)]">
           正在读取站点余额…
         </div>
-        <div v-else-if="balancesError && !balanceGroups.length" class="text-xs text-[#fca5a5]">
+        <div v-else-if="balancesError && !balanceGroups.length" class="text-[12px] text-[#f0b0a8]">
           {{ balancesError }}
         </div>
-        <div v-else-if="balanceGroups.length" class="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+        <div v-else-if="balanceGroups.length" class="grid grid-cols-1 gap-px sm:grid-cols-2 bg-[var(--border-1)]">
           <div
             v-for="group in balanceGroups"
             :key="group.key"
-            class="min-h-[50px] min-w-0 rounded-[5px] border border-[#2d2d2d] bg-[#202020]/40 px-2 py-1.5 transition-colors hover:border-[#10AD5D]/20 hover:bg-[#202020]/65"
+            class="min-h-[50px] min-w-0 bg-[var(--bg-card)] px-[10px] py-[8px] transition-colors hover:bg-[var(--bg-hover)]"
           >
             <div class="flex min-w-0 items-center gap-2">
-              <span class="size-2 shrink-0 rounded-full" :class="group.items.some((item) => item.balance.supported) ? 'bg-[#6ee7a5]' : 'bg-[#fca5a5]'" />
+              <span class="size-2 shrink-0 rounded-full" :class="group.items.some((item) => item.balance.supported) ? 'bg-[#6ee7a5]' : 'bg-[#f0b0a8]'" />
               <div class="min-w-0 flex-1">
-                <div class="truncate text-xs text-white" :title="balanceGroupTitle(group)">
+                <div class="truncate text-[13px] text-[var(--text-primary)]" :title="balanceGroupTitle(group)">
                   {{ balanceGroupTitle(group) }}
                 </div>
-                <div class="mt-0.5 truncate text-[11px] text-[#858585]" :title="balanceGroupSubText(group)">
+                <div class="mt-0.5 truncate text-[12px] text-[var(--text-faint)]" :title="balanceGroupSubText(group)">
                   {{ balanceGroupSubText(group) }}
                 </div>
               </div>
-              <div class="shrink-0 text-right" style="font-family: var(--font-num)">
+              <div class="shrink-0 text-right tabular-nums" style="font-family: var(--font-num)">
                 <template v-if="group.items.some((item) => item.balance.supported)">
-                  <div class="text-sm font-semibold text-[#6ee7a5]">
+                  <div class="text-[14px] font-semibold text-[#6ee7a5]">
                     {{ balanceGroupRemaining(group) }}
                   </div>
-                  <div class="mt-0.5 text-[10px] text-[#737373]">剩余</div>
+                  <div class="mt-0.5 text-[12px] text-[var(--text-faint)]">剩余</div>
                 </template>
-                <div v-else class="text-[11px] text-[#fca5a5]">不可用</div>
+                <div v-else class="text-[12px] text-[#f0b0a8]">不可用</div>
               </div>
             </div>
             <ProviderUsageWindows
@@ -353,67 +355,48 @@ onBeforeUnmount(() => {
           </div>
         </section>
 
-        <section class="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-[6px] bg-[#252525]/20 p-2">
-          <div class="mb-1.5 flex shrink-0 items-center justify-between gap-2">
-            <div class="flex items-center gap-2 text-[11px] text-[#a3a3a3]">
-              <span>站点消耗</span>
-              <span
-                v-if="rows.length"
-                class="text-[#858585]"
-              >
-                {{ stationCount }} 个站点
-              </span>
-            </div>
-            <StationSpendClearButton
-              all-stations
-              :disabled="!canClear"
-              @clear="clear"
-            />
+        <section class="flex min-h-0 min-w-0 flex-col overflow-hidden p-[10px]">
+          <div class="mb-2 flex shrink-0 items-center gap-2">
+            <div class="font-[family-name:var(--font-num)] text-[12px] uppercase tracking-[0.1em] text-[var(--text-faint)]">站点消耗</div>
+            <div v-if="rows.length" class="mr-auto font-[family-name:var(--font-num)] text-[12px] text-[var(--text-faint)]">{{ stationCount }} 个站点</div>
+            <StationSpendClearButton all-stations :disabled="!canClear" @clear="clear" />
           </div>
           <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain pr-1">
-            <div v-if="loading && !rows.length" class="py-4 text-center text-xs text-[#777]">
-              正在读取站点消耗…
-            </div>
-            <div v-else-if="!rows.length" class="py-4 text-center text-xs text-[#777]">
-              暂无站点消耗数据
-            </div>
-            <div
-              v-else
-              class="grid grid-cols-1 gap-1.5"
-              :class="{ 'sm:grid-cols-2': !showBalancePanel }"
-            >
-              <div
-                v-for="(row, index) in rows"
-                :key="`${row.station || ''}-${row.provider || ''}-${index}`"
-                class="flex min-h-[50px] min-w-0 items-center gap-2 rounded-[5px] border border-[#2d2d2d] bg-[#202020]/40 px-2 py-1.5 transition-colors hover:border-[#10AD5D]/20 hover:bg-[#202020]/65"
-              >
-                <span class="size-2 shrink-0 rounded-full bg-[#525252]" />
-                <div class="min-w-0 flex-1">
-                  <div class="truncate text-xs font-medium text-[#e5e5e5]" :title="row.station || '未知站点'">
-                    {{ row.station || "未知站点" }}
-                  </div>
-                  <div class="mt-0.5 truncate text-[11px] text-[#858585]" :title="`${row.provider || '—'} · ${formatNumber(row.providerCalls)} 次 · ${formatNumber(row.totalTokens)} tokens`">
-                    {{ row.provider || "—" }} · {{ formatNumber(row.providerCalls) }} 次 · {{ formatNumber(row.totalTokens) }} tokens
-                  </div>
-                </div>
-                <div class="shrink-0 text-right" style="font-family: var(--font-num)">
-                  <div :class="Number.isFinite(Number(row.estimatedCostUsd)) ? 'text-sm font-semibold text-[#6ee7a5]' : 'text-xs text-[#666]'">
-                    {{ row.currency ? `${row.currency} ${formatCost(row.estimatedCostUsd)}` : formatCost(row.estimatedCostUsd) }}
-                  </div>
-                  <div v-if="row.pricingSource" class="mt-0.5 text-[10px] text-[#737373]">
-                    {{ pricingSourceLabel(row.pricingSource) }}
-                  </div>
-                </div>
-                <StationSpendClearButton
-                  :station="row.station"
-                  :disabled="!canClear"
-                  @clear="clear"
-                />
+        <div v-if="loading && !rows.length" class="py-4 text-center text-[12px] text-[var(--text-faint)]">
+          正在读取站点消耗…
+        </div>
+        <div v-else-if="!rows.length" class="py-4 text-center text-[12px] text-[var(--text-faint)]">
+          暂无站点消耗数据
+        </div>
+        <div v-else class="grid grid-cols-1 gap-px bg-[var(--border-1)]" :class="{ 'sm:grid-cols-2': !showBalancePanel }">
+          <div
+            v-for="(row, index) in rows"
+            :key="`${row.station || ''}-${row.provider || ''}-${index}`"
+            class="flex min-h-[50px] min-w-0 items-center gap-2 bg-[var(--bg-card)] px-[10px] py-[8px] transition-colors hover:bg-[var(--bg-hover)]"
+          >
+            <span class="size-2 shrink-0 rounded-full bg-[var(--text-faint)]" />
+            <div class="min-w-0 flex-1">
+              <div class="truncate text-[13px] text-[var(--text-primary)]" :title="row.station || '未知站点'">
+                {{ row.station || "未知站点" }}
+              </div>
+              <div class="mt-0.5 truncate font-[family-name:var(--font-num)] text-[12px] text-[var(--text-faint)]" :title="`${row.provider || '—'} · ${formatNumber(row.providerCalls)} 次 · ${formatNumber(row.totalTokens)} tokens`">
+                {{ row.provider || "—" }} · {{ formatNumber(row.providerCalls) }} 次 · {{ formatNumber(row.totalTokens) }} tokens
               </div>
             </div>
+            <div class="shrink-0 text-right tabular-nums" style="font-family: var(--font-num)">
+              <div :class="Number.isFinite(Number(row.estimatedCostUsd)) ? 'text-[14px] font-semibold text-[#6ee7a5]' : 'text-[12px] text-[var(--text-faint)]'">
+                {{ row.currency ? `${row.currency} ${formatCost(row.estimatedCostUsd)}` : formatCost(row.estimatedCostUsd) }}
+              </div>
+              <div v-if="row.pricingSource" class="mt-0.5 text-[12px] text-[var(--text-faint)]">
+                {{ pricingSourceLabel(row.pricingSource) }}
+              </div>
+            </div>
+            <StationSpendClearButton :station="row.station" :disabled="!canClear" @clear="clear" />
+          </div>
+        </div>
           </div>
         </section>
       </div>
     </div>
-  </Card>
+  </section>
 </template>

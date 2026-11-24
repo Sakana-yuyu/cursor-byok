@@ -1,6 +1,5 @@
 <script setup>
 import Button from "@/components/ui/Button.vue";
-import Card from "@/components/ui/Card.vue";
 import FullScreenModal from "@/components/ui/FullScreenModal.vue";
 import { useMessage } from "@/composables/useMessage";
 import { usePolling } from "@/composables/usePolling";
@@ -175,44 +174,47 @@ usePolling(refresh, {
 </script>
 
 <template>
-  <Card v-if="visibleItems.length || state.error">
-    <div class="flex min-w-0 flex-col gap-3">
-      <div class="flex items-center justify-between gap-3">
-        <div class="center-row min-w-0 gap-2">
-          <span class="icon-[mdi--progress-clock] shrink-0 text-[15px] text-[#a3a3a3]" aria-hidden="true" />
-          <h2 class="text-sm font-medium text-white">委派任务</h2>
-        </div>
+  <section
+    v-if="visibleItems.length || state.error"
+    class="border border-[var(--border-1)] bg-[var(--bg-card)]"
+  >
+    <div class="flex min-w-0 flex-col">
+      <div class="flex items-center justify-between gap-3 border-b border-[var(--border-1)] px-[14px] py-[10px]">
+        <h2 class="font-[family-name:var(--font-num)] text-[12px] uppercase tracking-[0.16em] text-[var(--text-secondary)]">
+          <span class="text-[var(--text-faint)]">SEC.04</span> 委派任务
+        </h2>
         <span
-          class="center-row shrink-0 gap-1.5 rounded-full border border-white/10 bg-black/15 px-2.5 py-1 text-xs text-[#a3a3a3]"
+          class="center-row shrink-0 gap-1.5 border border-[var(--border-1)] px-2.5 py-1 font-[family-name:var(--font-num)] text-[12px] tracking-[0.06em] text-[var(--text-secondary)]"
           :title="queuedCount ? `执行中 ${runningCount} · 排队 ${queuedCount}` : '当前没有运行中的任务'"
         >
           <span class="size-1.5 rounded-full transition-colors" :class="runningCount ? 'animate-pulse bg-[#22c55e]' : 'bg-[#525252]'" />
           {{ runningCount }} 运行中<template v-if="queuedCount"> · {{ queuedCount }} 排队</template>
         </span>
       </div>
-      <div v-if="state.error" class="break-words rounded-[6px] border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-xs text-[#fca5a5]">{{ state.error }}</div>
-      <div v-if="visibleItems.length" class="grid grid-cols-1 gap-2 lg:grid-cols-2">
+      <div v-if="state.error" class="break-words border-b border-[var(--border-1)] bg-[#2a1313] px-[14px] py-[10px] text-[12px] text-[#f0b0a8]">{{ state.error }}</div>
+      <div v-if="visibleItems.length" class="grid grid-cols-1 lg:grid-cols-2">
         <div
-          v-for="item in visibleItems"
+          v-for="(item, idx) in visibleItems"
           :key="item.id"
-          class="task-strip-in group relative flex min-w-0 cursor-pointer flex-col overflow-hidden rounded-[7px] border border-white/10 bg-black/15 p-2.5 pl-3.5 transition-colors hover:border-[#10AD5D]/35 hover:bg-black/25"
+          class="task-strip-in group relative flex min-w-0 cursor-pointer flex-col border-b border-[var(--border-1)] p-3 pl-[16px] transition-colors hover:bg-[var(--bg-hover)]"
+          :class="{ 'lg:border-b-0': idx >= visibleItems.length - 2, 'lg:border-r': idx % 2 === 0 }"
           @click="openDetail(item)"
           :title="'点击查看任务详情'"
         >
           <span class="absolute inset-y-0 left-0 w-[3px]" :class="statusAccentClass(item)" aria-hidden="true" />
           <div class="flex min-w-0 items-center gap-2">
-            <div class="min-w-0 flex-1 truncate text-[13px] font-medium text-white" :title="taskDescription(item)">
+            <div class="min-w-0 flex-1 truncate text-[13px] text-[var(--text-primary)]" :title="taskDescription(item)">
               {{ taskDescription(item) }}
             </div>
             <span
-              class="center-row hidden shrink-0 gap-1 rounded-[5px] border border-white/10 bg-white/5 px-1.5 py-0.5 text-[11px] text-[#a3a3a3] sm:flex"
+              class="center-row hidden shrink-0 gap-1 border border-[var(--border-1)] px-1.5 py-0.5 font-[family-name:var(--font-num)] text-[12px] text-[var(--text-secondary)] sm:flex"
               :title="taskModel(item)"
             >
-              <span class="icon-[mdi--robot-outline] text-[12px] text-[#737373]" aria-hidden="true" />
+              <span class="icon-[mdi--robot-outline] text-[12px] text-[var(--text-faint)]" aria-hidden="true" />
               <span class="max-w-[140px] truncate">{{ taskModel(item) }}</span>
             </span>
             <span
-              class="center-row shrink-0 gap-1.5 rounded-full border px-2 py-[2px] text-[11px] font-medium"
+              class="center-row shrink-0 gap-1.5 border px-2 py-[2px] font-[family-name:var(--font-num)] text-[12px] tracking-[0.06em]"
               :class="statusPillClass(item)"
               :title="taskStateLabel(item)"
             >
@@ -229,7 +231,7 @@ usePolling(refresh, {
               {{ state.canceling[item.id] ? "取消中..." : "取消" }}
             </Button>
           </div>
-          <div class="mt-1 flex min-w-0 items-center gap-2 text-[11px] text-[#737373]">
+          <div class="mt-1.5 flex min-w-0 items-center gap-2 font-[family-name:var(--font-num)] text-[12px] text-[var(--text-faint)]">
             <span class="center-row shrink-0 gap-1" :title="executionModeLabel(item)">
               <span :class="executionModeIcon(item)" class="text-[12px]" aria-hidden="true" />
               {{ executionModeLabel(item) }}
@@ -238,22 +240,22 @@ usePolling(refresh, {
               <span
                 v-for="part in supervisionParts(item)"
                 :key="part"
-                class="shrink-0 rounded-[4px] bg-white/5 px-1.5 py-[2px] text-[10px] text-[#858585]"
+                class="shrink-0 border border-[var(--border-1)] px-1.5 py-[2px] text-[var(--text-faint)]"
               >
                 {{ part }}
               </span>
             </template>
-            <span v-if="item.progressSummary" class="min-w-0 flex-1 truncate text-[#858585]" :title="item.progressSummary">
+            <span v-if="item.progressSummary" class="min-w-0 flex-1 truncate text-[var(--text-secondary)]" :title="item.progressSummary">
               {{ item.progressSummary }}
             </span>
           </div>
         </div>
       </div>
-      <div v-if="state.items.length > visibleItems.length" class="text-center text-[11px] text-[#666]">
+      <div v-if="state.items.length > visibleItems.length" class="border-t border-[var(--border-1)] px-[14px] py-[8px] text-center font-[family-name:var(--font-num)] text-[12px] text-[var(--text-faint)]">
         还有 {{ state.items.length - visibleItems.length }} 个任务未显示
       </div>
     </div>
-  </Card>
+  </section>
 
   <FullScreenModal
     :visible="detailVisible"
@@ -263,49 +265,49 @@ usePolling(refresh, {
   >
     <div v-if="detailItem" class="flex flex-col gap-4 p-5">
       <div>
-        <div class="text-[11px] uppercase tracking-wide text-[#737373]">任务描述</div>
+        <div class="text-[12px] uppercase tracking-wide text-[var(--text-muted)]">任务描述</div>
         <div class="mt-1 text-sm text-white">{{ taskDescription(detailItem) }}</div>
       </div>
       <div class="grid grid-cols-2 gap-3 text-xs sm:grid-cols-3">
         <div class="rounded-[6px] border border-white/10 bg-black/15 p-2.5">
-          <div class="text-[10px] uppercase tracking-wide text-[#666]">状态</div>
+          <div class="text-[12px] uppercase tracking-wide text-[var(--text-muted)]">状态</div>
           <div class="mt-1 font-medium" :class="taskStateClass(detailItem)">{{ taskStateLabel(detailItem) }}</div>
         </div>
         <div class="rounded-[6px] border border-white/10 bg-black/15 p-2.5">
-          <div class="text-[10px] uppercase tracking-wide text-[#666]">执行模型</div>
+          <div class="text-[12px] uppercase tracking-wide text-[var(--text-muted)]">执行模型</div>
           <div class="mt-1 break-words text-[#d4d4d4]">{{ taskModel(detailItem) }}</div>
         </div>
         <div class="rounded-[6px] border border-white/10 bg-black/15 p-2.5">
-          <div class="text-[10px] uppercase tracking-wide text-[#666]">执行方式</div>
+          <div class="text-[12px] uppercase tracking-wide text-[var(--text-muted)]">执行方式</div>
           <div class="mt-1 text-[#d4d4d4]">{{ executionModeLabel(detailItem) }}</div>
         </div>
         <div class="rounded-[6px] border border-white/10 bg-black/15 p-2.5">
-          <div class="text-[10px] uppercase tracking-wide text-[#666]">耗时</div>
+          <div class="text-[12px] uppercase tracking-wide text-[var(--text-muted)]">耗时</div>
           <div class="mt-1 text-[#d4d4d4]">{{ formatDuration(detailItem.durationMs) }}</div>
         </div>
         <div class="rounded-[6px] border border-white/10 bg-black/15 p-2.5">
-          <div class="text-[10px] uppercase tracking-wide text-[#666]">工具调用</div>
+          <div class="text-[12px] uppercase tracking-wide text-[var(--text-muted)]">工具调用</div>
           <div class="mt-1 text-[#d4d4d4]">{{ detailItem.toolCallCount || 0 }} 次</div>
         </div>
         <div class="rounded-[6px] border border-white/10 bg-black/15 p-2.5">
-          <div class="text-[10px] uppercase tracking-wide text-[#666]">任务 ID</div>
-          <div class="mt-1 break-all font-mono text-[11px] text-[#a3a3a3]">{{ detailItem.id }}</div>
+          <div class="text-[12px] uppercase tracking-wide text-[var(--text-muted)]">任务 ID</div>
+          <div class="mt-1 break-all font-[family-name:var(--font-num)] text-[12px] text-[var(--text-secondary)]">{{ detailItem.id }}</div>
         </div>
       </div>
       <div v-if="detailItem.isSupervised" class="rounded-[6px] border border-white/10 bg-black/15 p-2.5 text-xs">
-        <div class="text-[10px] uppercase tracking-wide text-[#666]">监督信息</div>
+        <div class="text-[12px] uppercase tracking-wide text-[var(--text-muted)]">监督信息</div>
         <div class="mt-1 break-words text-[#d4d4d4]">{{ compactSupervision(detailItem) }}</div>
       </div>
       <div v-if="detailItem.issueCategory" class="rounded-[6px] border border-[#4b3a14] bg-[#2a2313] p-2.5 text-xs">
-        <div class="text-[10px] uppercase tracking-wide text-[#facc15]">问题分类</div>
+        <div class="text-[12px] uppercase tracking-wide text-[#facc15]">问题分类</div>
         <div class="mt-1 break-words text-[#facc15]">{{ detailItem.issueCategory }}</div>
       </div>
       <div v-if="detailItem.progressSummary" class="rounded-[6px] border border-white/10 bg-black/15 p-2.5 text-xs">
-        <div class="text-[10px] uppercase tracking-wide text-[#666]">进度</div>
+        <div class="text-[12px] uppercase tracking-wide text-[var(--text-muted)]">进度</div>
         <div class="mt-1 whitespace-pre-wrap break-words text-[#d4d4d4]">{{ detailItem.progressSummary }}</div>
       </div>
       <div v-if="detailItem.error" class="rounded-[6px] border border-[#4b1d1d] bg-[#2a1313] p-2.5 text-xs">
-        <div class="text-[10px] uppercase tracking-wide text-[#fca5a5]">错误</div>
+        <div class="text-[12px] uppercase tracking-wide text-[#f0b0a8]">错误</div>
         <div class="mt-1 whitespace-pre-wrap break-words text-[#fca5a5]">{{ detailItem.error }}</div>
       </div>
       <div class="flex justify-end gap-2">

@@ -5,7 +5,7 @@ body,
   height: 100vh;
   width: 100vw;
   overflow: hidden;
-  background: #191919;
+  background: #101010;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", Roboto, sans-serif;
   color: #F7F7F7;
   font-size: 13px;
@@ -29,21 +29,25 @@ html.stats-overlay-page #root {
 }
 :root{
   color-scheme: dark;
-  /* 主题 token：新页面（侧边栏/模型主从布局/面板）统一引用；旧页面逐步迁移 */
-  --bg-app: #191919;
-  --bg-sidebar: #1c1c1c;
-  --bg-card: #232323;
-  --bg-hover: #252525;
-  --border-1: #242424;
-  --border-2: #343434;
+  /* 主题 token：dir-1「仪器面板」方向（.huashu-design/direction-approved.md）。
+     近黑底 + 发丝线分区 + 直角单元，无阴影无渐变；单一绿色 accent 只做运行态/主动作。
+     新增 mono 等宽数字字体与 hairline 语义别名，旧 token 名保持兼容映射。 */
+  --bg-app: #101010;
+  --bg-sidebar: #101010;
+  --bg-card: #141414;
+  --bg-hover: #181818;
+  --border-1: #282828;
+  --border-2: #3a3a3a;
   --brand: #10ad5d;
   --brand-soft: #6ee7a5;
-  --text-primary: #f7f7f7;
-  --text-secondary: #a3a3a3;
-  --text-muted: #8f8f8f;
-  --text-faint: #6f6f6f;
-  --active-bg: #1f3a2c;
-  --active-text: #4ade80;
+  --brand-ink: #07130c; /* accent 上的文字色（仪器面板：绿底黑字） */
+  --text-primary: #e9e9e9;
+  --text-secondary: #9a9a9a;
+  --text-muted: #8a8a8a;
+  --text-faint: #8a8a8a; /* ≥4.5:1 底线：与 muted 同色，仅语义区分 */
+  --active-bg: rgba(16, 173, 93, 0.10);
+  --active-text: #10ad5d;
+  --font-num: "Cascadia Mono", "JetBrains Mono", Consolas, Menlo, "Courier New", monospace;
 }
 
 /* WebKit/Blink (Chrome, Safari, Edge, Opera) */

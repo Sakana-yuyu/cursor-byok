@@ -1,11 +1,7 @@
 <script setup></script>
 <template>
-  <div
-    class="flex flex-col rounded-[8px] p-[1px]"
-    style="background: #343434;"
-  >
-    <div class="flex-1 rounded-[7px] bg-[var(--bg-card,#232323)] p-4">
-      <slot />
-    </div>
+  <!-- dir-1「仪器面板」：直角发丝线卡片，无边距壳层/阴影/渐变 -->
+  <div class="flex flex-col border border-[var(--border-1)] bg-[var(--bg-card,#141414)]">
+    <slot />
   </div>
 </template>

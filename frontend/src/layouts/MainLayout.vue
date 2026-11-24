@@ -82,7 +82,7 @@ function toggleSidebar() {
   sidebarCollapsed.value = !sidebarCollapsed.value;
   localStorage.setItem(SIDEBAR_COLLAPSED_KEY, sidebarCollapsed.value ? "1" : "0");
 }
-const sidebarWidthClass = computed(() => (sidebarCollapsed.value ? "left-[48px]" : "left-[180px]"));
+const sidebarWidthClass = computed(() => (sidebarCollapsed.value ? "left-[52px]" : "left-[204px]"));
 
 async function syncMaximiseState() {
   try {
@@ -249,6 +249,14 @@ const gatewayStatusColor = computed(() => {
   if (appState.servicePartiallyRunning) return "#e0b341";
   return "#b23b3b";
 });
+const gatewayStatusCode = computed(() => {
+  if (appState.serviceRunning) return "RUNNING";
+  if (appState.servicePartiallyRunning) return "PARTIAL";
+  return "STOPPED";
+});
+const routePathLabel = computed(() =>
+  route.path === "/" ? "HOME" : route.path.slice(1).toUpperCase(),
+);
 const cursorStatusText = computed(() => {
   if (appState.grokBuildDetected) {
     if (!cursorRunningKnown.value) return "Grok Build 状态未知";
@@ -274,24 +282,31 @@ const cursorStatusText = computed(() => {
 
     <div class="flex h-full min-w-0 flex-1 flex-col overflow-hidden">
       <header
-        class="relative flex h-[40px] min-h-0 w-full shrink-0 items-center justify-between px-[20px]"
+        class="relative flex h-[40px] min-h-0 w-full shrink-0 items-center justify-between px-[16px]"
         style="--wails-draggable: drag"
         :class="{ '!justify-center': !isWindows, 'px-[76px] pr-[52px]': isMacOS }"
       >
         <div
+          class="pointer-events-none absolute inset-x-0 top-0 flex h-full items-center justify-center font-[family-name:var(--font-num)] text-[12px] tracking-[0.14em] text-[var(--text-faint)]"
+        >
+          <span class="hidden lg:inline">
+            GW:{{ gatewayStatusCode }} · {{ routePathLabel }} · BYOK-PROXY
+          </span>
+        </div>
+        <div
           v-if="isWindows || (isBrowserPreview && !isMacOS)"
-          class="absolute right-[10px] top-[7px] z-99999 flex items-center gap-[1px] rounded-full border border-[#333] bg-[#242424]/90 px-[3px] py-[3px] shadow-[0_1px_4px_rgba(0,0,0,0.35)] backdrop-blur-sm"
+          class="absolute right-0 top-0 z-99999 flex h-full items-stretch border-l border-[var(--border-1)]"
           style="--wails-draggable: no-drag"
         >
           <button
             type="button"
             aria-label="最小化窗口"
             title="最小化"
-            class="flex h-[20px] w-[26px] cursor-pointer items-center justify-center rounded-full text-[#9a9a9a] transition-colors duration-150 hover:bg-[#3a3a3a] hover:text-[#f0f0f0]"
+            class="flex w-[44px] cursor-pointer items-center justify-center border-l border-[var(--border-1)] text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
             @click="minimizeWindow"
           >
             <svg
-              class="h-[14px] w-[14px]"
+              class="h-[13px] w-[13px]"
               viewBox="0 0 16 16"
               aria-hidden="true"
               fill="none"
@@ -308,12 +323,12 @@ const cursorStatusText = computed(() => {
             type="button"
             aria-label="最大化窗口"
             :title="isMaximised ? '还原' : '最大化'"
-            class="flex h-[20px] w-[26px] cursor-pointer items-center justify-center rounded-full text-[#9a9a9a] transition-colors duration-150 hover:bg-[#3a3a3a] hover:text-[#f0f0f0]"
+            class="flex w-[44px] cursor-pointer items-center justify-center border-l border-[var(--border-1)] text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
             @click="toggleMaximiseWindow"
           >
             <svg
               v-if="!isMaximised"
-              class="h-[13px] w-[13px]"
+              class="h-[12px] w-[12px]"
               viewBox="0 0 16 16"
               aria-hidden="true"
               fill="none"
@@ -330,7 +345,7 @@ const cursorStatusText = computed(() => {
             </svg>
             <svg
               v-else
-              class="h-[13px] w-[13px]"
+              class="h-[12px] w-[12px]"
               viewBox="0 0 16 16"
               aria-hidden="true"
               fill="none"
@@ -356,11 +371,11 @@ const cursorStatusText = computed(() => {
             type="button"
             aria-label="关闭窗口"
             :title="directlyClose || mainCloseAction === 'quit' ? '关闭' : '隐藏到托盘'"
-            class="flex h-[20px] w-[26px] cursor-pointer items-center justify-center rounded-full text-[#9a9a9a] transition-colors duration-150 hover:bg-[#b23b3b] hover:text-white"
+            class="flex w-[44px] cursor-pointer items-center justify-center border-l border-[var(--border-1)] text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[#e9e9e9] hover:text-[#101010]"
             @click="closeWindow"
           >
             <svg
-              class="h-[14px] w-[14px]"
+              class="h-[13px] w-[13px]"
               viewBox="0 0 16 16"
               aria-hidden="true"
               fill="none"
@@ -382,101 +397,101 @@ const cursorStatusText = computed(() => {
 
       <footer
         v-if="showFooter"
-        class="flex !pr-1 h-[30px] shrink-0 items-center gap-[8px] border-t border-[#242424] px-[14px] text-[12px] text-[#8f8f8f]"
+        class="flex h-[40px] shrink-0 items-stretch border-t border-[var(--border-1)] bg-[var(--bg-app)] font-[family-name:var(--font-num)] text-[12px] text-[var(--text-secondary)]"
       >
         <div
-          class="center-row shrink-0 gap-[4px]"
+          class="flex shrink-0 items-center gap-[8px] border-r border-[var(--border-1)] px-[14px]"
           :title="gatewayStatusText"
           aria-live="polite"
         >
           <i class="size-[7px] shrink-0 rounded-full" :style="{ backgroundColor: gatewayStatusColor }" />
-          <span>{{ gatewayStatusText }}</span>
+          <span class="tracking-[0.08em]">{{ gatewayStatusText }}</span>
         </div>
         <div
-          class="center-row shrink-0 gap-[4px]"
+          class="flex shrink-0 items-center gap-[8px] border-r border-[var(--border-1)] px-[14px]"
           :title="cursorStatusText"
           aria-live="polite"
         >
           <i
             class="size-[7px] shrink-0 rounded-full"
-            :style="{ backgroundColor: cursorRunningKnown ? (cursorRunning ? '#10AD5D' : '#7a7a7a') : '#7a7a7a' }"
+            :style="{ backgroundColor: cursorRunningKnown ? (cursorRunning ? '#10AD5D' : '#5f5f5f') : '#5f5f5f' }"
           />
-          <span>{{ cursorStatusText }}</span>
+          <span class="tracking-[0.08em]">{{ cursorStatusText }}</span>
         </div>
         <div
           v-if="proxyBadgeText"
-          class="center-row  border-none gap-[2px]  border-none  px-[0px] py-[3px] leading-none "
+          class="flex shrink-0 items-center gap-[6px] border-r border-[var(--border-1)] px-[14px]"
+          :title="proxyBadgeTitle"
           aria-live="polite"
         >
-          <span class="icon-[mdi--wifi] text-[15px]" />
+          <span class="icon-[mdi--wifi] text-[14px]" />
           <span class="truncate">{{ proxyBadgeText }}</span>
         </div>
         <button
           v-if="!updateViewState.footerDownloading"
           type="button"
-          class="center-row shrink-0 gap-[6px] cursor-pointer rounded-[6px] px-[6px] py-[3px] transition-colors duration-150 hover:bg-[#1f1f1f] hover:text-[#e5e5e5]"
+          class="flex shrink-0 cursor-pointer items-center gap-[6px] border-r border-[var(--border-1)] px-[14px] transition-colors duration-150 hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:opacity-50"
           :disabled="updateViewState.footerBusy"
           @click="handleCheckForUpdates"
         >
           <span>{{ updateViewState.footerVersionLabel }}</span>
-          <span>检查更新</span>
+          <span class="text-[var(--text-faint)]">检查更新</span>
         </button>
         <button
           type="button"
-          class="center-row shrink-0 gap-[2px]  cursor-pointer rounded-[6px] px-[6px] py-[3px] transition-colors duration-150 hover:bg-[#1f1f1f] hover:text-[#e5e5e5]"
+          class="flex shrink-0 cursor-pointer items-center gap-[6px] border-r border-[var(--border-1)] px-[14px] transition-colors duration-150 hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
           @click="handleOpenUsageDocs"
         >
-          <span class="icon-[mdi--file-document-outline] text-[15px]" />
+          <span class="icon-[mdi--file-document-outline] text-[14px]" />
           <span>使用教程</span>
         </button>
         <button
           v-if="localizedAuthorInfo"
           type="button"
-          class="center-row shrink-0 gap-[6px] cursor-pointer rounded-[6px] px-[6px] py-[3px] transition-colors duration-150 hover:bg-[#1f1f1f] hover:text-[#e5e5e5]"
+          class="flex shrink-0 cursor-pointer items-center gap-[6px] border-r border-[var(--border-1)] px-[14px] transition-colors duration-150 hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
           @click="handleOpenAuthorHome"
         >
-          <span class="icon-[ant-design--bilibili-outlined] text-[14px]" />
+          <span class="icon-[ant-design--bilibili-outlined] text-[13px]" />
           <span>{{ localizedAuthorInfo.buttonText }}</span>
         </button>
         <button
           type="button"
           title="GitHub"
-          class="center-row shrink-0 gap-[6px] cursor-pointer rounded-[6px] px-[6px] py-[3px] transition-colors duration-150 hover:bg-[#1f1f1f] hover:text-[#e5e5e5]"
+          class="flex shrink-0 cursor-pointer items-center gap-[6px] border-r border-[var(--border-1)] px-[14px] transition-colors duration-150 hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
           @click="handleOpenGitHubRepo"
         >
-          <span class="icon-[mdi--github] text-[15px]" />
+          <span class="icon-[mdi--github] text-[14px]" />
           <span>GitHub</span>
         </button>
         <div
           v-if="updateViewState.footerDownloading"
-          class="flex min-w-0 flex-1 items-center gap-[10px]"
+          class="flex min-w-0 flex-1 items-center gap-[10px] border-l border-[var(--border-1)] px-[14px]"
         >
           <span class="shrink-0">{{ updateViewState.footerVersionLabel }}</span>
           <div class="center-row min-w-0 gap-[8px]">
             <div
-              class="h-[6px] w-[120px] overflow-hidden rounded-full bg-[#1f1f1f]"
+              class="h-[6px] w-[120px] overflow-hidden bg-[var(--bg-hover)]"
             >
               <div
-                class="h-full rounded-full bg-gradient-to-r from-[#10AD5D] to-[#29c776]"
+                class="h-full bg-[var(--brand)]"
                 :style="updateViewState.footerProgressStyle"
               />
             </div>
-            <span class="shrink-0 text-[#d4d4d4]">{{
+            <span class="shrink-0 text-[var(--text-primary)]">{{
               updateViewState.footerProgressText
             }}</span>
           </div>
         </div>
-        <div class="ml-auto flex shrink-0 items-center gap-[8px]">
+        <div class="ml-auto flex shrink-0 items-stretch">
           <span
-            class="shrink-0 tabular-nums text-[#8f8f8f]"
+            class="flex items-center border-l border-[var(--border-1)] px-[14px] tabular-nums tracking-[0.08em] text-[var(--text-secondary)]"
             :title="'当前时间'"
-            style="font-family: var(--font-num)"
           >{{ clockText }}</span>
           <LocaleSelect
             :border="false"
             aria-label="界面语言"
-            wrapper-class="w-auto"
-            button-class="h-[24px] bg-transparent px-1.5 text-[12px] !text-[#8f8f8f] !hover:text-[#e5e5e5]"
+            wrapper-class="flex w-auto items-center border-l border-[var(--border-1)]"
+            button-class="h-full bg-transparent px-[10px] text-[12px] !text-[var(--text-secondary)] !hover:text-[var(--text-primary)]"
             menu-class="text-[12px]"
           />
         </div>
