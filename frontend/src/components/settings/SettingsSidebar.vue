@@ -16,7 +16,7 @@ const props = defineProps({
 const emit = defineEmits(["update:modelValue"]);
 
 const CHIP_ACTIVE_CLASS = "bg-[var(--active-bg)] text-[var(--active-text)]";
-const CHIP_IDLE_CLASS = "text-[#9a9a9a] hover:bg-[var(--bg-hover)] hover:text-[#e5e5e5]";
+const CHIP_IDLE_CLASS = "text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]";
 
 function updateValue(value) {
   emit("update:modelValue", value);
@@ -100,17 +100,17 @@ onMounted(() => {
 
     <nav
       aria-label="设置分类"
-      class="hidden items-center gap-1 border-b border-[#242424] px-4 py-2 sm:flex"
+      class="hidden items-center gap-1 border-b border-[var(--border-1)] px-4 py-2 sm:flex"
     >
       <template v-for="(group, groupIndex) in groups" :key="group.key">
-        <div v-if="groupIndex > 0" class="mx-2 h-4 w-px shrink-0 bg-[#333]" aria-hidden="true"></div>
+        <div v-if="groupIndex > 0" class="mx-2 h-4 w-px shrink-0 bg-[var(--border-2)]" aria-hidden="true"></div>
 
         <!-- 单分类组：直接 chip -->
         <button
           v-if="group.items.length === 1"
           type="button"
-          class="flex h-[28px] shrink-0 items-center gap-[6px] rounded-full px-3 text-[12px] transition-colors"
-          :class="groupActive(group) ? CHIP_ACTIVE_CLASS : CHIP_IDLE_CLASS"
+          class="flex h-[28px] shrink-0 items-center gap-[6px] border border-transparent px-3 text-[12px] transition-colors"
+          :class="groupActive(group) ? CHIP_ACTIVE_CLASS + ' border-[var(--border-1)]' : CHIP_IDLE_CLASS"
           :aria-current="groupActive(group) ? 'page' : undefined"
           :title="group.items[0].description"
           @click="updateValue(group.items[0].id)"
@@ -129,10 +129,10 @@ onMounted(() => {
         >
           <button
             type="button"
-            class="flex h-[28px] shrink-0 items-center gap-[6px] rounded-full px-3 text-[12px] transition-colors"
+            class="flex h-[28px] shrink-0 items-center gap-[6px] border border-transparent px-3 text-[12px] transition-colors"
             :class="[
-              groupActive(group) ? CHIP_ACTIVE_CLASS : CHIP_IDLE_CLASS,
-              openGroupKey === group.key ? 'ring-1 ring-[#10AD5D]/40' : '',
+              groupActive(group) ? CHIP_ACTIVE_CLASS + ' border-[var(--border-1)]' : CHIP_IDLE_CLASS,
+              openGroupKey === group.key ? 'border-[#10AD5D]/40' : '',
             ]"
             :aria-haspopup="true"
             :aria-expanded="openGroupKey === group.key ? 'true' : 'false'"
@@ -155,7 +155,7 @@ onMounted(() => {
 
           <div
             v-if="openGroupKey === group.key"
-            class="absolute left-0 top-full z-30 mt-1 w-[240px] rounded-[10px] border border-white/10 bg-[#292929] p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
+            class="absolute left-0 top-full z-30 mt-1 w-[240px] border border-[var(--border-2)] bg-[var(--bg-card)]"
             role="menu"
             :aria-label="group.label"
             @mouseenter="cancelClose"
@@ -166,17 +166,17 @@ onMounted(() => {
               :key="category.id"
               type="button"
               role="menuitem"
-              class="flex w-full items-start gap-2 rounded-[7px] px-2.5 py-2 text-left transition-colors"
+              class="flex w-full items-start gap-2 border-b border-[var(--border-1)] px-2.5 py-2 text-left transition-colors last:border-b-0"
               :class="category.id === modelValue
                 ? 'bg-[var(--active-bg)] text-[var(--active-text)]'
-                : 'text-[#a8a8a8] hover:bg-white/[0.06] hover:text-white'"
+                : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'"
               :aria-current="category.id === modelValue ? 'page' : undefined"
               @click="selectFromMenu(category.id)"
             >
               <span :class="category.icon" class="mt-0.5 shrink-0 text-[16px]" aria-hidden="true" />
               <span class="min-w-0">
                 <span class="block text-sm font-medium leading-5">{{ category.label }}</span>
-                <span class="mt-0.5 block text-xs leading-4 text-[#8f8f8f]">{{ category.description }}</span>
+                <span class="mt-0.5 block text-xs leading-4 text-[var(--text-faint)]">{{ category.description }}</span>
               </span>
             </button>
           </div>

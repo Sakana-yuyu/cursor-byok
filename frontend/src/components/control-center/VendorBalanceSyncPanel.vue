@@ -176,25 +176,25 @@ function balanceLabel(item) {
 
       <div
         v-if="!billingQueryEnabled"
-        class="rounded-[8px] border border-[#3f3f3f] bg-[#252525]/70 px-3 py-3 text-sm text-[#a3a3a3]"
+        class="border border-[var(--border-2)] bg-[var(--bg-card)] px-3 py-3 text-sm text-[var(--text-secondary)]"
       >
         计费查询已在设置中关闭，不会向厂商拉取余额。
       </div>
       <div
         v-else-if="error"
-        class="rounded-[8px] border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-xs text-[#fca5a5]"
+        class="border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-xs text-[#fca5a5]"
       >
         {{ error }}
       </div>
       <div
         v-else-if="loading && !balances.length"
-        class="rounded-[8px] border border-[#343434] bg-[#252525]/70 px-3 py-6 text-center text-sm text-[#8a8a8a]"
+        class="border border-[var(--border-1)] bg-[var(--bg-card)] px-3 py-6 text-center text-sm text-[var(--text-faint)]"
       >
         <span class="icon-[mdi--loading] animate-spin text-[18px]" /> 正在读取厂商余额…
       </div>
       <div
         v-else-if="!balances.length"
-        class="rounded-[8px] border border-dashed border-[#3f3f3f] bg-[#252525]/40 px-3 py-6 text-center text-sm text-[#8a8a8a]"
+        class="border border-dashed border-[var(--border-2)] bg-[var(--bg-card)] px-3 py-6 text-center text-sm text-[var(--text-faint)]"
       >
         暂无已配置余额查询的模型通道。请在模型配置中为供应商填写余额凭据。
       </div>
@@ -202,37 +202,37 @@ function balanceLabel(item) {
         v-else
         class="flex flex-col gap-2"
       >
-        <div class="text-[11px] text-[#737373]">
+        <div class="text-[11px] text-[var(--text-faint)]">
           已同步 {{ supportedCount }} / {{ balanceGroups.length }} 个中转站（共 {{ balances.length }} 个通道）
         </div>
         <div class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
           <div
             v-for="group in balanceGroups"
             :key="group.key"
-            class="rounded-[8px] border border-[#343434] bg-[#252525]/70 px-3 py-2.5"
+            class="border border-[var(--border-1)] bg-[var(--bg-card)] px-3 py-2.5"
           >
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
-                <div class="truncate text-sm text-white">
+                <div class="truncate text-sm text-[var(--text-primary)]">
                   {{ group.groupName || group.host || "未设置 URL" }}
                 </div>
                 <div
-                  class="mt-0.5 truncate text-[11px] text-[#737373]"
+                  class="mt-0.5 truncate text-[11px] text-[var(--text-faint)]"
                   :title="group.baseURL || group.host"
                 >
                   {{ groupSubtitle(group) }}
                 </div>
               </div>
               <span
-                class="shrink-0 rounded-full px-2 py-0.5 text-[10px]"
-                :class="groupRepresentative(group)?.balance?.supported ? 'border border-[#2f6b49] text-[#7dd3a0]' : 'border border-[#4b3b3b] text-[#a3a3a3]'"
+                class="shrink-0 px-2 py-0.5 text-[10px]"
+                :class="groupRepresentative(group)?.balance?.supported ? 'border border-[#2f6b49] text-[#7dd3a0]' : 'border border-[var(--border-2)] text-[var(--text-secondary)]'"
               >
                 {{ groupRepresentative(group)?.balance?.supported ? "可用" : "不可用" }}
               </span>
             </div>
             <div
               class="mt-2 text-sm font-medium tabular-nums"
-              :class="groupRepresentative(group)?.balance?.supported ? 'text-[#6ee7a5]' : 'text-[#737373]'"
+              :class="groupRepresentative(group)?.balance?.supported ? 'text-[#6ee7a5]' : 'text-[var(--text-faint)]'"
             >
               {{ balanceLabel(groupRepresentative(group)) }}
             </div>

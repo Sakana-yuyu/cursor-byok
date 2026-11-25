@@ -38,7 +38,7 @@ defineProps({
 
   <div
     v-if="error"
-    class="rounded-[8px] border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]"
+    class="border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]"
   >
     {{ error }}
   </div>

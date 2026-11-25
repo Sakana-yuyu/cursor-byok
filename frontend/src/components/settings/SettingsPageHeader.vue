@@ -23,20 +23,20 @@ const statusLabel = computed(() => {
 
 const statusClass = computed(() => {
   if (props.status === "saving") {
-    return "text-[#d5d5d5]";
+    return "text-[var(--text-primary)]";
   }
   if (props.status === "error") {
     return "text-[#f2a7a7]";
   }
-  return "text-[#8ddcb3]";
+  return "text-[var(--brand-soft)]";
 });
 </script>
 
 <template>
-  <header class="flex min-w-0 items-start justify-between gap-4 border-b border-[#343434] pb-5">
+  <header class="flex min-w-0 items-start justify-between gap-4 border-b border-[var(--border-1)] pb-5">
     <div class="min-w-0 flex-1">
-      <h1 class="text-[18px] font-medium text-white">{{ title }}</h1>
-      <p v-if="description" class="mt-1 text-sm leading-6 text-[#8f8f8f]">{{ description }}</p>
+      <h1 class="text-[18px] font-medium text-[var(--text-primary)]">{{ title }}</h1>
+      <p v-if="description" class="mt-1 text-sm leading-6 text-[var(--text-secondary)]">{{ description }}</p>
     </div>
 
     <div class="flex shrink-0 items-start gap-2">

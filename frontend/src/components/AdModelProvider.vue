@@ -202,7 +202,7 @@ onBeforeUnmount(() => {
             v-show="visible && iframeSrc"
             :src="iframeSrc"
             :style="frameStyle"
-            class="block overflow-hidden rounded-none border-none bg-transparent shadow-[0_25px_50px_-12px_rgba(0,0,0,0.6)]"
+            class="block overflow-hidden border-none bg-transparent"
             sandbox="allow-scripts allow-forms allow-same-origin"
             title="Advertisement"
           />

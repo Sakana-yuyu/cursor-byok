@@ -262,7 +262,7 @@ onBeforeUnmount(() => {
             type="button"
             class="flex items-center gap-1.5 border px-2 py-1 font-[family-name:var(--font-num)] text-[12px] tracking-[0.06em] transition-colors"
             :class="balanceVisible
-              ? 'border-[var(--brand)]/40 bg-[var(--active-bg)] text-[#6ee7a5]'
+              ? 'border-[#10AD5D]/40 bg-[var(--active-bg)] text-[#6ee7a5]'
               : 'border-[var(--border-1)] text-[var(--text-secondary)] hover:border-[var(--border-2)] hover:text-[var(--text-primary)]'"
             :title="balanceVisible ? '已显示站点余额，点击隐藏' : '已隐藏站点余额，点击显示'"
             @click="toggleBalanceVisible"

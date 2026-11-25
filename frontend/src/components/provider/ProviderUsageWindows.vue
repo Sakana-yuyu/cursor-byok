@@ -85,7 +85,7 @@ function statusBarClass(status) {
     <span
       v-for="window in visibleWindows"
       :key="window.id"
-      class="center-row shrink-0 gap-1 whitespace-nowrap rounded-full border border-[#3a3a3a] bg-[#252525]/70 px-2 py-0.5 text-[11px]"
+      class="center-row shrink-0 gap-1 whitespace-nowrap border border-[var(--border-1)] bg-[var(--bg-card)] px-2 py-0.5 text-[11px]"
       :class="statusTextClass(window.status)"
       :title="windowTitle(window)"
       data-testid="provider-usage-window"
@@ -122,7 +122,7 @@ function statusBarClass(status) {
       :title="windowTitle(window)"
     >
       <div class="mb-0.5 flex items-center justify-between gap-2 text-[10px] leading-none">
-        <span class="truncate text-[#8f8f8f]">{{ window.label }}</span>
+        <span class="truncate text-[var(--text-secondary)]">{{ window.label }}</span>
         <span
           class="shrink-0 font-medium"
           :class="statusTextClass(window.status)"
@@ -132,7 +132,7 @@ function statusBarClass(status) {
         </span>
       </div>
       <div
-        class="h-1 overflow-hidden rounded-full bg-[#343434]"
+        class="h-1 overflow-hidden bg-[var(--border-1)]"
         role="progressbar"
         :aria-label="`${window.label}已用比例`"
         aria-valuemin="0"
@@ -140,21 +140,21 @@ function statusBarClass(status) {
         :aria-valuenow="window.usedPercent === null ? undefined : Math.round(window.usedPercent)"
       >
         <div
-          class="h-full rounded-full transition-[width] duration-300"
+          class="h-full transition-[width] duration-300"
           :class="statusBarClass(window.status)"
           :style="{ width: barWidth(window) }"
         />
       </div>
       <div
         v-if="resetLabel(window)"
-        class="mt-0.5 truncate text-[10px] text-[#a3a3a3]"
+        class="mt-0.5 truncate text-[10px] text-[var(--text-secondary)]"
       >
         {{ resetLabel(window) }}
       </div>
     </div>
     <div
       v-if="hiddenWindowCount > 0"
-      class="text-[10px] text-[#a3a3a3]"
+      class="text-[10px] text-[var(--text-secondary)]"
     >
       {{ hiddenWindowsLabel() }}
     </div>

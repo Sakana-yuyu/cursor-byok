@@ -944,24 +944,24 @@ async function saveBulkEdit(force = false) {
 </script>
 
 <template>
-  <div class="flex h-full min-h-0 flex-col overflow-hidden p-4 pt-0 text-[#e5e5e5]">
+  <div class="flex h-full min-h-0 flex-col overflow-hidden p-4 pt-0 text-[var(--text-primary)]">
     <div class="min-h-0 flex-1 overflow-y-auto pr-1">
       <div class="flex flex-col gap-4 pb-2">
         <!-- 顶部：返回 + 供应商信息 -->
-        <div class="flex items-center justify-between gap-3 border-b border-[#343434] pb-3">
+        <div class="flex items-center justify-between gap-3 border-b border-[var(--border-1)] pb-3">
           <div class="flex min-w-0 items-center gap-3">
             <div class="min-w-0">
-              <h2 class="truncate text-base font-medium text-white">{{ title }}</h2>
-              <div class="center-row flex-wrap gap-2 text-xs text-[#8f8f8f]">
+              <h2 class="truncate text-base font-medium text-[var(--text-primary)]">{{ title }}</h2>
+              <div class="center-row flex-wrap gap-2 text-xs text-[var(--text-secondary)]">
                 <span>{{ isCursorAccountSupplier ? '账户通道' : formatHost(subtitle) }} · {{ supplierAdapters.length }} 个模型</span>
-                <span v-if="healthStats.ok > 0" class="rounded-full bg-[#10AD5D]/15 px-2 py-0.5 text-[#6ee7a5]">可用 {{ healthStats.ok }}</span>
-                <span v-if="healthStats.fail > 0" class="rounded-full bg-[#f87171]/15 px-2 py-0.5 text-[#fca5a5]">失败 {{ healthStats.fail }}</span>
-                <span v-if="healthStats.untested > 0" class="rounded-full bg-[#3f3f3f]/60 px-2 py-0.5 text-[#a3a3a3]">未测 {{ healthStats.untested }}</span>
-                <span v-if="!isCursorAccountSupplier" class="rounded-full bg-[#3f3f3f]/60 px-2 py-0.5 text-[#a3a3a3]">
+                <span v-if="healthStats.ok > 0" class="border border-[#10AD5D]/40 bg-[#10AD5D]/10 px-2 py-0.5 text-[#6ee7a5]">可用 {{ healthStats.ok }}</span>
+                <span v-if="healthStats.fail > 0" class="border border-[#f87171]/40 bg-[#f87171]/10 px-2 py-0.5 text-[#fca5a5]">失败 {{ healthStats.fail }}</span>
+                <span v-if="healthStats.untested > 0" class="border border-[var(--border-1)] bg-[var(--bg-card)] px-2 py-0.5 text-[var(--text-secondary)]">未测 {{ healthStats.untested }}</span>
+                <span v-if="!isCursorAccountSupplier" class="border border-[var(--border-1)] bg-[var(--bg-card)] px-2 py-0.5 text-[var(--text-secondary)]">
                   目录 {{ supplierCapability.catalog.status === 'manual_only' ? '手动' : '自动' }}
                 </span>
-                <span v-if="isCursorAccountSupplier" class="rounded-full bg-[#164e63]/40 px-2 py-0.5 text-[#67e8f9]">账户通道待验证</span>
-                <span v-else class="rounded-full bg-[#3f3f3f]/60 px-2 py-0.5 text-[#a3a3a3]">
+                <span v-if="isCursorAccountSupplier" class="border border-[#164e63] bg-[#164e63]/20 px-2 py-0.5 text-[#67e8f9]">账户通道待验证</span>
+                <span v-else class="border border-[var(--border-1)] bg-[var(--bg-card)] px-2 py-0.5 text-[var(--text-secondary)]">
                   用量 {{ supplierCapability.usage.status === 'none' ? '暂无自动查询' : supplierCapability.usage.source || supplierCapability.usage.status }}
                 </span>
                 <SupplierBalanceStatus
@@ -1005,23 +1005,23 @@ async function saveBulkEdit(force = false) {
           <Teleport to="body">
             <div
               v-if="bulkEditExpanded"
-              class="fixed inset-0 z-999 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+              class="fixed inset-0 z-999 flex items-center justify-center bg-black/60 p-4"
               @click.self="!bulkEditSaving && (bulkEditExpanded = false)"
             >
               <div
-                class="flex max-h-[calc(100vh-2rem)] w-full max-w-3xl flex-col overflow-hidden rounded-[10px] border border-[#4a4a4a] bg-[#252525] shadow-2xl"
+                class="flex max-h-[calc(100vh-2rem)] w-full max-w-3xl flex-col overflow-hidden border border-[var(--border-2)] bg-[var(--bg-card)]"
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="supplier-bulk-edit-title"
               >
-                <div class="flex items-center justify-between border-b border-[#343434] px-5 py-4">
+                <div class="flex items-center justify-between border-b border-[var(--border-1)] px-5 py-4">
                   <div>
-                    <h3 id="supplier-bulk-edit-title" class="text-base font-medium text-white">编辑供应商</h3>
-                    <p class="mt-1 text-xs text-[#a3a3a3]">保存后同步更新该供应商下的全部模型连接配置。</p>
+                    <h3 id="supplier-bulk-edit-title" class="text-base font-medium text-[var(--text-primary)]">编辑供应商</h3>
+                    <p class="mt-1 text-xs text-[var(--text-secondary)]">保存后同步更新该供应商下的全部模型连接配置。</p>
                   </div>
                   <button
                     type="button"
-                    class="center-row size-8 justify-center rounded-[6px] text-[#8f8f8f] transition-colors hover:bg-white/10 hover:text-white disabled:opacity-50"
+                    class="center-row size-8 justify-center text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:opacity-50"
                     :disabled="bulkEditSaving"
                     title="关闭"
                     @click="bulkEditExpanded = false"
@@ -1031,47 +1031,47 @@ async function saveBulkEdit(force = false) {
                 </div>
                 <div class="overflow-y-auto p-5">
                   <div class="flex flex-col gap-3">
-            <div class="text-xs text-[#a3a3a3]">修改以下字段将覆盖该供应商下全部 {{ supplierAdapters.length }} 个模型的对应配置。模型级配置（模型 ID、上下文、价格等）不受影响。</div>
+            <div class="text-xs text-[var(--text-secondary)]">修改以下字段将覆盖该供应商下全部 {{ supplierAdapters.length }} 个模型的对应配置。模型级配置（模型 ID、上下文、价格等）不受影响。</div>
             <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
               <label class="flex flex-col gap-1">
-                <span class="text-xs text-[#a3a3a3]">模型类型</span>
-                <select v-model="bulkEditDraft.type" class="h-8 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]">
+                <span class="text-xs text-[var(--text-secondary)]">模型类型</span>
+                <select v-model="bulkEditDraft.type" class="h-8 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]">
                   <option v-for="opt in providerSelectOptions()" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
                 </select>
               </label>
               <label class="flex flex-col gap-1">
-                <span class="text-xs text-[#a3a3a3]">供应商模板</span>
-                <select v-model="bulkEditDraft.supplierID" class="h-8 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]">
+                <span class="text-xs text-[var(--text-secondary)]">供应商模板</span>
+                <select v-model="bulkEditDraft.supplierID" class="h-8 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]">
                   <option value="">不使用模板</option>
                   <option v-for="opt in supplierSelectOptions(bulkEditDraft.supplierID)" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
                 </select>
               </label>
               <label class="flex flex-col gap-1">
-                <span class="text-xs text-[#a3a3a3]">接口地址</span>
-                <input v-model="bulkEditDraft.baseURL" type="text" placeholder="https://..." class="h-8 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]" />
+                <span class="text-xs text-[var(--text-secondary)]">接口地址</span>
+                <input v-model="bulkEditDraft.baseURL" type="text" placeholder="https://..." class="h-8 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]" />
               </label>
               <label class="flex flex-col gap-1">
-                <span class="text-xs text-[#a3a3a3]">API Key</span>
-                <input v-model="bulkEditDraft.apiKey" type="password" placeholder="sk-..." class="h-8 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]" />
+                <span class="text-xs text-[var(--text-secondary)]">API Key</span>
+                <input v-model="bulkEditDraft.apiKey" type="password" placeholder="sk-..." class="h-8 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]" />
               </label>
               <label class="flex flex-col gap-1">
-                <span class="text-xs text-[#a3a3a3]">分组名称</span>
-                <input v-model="bulkEditDraft.groupName" type="text" placeholder="可选" class="h-8 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]" />
+                <span class="text-xs text-[var(--text-secondary)]">分组名称</span>
+                <input v-model="bulkEditDraft.groupName" type="text" placeholder="可选" class="h-8 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]" />
               </label>
               <label class="flex flex-col gap-1">
-                <span class="text-xs text-[#a3a3a3]">备注</span>
-                <input v-model="bulkEditDraft.tooltipData" type="text" placeholder="可选" class="h-8 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]" />
+                <span class="text-xs text-[var(--text-secondary)]">备注</span>
+                <input v-model="bulkEditDraft.tooltipData" type="text" placeholder="可选" class="h-8 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]" />
               </label>
               <label class="flex flex-col gap-1">
-                <span class="text-xs text-[#a3a3a3]">协议模式</span>
-                <select v-model="bulkEditDraft.protocolMode" class="h-8 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]">
+                <span class="text-xs text-[var(--text-secondary)]">协议模式</span>
+                <select v-model="bulkEditDraft.protocolMode" class="h-8 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]">
                   <option value="auto">自动</option>
                   <option value="fixed">固定</option>
                 </select>
               </label>
               <label v-if="bulkEditDraft.type === 'openai' || bulkEditDraft.type === 'gemini'" class="flex flex-col gap-1">
-                <span class="text-xs text-[#a3a3a3]">协议端点</span>
-                <select v-model="bulkEditDraft.openAIEndpoint" class="h-8 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]">
+                <span class="text-xs text-[var(--text-secondary)]">协议端点</span>
+                <select v-model="bulkEditDraft.openAIEndpoint" class="h-8 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]">
                   <option value="">/v1/chat/completions</option>
                   <option value="/v1/responses">/v1/responses</option>
                 </select>
@@ -1079,7 +1079,7 @@ async function saveBulkEdit(force = false) {
             </div>
 
             <!-- 自定义请求头 -->
-            <label class="flex items-center gap-2 text-xs text-[#a3a3a3]">
+            <label class="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
               <input v-model="bulkEditDraft.customHeadersEnabled" type="checkbox" class="accent-[#10AD5D]" />
               <span>自定义请求头</span>
             </label>
@@ -1088,14 +1088,14 @@ async function saveBulkEdit(force = false) {
               v-model="bulkEditDraft.customHeadersJSON"
               rows="2"
               placeholder='{"X-Custom": "value"}'
-              class="rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 py-1.5 font-mono text-xs text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+              class="border border-[var(--border-2)] bg-[var(--bg-card)] px-2 py-1.5 font-mono text-xs text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
             ></textarea>
 
             <!-- 余额查询配置 -->
             <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
               <label class="flex flex-col gap-1">
-                <span class="text-xs text-[#a3a3a3]">查询模板</span>
-                <select v-model="bulkEditDraft.balanceProfile" class="h-8 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]">
+                <span class="text-xs text-[var(--text-secondary)]">查询模板</span>
+                <select v-model="bulkEditDraft.balanceProfile" class="h-8 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]">
                   <option value="none">暂无自动查询</option>
                   <option value="custom">自定义</option>
                   <option value="general">通用模板</option>
@@ -1104,15 +1104,15 @@ async function saveBulkEdit(force = false) {
                   <option value="official">官方</option>
                 </select>
               </label>
-              <div v-if="bulkEditDraft.balanceProfile === 'general'" class="text-xs leading-5 text-[#737373] md:col-span-2">
+              <div v-if="bulkEditDraft.balanceProfile === 'general'" class="text-xs leading-5 text-[var(--text-faint)] md:col-span-2">
                 通用模板将请求接口地址下的 <code>/user/balance</code>，使用当前 API Key 查询 balance。
               </div>
-              <div v-if="bulkEditDraft.balanceProfile === 'official'" class="text-xs leading-5 text-[#737373] md:col-span-2">
+              <div v-if="bulkEditDraft.balanceProfile === 'official'" class="text-xs leading-5 text-[var(--text-faint)] md:col-span-2">
                 官方模板按接口地址识别 DeepSeek、StepFun、SiliconFlow、OpenRouter、Novita 等官方余额接口。
               </div>
               <label v-if="bulkEditDraft.balanceProfile === 'token_plan'" class="flex flex-col gap-1">
-                <span class="text-xs text-[#a3a3a3]">Token Plan 供应商</span>
-                <select v-model="bulkEditDraft.balanceCodingPlanProvider" class="h-8 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]">
+                <span class="text-xs text-[var(--text-secondary)]">Token Plan 供应商</span>
+                <select v-model="bulkEditDraft.balanceCodingPlanProvider" class="h-8 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]">
                   <option value="">自动检测</option>
                   <option value="kimi">Kimi For Coding</option>
                   <option value="zhipu">Zhipu GLM</option>
@@ -1123,34 +1123,34 @@ async function saveBulkEdit(force = false) {
                 </select>
               </label>
               <label v-if="bulkEditDraft.balanceProfile === 'newapi'" class="flex flex-col gap-1">
-                <span class="text-xs text-[#a3a3a3]">访问令牌（New API）</span>
-                <input v-model="bulkEditDraft.balanceAccessToken" type="text" placeholder="安全设置生成" class="h-8 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]" />
+                <span class="text-xs text-[var(--text-secondary)]">访问令牌（New API）</span>
+                <input v-model="bulkEditDraft.balanceAccessToken" type="text" placeholder="安全设置生成" class="h-8 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]" />
               </label>
               <label v-if="bulkEditDraft.balanceProfile === 'newapi'" class="flex flex-col gap-1">
-                <span class="text-xs text-[#a3a3a3]">用户 ID（New API）</span>
-                <input v-model="bulkEditDraft.balanceUserID" type="text" placeholder="例如 114514" class="h-8 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]" />
+                <span class="text-xs text-[var(--text-secondary)]">用户 ID（New API）</span>
+                <input v-model="bulkEditDraft.balanceUserID" type="text" placeholder="例如 114514" class="h-8 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]" />
               </label>
               <label v-if="bulkEditDraft.balanceProfile === 'custom'" class="flex flex-col gap-1">
-                <span class="text-xs text-[#a3a3a3]">余额查询地址</span>
-                <input v-model="bulkEditDraft.balanceQueryURL" type="text" placeholder="可选" class="h-8 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]" />
+                <span class="text-xs text-[var(--text-secondary)]">余额查询地址</span>
+                <input v-model="bulkEditDraft.balanceQueryURL" type="text" placeholder="可选" class="h-8 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]" />
               </label>
               <label v-if="bulkEditDraft.balanceProfile === 'custom'" class="flex flex-col gap-1">
-                <span class="text-xs text-[#a3a3a3]">余额字段路径</span>
-                <input v-model="bulkEditDraft.balanceQueryField" type="text" placeholder="可选" class="h-8 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]" />
+                <span class="text-xs text-[var(--text-secondary)]">余额字段路径</span>
+                <input v-model="bulkEditDraft.balanceQueryField" type="text" placeholder="可选" class="h-8 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]" />
               </label>
               <label v-if="bulkEditDraft.balanceProfile === 'custom'" class="flex flex-col gap-1 md:col-span-2">
-                <span class="text-xs text-[#a3a3a3]">查询请求头</span>
-                <input v-model="bulkEditDraft.balanceQueryHeadersJSON" type="text" placeholder="{}" class="h-8 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]" />
+                <span class="text-xs text-[var(--text-secondary)]">查询请求头</span>
+                <input v-model="bulkEditDraft.balanceQueryHeadersJSON" type="text" placeholder="{}" class="h-8 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]" />
               </label>
             </div>
 
             <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
-              <div class="flex min-w-0 flex-col gap-2 rounded-[7px] border border-[#3f3f3f] bg-[#202020] p-3">
+              <div class="flex min-w-0 flex-col gap-2 border border-[var(--border-1)] bg-[var(--bg-card)] p-3">
                 <div class="center-row gap-2">
                   <span class="icon-[mdi--wallet-outline] text-[16px] text-[#6ee7a5]"></span>
-                  <span class="text-sm font-medium text-[#e5e5e5]">测试余额</span>
+                  <span class="text-sm font-medium text-[var(--text-primary)]">测试余额</span>
                 </div>
-                <p class="text-xs leading-5 text-[#737373]">使用当前未保存的连接与余额配置，不会保存修改。</p>
+                <p class="text-xs leading-5 text-[var(--text-faint)]">使用当前未保存的连接与余额配置，不会保存修改。</p>
                 <Button
                   class="self-start"
                   variant="primary"
@@ -1162,7 +1162,7 @@ async function saveBulkEdit(force = false) {
                 </Button>
                 <div
                   v-if="balanceTestState.data"
-                  class="rounded-[6px] border border-[#343434] bg-[#252525] px-2.5 py-2 text-xs leading-5"
+                  class="border border-[var(--border-1)] bg-[var(--bg-card)] px-2.5 py-2 text-xs leading-5"
                   :class="balanceTestState.data.supported ? 'text-[#6ee7a5]' : 'text-[#fca5a5]'"
                 >
                   <template v-if="balanceTestState.data.supported">
@@ -1177,12 +1177,12 @@ async function saveBulkEdit(force = false) {
                 </div>
               </div>
 
-              <div class="flex min-w-0 flex-col gap-2 rounded-[7px] border border-[#3f3f3f] bg-[#202020] p-3">
+              <div class="flex min-w-0 flex-col gap-2 border border-[var(--border-1)] bg-[var(--bg-card)] p-3">
                 <div class="center-row gap-2">
                   <span class="icon-[mdi--sync] text-[16px] text-[#67e8f9]"></span>
-                  <span class="text-sm font-medium text-[#e5e5e5]">同步到同 URL 分组</span>
+                  <span class="text-sm font-medium text-[var(--text-primary)]">同步到同 URL 分组</span>
                 </div>
-                <p class="text-xs leading-5 text-[#737373]">仅同步余额查询配置，保留各分组 API Key{{ sameURLGroupCount > 1 ? `（当前 ${sameURLGroupCount} 个分组）` : "" }}。</p>
+                <p class="text-xs leading-5 text-[var(--text-faint)]">仅同步余额查询配置，保留各分组 API Key{{ sameURLGroupCount > 1 ? `（当前 ${sameURLGroupCount} 个分组）` : "" }}。</p>
                 <Button
                   class="self-start"
                   variant="default"
@@ -1196,14 +1196,14 @@ async function saveBulkEdit(force = false) {
                 </Button>
                 <div
                   v-if="balanceSyncState.message"
-                  class="rounded-[6px] border border-[#343434] bg-[#252525] px-2.5 py-2 text-xs leading-5"
+                  class="border border-[var(--border-1)] bg-[var(--bg-card)] px-2.5 py-2 text-xs leading-5"
                   :class="balanceSyncState.ok ? 'text-[#6ee7a5]' : 'text-[#fca5a5]'"
                 >{{ balanceSyncState.message }}</div>
               </div>
             </div>
 
             <!-- 冲突提示 -->
-            <div v-if="bulkEditConflicts.length > 0" class="rounded-[6px] border border-yellow-800/40 bg-yellow-900/20 px-3 py-2 text-xs text-yellow-200">
+            <div v-if="bulkEditConflicts.length > 0" class="border border-yellow-800/40 bg-yellow-900/20 px-3 py-2 text-xs text-yellow-200">
               ⚠️ 检测到 {{ bulkEditConflicts.length }} 个模型保存后与其他供应商下的配置重复。
               <button type="button" class="ml-2 underline" @click="saveBulkEdit(true)">强制覆盖</button>
             </div>
@@ -1241,8 +1241,8 @@ async function saveBulkEdit(force = false) {
         />
 
         <!-- 多选批量操作条 -->
-        <div v-if="selectionMode" class="center-row flex-wrap justify-between gap-2 rounded-[8px] border border-[#10AD5D]/30 bg-[#10AD5D]/5 px-3 py-2">
-          <div class="center-row gap-3 text-xs text-[#d4d4d4]">
+        <div v-if="selectionMode" class="center-row flex-wrap justify-between gap-2 border border-[#10AD5D]/30 bg-[#10AD5D]/5 px-3 py-2">
+          <div class="center-row gap-3 text-xs text-[var(--text-secondary)]">
             <button type="button" class="text-[#6ee7a5]" @click="toggleSelectAllVisible">
               {{ allVisibleSelected ? "取消全选" : "全选当前" }}
             </button>
@@ -1259,8 +1259,8 @@ async function saveBulkEdit(force = false) {
         </div>
 
         <!-- 远程拉取的模型选择列表 -->
-        <div v-if="catalogModels.length > 0" class="rounded-[8px] border border-[#343434] bg-[#252525] p-3">
-          <div class="mb-2 flex items-center justify-between gap-2 text-xs text-[#a3a3a3]">
+        <div v-if="catalogModels.length > 0" class="border border-[var(--border-1)] bg-[var(--bg-card)] p-3">
+          <div class="mb-2 flex items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
             <span>已选 {{ selectedCatalogCount }}/{{ catalogModels.length }}</span>
             <div class="center-row gap-3">
               <button
@@ -1277,21 +1277,21 @@ async function saveBulkEdit(force = false) {
             </div>
           </div>
           <div class="max-h-48 overflow-y-auto">
-            <label v-for="model in catalogModels" :key="model.id" class="flex items-center gap-2 py-1 text-xs text-[#d4d4d4]">
+            <label v-for="model in catalogModels" :key="model.id" class="flex items-center gap-2 py-1 text-xs text-[var(--text-secondary)]">
               <input type="checkbox" class="size-4 accent-[#10AD5D]" :checked="isCatalogModelSelected(model.id)" @change="toggleCatalogModel(model.id)" />
               <span class="truncate">{{ model.id }}</span>
               <span
                 v-if="catalogProbe.statusOf(model.id) === 'checking'"
-                class="ml-auto shrink-0 rounded-full border border-[#164e63] bg-[#0b2530] px-1.5 py-0.5 text-[10px] text-[#67e8f9]"
+                class="ml-auto shrink-0 border border-[#164e63] bg-[#0b2530] px-1.5 py-0.5 text-[10px] text-[#67e8f9]"
               >检测中</span>
               <span
                 v-else-if="catalogProbe.statusOf(model.id) === 'ok'"
-                class="ml-auto shrink-0 rounded-full border border-[#14532d] bg-[#102418] px-1.5 py-0.5 text-[10px] text-[#86efac]"
+                class="ml-auto shrink-0 border border-[#14532d] bg-[#102418] px-1.5 py-0.5 text-[10px] text-[#86efac]"
               >✓ 可用</span>
               <span
                 v-else-if="catalogProbe.statusOf(model.id) === 'fail'"
                 :title="catalogProbe.messageOf(model.id)"
-                class="ml-auto shrink-0 rounded-full border border-[#4b1d1d] bg-[#2a1313] px-1.5 py-0.5 text-[10px] text-[#fca5a5]"
+                class="ml-auto shrink-0 border border-[#4b1d1d] bg-[#2a1313] px-1.5 py-0.5 text-[10px] text-[#fca5a5]"
               >✗ {{ catalogProbe.messageOf(model.id) || '不可用' }}</span>
             </label>
           </div>
@@ -1300,16 +1300,16 @@ async function saveBulkEdit(force = false) {
           </Button>
         </div>
 
-        <div v-if="catalogError" class="rounded-[8px] border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]">
+        <div v-if="catalogError" class="border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]">
           {{ catalogError }}
         </div>
 
         <!-- 已配置的模型列表 -->
-        <div v-if="!supplierAdapters.length" class="rounded-[8px] border border-dashed border-[#3a3a3a] bg-[#232323] px-4 py-8 text-center text-sm text-[#a3a3a3]">
+        <div v-if="!supplierAdapters.length" class="border border-dashed border-[var(--border-2)] bg-[var(--bg-card)] px-4 py-8 text-center text-sm text-[var(--text-secondary)]">
           该供应商下暂无模型。点击上方"拉取模型"从远程获取，或"新增模型"手动添加。
         </div>
 
-        <div v-else-if="!visibleAdapters.length" class="rounded-[8px] border border-dashed border-[#3a3a3a] bg-[#232323] px-4 py-8 text-center text-sm text-[#a3a3a3]">
+        <div v-else-if="!visibleAdapters.length" class="border border-dashed border-[var(--border-2)] bg-[var(--bg-card)] px-4 py-8 text-center text-sm text-[var(--text-secondary)]">
           没有符合当前搜索/过滤条件的模型。
         </div>
 

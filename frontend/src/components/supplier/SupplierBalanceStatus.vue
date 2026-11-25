@@ -18,16 +18,16 @@ const emit = defineEmits(["refresh"]);
 </script>
 
 <template>
-  <span v-if="loading" class="center-row gap-1 text-[#8f8f8f]">
+  <span v-if="loading" class="center-row gap-1 text-[var(--text-secondary)]">
     <span class="icon-[mdi--loading] animate-spin text-[13px]"></span>查询余额…
   </span>
   <template v-else-if="data && data.supported">
     <span
-      class="center-row gap-1 rounded-full px-2 py-0.5"
-      :class="alert ? 'bg-[#f87171]/15 text-[#fca5a5]' : (stale ? 'bg-[#a3a3a3]/15 text-[#c9c9c9]' : 'bg-[#10AD5D]/15 text-[#6ee7a5]')"
+      class="center-row gap-1 border px-2 py-0.5"
+      :class="alert ? 'border-[#f87171]/40 bg-[#f87171]/10 text-[#fca5a5]' : (stale ? 'border-[var(--border-1)] bg-[var(--bg-card)] text-[var(--text-primary)]' : 'border-[#10AD5D]/40 bg-[#10AD5D]/10 text-[#6ee7a5]')"
       :title="data.unlimited ? '该账户额度不限' : (alert ? alert.text : secondaryText)"
-    ><span v-if="alert" class="text-[11px]">⚠</span>{{ primaryText }}<span v-if="stale" class="text-[11px] text-[#8f8f8f]">（可能过期）</span></span>
-    <span v-if="!data.unlimited && secondaryText" class="hidden text-[#666] sm:inline">{{ secondaryText }}</span>
+    ><span v-if="alert" class="text-[11px]">⚠</span>{{ primaryText }}<span v-if="stale" class="text-[11px] text-[var(--text-secondary)]">（可能过期）</span></span>
+    <span v-if="!data.unlimited && secondaryText" class="hidden text-[var(--text-faint)] sm:inline">{{ secondaryText }}</span>
     <ProviderUsageWindows
       v-if="!data.unlimited && data.windows?.length"
       :windows="data.windows"
@@ -36,13 +36,13 @@ const emit = defineEmits(["refresh"]);
   </template>
   <span
     v-else-if="loaded"
-    class="text-[#737373]"
+    class="text-[var(--text-faint)]"
     :title="(data && data.message) || '余额不可用'"
   >{{ data?.source === 'none' || data?.message === '暂无自动查询' ? '暂无自动查询' : '余额不可用' }}</span>
   <button
     v-if="canRefresh && !loading"
     type="button"
-    class="center-row text-[#8f8f8f] transition-colors hover:text-white"
+    class="center-row text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
     title="刷新余额"
     @click="emit('refresh')"
   >

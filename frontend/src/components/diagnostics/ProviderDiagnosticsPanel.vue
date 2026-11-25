@@ -184,7 +184,7 @@ onUnmounted(() => {
 <template>
   <section
     id="provider-runtime"
-    class="rounded-[10px] border border-white/10 bg-black/20 p-5"
+    class="border border-[var(--border-1)] bg-[var(--bg-card)] p-5"
     aria-labelledby="provider-runtime-title"
     :aria-busy="loading"
     data-testid="provider-diagnostics-panel"
@@ -193,11 +193,11 @@ onUnmounted(() => {
       <div>
         <h2
           id="provider-runtime-title"
-          class="text-sm font-medium"
+          class="text-sm font-medium text-[var(--text-primary)]"
         >
           供应商运行状态
         </h2>
-        <p class="mt-1 text-xs text-[#858585]">
+        <p class="mt-1 text-xs text-[var(--text-faint)]">
           只读查看实际渠道、协议和冷却状态；不会发起模型请求或改变路由顺序。
         </p>
       </div>
@@ -221,7 +221,7 @@ onUnmounted(() => {
 
     <div
       v-if="error"
-      class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]"
+      class="mb-4 flex flex-wrap items-center justify-between gap-2 border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]"
     >
       <span class="min-w-0">{{ error }}<span v-if="stale">（显示上次快照）</span></span>
       <Button
@@ -235,15 +235,15 @@ onUnmounted(() => {
 
     <div
       v-if="loading && !loaded"
-      class="rounded-[8px] border border-white/10 bg-black/15 px-4 py-6 text-center text-sm text-[#a3a3a3]"
+      class="border border-[var(--border-1)] bg-[var(--bg-app)] px-4 py-6 text-center text-sm text-[var(--text-secondary)]"
     >
       正在读取供应商状态...
     </div>
 
     <template v-else-if="hasSnapshot">
-      <div class="mb-4 grid gap-2 sm:grid-cols-4">
-        <div class="rounded-[7px] border border-white/10 bg-[#1b1b1b] px-3 py-2">
-          <div class="text-[11px] text-[#a3a3a3]">
+      <div class="mb-4 grid gap-px border border-[var(--border-1)] bg-[var(--border-1)] sm:grid-cols-4">
+        <div class="bg-[var(--bg-card)] px-3 py-2">
+          <div class="text-[11px] text-[var(--text-secondary)]">
             Router
           </div>
           <div
@@ -253,19 +253,19 @@ onUnmounted(() => {
             {{ routerStateLabel() }}
           </div>
         </div>
-        <div class="rounded-[7px] border border-white/10 bg-[#1b1b1b] px-3 py-2">
-          <div class="text-[11px] text-[#a3a3a3]">
+        <div class="bg-[var(--bg-card)] px-3 py-2">
+          <div class="text-[11px] text-[var(--text-secondary)]">
             可直接使用
           </div>
           <div
-            class="mt-1 text-sm font-medium text-white"
+            class="mt-1 text-sm font-medium text-[var(--text-primary)]"
             style="font-family: var(--font-num)"
           >
             {{ diagnostics.readyCount }}
           </div>
         </div>
-        <div class="rounded-[7px] border border-white/10 bg-[#1b1b1b] px-3 py-2">
-          <div class="text-[11px] text-[#a3a3a3]">
+        <div class="bg-[var(--bg-card)] px-3 py-2">
+          <div class="text-[11px] text-[var(--text-secondary)]">
             冷却降权
           </div>
           <div
@@ -275,12 +275,12 @@ onUnmounted(() => {
             {{ diagnostics.cooldownCount }}
           </div>
         </div>
-        <div class="rounded-[7px] border border-white/10 bg-[#1b1b1b] px-3 py-2">
-          <div class="text-[11px] text-[#a3a3a3]">
+        <div class="bg-[var(--bg-card)] px-3 py-2">
+          <div class="text-[11px] text-[var(--text-secondary)]">
             模型目录缓存
           </div>
           <div
-            class="mt-1 text-sm font-medium text-white"
+            class="mt-1 text-sm font-medium text-[var(--text-primary)]"
             style="font-family: var(--font-num)"
           >
             {{ diagnostics.modelCatalogCache.entryCount }}
@@ -288,7 +288,7 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <div class="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#a3a3a3]">
+      <div class="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[var(--text-secondary)]">
         <span>{{ snapshotLabel() }}</span>
         <span>{{ cacheTTLLabel() }}</span>
         <span v-if="diagnostics.modelCatalogCache.nextExpiryAtUnixMs">{{ cacheExpiryLabel() }}</span>
@@ -296,19 +296,19 @@ onUnmounted(() => {
 
       <div
         v-if="diagnostics.state === 'error'"
-        class="rounded-[8px] border border-[#4b1d1d] bg-[#2a1313] px-4 py-4 text-sm text-[#fca5a5]"
+        class="border border-[#4b1d1d] bg-[#2a1313] px-4 py-4 text-sm text-[#fca5a5]"
       >
         {{ diagnosticGuidance() }}
       </div>
       <div
         v-else-if="!diagnostics.routerAvailable"
-        class="rounded-[8px] border border-[#4b1d1d] bg-[#2a1313] px-4 py-4 text-sm text-[#fca5a5]"
+        class="border border-[#4b1d1d] bg-[#2a1313] px-4 py-4 text-sm text-[#fca5a5]"
       >
         {{ diagnosticGuidance() }}
       </div>
       <div
         v-else-if="diagnostics.channels.length === 0"
-        class="rounded-[8px] border border-white/10 bg-black/15 px-4 py-6 text-center text-sm text-[#858585]"
+        class="border border-[var(--border-1)] bg-[var(--bg-app)] px-4 py-6 text-center text-sm text-[var(--text-faint)]"
       >
         当前没有可诊断的模型渠道
       </div>
@@ -318,10 +318,10 @@ onUnmounted(() => {
             v-model="searchText"
             type="text"
             placeholder="筛选渠道：模型 / 分组 / 端点"
-            class="min-w-0 flex-1 rounded-[6px] border border-white/10 bg-black/30 px-3 py-1.5 text-xs text-white outline-none focus:border-[#10AD5D]/60 sm:max-w-72"
+            class="min-w-0 flex-1 border border-[var(--border-2)] bg-[var(--bg-app)] px-3 py-1.5 text-xs text-[var(--text-primary)] outline-none focus:border-[#10AD5D]/60 sm:max-w-72"
           >
           <span
-            class="shrink-0 text-[11px] text-[#858585]"
+            class="shrink-0 text-[11px] text-[var(--text-faint)]"
             style="font-family: var(--font-num)"
           >
             {{ filteredChannelCount }} / {{ diagnostics.channels.length }} 个渠道
@@ -344,7 +344,7 @@ onUnmounted(() => {
 
         <div
           v-if="groupedChannels.length === 0"
-          class="rounded-[8px] border border-white/10 bg-black/15 px-4 py-6 text-center text-sm text-[#858585]"
+          class="border border-[var(--border-1)] bg-[var(--bg-app)] px-4 py-6 text-center text-sm text-[var(--text-faint)]"
         >
           没有匹配「{{ searchText.trim() }}」的渠道
         </div>
@@ -355,32 +355,32 @@ onUnmounted(() => {
           <div
             v-for="group in groupedChannels"
             :key="group.key"
-            class="min-w-0 overflow-hidden rounded-[8px] border bg-[#1b1b1b]"
-            :class="group.cooldown > 0 ? 'border-amber-800/60' : 'border-white/10'"
+            class="min-w-0 overflow-hidden border bg-[var(--bg-card)]"
+            :class="group.cooldown > 0 ? 'border-amber-800/60' : 'border-[var(--border-1)]'"
           >
             <button
               type="button"
-              class="flex w-full items-center gap-2 px-3 py-2 text-left transition-colors hover:bg-white/5"
+              class="flex w-full items-center gap-2 px-3 py-2 text-left transition-colors hover:bg-[var(--bg-hover)]"
               :aria-expanded="isGroupExpanded(group)"
               @click="toggleGroup(group)"
             >
               <span
-                class="icon-[mdi--chevron-right] shrink-0 text-[14px] text-[#858585] transition-transform"
+                class="icon-[mdi--chevron-right] shrink-0 text-[14px] text-[var(--text-faint)] transition-transform"
                 :class="isGroupExpanded(group) ? 'rotate-90' : ''"
               />
               <span
-                class="min-w-0 flex-1 truncate text-xs text-[#c7c7c7]"
+                class="min-w-0 flex-1 truncate text-xs text-[var(--text-primary)]"
                 :title="group.endpoint"
               >
                 {{ group.endpoint || "无有效端点" }}
               </span>
-              <span class="shrink-0 text-[10px] text-[#858585]">
+              <span class="shrink-0 text-[10px] text-[var(--text-faint)]">
                 {{ group.channels.length }} 个渠道<template v-if="group.cooldown > 0"> · <span class="text-[#fcd34d]">{{ group.cooldown }} 冷却</span></template>
               </span>
             </button>
             <div
               v-show="isGroupExpanded(group)"
-              class="divide-y divide-white/5 border-t border-white/5"
+              class="divide-y divide-[var(--border-1)] border-t border-[var(--border-1)]"
             >
               <div
                 v-for="channel in group.channels"
@@ -394,7 +394,7 @@ onUnmounted(() => {
                     :class="channel.healthState === 'cooldown' ? 'bg-[#fcd34d]' : 'bg-[#6ee7a5]'"
                   />
                   <span
-                    class="min-w-0 truncate text-xs text-white"
+                    class="min-w-0 truncate text-xs text-[var(--text-primary)]"
                     :title="channelTitle(channel)"
                   >
                     {{ channel.displayName }}
@@ -407,14 +407,14 @@ onUnmounted(() => {
                   </span>
                 </div>
                 <div
-                  class="hidden min-w-0 truncate text-[11px] text-[#858585] sm:block"
+                  class="hidden min-w-0 truncate text-[11px] text-[var(--text-faint)] sm:block"
                   :title="channelMeta(channel)"
                 >
                   {{ channelMeta(channel) }}
                 </div>
                 <div class="flex shrink-0 items-center justify-end gap-2">
                   <span
-                    class="hidden text-[11px] tabular-nums text-[#858585] md:inline"
+                    class="hidden text-[11px] tabular-nums text-[var(--text-faint)] md:inline"
                     :title="`上下文 / 输出：${formatTokens(channel.contextWindowTokens)} / ${formatTokens(channel.maxCompletionTokens)}`"
                   >
                     {{ formatTokens(channel.contextWindowTokens) }} / {{ formatTokens(channel.maxCompletionTokens) }}
@@ -426,7 +426,7 @@ onUnmounted(() => {
                     {{ formatProviderCooldown(channel.cooldownUntilUnixMs, now) }}
                   </span>
                   <span
-                    class="shrink-0 rounded-full border px-2 py-0.5 text-[10px]"
+                    class="shrink-0 border px-2 py-0.5 text-[10px]"
                     :class="channel.healthState === 'cooldown' ? 'border-amber-700/70 bg-amber-950/40 text-[#fcd34d]' : 'border-emerald-800/70 bg-emerald-950/30 text-[#a7f3d0]'"
                   >
                     {{ channel.healthState === "cooldown" ? "冷却降权" : "可用" }}

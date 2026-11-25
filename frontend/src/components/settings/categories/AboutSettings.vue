@@ -42,17 +42,17 @@ const credits = [
       <li
         v-for="item in credits"
         :key="item.name"
-        class="rounded-[6px] border border-[#3f3f3f] bg-[#1b1b1b] px-4 py-3"
+        class="border border-[var(--border-1)] bg-[var(--bg-card)] px-4 py-3"
       >
         <div class="flex items-center justify-between gap-3">
-          <span class="text-sm font-medium text-white">{{ item.name }}</span>
+          <span class="text-sm font-medium text-[var(--text-primary)]">{{ item.name }}</span>
           <span class="flex min-w-0 flex-wrap items-center justify-end gap-x-3 gap-y-1">
             <a
               v-if="item.link"
               :href="item.link"
               target="_blank"
               rel="noopener noreferrer"
-              class="text-xs text-[#10d06f] hover:underline"
+              class="text-xs text-[var(--brand-soft)] hover:underline"
             >
               {{ item.link }}
             </a>
@@ -61,13 +61,13 @@ const credits = [
               :href="item.noticeLink"
               target="_blank"
               rel="noopener noreferrer"
-              class="text-xs text-[#a3a3a3] hover:text-white hover:underline"
+              class="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline"
             >
               第三方许可
             </a>
           </span>
         </div>
-        <p class="mt-1.5 text-xs leading-5 text-[#8f8f8f]">
+        <p class="mt-1.5 text-xs leading-5 text-[var(--text-secondary)]">
           {{ item.detail }}
         </p>
       </li>

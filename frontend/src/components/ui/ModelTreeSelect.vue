@@ -369,18 +369,18 @@ onBeforeUnmount(() => {
       ref="buttonRef"
       type="button"
       :disabled="disabled"
-      class="flex h-9 w-full items-center justify-between gap-2 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 text-left text-sm text-[#e5e5e5] outline-none transition-colors focus:border-[#10AD5D] disabled:cursor-not-allowed disabled:opacity-60"
+      class="flex h-9 w-full items-center justify-between gap-2 border border-[var(--border-2)] bg-[var(--bg-card)] px-3 text-left text-sm text-[var(--text-primary)] outline-none transition-colors focus:border-[#10AD5D] disabled:cursor-not-allowed disabled:opacity-60"
       :aria-expanded="isOpen"
       :aria-label="ariaLabel || undefined"
       aria-haspopup="listbox"
       @click="toggleMenu"
       @keydown="handleButtonKeydown"
     >
-      <span class="min-w-0 flex-1 truncate" :class="selectedItem ? 'text-[#e5e5e5]' : 'text-[#7b7b7b]'">
+      <span class="min-w-0 flex-1 truncate" :class="selectedItem ? 'text-[var(--text-primary)]' : 'text-[var(--text-faint)]'">
         {{ selectedLabel }}
       </span>
       <span
-        class="pointer-events-none center-row shrink-0 text-[#8f8f8f] transition-transform duration-200"
+        class="pointer-events-none center-row shrink-0 text-[var(--text-faint)] transition-transform duration-200"
         :class="isOpen ? 'rotate-180' : ''"
       >
         <span class="icon-[mdi--chevron-down] text-[18px]"></span>
@@ -400,13 +400,13 @@ onBeforeUnmount(() => {
       <div
         v-if="isOpen"
         ref="menuRef"
-        class="fixed z-[10010] overflow-hidden rounded-[8px] border border-[#3f3f3f] bg-[#232323] p-1 shadow-[0_16px_30px_-12px_rgba(0,0,0,0.7)]"
+        class="fixed z-[10010] overflow-hidden border border-[var(--border-2)] bg-[var(--bg-card)]"
         :style="menuStyle"
       >
         <div
           ref="scrollRef"
           role="listbox"
-          class="model-tree-scroll max-h-[min(60vh,360px)] overflow-y-auto overscroll-contain py-1"
+          class="model-tree-scroll max-h-[min(60vh,360px)] overflow-y-auto overscroll-contain"
           @wheel.stop
         >
           <button
@@ -414,12 +414,12 @@ onBeforeUnmount(() => {
             :ref="(el) => setOptionRef(el, 0)"
             type="button"
             role="option"
-            class="flex w-full items-center rounded-[6px] px-3 py-2 text-left text-sm outline-none transition-colors"
+            class="flex w-full items-center border-b border-[var(--border-1)] px-3 py-2 text-left text-sm outline-none transition-colors"
             :class="[
               normalizedFallback.value === modelValue
-                ? 'bg-[#10AD5D]/15 text-[#10d06f]'
-                : 'text-[#e5e5e5] hover:bg-[#303030]',
-              activeIndex === 0 ? 'bg-[#303030]' : '',
+                ? 'bg-[var(--active-bg)] text-[var(--active-text)]'
+                : 'text-[var(--text-primary)] hover:bg-[var(--bg-hover)]',
+              activeIndex === 0 ? 'bg-[var(--bg-hover)]' : '',
             ]"
             :aria-selected="normalizedFallback.value === modelValue"
             tabindex="0"
@@ -430,10 +430,10 @@ onBeforeUnmount(() => {
             <span class="truncate">{{ normalizedFallback.label }}</span>
           </button>
 
-          <div v-for="group in modelGroups" :key="group.key" class="mt-1 first:mt-0">
+          <div v-for="group in modelGroups" :key="group.key" class="border-b border-[var(--border-1)] last:border-b-0">
             <button
               type="button"
-              class="flex w-full items-center gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[11px] font-medium text-[#8f8f8f] outline-none transition-colors hover:bg-[#303030] hover:text-[#d4d4d4]"
+              class="flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-[11px] font-medium text-[var(--text-secondary)] outline-none transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
               :aria-expanded="isGroupExpanded(group.key)"
               :aria-label="`${isGroupExpanded(group.key) ? '收起' : '展开'} ${group.label}`"
               @click="toggleGroup(group.key)"
@@ -446,7 +446,7 @@ onBeforeUnmount(() => {
                 <span class="icon-[mdi--chevron-right]"></span>
               </span>
               <span class="min-w-0 flex-1 truncate">{{ group.label }}</span>
-              <span class="shrink-0 text-[10px] text-[#666]">{{ group.models.length }}</span>
+              <span class="shrink-0 text-[10px] text-[var(--text-faint)]">{{ group.models.length }}</span>
             </button>
 
             <div v-show="isGroupExpanded(group.key)" class="pl-4">
@@ -456,12 +456,12 @@ onBeforeUnmount(() => {
                 :ref="(el) => setOptionRef(el, model.selectableIndex)"
                 type="button"
                 role="option"
-                class="flex w-full min-w-0 items-center rounded-[6px] px-3 py-2 text-left text-sm outline-none transition-colors"
+                class="flex w-full min-w-0 items-center px-3 py-2 text-left text-sm outline-none transition-colors"
                 :class="[
                   model.value === modelValue
-                    ? 'bg-[#10AD5D]/15 text-[#10d06f]'
-                    : 'text-[#e5e5e5] hover:bg-[#303030]',
-                  activeIndex === model.selectableIndex ? 'bg-[#303030]' : '',
+                    ? 'bg-[var(--active-bg)] text-[var(--active-text)]'
+                    : 'text-[var(--text-primary)] hover:bg-[var(--bg-hover)]',
+                  activeIndex === model.selectableIndex ? 'bg-[var(--bg-hover)]' : '',
                 ]"
                 :aria-selected="model.value === modelValue"
                 tabindex="0"
@@ -477,7 +477,7 @@ onBeforeUnmount(() => {
 
           <div
             v-if="!normalizedFallback && !modelGroups.length"
-            class="px-3 py-3 text-xs text-[#858585]"
+            class="px-3 py-3 text-xs text-[var(--text-faint)]"
           >
             暂无可用模型
           </div>
@@ -500,13 +500,12 @@ onBeforeUnmount(() => {
 
 .model-tree-scroll::-webkit-scrollbar-thumb {
   border: 2px solid transparent;
-  border-radius: 999px;
-  background: #4a4a4a;
+  background: var(--border-2);
   background-clip: padding-box;
 }
 
 .model-tree-scroll::-webkit-scrollbar-thumb:hover {
-  background: #626262;
+  background: var(--text-faint);
   background-clip: padding-box;
 }
 

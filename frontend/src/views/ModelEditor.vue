@@ -868,8 +868,8 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="flex h-full flex-col text-[#e5e5e5]">
-    <div class="flex shrink-0 items-center justify-between border-b border-[#343434] bg-[#1f1f1f] px-4 py-2">
+  <div class="flex h-full flex-col text-[var(--text-primary)]">
+    <div class="flex shrink-0 items-center justify-between border-b border-[var(--border-1)] bg-[var(--bg-app)] px-4 py-2">
       <h2 class="text-base font-medium text-white">
         {{ title }}
       </h2>
@@ -901,7 +901,7 @@ onMounted(async () => {
 
     <div
       v-if="loading"
-      class="flex flex-1 items-center justify-center text-sm text-[#a3a3a3]"
+      class="flex flex-1 items-center justify-center text-sm text-[var(--text-secondary)]"
     >
       加载中...
     </div>
@@ -919,15 +919,15 @@ onMounted(async () => {
             <div class="flex items-center gap-3">
               <span class="icon-[mdi--flash-outline] shrink-0 text-[18px] text-[#6ee7a5]" />
               <div>
-                <div class="text-sm font-medium text-[#e5e5e5]">
+                <div class="text-sm font-medium text-[var(--text-primary)]">
                   快捷添加
                 </div>
-                <div class="mt-0.5 text-xs leading-5 text-[#8f8f8f]">
+                <div class="mt-0.5 text-xs leading-5 text-[var(--text-secondary)]">
                   先填写连接信息，再从模型目录批量导入可用模型。
                 </div>
               </div>
             </div>
-            <div class="center-row gap-2 text-xs text-[#8f8f8f]">
+            <div class="center-row gap-2 text-xs text-[var(--text-secondary)]">
               <span class="icon-[mdi--information-outline] shrink-0 text-[15px]" />
               <span>没有模型列表？适用于不提供 /models 接口的供应商</span>
               <Button
@@ -939,18 +939,18 @@ onMounted(async () => {
             </div>
           </div>
 
-          <div class="flex flex-col gap-3 rounded-[8px] border border-[#343434] bg-[#252525] p-3">
+          <div class="flex flex-col gap-3 border border-[var(--border-1)] bg-[var(--bg-card)] p-3">
             <div>
-              <div class="text-sm font-medium text-[#e5e5e5]">
+              <div class="text-sm font-medium text-[var(--text-primary)]">
                 供应商与连接
               </div>
-              <div class="mt-0.5 text-xs text-[#8f8f8f]">
+              <div class="mt-0.5 text-xs text-[var(--text-secondary)]">
                 选择模板会自动带入接口协议和常用模型，也可以手动覆盖。
               </div>
             </div>
             <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
               <label class="flex flex-col gap-1">
-                <span class="text-sm text-[#d4d4d4]">模型来源</span>
+                <span class="text-sm text-[var(--text-primary)]">模型来源</span>
                 <Select
                   :model-value="draft.source"
                   :options="modelSourceOptions"
@@ -959,7 +959,7 @@ onMounted(async () => {
                 />
               </label>
               <label class="flex flex-col gap-1">
-                <span class="text-sm text-[#d4d4d4]">模型类型</span>
+                <span class="text-sm text-[var(--text-primary)]">模型类型</span>
                 <Select
                   :model-value="draft.type"
                   :options="providerTypeOptions"
@@ -968,14 +968,14 @@ onMounted(async () => {
                 />
               </label>
               <label class="flex flex-col gap-1">
-                <span class="text-sm text-[#d4d4d4]">归类方式</span>
+                <span class="text-sm text-[var(--text-primary)]">归类方式</span>
                 <Select
                   :model-value="quickGroupMode"
                   :options="quickGroupModeOptions"
                   button-class="h-9 text-sm"
                   @update:model-value="handleQuickGroupModeChange"
                 />
-                <span class="text-xs text-[#8f8f8f]">
+                <span class="text-xs text-[var(--text-secondary)]">
                   {{ quickGroupMode === SUPPLIER_GROUP_MODE_NAME
                     ? "按渠道：拉取页填写一次渠道名"
                     : "按 URL：按接口地址自动汇总" }}
@@ -983,16 +983,16 @@ onMounted(async () => {
               </label>
             </div>
             <label class="flex flex-col gap-1 md:col-span-3">
-              <span class="text-sm text-[#d4d4d4]">供应商模板</span>
+              <span class="text-sm text-[var(--text-primary)]">供应商模板</span>
               <div class="grid max-h-56 grid-cols-2 gap-1.5 overflow-y-auto pr-0.5 sm:grid-cols-4 lg:grid-cols-6">
                 <button
                   v-for="option in supplierOptions"
                   :key="option.value"
                   type="button"
-                  class="flex min-w-0 items-center gap-1.5 rounded-[6px] border px-2 py-1.5 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10AD5D]/35"
+                  class="flex min-w-0 items-center gap-1.5 border px-2 py-1.5 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10AD5D]/35"
                   :class="draft.supplierID === option.value
-                    ? 'border-[#10AD5D] bg-[#10AD5D]/10 text-white'
-                    : 'border-white/10 bg-black/15 text-[#a3a3a3] hover:border-white/25 hover:text-white'"
+                    ? 'border-[#10AD5D]/40 bg-[var(--active-bg)] text-[var(--active-text)]'
+                    : 'border-[var(--border-2)] bg-[var(--bg-app)] text-[var(--text-secondary)] hover:border-[var(--text-faint)] hover:text-white'"
                   :title="option.label"
                   @click="handleSupplierChange(option.value)"
                 >
@@ -1006,23 +1006,23 @@ onMounted(async () => {
                   <span class="min-w-0 truncate">{{ option.label }}</span>
                 </button>
               </div>
-              <span class="text-xs text-[#8f8f8f]">
+              <span class="text-xs text-[var(--text-secondary)]">
                 选择固定供应商会自动填充接口地址、协议和常用模型；仍可在下方覆盖。
               </span>
             </label>
             <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
               <label class="flex flex-col gap-1">
-                <span class="text-sm text-[#d4d4d4]">{{ quickBaseURLLabel }}</span>
+                <span class="text-sm text-[var(--text-primary)]">{{ quickBaseURLLabel }}</span>
                 <input
                   v-model="draft.baseURL"
                   type="text"
                   :placeholder="interfacePlaceholder"
-                  class="h-9 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+                  class="h-9 border border-[var(--border-2)] bg-[var(--bg-card)] px-3 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
                   @blur="ensureV1Suffix"
                 >
               </label>
               <label class="flex flex-col gap-1">
-                <span class="text-sm text-[#d4d4d4]">访问密钥</span>
+                <span class="text-sm text-[var(--text-primary)]">访问密钥</span>
                 <Input
                   v-model="draft.apiKey"
                   type="password"
@@ -1032,23 +1032,23 @@ onMounted(async () => {
                 />
               </label>
               <label class="flex flex-col gap-1 md:col-span-1">
-                <span class="text-sm text-[#d4d4d4]">备注</span>
+                <span class="text-sm text-[var(--text-primary)]">备注</span>
                 <textarea
                   v-model="draft.tooltipData"
                   rows="2"
                   placeholder="可选，例如：用于日常代码补全"
-                  class="resize-none rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 py-2 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+                  class="resize-none border border-[var(--border-2)] bg-[var(--bg-card)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
                 />
               </label>
               <label class="flex flex-col gap-1 md:col-span-1">
-                <span class="text-sm text-[#d4d4d4]">备用密钥（可选）</span>
+                <span class="text-sm text-[var(--text-primary)]">备用密钥（可选）</span>
                 <textarea
                   v-model="apiKeysPoolText"
                   rows="2"
                   placeholder="每行一把，请求自动轮换"
                   autocomplete="off"
                   spellcheck="false"
-                  class="resize-none rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 py-2 font-mono text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+                  class="resize-none border border-[var(--border-2)] bg-[var(--bg-card)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
                 />
               </label>
             </div>
@@ -1064,7 +1064,7 @@ onMounted(async () => {
           </div>
           <div
             v-if="catalogError"
-            class="rounded-[8px] border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]"
+            class="border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]"
           >
             {{ catalogError }}
           </div>
@@ -1074,10 +1074,10 @@ onMounted(async () => {
           <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div
               :class="isCursorAccountSource ? 'md:col-span-2' : ''"
-              class="rounded-[8px] border border-[#343434] bg-[#252525] px-3 py-2.5 text-sm text-[#d4d4d4]"
+              class="border border-[var(--border-1)] bg-[var(--bg-card)] px-3 py-2.5 text-sm text-[var(--text-primary)]"
             >
               <label class="flex flex-col gap-1">
-                <span class="text-sm text-[#d4d4d4]">模型来源</span>
+                <span class="text-sm text-[var(--text-primary)]">模型来源</span>
                 <Select
                   :model-value="draft.source"
                   :options="modelSourceOptions"
@@ -1088,10 +1088,10 @@ onMounted(async () => {
             </div>
 
             <template v-if="!isCursorAccountSource">
-              <div class="rounded-[8px] border border-[#343434] bg-[#252525] px-3 py-2.5 text-sm text-[#d4d4d4]">
+              <div class="border border-[var(--border-1)] bg-[var(--bg-card)] px-3 py-2.5 text-sm text-[var(--text-primary)]">
                 <template v-if="manualAddMode">
                   <label class="flex flex-col gap-1">
-                    <span class="text-sm text-[#d4d4d4]">供应商类型</span>
+                    <span class="text-sm text-[var(--text-primary)]">供应商类型</span>
                     <Select
                       :model-value="draft.type"
                       :options="providerTypeOptions"
@@ -1102,9 +1102,9 @@ onMounted(async () => {
                 </template>
                 <template v-else>
                   <label class="flex flex-col gap-1">
-                    <span class="text-sm text-[#d4d4d4]">供应商</span>
+                    <span class="text-sm text-[var(--text-primary)]">供应商</span>
                     <div class="center-row justify-start gap-2">
-                      <span class="center-row size-7 shrink-0 justify-center rounded-[6px] bg-[#232323]">
+                      <span class="center-row size-7 shrink-0 justify-center bg-[var(--bg-card)]">
                         <span :class="[providerIcon(draft.type), 'text-[16px]']" />
                       </span>
                       <span class="font-medium text-white">{{ providerLabel(draft.type) }}</span>
@@ -1119,44 +1119,44 @@ onMounted(async () => {
             v-if="isCursorAccountSource"
             class="flex flex-col gap-4"
           >
-            <div class="rounded-[8px] border border-[#785b26] bg-[#302714] px-3 py-2.5 text-sm leading-6 text-[#ead7a0]">
+            <div class="border border-[#785b26] bg-[#302714] px-3 py-2.5 text-sm leading-6 text-[#ead7a0]">
               当前账户登录仅用于 Plugins、Skills 和 MCP 控制面。Agent 内置模型的真实 Cursor 请求协议尚未完成逐请求验证，因此该来源可以保存，但不会调用第三方 API，也不能测试执行。
             </div>
             <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
               <label class="flex flex-col gap-1">
-                <span class="text-sm text-[#d4d4d4]">显示名称</span>
+                <span class="text-sm text-[var(--text-primary)]">显示名称</span>
                 <input
                   v-model="draft.displayName"
                   type="text"
                   placeholder="例如：Cursor 账户模型"
-                  class="h-9 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+                  class="h-9 border border-[var(--border-2)] bg-[var(--bg-card)] px-3 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
                 >
               </label>
               <label class="flex flex-col gap-1">
-                <span class="text-sm text-[#d4d4d4]">模型标识</span>
+                <span class="text-sm text-[var(--text-primary)]">模型标识</span>
                 <input
                   v-model="draft.modelID"
                   type="text"
                   placeholder="按已验证的 Cursor 模型标识填写"
-                  class="h-9 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+                  class="h-9 border border-[var(--border-2)] bg-[var(--bg-card)] px-3 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
                 >
               </label>
               <label class="flex flex-col gap-1">
-                <span class="text-sm text-[#d4d4d4]">用户分组名称</span>
+                <span class="text-sm text-[var(--text-primary)]">用户分组名称</span>
                 <input
                   v-model="draft.groupName"
                   type="text"
                   placeholder="可选"
-                  class="h-9 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+                  class="h-9 border border-[var(--border-2)] bg-[var(--bg-card)] px-3 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
                 >
               </label>
               <label class="flex flex-col gap-1">
-                <span class="text-sm text-[#d4d4d4]">备注</span>
+                <span class="text-sm text-[var(--text-primary)]">备注</span>
                 <input
                   v-model="draft.tooltipData"
                   type="text"
                   placeholder="可选"
-                  class="h-9 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+                  class="h-9 border border-[var(--border-2)] bg-[var(--bg-card)] px-3 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
                 >
               </label>
             </div>
@@ -1167,32 +1167,32 @@ onMounted(async () => {
           </div>
 
           <template v-if="!isCursorAccountSource">
-            <div class="text-xs font-medium uppercase tracking-[0.08em] text-[#737373]">
+            <div class="text-xs font-medium uppercase tracking-[0.08em] text-[var(--text-faint)]">
               基础信息
             </div>
 
             <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div class="md:col-span-2 rounded-[8px] border border-[#343434] bg-[#252525] p-3">
+              <div class="md:col-span-2 border border-[var(--border-1)] bg-[var(--bg-card)] p-3">
                 <div class="mb-3">
-                  <div class="text-sm font-medium text-[#e5e5e5]">
+                  <div class="text-sm font-medium text-[var(--text-primary)]">
                     供应商与连接
                   </div>
-                  <div class="mt-0.5 text-xs leading-5 text-[#8f8f8f]">
+                  <div class="mt-0.5 text-xs leading-5 text-[var(--text-secondary)]">
                     供应商模板、接口地址和访问密钥决定模型请求的入口。
                   </div>
                 </div>
                 <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                   <label class="flex flex-col gap-1 md:col-span-2">
-                    <span class="text-sm text-[#d4d4d4]">供应商模板</span>
+                    <span class="text-sm text-[var(--text-primary)]">供应商模板</span>
                     <div class="grid max-h-56 grid-cols-2 gap-1.5 overflow-y-auto pr-0.5 sm:grid-cols-4 lg:grid-cols-6">
                       <button
                         v-for="option in supplierOptions"
                         :key="option.value"
                         type="button"
-                        class="flex min-w-0 items-center gap-1.5 rounded-[6px] border px-2 py-1.5 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10AD5D]/35"
+                        class="flex min-w-0 items-center gap-1.5 border px-2 py-1.5 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10AD5D]/35"
                         :class="draft.supplierID === option.value
-                          ? 'border-[#10AD5D] bg-[#10AD5D]/10 text-white'
-                          : 'border-white/10 bg-black/15 text-[#a3a3a3] hover:border-white/25 hover:text-white'"
+                          ? 'border-[#10AD5D]/40 bg-[var(--active-bg)] text-[var(--active-text)]'
+                          : 'border-[var(--border-2)] bg-[var(--bg-app)] text-[var(--text-secondary)] hover:border-[var(--text-faint)] hover:text-white'"
                         :title="option.label"
                         @click="handleSupplierChange(option.value)"
                       >
@@ -1206,11 +1206,11 @@ onMounted(async () => {
                         <span class="min-w-0 truncate">{{ option.label }}</span>
                       </button>
                     </div>
-                    <span class="text-xs text-[#8f8f8f]">选择固定供应商会自动填充接口地址、协议和常用模型；仍可在下方覆盖。</span>
+                    <span class="text-xs text-[var(--text-secondary)]">选择固定供应商会自动填充接口地址、协议和常用模型；仍可在下方覆盖。</span>
                   </label>
 
                   <label class="flex flex-col gap-1">
-                    <span class="center-row justify-start gap-1.5 text-sm text-[#d4d4d4]">
+                    <span class="center-row justify-start gap-1.5 text-sm text-[var(--text-primary)]">
                       <Tooltip :content="fieldTips.baseURL" />
                       <span>接口地址</span>
                     </span>
@@ -1218,12 +1218,12 @@ onMounted(async () => {
                       v-model="draft.baseURL"
                       type="text"
                       :placeholder="interfacePlaceholder"
-                      class="h-9 min-w-0 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+                      class="h-9 min-w-0 border border-[var(--border-2)] bg-[var(--bg-card)] px-3 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
                     >
                   </label>
 
                   <label class="flex min-w-0 flex-col gap-1">
-                    <span class="center-row justify-start gap-1.5 text-sm text-[#d4d4d4]">
+                    <span class="center-row justify-start gap-1.5 text-sm text-[var(--text-primary)]">
                       <Tooltip :content="fieldTips.apiKey" />
                       <span>访问密钥</span>
                     </span>
@@ -1237,19 +1237,19 @@ onMounted(async () => {
                   </label>
 
                   <label class="flex flex-col gap-1 md:col-span-2">
-                    <span class="text-sm text-[#d4d4d4]">备用密钥（可选）</span>
+                    <span class="text-sm text-[var(--text-primary)]">备用密钥（可选）</span>
                     <textarea
                       v-model="apiKeysPoolText"
                       rows="2"
                       placeholder="每行一把，请求自动轮换；单把限流只冷却该密钥"
                       autocomplete="off"
                       spellcheck="false"
-                      class="resize-none rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 py-2 font-mono text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+                      class="resize-none border border-[var(--border-2)] bg-[var(--bg-card)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
                     />
                   </label>
 
                   <label class="flex flex-col gap-1">
-                    <span class="center-row justify-start gap-1.5 text-sm text-[#d4d4d4]">
+                    <span class="center-row justify-start gap-1.5 text-sm text-[var(--text-primary)]">
                       <Tooltip :content="fieldTips.maxConcurrencyPerKey" />
                       <span>单密钥并发上限（可选）</span>
                     </span>
@@ -1258,13 +1258,13 @@ onMounted(async () => {
                       type="number"
                       min="0"
                       placeholder="0 = 不限制"
-                      class="h-9 min-w-0 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+                      class="h-9 min-w-0 border border-[var(--border-2)] bg-[var(--bg-card)] px-3 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
                     >
-                    <span class="text-xs leading-5 text-[#737373]">限制同一把密钥（含备用池）同时在途的请求数；超出后本地排队，超时自动换下一候选且不冷却。</span>
+                    <span class="text-xs leading-5 text-[var(--text-faint)]">限制同一把密钥（含备用池）同时在途的请求数；超出后本地排队，超时自动换下一候选且不冷却。</span>
                   </label>
 
                   <label class="flex flex-col gap-1 md:col-span-2">
-                    <span class="center-row justify-start gap-1.5 text-sm text-[#d4d4d4]">
+                    <span class="center-row justify-start gap-1.5 text-sm text-[var(--text-primary)]">
                       <Tooltip :content="fieldTips.modelCatalogURL" />
                       <span>模型目录 URL（可选）</span>
                     </span>
@@ -1272,19 +1272,19 @@ onMounted(async () => {
                       v-model="draft.modelCatalogURL"
                       type="text"
                       :placeholder="currentSupplierCatalog.urls?.[0] || '例如：https://api.example.com/v1/models'"
-                      class="h-9 min-w-0 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+                      class="h-9 min-w-0 border border-[var(--border-2)] bg-[var(--bg-card)] px-3 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
                     >
-                    <span class="text-xs leading-5 text-[#737373]">留空使用供应商预设地址；手动添加供应商时，请填写返回模型数组的完整地址。</span>
+                    <span class="text-xs leading-5 text-[var(--text-faint)]">留空使用供应商预设地址；手动添加供应商时，请填写返回模型数组的完整地址。</span>
                   </label>
                 </div>
               </div>
 
-              <div class="md:col-span-2 rounded-[8px] border border-[#343434] bg-[#252525] p-3">
+              <div class="md:col-span-2 border border-[var(--border-1)] bg-[var(--bg-card)] p-3">
                 <div class="mb-3">
-                  <div class="text-sm font-medium text-[#e5e5e5]">
+                  <div class="text-sm font-medium text-[var(--text-primary)]">
                     模型标识
                   </div>
-                  <div class="mt-0.5 text-xs leading-5 text-[#8f8f8f]">
+                  <div class="mt-0.5 text-xs leading-5 text-[var(--text-secondary)]">
                     用于区分模型、渠道分组和供应商预设。
                   </div>
                 </div>
@@ -1306,11 +1306,11 @@ onMounted(async () => {
                     @select-preset="handleSupplierPreset"
                     @fetch-catalog="openCatalogPage"
                   />
-                  <div class="md:col-span-2 border-t border-[#343434] pt-3">
-                    <div class="text-sm font-medium text-[#e5e5e5]">
+                  <div class="md:col-span-2 border-t border-[var(--border-1)] pt-3">
+                    <div class="text-sm font-medium text-[var(--text-primary)]">
                       模型能力与行为
                     </div>
-                    <div class="mt-0.5 text-xs leading-5 text-[#8f8f8f]">
+                    <div class="mt-0.5 text-xs leading-5 text-[var(--text-secondary)]">
                       上下文、图片能力、推理强度和价格会影响模型的实际使用方式。
                     </div>
                   </div>
@@ -1359,7 +1359,7 @@ onMounted(async () => {
                 </div>
               </div>
 
-              <div class="overflow-hidden rounded-[8px] border border-[#343434] bg-[#252525]">
+              <div class="overflow-hidden border border-[var(--border-1)] bg-[var(--bg-card)]">
                 <button
                   type="button"
                   class="center-row w-full justify-between gap-3 px-3 py-2 text-left transition-colors hover:bg-white/5 focus:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[#10AD5D]"
@@ -1368,8 +1368,8 @@ onMounted(async () => {
                   @click="advancedExpanded = !advancedExpanded"
                 >
                   <div class="center-row min-w-0 gap-2 text-xs">
-                    <span class="icon-[mdi--tune-variant] shrink-0 text-[15px] text-[#8f8f8f]" />
-                    <span class="text-[#a3a3a3]">协议与高级设置</span>
+                    <span class="icon-[mdi--tune-variant] shrink-0 text-[15px] text-[var(--text-secondary)]" />
+                    <span class="text-[var(--text-secondary)]">协议与高级设置</span>
                     <span class="truncate text-[#86efac]">{{ draft.protocolMode === PROTOCOL_MODE_FIXED ? '固定' : '自动' }} · {{ effectiveProtocolGroup || "未识别" }}</span>
                     <span
                       v-if="hasAdvancedOverrides"
@@ -1378,7 +1378,7 @@ onMounted(async () => {
                       已覆盖
                     </span>
                   </div>
-                  <span class="center-row shrink-0 gap-1 text-xs text-[#8f8f8f]">
+                  <span class="center-row shrink-0 gap-1 text-xs text-[var(--text-secondary)]">
                     <span>{{ advancedExpanded ? "收起" : "展开" }}</span>
                     <span
                       class="icon-[mdi--chevron-right] text-[16px] transition-transform"
@@ -1390,19 +1390,19 @@ onMounted(async () => {
                 <div
                   v-if="advancedExpanded"
                   id="model-editor-advanced-settings"
-                  class="flex flex-col gap-3 border-t border-[#343434] p-3"
+                  class="flex flex-col gap-3 border-t border-[var(--border-1)] p-3"
                 >
                   <div>
-                    <div class="text-sm font-medium text-[#e5e5e5]">
+                    <div class="text-sm font-medium text-[var(--text-primary)]">
                       协议与高级参数
                     </div>
-                    <div class="mt-0.5 text-xs leading-5 text-[#8f8f8f]">
+                    <div class="mt-0.5 text-xs leading-5 text-[var(--text-secondary)]">
                       仅在需要覆盖自动识别、请求参数、请求头或余额策略时展开。
                     </div>
                   </div>
                   <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
                     <label class="flex flex-col gap-1">
-                      <span class="center-row justify-start gap-1.5 text-sm text-[#d4d4d4]">
+                      <span class="center-row justify-start gap-1.5 text-sm text-[var(--text-primary)]">
                         <Tooltip :content="fieldTips.protocolMode" />
                         <span>协议选择</span>
                       </span>
@@ -1411,8 +1411,8 @@ onMounted(async () => {
                         :options="protocolModeOptions"
                       />
                     </label>
-                    <div class="rounded-[8px] border border-[#343434] bg-[#232323] px-3 py-2">
-                      <div class="text-xs text-[#737373]">
+                    <div class="border border-[var(--border-1)] bg-[var(--bg-card)] px-3 py-2">
+                      <div class="text-xs text-[var(--text-faint)]">
                         当前协议分组
                       </div>
                       <div class="mt-1 text-sm text-[#86efac]">
@@ -1420,7 +1420,7 @@ onMounted(async () => {
                       </div>
                       <div
                         v-if="draft.protocolMode === PROTOCOL_MODE_AUTO"
-                        class="mt-1 text-xs text-[#8f8f8f]"
+                        class="mt-1 text-xs text-[var(--text-secondary)]"
                       >
                         根据模型类型、模型名称和接口地址自动归类
                       </div>
@@ -1433,7 +1433,7 @@ onMounted(async () => {
                   >
                     <label
                       v-if="draft.type === 'openai' && /gpt/i.test(draft.modelID || '')"
-                      class="center-row justify-between gap-3 rounded-[8px] border border-[#343434] bg-[#232323] px-3 py-2 text-sm text-[#d4d4d4]"
+                      class="center-row justify-between gap-3 border border-[var(--border-1)] bg-[var(--bg-card)] px-3 py-2 text-sm text-[var(--text-primary)]"
                     >
                       <span>Fast 模式（priority）</span>
                       <input
@@ -1447,7 +1447,7 @@ onMounted(async () => {
                       v-if="draft.type === 'openai'"
                       class="flex flex-col gap-1"
                     >
-                      <span class="center-row justify-start gap-1.5 text-sm text-[#d4d4d4]">
+                      <span class="center-row justify-start gap-1.5 text-sm text-[var(--text-primary)]">
                         <Tooltip :content="fieldTips.openAIEndpoint" />
                         <span>接口端点</span>
                       </span>
@@ -1461,7 +1461,7 @@ onMounted(async () => {
                       v-if="draft.type === 'openai' && draft.protocolMode === PROTOCOL_MODE_FIXED"
                       class="flex flex-col gap-1"
                     >
-                      <span class="center-row justify-start gap-1.5 text-sm text-[#d4d4d4]">
+                      <span class="center-row justify-start gap-1.5 text-sm text-[var(--text-primary)]">
                         <Tooltip :content="fieldTips.openAIRequestGroup" />
                         <span>固定请求协议</span>
                       </span>
@@ -1474,14 +1474,14 @@ onMounted(async () => {
 
                   <div
                     v-if="draft.type === 'openai'"
-                    class="rounded-[8px] border border-[#343434] bg-[#252525] p-3"
+                    class="border border-[var(--border-1)] bg-[var(--bg-card)] p-3"
                   >
                     <div class="flex items-center justify-between gap-3">
-                      <span class="center-row justify-start gap-1.5 text-sm text-[#d4d4d4]">
+                      <span class="center-row justify-start gap-1.5 text-sm text-[var(--text-primary)]">
                         <Tooltip :content="fieldTips.openAIExtraParams" />
                         <span>额外参数 JSON</span>
                       </span>
-                      <label class="center-row gap-2 text-xs text-[#d4d4d4]">
+                      <label class="center-row gap-2 text-xs text-[var(--text-primary)]">
                         <input
                           v-model="draft.openAIExtraParamsEnabled"
                           type="checkbox"
@@ -1495,28 +1495,28 @@ onMounted(async () => {
                       v-model="draft.openAIExtraParamsJSON"
                       rows="5"
                       spellcheck="false"
-                      class="mt-3 min-h-[120px] w-full resize-none rounded-[6px] border border-[#3f3f3f] bg-[#1f1f1f] px-3 py-2 font-mono text-xs text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+                      class="mt-3 min-h-[120px] w-full resize-none border border-[var(--border-2)] bg-[var(--bg-app)] px-3 py-2 font-mono text-xs text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
                     />
                   </div>
 
                   <div
                     v-if="draft.type === 'anthropic'"
-                    class="rounded-[8px] border border-[#343434] bg-[#232323] p-3"
+                    class="border border-[var(--border-1)] bg-[var(--bg-card)] p-3"
                   >
                     <label class="mb-3 flex flex-col gap-1">
-                      <span class="text-sm text-[#d4d4d4]">Anthropic 鉴权模式</span>
+                      <span class="text-sm text-[var(--text-primary)]">Anthropic 鉴权模式</span>
                       <Select
                         v-model="draft.anthropicAuthMode"
                         :options="anthropicAuthModeOptions"
                       />
-                      <span class="text-xs text-[#a3a3a3]">自定义 Authorization 或 X-Api-Key 请求头会完全接管鉴权，并抑制自动生成的鉴权头。</span>
+                      <span class="text-xs text-[var(--text-secondary)]">自定义 Authorization 或 X-Api-Key 请求头会完全接管鉴权，并抑制自动生成的鉴权头。</span>
                     </label>
                     <div class="flex items-center justify-between gap-3">
-                      <span class="center-row justify-start gap-1.5 text-sm text-[#d4d4d4]">
+                      <span class="center-row justify-start gap-1.5 text-sm text-[var(--text-primary)]">
                         <Tooltip :content="fieldTips.anthropicExtraParams" />
                         <span>Anthropic 额外参数 JSON</span>
                       </span>
-                      <label class="center-row gap-2 text-xs text-[#d4d4d4]">
+                      <label class="center-row gap-2 text-xs text-[var(--text-primary)]">
                         <input
                           v-model="draft.anthropicExtraParamsEnabled"
                           type="checkbox"
@@ -1530,17 +1530,17 @@ onMounted(async () => {
                       v-model="draft.anthropicExtraParamsJSON"
                       rows="5"
                       spellcheck="false"
-                      class="mt-3 min-h-[120px] w-full resize-none rounded-[6px] border border-[#3f3f3f] bg-[#1f1f1f] px-3 py-2 font-mono text-xs text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+                      class="mt-3 min-h-[120px] w-full resize-none border border-[var(--border-2)] bg-[var(--bg-app)] px-3 py-2 font-mono text-xs text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
                     />
                   </div>
 
-                  <div class="rounded-[8px] border border-[#343434] bg-[#252525] p-3">
+                  <div class="border border-[var(--border-1)] bg-[var(--bg-card)] p-3">
                     <div class="flex items-center justify-between gap-3">
-                      <span class="center-row justify-start gap-1.5 text-sm text-[#d4d4d4]">
+                      <span class="center-row justify-start gap-1.5 text-sm text-[var(--text-primary)]">
                         <Tooltip :content="fieldTips.customHeaders" />
                         <span>自定义请求头 JSON</span>
                       </span>
-                      <label class="center-row gap-2 text-xs text-[#d4d4d4]">
+                      <label class="center-row gap-2 text-xs text-[var(--text-primary)]">
                         <input
                           v-model="draft.customHeadersEnabled"
                           type="checkbox"
@@ -1554,16 +1554,16 @@ onMounted(async () => {
                       v-model="draft.customHeadersJSON"
                       rows="5"
                       spellcheck="false"
-                      class="mt-3 min-h-[120px] w-full resize-none rounded-[6px] border border-[#3f3f3f] bg-[#1f1f1f] px-3 py-2 font-mono text-xs text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+                      class="mt-3 min-h-[120px] w-full resize-none border border-[var(--border-2)] bg-[var(--bg-app)] px-3 py-2 font-mono text-xs text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
                     />
                   </div>
 
-                  <div class="rounded-[8px] border border-[#343434] bg-[#252525] p-3">
-                    <div class="mb-2 text-sm text-[#d4d4d4]">
+                  <div class="border border-[var(--border-1)] bg-[var(--bg-card)] p-3">
+                    <div class="mb-2 text-sm text-[var(--text-primary)]">
                       余额 / 套餐查询
                     </div>
                     <label class="mb-3 flex flex-col gap-1">
-                      <span class="center-row justify-start gap-1.5 text-sm text-[#d4d4d4]">
+                      <span class="center-row justify-start gap-1.5 text-sm text-[var(--text-primary)]">
                         <Tooltip :content="fieldTips.balanceProfile" />
                         <span>查询模板</span>
                       </span>
@@ -1576,13 +1576,13 @@ onMounted(async () => {
 
                     <div
                       v-if="draft.balanceProfile === 'general'"
-                      class="mb-3 text-xs leading-5 text-[#8f8f8f]"
+                      class="mb-3 text-xs leading-5 text-[var(--text-secondary)]"
                     >
                       通用模板请求接口地址下的 <code>/user/balance</code>，使用当前 API Key 读取 balance/remaining。
                     </div>
                     <div
                       v-if="draft.balanceProfile === 'official'"
-                      class="mb-3 text-xs leading-5 text-[#8f8f8f]"
+                      class="mb-3 text-xs leading-5 text-[var(--text-secondary)]"
                     >
                       官方模板按接口地址识别 DeepSeek、StepFun、SiliconFlow、OpenRouter、Novita 等官方余额接口。
                     </div>
@@ -1592,7 +1592,7 @@ onMounted(async () => {
                       class="mb-3 grid grid-cols-1 gap-3 md:grid-cols-2"
                     >
                       <label class="flex flex-col gap-1">
-                        <span class="center-row justify-start gap-1.5 text-sm text-[#d4d4d4]">
+                        <span class="center-row justify-start gap-1.5 text-sm text-[var(--text-primary)]">
                           <Tooltip :content="fieldTips.balanceAccessToken" />
                           <span>访问令牌（New API）</span>
                         </span>
@@ -1605,7 +1605,7 @@ onMounted(async () => {
                         />
                       </label>
                       <label class="flex flex-col gap-1">
-                        <span class="center-row justify-start gap-1.5 text-sm text-[#d4d4d4]">
+                        <span class="center-row justify-start gap-1.5 text-sm text-[var(--text-primary)]">
                           <Tooltip :content="fieldTips.balanceUserID" />
                           <span>用户 ID（New API）</span>
                         </span>
@@ -1613,10 +1613,10 @@ onMounted(async () => {
                           v-model="draft.balanceUserID"
                           type="text"
                           placeholder="例如：114514"
-                          class="h-9 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+                          class="h-9 border border-[var(--border-2)] bg-[var(--bg-card)] px-3 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
                         >
                       </label>
-                      <p class="md:col-span-2 text-xs text-[#8f8f8f]">
+                      <p class="md:col-span-2 text-xs text-[var(--text-secondary)]">
                         New API 请求：GET 站点根 /api/user/self，Header 带 Bearer 访问令牌与 New-Api-User。
                         额度按 quota÷500000 换算为 USD（与 cc-switch 一致）。
                       </p>
@@ -1626,7 +1626,7 @@ onMounted(async () => {
                       v-if="draft.balanceProfile === 'token_plan'"
                       class="mb-3 flex flex-col gap-1"
                     >
-                      <span class="center-row justify-start gap-1.5 text-sm text-[#d4d4d4]">
+                      <span class="center-row justify-start gap-1.5 text-sm text-[var(--text-primary)]">
                         <Tooltip :content="fieldTips.balanceCodingPlanProvider" />
                         <span>Token Plan 供应商</span>
                       </span>
@@ -1635,7 +1635,7 @@ onMounted(async () => {
                         :options="codingPlanProviderOptions"
                         button-class="h-9 text-sm"
                       />
-                      <span class="text-xs text-[#8f8f8f]">
+                      <span class="text-xs text-[var(--text-secondary)]">
                         自动检测：Kimi For Coding、智谱、MiniMax、ZenMux、火山方舟 Coding 入口。智谱团队版须手动选择。
                       </span>
                     </div>
@@ -1645,7 +1645,7 @@ onMounted(async () => {
                       class="grid grid-cols-1 gap-3 md:grid-cols-2"
                     >
                       <label class="flex flex-col gap-1">
-                        <span class="center-row justify-start gap-1.5 text-sm text-[#d4d4d4]">
+                        <span class="center-row justify-start gap-1.5 text-sm text-[var(--text-primary)]">
                           <Tooltip :content="fieldTips.balanceQueryURL" />
                           <span>查询 URL</span>
                         </span>
@@ -1653,14 +1653,14 @@ onMounted(async () => {
                           v-model="draft.balanceQueryURL"
                           type="text"
                           placeholder="例如：{{baseUrl}}/api/user/self"
-                          class="h-9 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+                          class="h-9 border border-[var(--border-2)] bg-[var(--bg-card)] px-3 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
                         >
                       </label>
                       <label
                         v-if="draft.balanceProfile === 'custom'"
                         class="flex flex-col gap-1"
                       >
-                        <span class="center-row justify-start gap-1.5 text-sm text-[#d4d4d4]">
+                        <span class="center-row justify-start gap-1.5 text-sm text-[var(--text-primary)]">
                           <Tooltip :content="fieldTips.balanceQueryField" />
                           <span>取值字段</span>
                         </span>
@@ -1668,7 +1668,7 @@ onMounted(async () => {
                           v-model="draft.balanceQueryField"
                           type="text"
                           placeholder="例如：data.0.total_balance"
-                          class="h-9 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+                          class="h-9 border border-[var(--border-2)] bg-[var(--bg-card)] px-3 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
                         >
                       </label>
                     </div>
@@ -1676,7 +1676,7 @@ onMounted(async () => {
                       v-if="draft.balanceProfile === 'custom'"
                       class="mt-3 flex flex-col gap-1"
                     >
-                      <span class="center-row justify-start gap-1.5 text-sm text-[#d4d4d4]">
+                      <span class="center-row justify-start gap-1.5 text-sm text-[var(--text-primary)]">
                         <Tooltip :content="fieldTips.balanceQueryHeaders" />
                         <span>请求头 JSON（可选）</span>
                       </span>
@@ -1685,7 +1685,7 @@ onMounted(async () => {
                         rows="4"
                         spellcheck="false"
                         placeholder="{ &quot;New-Api-User&quot;: &quot;{{userId}}&quot; }"
-                        class="min-h-[96px] w-full resize-none rounded-[6px] border border-[#3f3f3f] bg-[#1f1f1f] px-3 py-2 font-mono text-xs text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+                        class="min-h-[96px] w-full resize-none border border-[var(--border-2)] bg-[var(--bg-app)] px-3 py-2 font-mono text-xs text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
                       />
                     </label>
                   </div>
@@ -1693,7 +1693,7 @@ onMounted(async () => {
               </div>
 
               <label class="flex flex-col gap-1">
-                <span class="center-row justify-start gap-1.5 text-sm text-[#d4d4d4]">
+                <span class="center-row justify-start gap-1.5 text-sm text-[var(--text-primary)]">
                   <Tooltip :content="fieldTips.tooltipData" />
                   <span>备注</span>
                 </span>
@@ -1701,7 +1701,7 @@ onMounted(async () => {
                   v-model="draft.tooltipData"
                   rows="3"
                   placeholder="例如：用于日常代码补全与问答"
-                  class="min-h-[96px] resize-none rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 py-2 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+                  class="min-h-[96px] resize-none border border-[var(--border-2)] bg-[var(--bg-card)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
                 />
               </label>
 

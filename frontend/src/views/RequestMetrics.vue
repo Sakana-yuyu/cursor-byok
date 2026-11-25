@@ -373,17 +373,17 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="flex h-full min-h-0 flex-col gap-2 overflow-hidden p-3 pt-0 text-[#e5e5e5]">
+  <div class="flex h-full min-h-0 flex-col gap-2 overflow-hidden p-3 pt-0 text-[var(--text-primary)]">
     <div class="flex shrink-0 items-center justify-between gap-3">
       <div class="center-row min-w-0 gap-2">
-          <h1 class="text-lg font-semibold text-white">请求明细</h1>
-          <span class="rounded-full border border-[#3a3a3a] bg-[#1f1f1f] px-2 py-0.5 text-[11px] text-[#8f8f8f]">
+          <h1 class="text-lg font-semibold text-[var(--text-primary)]">请求明细</h1>
+          <span class="border border-[var(--border-1)] bg-[var(--bg-card)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]">
             共 {{ totalCount }} 条
           </span>
       </div>
       <button
         type="button"
-        class="center-row size-7 shrink-0 justify-center rounded-[6px] border border-[#3f3f3f] bg-[#232323] text-[#d4d4d4] transition-colors hover:border-[#525252] hover:text-white disabled:cursor-not-allowed disabled:opacity-45"
+        class="center-row size-7 shrink-0 justify-center border border-[var(--border-2)] bg-[var(--bg-card)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-45"
         :disabled="loading"
         :aria-label="loading ? '读取中' : '刷新请求明细'"
         :title="loading ? '读取中' : '刷新请求明细'"
@@ -393,33 +393,33 @@ onUnmounted(() => {
       </button>
     </div>
 
-    <div class="grid shrink-0 grid-cols-2 overflow-hidden rounded-[7px] border border-[#343434] bg-[#202020] text-xs sm:grid-cols-4">
-      <div class="border-b border-r border-[#343434] px-3 py-2 sm:border-b-0">
-        <div class="text-[#777]">当前页汇总</div>
-        <div class="mt-0.5 font-medium text-white" style="font-family: var(--font-num)">{{ formatNumber(pageSummary.totalTokens) }} tokens</div>
+    <div class="grid shrink-0 grid-cols-2 overflow-hidden border border-[var(--border-1)] bg-[var(--bg-card)] text-xs sm:grid-cols-4">
+      <div class="border-b border-r border-[var(--border-1)] px-3 py-2 sm:border-b-0">
+        <div class="text-[var(--text-faint)]">当前页汇总</div>
+        <div class="mt-0.5 font-medium text-[var(--text-primary)]" style="font-family: var(--font-num)">{{ formatNumber(pageSummary.totalTokens) }} tokens</div>
       </div>
-      <div class="border-b border-[#343434] px-3 py-2 sm:border-b-0 sm:border-r">
-        <div class="text-[#777]">缓存命中率</div>
+      <div class="border-b border-[var(--border-1)] px-3 py-2 sm:border-b-0 sm:border-r">
+        <div class="text-[var(--text-faint)]">缓存命中率</div>
         <div class="mt-0.5 font-medium" :class="rateTone(pageSummary.cacheRate)" style="font-family: var(--font-num)">{{ formatRate(pageSummary.cacheRate) }}</div>
       </div>
-      <div class="border-r border-[#343434] px-3 py-2">
-        <div class="text-[#777]">请求费用</div>
-        <div class="mt-0.5 font-medium text-white" style="font-family: var(--font-num)">{{ pageSummary.cost }}</div>
+      <div class="border-r border-[var(--border-1)] px-3 py-2">
+        <div class="text-[var(--text-faint)]">请求费用</div>
+        <div class="mt-0.5 font-medium text-[var(--text-primary)]" style="font-family: var(--font-num)">{{ pageSummary.cost }}</div>
       </div>
       <div class="px-3 py-2">
-        <div class="text-[#777]">请求状态</div>
+        <div class="text-[var(--text-faint)]">请求状态</div>
         <div class="mt-0.5 truncate">
           <span v-if="abnormalCount > 0" class="text-[#fbbf24]">异常 {{ abnormalCount }}</span>
           <span v-else-if="degradedCount > 0" class="text-[#fde047]">降级 {{ degradedCount }}</span>
           <span v-else-if="hasUsageRows" class="text-[#6ee7a5]">Usage 正常</span>
-          <span v-else class="text-[#8f8f8f]">等待记录</span>
+          <span v-else class="text-[var(--text-secondary)]">等待记录</span>
         </div>
       </div>
     </div>
 
     <div
       v-if="error"
-      class="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-[8px] border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]"
+      class="flex shrink-0 flex-wrap items-center justify-between gap-2 border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]"
     >
       <span class="min-w-0">{{ error }}</span>
       <Button variant="default" :disabled="loading" @click="refresh({ keepPage: true })">
@@ -427,10 +427,10 @@ onUnmounted(() => {
       </Button>
     </div>
 
-    <div class="min-h-0 flex-1 overflow-auto rounded-[7px] border border-[#343434] bg-[#1e1e1e] shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
+    <div class="min-h-0 flex-1 overflow-auto border border-[var(--border-1)] bg-[var(--bg-card)]">
       <table class="w-full min-w-[960px] border-collapse text-left text-sm">
-        <thead class="sticky top-0 z-10 bg-[#262626]/95 text-xs text-[#8f8f8f] backdrop-blur-sm">
-          <tr class="border-b border-[#343434]">
+        <thead class="sticky top-0 z-10 bg-[var(--bg-card)] text-xs text-[var(--text-secondary)]">
+          <tr class="border-b border-[var(--border-1)]">
             <th class="px-3 py-2 font-medium">模型 / 供应商</th>
             <th class="px-3 py-2 font-medium">状态</th>
             <th class="px-3 py-2 font-medium text-[#60a5fa]">输入</th>
@@ -443,30 +443,30 @@ onUnmounted(() => {
         </thead>
         <tbody>
           <tr v-if="loading && displayRows.length === 0">
-            <td colspan="8" class="p-10 text-center text-[#777]">正在读取请求明细…</td>
+            <td colspan="8" class="p-10 text-center text-[var(--text-faint)]">正在读取请求明细…</td>
           </tr>
           <tr v-else-if="!loading && displayRows.length === 0">
-            <td colspan="8" class="p-10 text-center text-[#777]">
+            <td colspan="8" class="p-10 text-center text-[var(--text-faint)]">
               暂无已记录请求
-              <span v-if="totalCount > 0" class="block pt-1 text-xs text-[#555]">记录可能刚被清空或刷新，可点击右上角「刷新」重试</span>
+              <span v-if="totalCount > 0" class="block pt-1 text-xs text-[var(--text-faint)]">记录可能刚被清空或刷新，可点击右上角「刷新」重试</span>
             </td>
           </tr>
           <tr
             v-for="item in displayRows"
             :key="item.row.eventId"
-            class="border-t border-[#2f2f2f] text-[#d4d4d4] transition-colors hover:bg-[#262626]/80"
+            class="border-t border-[var(--border-1)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)]"
           >
             <td class="max-w-[300px] px-3 py-2" :title="item.model.title">
-              <div class="truncate text-[#e5e5e5]">{{ item.model.displayModel }}</div>
-              <div class="mt-0.5 flex min-w-0 items-center gap-1.5 text-[11px] text-[#8f8f8f]">
+              <div class="truncate text-[var(--text-primary)]">{{ item.model.displayModel }}</div>
+              <div class="mt-0.5 flex min-w-0 items-center gap-1.5 text-[11px] text-[var(--text-secondary)]">
                 <span v-if="providerIcon(item.row.provider)" :class="[providerIcon(item.row.provider), 'shrink-0 text-[12px]']" />
                 <span class="truncate" :title="item.supplier.title || providerLabel(item.row.provider)">{{ item.supplier.label || providerLabel(item.row.provider) || "-" }}</span>
-                <span v-if="item.model.secondary" class="truncate text-[#666]">· {{ item.model.secondary }}</span>
+                <span v-if="item.model.secondary" class="truncate text-[var(--text-faint)]">· {{ item.model.secondary }}</span>
               </div>
             </td>
             <td class="px-3 py-2">
               <span
-                class="inline-flex items-center rounded-full px-2 py-0.5 text-[11px]"
+                class="inline-flex items-center px-2 py-0.5 text-[11px]"
                 :style="{ backgroundColor: item.tone.bg, color: item.tone.text }"
                 :title="item.tone.reason || undefined"
               >
@@ -485,30 +485,30 @@ onUnmounted(() => {
               <div class="mt-0.5 text-[10px] text-[#34d399]">读 {{ formatNumber(item.row.cacheReadTokens) }}</div>
             </td>
             <td class="px-3 py-2" style="font-family: var(--font-num)">{{ formatNumber(item.row.totalTokens) }}</td>
-            <td class="px-3 py-2 text-[#cfcfcf]" style="font-family: var(--font-num)">
+            <td class="px-3 py-2 text-[var(--text-secondary)]" style="font-family: var(--font-num)">
               <div>{{ item.cost }}</div>
-              <div v-if="item.pricingSource" class="mt-0.5 text-[10px] text-[#8f8f8f]">{{ item.pricingSource }}</div>
+              <div v-if="item.pricingSource" class="mt-0.5 text-[10px] text-[var(--text-secondary)]">{{ item.pricingSource }}</div>
             </td>
-            <td class="whitespace-nowrap px-3 py-2 text-[#a3a3a3]" style="font-family: var(--font-num)">
+            <td class="whitespace-nowrap px-3 py-2 text-[var(--text-secondary)]" style="font-family: var(--font-num)">
               <div>{{ formatTime(item.row.at) }}</div>
               <template v-if="item.row.durationMs > 0">
                 <span class="text-[10px]" :title="`首字延迟 ${formatDuration(item.row.ttftMs)}`">首字 {{ formatDuration(item.row.ttftMs) }}</span>
-                <span class="text-[#666]"> · </span>
+                <span class="text-[var(--text-faint)]"> · </span>
                 <span class="text-[10px]" :title="`整体耗时 ${formatDuration(item.row.durationMs)}`">总 {{ formatDuration(item.row.durationMs) }}</span>
               </template>
-              <span v-else class="text-[10px] text-[#666]">-</span>
+              <span v-else class="text-[10px] text-[var(--text-faint)]">-</span>
             </td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <div class="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-[7px] border border-[#343434] bg-[#202020] px-3 py-1.5 text-xs text-[#a3a3a3]">
+    <div class="flex shrink-0 flex-wrap items-center justify-between gap-2 border border-[var(--border-1)] bg-[var(--bg-card)] px-3 py-1.5 text-xs text-[var(--text-secondary)]">
       <div class="center-row gap-2">
         <span>每页</span>
         <select
           v-model.number="pageSize"
-          class="h-7 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-xs text-white outline-none transition-colors focus:border-[#10AD5D]"
+          class="h-7 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-xs text-[var(--text-primary)] outline-none transition-colors focus:border-[#10AD5D]"
         >
           <option v-for="size in pageSizeOptions" :key="size" :value="size">{{ size }}</option>
         </select>
@@ -517,21 +517,21 @@ onUnmounted(() => {
       <div class="center-row gap-1">
         <button
           type="button"
-          class="h-7 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-white transition-colors hover:border-[#4a4a4a] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+          class="h-7 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-hover)] disabled:cursor-not-allowed disabled:opacity-40"
           :disabled="page <= 1 || loading"
           @click="goToPage(page - 1)"
         >
           上一页
         </button>
         <template v-for="(num, index) in pageNumbers" :key="num">
-          <span v-if="index > 0 && num - pageNumbers[index - 1] > 1" class="px-1 text-[#666]">…</span>
+          <span v-if="index > 0 && num - pageNumbers[index - 1] > 1" class="px-1 text-[var(--text-faint)]">…</span>
           <button
             type="button"
-            class="h-7 min-w-[28px] rounded-[6px] border px-2 transition-colors"
+            class="h-7 min-w-[28px] border px-2 transition-colors"
             :class="
               num === page
-                ? 'border-[#10AD5D] bg-[#10AD5D] text-white shadow-[0_0_0_1px_rgba(16,173,93,0.35)]'
-                : 'border-[#3f3f3f] bg-[#232323] text-white hover:border-[#4a4a4a]'
+                ? 'border-[#10AD5D]/40 bg-[var(--active-bg)] text-[var(--active-text)]'
+                : 'border-[var(--border-2)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:bg-[var(--bg-hover)]'
             "
             :disabled="loading"
             @click="goToPage(num)"
@@ -541,7 +541,7 @@ onUnmounted(() => {
         </template>
         <button
           type="button"
-          class="h-7 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-white transition-colors hover:border-[#4a4a4a] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+          class="h-7 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-hover)] disabled:cursor-not-allowed disabled:opacity-40"
           :disabled="page >= totalPages || loading"
           @click="goToPage(page + 1)"
         >

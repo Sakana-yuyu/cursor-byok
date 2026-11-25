@@ -150,21 +150,21 @@ onMounted(() => {
 </script>
 
 <template>
-  <main class="h-full min-h-0 w-full overflow-y-auto text-white">
+  <main class="h-full min-h-0 w-full overflow-y-auto text-[var(--text-primary)]">
     <div class="flex flex-col gap-4 p-4">
       <div>
-        <h1 class="text-xl font-semibold">诊断</h1>
-        <p class="mt-1 text-sm text-zinc-400">模型协议诊断与会话排查证据。</p>
+        <h1 class="text-xl font-semibold text-[var(--text-primary)]">诊断</h1>
+        <p class="mt-1 text-sm text-[var(--text-secondary)]">模型协议诊断与会话排查证据。</p>
       </div>
 
     <ProviderDiagnosticsPanel />
 
     <!-- 会话证据 -->
-    <section class="rounded-[10px] border border-white/10 bg-black/20 p-5">
+    <section class="border border-[var(--border-1)] bg-[var(--bg-card)] p-5">
       <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-sm font-medium">会话证据</h2>
-          <p class="mt-1 text-xs text-[#858585]">按会话定位调试日志，查看尾部内容并导出证据包。</p>
+          <h2 class="text-sm font-medium text-[var(--text-primary)]">会话证据</h2>
+          <p class="mt-1 text-xs text-[var(--text-faint)]">按会话定位调试日志，查看尾部内容并导出证据包。</p>
         </div>
         <div class="flex items-center gap-2">
           <Button variant="default" :disabled="filesLoading" @click="loadFiles">
@@ -181,61 +181,61 @@ onMounted(() => {
           v-model="sessionID"
           type="text"
           placeholder="会话 ID（UUID）"
-          class="min-w-0 flex-1 rounded-[6px] border border-white/10 bg-black/30 px-3 py-1.5 text-sm text-white outline-none focus:border-[#10AD5D]/60"
+          class="min-w-0 flex-1 border border-[var(--border-2)] bg-[var(--bg-app)] px-3 py-1.5 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]/60"
           @keydown.enter="loadFiles"
         />
         <input
           v-model="requestFilter"
           type="text"
           placeholder="按 requestID 过滤"
-          class="min-w-0 w-40 rounded-[6px] border border-white/10 bg-black/30 px-3 py-1.5 text-sm text-white outline-none focus:border-[#10AD5D]/60"
+          class="min-w-0 w-40 border border-[var(--border-2)] bg-[var(--bg-app)] px-3 py-1.5 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]/60"
         />
       </div>
 
-      <div v-if="filesError" class="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]">
+      <div v-if="filesError" class="mb-3 flex flex-wrap items-center justify-between gap-2 border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]">
         <span class="min-w-0">{{ filesError }}</span>
         <Button variant="default" :disabled="filesLoading" @click="loadFiles">
           {{ filesLoading ? "重试中..." : "重试" }}
         </Button>
       </div>
 
-      <div v-if="exportError" class="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]">
+      <div v-if="exportError" class="mb-3 flex flex-wrap items-center justify-between gap-2 border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]">
         <span class="min-w-0">{{ exportError }}</span>
         <Button variant="default" :disabled="exporting" @click="exportBundle">
           {{ exporting ? "重试中..." : "重试" }}
         </Button>
       </div>
 
-      <div v-if="exportResult" class="mb-3 rounded-[8px] border border-emerald-900 bg-emerald-950/30 px-3 py-2 text-sm text-emerald-300">
+      <div v-if="exportResult" class="mb-3 border border-emerald-900 bg-emerald-950/30 px-3 py-2 text-sm text-emerald-300">
         证据包已导出：{{ exportResult }}
       </div>
 
-      <div v-if="filesLoading" class="py-4 text-center text-sm text-[#858585]">加载调试日志...</div>
-      <div v-else-if="!filesError && files.length === 0 && sessionID.trim()" class="rounded-[8px] border border-white/10 bg-black/15 px-4 py-6 text-center text-sm text-[#858585]">
+      <div v-if="filesLoading" class="py-4 text-center text-sm text-[var(--text-faint)]">加载调试日志...</div>
+      <div v-else-if="!filesError && files.length === 0 && sessionID.trim()" class="border border-[var(--border-1)] bg-[var(--bg-app)] px-4 py-6 text-center text-sm text-[var(--text-faint)]">
         该会话没有调试日志
       </div>
       <div v-else-if="files.length > 0" class="space-y-2">
         <div
           v-for="file in files.filter((f) => fileMatchesRequestFilter(f.name))"
           :key="file.name"
-          class="rounded-[6px] border bg-black/15 px-3 py-2"
-          :class="selectedFile === file.name ? 'border-[#10AD5D]/50' : 'border-white/10'"
+          class="border bg-[var(--bg-app)] px-3 py-2"
+          :class="selectedFile === file.name ? 'border-[#10AD5D]/50' : 'border-[var(--border-1)]'"
         >
           <div class="flex items-center justify-between gap-3">
-            <button type="button" class="min-w-0 flex-1 text-left text-sm text-white hover:underline" @click="loadTail(file.name)">
+            <button type="button" class="min-w-0 flex-1 text-left text-sm text-[var(--text-primary)] hover:underline" @click="loadTail(file.name)">
               {{ file.name }}
             </button>
-            <span class="shrink-0 text-[11px] tabular-nums text-[#858585]">{{ formatBytes(file.sizeBytes) }} · {{ formatModTime(file.modTimeUnixMs) }}</span>
+            <span class="shrink-0 text-[11px] tabular-nums text-[var(--text-faint)]">{{ formatBytes(file.sizeBytes) }} · {{ formatModTime(file.modTimeUnixMs) }}</span>
           </div>
           <div v-if="selectedFile === file.name" class="mt-2">
-            <div v-if="tailLoading" class="text-xs text-[#858585]">读取尾部...</div>
-            <div v-else-if="tailError" class="flex flex-wrap items-center justify-between gap-2 rounded-[6px] border border-[#4b1d1d] bg-[#2a1313] px-2 py-1.5 text-xs text-[#fca5a5]">
+            <div v-if="tailLoading" class="text-xs text-[var(--text-faint)]">读取尾部...</div>
+            <div v-else-if="tailError" class="flex flex-wrap items-center justify-between gap-2 border border-[#4b1d1d] bg-[#2a1313] px-2 py-1.5 text-xs text-[#fca5a5]">
               <span class="min-w-0">{{ tailError }}</span>
               <Button variant="default" :disabled="tailLoading" @click="loadTail(file.name)">
                 {{ tailLoading ? "重试中..." : "重试" }}
               </Button>
             </div>
-            <pre v-else class="max-h-72 overflow-auto rounded-[6px] bg-black/40 p-2 text-[11px] leading-relaxed text-zinc-300">{{ tail || "(空)" }}</pre>
+            <pre v-else class="max-h-72 overflow-auto border border-[var(--border-1)] bg-[var(--bg-app)] p-2 text-[11px] leading-relaxed text-[var(--text-secondary)]">{{ tail || "(空)" }}</pre>
           </div>
         </div>
       </div>
@@ -246,29 +246,29 @@ onMounted(() => {
       <div class="mb-4 flex items-center justify-between gap-4">
         <div>
           <h2 class="text-sm font-medium">模型协议诊断</h2>
-          <p class="mt-1 text-xs text-zinc-400">检查已导入模型的协议配置与能力目录覆盖情况。</p>
+          <p class="mt-1 text-xs text-[var(--text-secondary)]">检查已导入模型的协议配置与能力目录覆盖情况。</p>
         </div>
         <div class="flex gap-2">
           <Button variant="default" :disabled="loading" @click="scan">重新扫描</Button>
           <Button variant="primary" :disabled="fixing || !hasFixableIssues" @click="fixAll">一键修正协议</Button>
         </div>
       </div>
-      <div v-if="error" class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]">
+      <div v-if="error" class="mb-4 flex flex-wrap items-center justify-between gap-2 border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]">
         <span class="min-w-0">{{ error }}</span>
         <Button variant="default" :disabled="loading" @click="scan">
           {{ loading ? "重试中..." : "重试" }}
         </Button>
       </div>
-      <div class="mb-4 text-sm text-zinc-400">已检查 {{ result.total }} 个模型，发现 {{ result.issues.length }} 个问题。</div>
+      <div class="mb-4 text-sm text-[var(--text-secondary)]">已检查 {{ result.total }} 个模型，发现 {{ result.issues.length }} 个问题。</div>
       <div v-if="!result.issues.length && !loading" class="border border-emerald-900 bg-emerald-950/30 p-5 text-emerald-300">未发现问题。</div>
       <div v-else class="space-y-3">
-        <article v-for="issue in result.issues" :key="issue.channelId + issue.modelID + issue.category" class="border p-4" :class="issue.category === 'catalog_uncovered' ? 'border-amber-900/50 bg-amber-950/20' : 'border-zinc-800 bg-zinc-900/60'">
+        <article v-for="issue in result.issues" :key="issue.channelId + issue.modelID + issue.category" class="border p-4" :class="issue.category === 'catalog_uncovered' ? 'border-amber-900/50 bg-amber-950/20' : 'border-[var(--border-1)] bg-[var(--bg-card)]'">
           <div class="flex items-start justify-between gap-4">
-            <div><h3 class="font-medium">{{ issue.displayName || issue.modelID }}</h3><p class="mt-1 text-xs text-zinc-500">{{ issue.modelID }} · {{ issue.groupName || "未分组" }}</p></div>
+            <div><h3 class="font-medium text-[var(--text-primary)]">{{ issue.displayName || issue.modelID }}</h3><p class="mt-1 text-xs text-[var(--text-faint)]">{{ issue.modelID }} · {{ issue.groupName || "未分组" }}</p></div>
             <span v-if="issue.category === 'catalog_uncovered'" class="shrink-0 text-xs text-amber-300">目录未覆盖</span>
             <span v-else class="shrink-0 text-xs text-amber-300">{{ issue.currentValue }} -> {{ issue.suggestedValue }}</span>
           </div>
-          <p class="mt-3 text-sm text-zinc-300">{{ issue.message }}</p>
+          <p class="mt-3 text-sm text-[var(--text-secondary)]">{{ issue.message }}</p>
         </article>
       </div>
     </section>

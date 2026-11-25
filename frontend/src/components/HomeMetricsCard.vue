@@ -585,14 +585,16 @@ usePolling(() => {
               role="switch"
               :aria-checked="!!appState.localResponseCache?.enabled"
               :disabled="localCacheToggleSaving"
-              class="ml-auto relative inline-flex h-[16px] w-[28px] shrink-0 cursor-pointer rounded-full outline-none transition-all duration-200 ease-out disabled:cursor-not-allowed disabled:opacity-55"
-              :class="appState.localResponseCache?.enabled ? 'bg-[#10AD5D]' : 'bg-[rgba(255,255,255,0.22)]'"
+              class="ml-auto relative inline-flex h-[16px] w-[28px] shrink-0 cursor-pointer border border-[var(--border-2)] bg-[var(--bg-app)] outline-none transition-colors duration-150 ease-out disabled:cursor-not-allowed disabled:opacity-55"
+              :class="{ '!border-[#10AD5D]': appState.localResponseCache?.enabled }"
               :title="appState.localResponseCache?.enabled ? '本地缓存已启用 · 点击关闭' : '本地缓存未启用 · 点击启用'"
               @click="toggleLocalResponseCache(!appState.localResponseCache?.enabled)"
             >
+              <!-- dir-1 直角 mini switch（与 ui/Switch.vue 同语言） -->
               <span
-                class="absolute left-[2px] top-[2px] inline-flex h-[12px] w-[12px] rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.3)] transition-all duration-200 ease-out"
-                :class="appState.localResponseCache?.enabled ? 'translate-x-[12px]' : 'translate-x-0'"
+                class="absolute left-[1px] top-[1px] inline-flex h-[12px] w-[12px] transition-transform duration-150"
+                style="transition-timing-function: steps(2, jump-end)"
+                :class="appState.localResponseCache?.enabled ? 'translate-x-[13px] bg-[#10AD5D]' : 'translate-x-0 bg-[var(--text-faint)]'"
               />
             </button>
           </div>

@@ -35,7 +35,7 @@ const closeLabel = computed(() => "关闭");
           <div
             v-if="visible"
             ref="dialogRef"
-            class="relative flex max-h-[calc(100vh-24px)] w-full flex-col overflow-hidden rounded-[8px] border border-white/10 bg-[#1e1e1e] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.6)] focus:outline-none"
+            class="relative flex max-h-[calc(100vh-24px)] w-full flex-col overflow-hidden border border-[var(--border-1)] bg-[var(--bg-card)] focus:outline-none"
             :style="{ maxWidth: maxWidth }"
             role="dialog"
             aria-modal="true"
@@ -44,12 +44,12 @@ const closeLabel = computed(() => "关闭");
             @keydown="onKeydown"
           >
             <!-- 标题栏 -->
-            <div class="flex shrink-0 items-center justify-between gap-4 border-b border-[#343434] px-5 py-3">
-              <h2 :id="titleId" class="text-base font-medium text-white">{{ title }}</h2>
+            <div class="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--border-1)] px-5 py-3">
+              <h2 :id="titleId" class="text-base font-medium text-[var(--text-primary)]">{{ title }}</h2>
               <button
                 ref="closeBtnRef"
                 type="button"
-                class="shrink-0 text-xl leading-none text-[#a3a3a3] transition-colors hover:text-white focus:outline-none"
+                class="shrink-0 text-xl leading-none text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] focus:outline-none"
                 :aria-label="closeLabel"
                 @click="emit('close')"
               >

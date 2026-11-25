@@ -129,7 +129,7 @@ onMounted(() => {
 :deep(header) {
   margin-bottom: 18px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #343434;
+  border-bottom: 1px solid var(--border-1);
 }
 :deep(header h2) {
   font-size: 16px;
@@ -145,34 +145,32 @@ onMounted(() => {
   }
 }
 
-/* 深色主题 range 滑块 */
+/* 深色主题 range 滑块：直角轨道与滑块，填充段用品牌绿实色 */
 .overlay-range {
   appearance: none;
   -webkit-appearance: none;
   height: 4px;
-  border-radius: 9999px;
-  background: linear-gradient(to right, #10AD5D var(--range-fill, 85%), #3a3a3a var(--range-fill, 85%));
+  border-radius: 0;
+  background: linear-gradient(to right, var(--brand) var(--range-fill, 85%), var(--border-2) var(--range-fill, 85%));
   outline: none;
   cursor: pointer;
 }
 .overlay-range::-webkit-slider-thumb {
   appearance: none;
   -webkit-appearance: none;
-  width: 14px;
+  width: 12px;
   height: 14px;
-  border-radius: 50%;
-  background: #10AD5D;
-  border: 2px solid #d9fbe9;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  border-radius: 0;
+  background: var(--brand);
+  border: 1px solid var(--brand-soft);
   cursor: pointer;
 }
 .overlay-range::-moz-range-thumb {
-  width: 14px;
+  width: 12px;
   height: 14px;
-  border-radius: 50%;
-  background: #10AD5D;
-  border: 2px solid #d9fbe9;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  border-radius: 0;
+  background: var(--brand);
+  border: 1px solid var(--brand-soft);
   cursor: pointer;
 }
 </style>
@@ -290,7 +288,7 @@ onMounted(() => {
             aria-label="背景透明度"
             @input="updateOpacity"
           />
-          <span class="w-[44px] shrink-0 text-right text-xs tabular-nums text-[#a3a3a3]">
+          <span class="w-[44px] shrink-0 text-right text-xs tabular-nums text-[var(--text-secondary)]" style="font-family: var(--font-num)">
             {{ Math.round((Number(overlayPreferences.opacity) || 0.85) * 100) }}%
           </span>
         </div>
@@ -315,7 +313,7 @@ onMounted(() => {
             aria-label="磨砂程度"
             @input="updateFrostBlur"
           />
-          <span class="w-[44px] shrink-0 text-right text-xs tabular-nums text-[#a3a3a3]">
+          <span class="w-[44px] shrink-0 text-right text-xs tabular-nums text-[var(--text-secondary)]" style="font-family: var(--font-num)">
             {{ Number(overlayPreferences.frostBlur) > 0 ? `${Math.round(Number(overlayPreferences.frostBlur))}px` : "关闭" }}
           </span>
         </div>

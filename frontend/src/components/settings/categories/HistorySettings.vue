@@ -353,7 +353,7 @@ function statusInfo(session) {
   if (status === "canceled") {
     return {
       label: "已取消",
-      badge: "border-white/10 bg-white/[0.04] text-[#858585]",
+      badge: "border-[var(--border-1)] bg-[var(--bg-hover)] text-[var(--text-secondary)]",
       row: "border-white/[0.06] bg-white/[0.015]",
     };
   }
@@ -511,48 +511,48 @@ onMounted(() => {
 <template>
   <Card class="h-full min-h-0 overflow-hidden [&>div]:min-h-0 [&>div]:overflow-hidden">
     <div data-testid="history-panel" class="flex h-full min-h-[34rem] min-w-0 flex-col">
-      <header class="grid gap-3 border-b border-white/[0.07] pb-3 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+      <header class="grid gap-3 border-b border-[var(--border-1)] pb-3 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
         <div class="min-w-0">
           <div class="flex items-center gap-2.5">
-            <span class="grid size-8 shrink-0 place-items-center rounded-[8px] bg-[#10AD5D]/10 text-[#65d99b]">
+            <span class="grid size-8 shrink-0 place-items-center border border-[var(--border-1)] bg-[var(--active-bg)] text-[var(--brand-soft)]">
               <span class="icon-[mdi--history] text-[18px]" aria-hidden="true" />
             </span>
             <div>
-              <h2 class="text-sm font-semibold tracking-wide text-[#f2f2f2]">历史与日志</h2>
-              <p class="mt-0.5 text-[11px] text-[#737373]">管理本地会话记录、终态与调试数据</p>
+              <h2 class="text-sm font-semibold tracking-wide text-[var(--text-primary)]">历史与日志</h2>
+              <p class="mt-0.5 text-[11px] text-[var(--text-faint)]">管理本地会话记录、终态与调试数据</p>
             </div>
           </div>
-          <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 pl-[42px] text-[11px] text-[#858585]">
+          <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 pl-[42px] text-[11px] text-[var(--text-secondary)]">
             <template v-if="historySource === 'local'">
-              <span><strong class="font-medium tabular-nums text-[#d4d4d4]">{{ sessions.length }}</strong> 个会话</span>
-              <span>会话历史 <strong class="font-medium tabular-nums text-[#d4d4d4]">{{ formatSize(totalSizeBytes) }}</strong></span>
-              <span>调试日志 <strong class="font-medium tabular-nums text-[#d4d4d4]">{{ formatSize(totalDebugSizeBytes) }}</strong></span>
+              <span><strong class="font-medium tabular-nums text-[var(--text-primary)]" style="font-family: var(--font-num)">{{ sessions.length }}</strong> 个会话</span>
+              <span>会话历史 <strong class="font-medium tabular-nums text-[var(--text-primary)]" style="font-family: var(--font-num)">{{ formatSize(totalSizeBytes) }}</strong></span>
+              <span>调试日志 <strong class="font-medium tabular-nums text-[var(--text-primary)]" style="font-family: var(--font-num)">{{ formatSize(totalDebugSizeBytes) }}</strong></span>
             </template>
             <template v-else>
-              <span><strong class="font-medium tabular-nums text-[#d4d4d4]">{{ cursorProtocolSessions.length }}</strong> 个协议会话</span>
+              <span><strong class="font-medium tabular-nums text-[var(--text-primary)]" style="font-family: var(--font-num)">{{ cursorProtocolSessions.length }}</strong> 个协议会话</span>
               <span>仅显示脱敏结构时间线</span>
             </template>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 lg:justify-end">
-          <div class="grid grid-cols-3 overflow-hidden rounded-[8px] border border-white/[0.07] bg-white/[0.025] text-center text-[10px]">
-            <div class="min-w-[58px] border-r border-white/[0.06] px-2 py-1.5">
-              <div class="tabular-nums text-sky-300/90">{{ statusCounts.active }}</div>
-              <div class="mt-0.5 text-[#6f6f6f]">进行中</div>
+          <div class="grid grid-cols-3 overflow-hidden border border-[var(--border-1)] bg-[var(--bg-card)] text-center text-[10px]">
+            <div class="min-w-[58px] border-r border-[var(--border-1)] px-2 py-1.5">
+              <div class="tabular-nums text-sky-300/90" style="font-family: var(--font-num)">{{ statusCounts.active }}</div>
+              <div class="mt-0.5 text-[var(--text-faint)]">进行中</div>
             </div>
-            <div class="min-w-[58px] border-r border-white/[0.06] px-2 py-1.5">
-              <div class="tabular-nums text-red-300/90">{{ statusCounts.failed }}</div>
-              <div class="mt-0.5 text-[#6f6f6f]">错误</div>
+            <div class="min-w-[58px] border-r border-[var(--border-1)] px-2 py-1.5">
+              <div class="tabular-nums text-red-300/90" style="font-family: var(--font-num)">{{ statusCounts.failed }}</div>
+              <div class="mt-0.5 text-[var(--text-faint)]">错误</div>
             </div>
             <div class="min-w-[58px] px-2 py-1.5">
-              <div class="tabular-nums text-orange-200/90">{{ statusCounts.interrupted }}</div>
-              <div class="mt-0.5 text-[#6f6f6f]">已中断</div>
+              <div class="tabular-nums text-orange-200/90" style="font-family: var(--font-num)">{{ statusCounts.interrupted }}</div>
+              <div class="mt-0.5 text-[var(--text-faint)]">已中断</div>
             </div>
           </div>
           <button
             type="button"
-            class="center-row h-8 gap-1.5 rounded-[7px] border border-white/[0.09] bg-white/[0.035] px-3 text-xs text-[#b5b5b5] transition-colors hover:border-white/15 hover:bg-white/[0.07] hover:text-white disabled:cursor-not-allowed disabled:opacity-45"
+            class="center-row h-8 gap-1.5 border border-[var(--border-1)] bg-[var(--bg-card)] px-3 text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--border-2)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-45"
             :disabled="loading"
             @click="refresh"
           >
@@ -562,7 +562,7 @@ onMounted(() => {
           <button
             v-if="historySource === 'local'"
             type="button"
-            class="center-row h-8 gap-1.5 rounded-[7px] border border-red-400/10 bg-transparent px-3 text-xs text-red-300/65 transition-colors hover:border-red-400/20 hover:bg-red-400/[0.06] hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-35"
+            class="center-row h-8 gap-1.5 border border-red-400/10 bg-transparent px-3 text-xs text-red-300/65 transition-colors hover:border-red-400/20 hover:bg-red-400/[0.06] hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-35"
             :disabled="clearing || sessions.length === 0"
             @click="handleClearAll"
           >
@@ -572,22 +572,24 @@ onMounted(() => {
         </div>
       </header>
 
-      <div class="mt-2.5 flex h-8 shrink-0 items-center gap-1 border-b border-white/[0.07]" role="tablist" aria-label="历史来源">
-        <button type="button" role="tab" :aria-selected="historySource === 'local'" class="h-full border-b-2 px-3 text-xs transition-colors" :class="historySource === 'local' ? 'border-[#10AD5D] text-[#dcefe4]' : 'border-transparent text-[#777] hover:text-[#bdbdbd]'" @click="selectHistorySource('local')">本地会话</button>
-        <button type="button" role="tab" :aria-selected="historySource === 'protocol'" class="h-full border-b-2 px-3 text-xs transition-colors" :class="historySource === 'protocol' ? 'border-[#10AD5D] text-[#dcefe4]' : 'border-transparent text-[#777] hover:text-[#bdbdbd]'" @click="selectHistorySource('protocol')">Cursor 协议</button>
+      <div class="mt-2.5 flex h-8 shrink-0 items-center" role="tablist" aria-label="历史来源">
+        <div class="inline-flex h-8 border border-[var(--border-1)]">
+          <button type="button" role="tab" :aria-selected="historySource === 'local'" class="px-3 text-xs transition-colors" :class="historySource === 'local' ? 'bg-[var(--active-bg)] text-[var(--active-text)]' : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'" @click="selectHistorySource('local')">本地会话</button>
+          <button type="button" role="tab" :aria-selected="historySource === 'protocol'" class="border-l border-[var(--border-1)] px-3 text-xs transition-colors" :class="historySource === 'protocol' ? 'bg-[var(--active-bg)] text-[var(--active-text)]' : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'" @click="selectHistorySource('protocol')">Cursor 协议</button>
+        </div>
       </div>
 
-      <div v-if="error" class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-red-400/15 bg-red-400/[0.05] px-3 py-2 text-xs text-red-300/90">
+      <div v-if="error" class="mt-3 flex flex-wrap items-center justify-between gap-2 border border-red-400/15 bg-red-400/[0.05] px-3 py-2 text-xs text-red-300/90">
         <span class="min-w-0">{{ error }}</span>
         <button type="button" class="font-medium text-red-200 hover:text-white" :disabled="loading" @click="refresh">
           {{ loading ? "重试中" : "重试" }}
         </button>
       </div>
 
-      <div v-if="historySource === 'local' && sessions.length > 0" class="mt-2.5 flex flex-wrap items-center gap-2 rounded-[7px] border border-white/[0.07] bg-white/[0.025] px-2.5 py-1.5">
+      <div v-if="historySource === 'local' && sessions.length > 0" class="mt-2.5 flex flex-wrap items-center gap-2 border border-[var(--border-1)] bg-[var(--bg-card)] px-2.5 py-1.5">
         <button
           type="button"
-          class="center-row h-7 gap-1.5 rounded-[6px] border border-white/[0.09] bg-white/[0.04] px-2.5 text-[11px] text-[#b9b9b9] transition-colors hover:border-[#10AD5D]/30 hover:bg-[#10AD5D]/[0.08] hover:text-white"
+          class="center-row h-7 gap-1.5 border border-[var(--border-1)] bg-[var(--bg-app)] px-2.5 text-[11px] text-[var(--text-secondary)] transition-colors hover:border-[var(--brand)] hover:bg-[var(--active-bg)] hover:text-[var(--text-primary)]"
           @click="toggleSelectAll"
         >
           <span class="icon-[mdi--checkbox-multiple-marked-outline] text-[14px]" aria-hidden="true" />
@@ -596,22 +598,22 @@ onMounted(() => {
         <button
           v-if="selectedCount > 0"
           type="button"
-          class="center-row h-7 gap-1.5 rounded-[6px] px-2.5 text-[11px] text-[#8f8f8f] transition-colors hover:bg-white/[0.06] hover:text-white"
+          class="center-row h-7 gap-1.5 px-2.5 text-[11px] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
           @click="clearSelection"
         >
           <span class="icon-[mdi--close] text-[13px]" aria-hidden="true" />
           取消选择
         </button>
-        <span class="h-4 w-px bg-white/[0.09]" aria-hidden="true" />
-        <span class="text-[11px] text-[#777]">
+        <span class="h-4 w-px bg-[var(--border-1)]" aria-hidden="true" />
+        <span class="text-[11px] text-[var(--text-faint)]">
           {{ selectedCount > 0 ? `已选择 ${selectedCount} 个会话` : "勾选会话后进行批量清理或删除" }}
         </span>
         <div class="ml-auto flex flex-wrap items-center gap-2">
-          <div class="flex h-7 items-center overflow-hidden rounded-[6px] border border-white/[0.09] bg-black/[0.12]" role="group" aria-label="历史视图">
+          <div class="flex h-7 items-center overflow-hidden border border-[var(--border-1)] bg-[var(--bg-app)]" role="group" aria-label="历史视图">
             <button
               type="button"
-              class="grid size-7 place-items-center transition-colors hover:text-white"
-              :class="historyViewMode === 'icons' ? 'bg-white/[0.09] text-[#e5e5e5]' : 'text-[#777]'"
+              class="grid size-7 place-items-center transition-colors hover:text-[var(--text-primary)]"
+              :class="historyViewMode === 'icons' ? 'bg-[var(--active-bg)] text-[var(--active-text)]' : 'text-[var(--text-faint)]'"
               :aria-pressed="historyViewMode === 'icons'"
               title="图标视图"
               aria-label="图标视图"
@@ -621,8 +623,8 @@ onMounted(() => {
             </button>
             <button
               type="button"
-              class="grid size-7 place-items-center border-l border-white/[0.07] transition-colors hover:text-white"
-              :class="historyViewMode === 'details' ? 'bg-white/[0.09] text-[#e5e5e5]' : 'text-[#777]'"
+              class="grid size-7 place-items-center border-l border-[var(--border-1)] transition-colors hover:text-[var(--text-primary)]"
+              :class="historyViewMode === 'details' ? 'bg-[var(--active-bg)] text-[var(--active-text)]' : 'text-[var(--text-faint)]'"
               :aria-pressed="historyViewMode === 'details'"
               title="详细信息视图"
               aria-label="详细信息视图"
@@ -633,7 +635,7 @@ onMounted(() => {
           </div>
           <button
             type="button"
-            class="center-row h-7 gap-1.5 rounded-[6px] border border-white/[0.08] bg-white/[0.03] px-2.5 text-[11px] text-[#9d9d9d] transition-colors hover:border-white/15 hover:bg-white/[0.06] hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+            class="center-row h-7 gap-1.5 border border-[var(--border-1)] bg-[var(--bg-app)] px-2.5 text-[11px] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-2)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:cursor-not-allowed disabled:opacity-35"
             :disabled="selectedCount === 0 || cleaningDebug"
             @click="handleCleanSelectedDebug"
           >
@@ -642,7 +644,7 @@ onMounted(() => {
           </button>
           <button
             type="button"
-            class="center-row h-7 gap-1.5 rounded-[6px] border border-red-400/10 bg-red-400/[0.035] px-2.5 text-[11px] text-red-300/70 transition-colors hover:border-red-400/20 hover:bg-red-400/[0.075] hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-30"
+            class="center-row h-7 gap-1.5 border border-red-400/10 bg-red-400/[0.035] px-2.5 text-[11px] text-red-300/70 transition-colors hover:border-red-400/20 hover:bg-red-400/[0.075] hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-30"
             :disabled="selectedCount === 0 || deleting"
             @click="handleDeleteSelected"
           >
@@ -654,32 +656,32 @@ onMounted(() => {
 
       <div v-if="historySource === 'local' && !loading && !error && sessions.length === 0" class="grid min-h-0 flex-1 place-items-center py-10 text-center">
         <div>
-          <span class="icon-[mdi--history] text-[32px] text-[#4a4a4a]" aria-hidden="true" />
-          <p class="mt-2 text-sm text-[#858585]">暂无历史记录</p>
-          <p class="mt-1 text-[11px] text-[#5f5f5f]">完成对话后，记录会显示在这里</p>
+          <span class="icon-[mdi--history] text-[32px] text-[var(--border-2)]" aria-hidden="true" />
+          <p class="mt-2 text-sm text-[var(--text-secondary)]">暂无历史记录</p>
+          <p class="mt-1 text-[11px] text-[var(--text-faint)]">完成对话后，记录会显示在这里</p>
         </div>
       </div>
 
       <div
         v-else-if="historySource === 'protocol'"
         data-testid="cursor-protocol-history"
-        class="mt-2.5 min-h-0 flex-1 overflow-auto overscroll-contain rounded-[8px] border border-white/[0.08] bg-[#202124]"
+        class="mt-2.5 min-h-0 flex-1 overflow-auto overscroll-contain border border-[var(--border-1)] bg-[var(--bg-card)]"
       >
         <div v-if="!loading && !error && cursorProtocolSessions.length === 0" class="grid min-h-full place-items-center py-10 text-center">
           <div v-if="protocolCaptureReady" class="max-w-[30rem] px-6">
-            <span class="icon-[mdi--source-branch] text-[32px] text-[#4a4a4a]" aria-hidden="true" />
-            <p class="mt-2 text-sm text-[#858585]">暂无 Cursor 协议记录</p>
-            <p class="mt-1 text-[11px] leading-5 text-[#5f5f5f]">协议保真记录已开启。需要在「官方上游模式」下由 Cursor 实际发起一次官方请求，脱敏的上下行结构才会出现在这里。</p>
+            <span class="icon-[mdi--source-branch] text-[32px] text-[var(--border-2)]" aria-hidden="true" />
+            <p class="mt-2 text-sm text-[var(--text-secondary)]">暂无 Cursor 协议记录</p>
+            <p class="mt-1 text-[11px] leading-5 text-[var(--text-faint)]">协议保真记录已开启。需要在「官方上游模式」下由 Cursor 实际发起一次官方请求，脱敏的上下行结构才会出现在这里。</p>
           </div>
           <div v-else class="max-w-[30rem] px-6">
-            <span class="icon-[mdi--toggle-switch-off-outline] text-[32px] text-[#4a4a4a]" aria-hidden="true" />
-            <p class="mt-2 text-sm text-[#858585]">协议记录未开启</p>
-            <p class="mt-1 text-[11px] leading-5 text-[#5f5f5f]">
+            <span class="icon-[mdi--toggle-switch-off-outline] text-[32px] text-[var(--border-2)]" aria-hidden="true" />
+            <p class="mt-2 text-sm text-[var(--text-secondary)]">协议记录未开启</p>
+            <p class="mt-1 text-[11px] leading-5 text-[var(--text-faint)]">
               该页面读取协议保真记录写出的结构时间线。请到 设置 → 高级 依次开启「镜像记录官方请求」和「协议保真记录」，并切换到「官方上游模式」。保真记录会把完整协议帧原始字节落盘（含对话内容与工作区上下文），排障结束后请及时关闭。
             </p>
             <button
               type="button"
-              class="center-row mx-auto mt-3 h-7 gap-1.5 rounded-[6px] border border-white/[0.09] bg-white/[0.04] px-2.5 text-[11px] text-[#b9b9b9] transition-colors hover:border-[#10AD5D]/30 hover:bg-[#10AD5D]/[0.08] hover:text-white"
+              class="center-row mx-auto mt-3 h-7 gap-1.5 border border-[var(--border-1)] bg-[var(--bg-app)] px-2.5 text-[11px] text-[var(--text-secondary)] transition-colors hover:border-[var(--brand)] hover:bg-[var(--active-bg)] hover:text-[var(--text-primary)]"
               @click="openProtocolCaptureSettings"
             >
               <span class="icon-[mdi--tools] text-[14px]" aria-hidden="true" />
@@ -687,17 +689,17 @@ onMounted(() => {
             </button>
           </div>
         </div>
-        <div v-else class="min-w-[720px] text-[11px] text-[#b8b8b8]">
-          <div class="sticky top-0 z-10 grid grid-cols-[minmax(220px,1fr)_80px_80px_100px_108px_72px] border-b border-white/[0.09] bg-[#292a2d] text-[#9a9a9a] shadow-[0_1px_0_rgba(0,0,0,0.35)]">
-            <div class="px-3 py-2">匿名请求哈希</div><div class="border-l border-white/[0.06] px-3 py-2">事件</div><div class="border-l border-white/[0.06] px-3 py-2">方向</div><div class="border-l border-white/[0.06] px-3 py-2">模式</div><div class="border-l border-white/[0.06] px-3 py-2">最后活动</div><div class="border-l border-white/[0.06] px-3 py-2 text-right">终态</div>
+        <div v-else class="min-w-[720px] text-[11px] text-[var(--text-secondary)]">
+          <div class="sticky top-0 z-10 grid grid-cols-[minmax(220px,1fr)_80px_80px_100px_108px_72px] border-b border-[var(--border-1)] bg-[var(--bg-hover)] text-[var(--text-secondary)]">
+            <div class="px-3 py-2">匿名请求哈希</div><div class="border-l border-[var(--border-1)] px-3 py-2">事件</div><div class="border-l border-[var(--border-1)] px-3 py-2">方向</div><div class="border-l border-[var(--border-1)] px-3 py-2">模式</div><div class="border-l border-[var(--border-1)] px-3 py-2">最后活动</div><div class="border-l border-[var(--border-1)] px-3 py-2 text-right">终态</div>
           </div>
-          <div v-for="protocolSession in cursorProtocolSessions" :key="protocolSession.requestIdHash" class="border-b border-white/[0.05]">
-            <div class="grid grid-cols-[minmax(220px,1fr)_80px_80px_100px_108px_72px] items-center hover:bg-white/[0.035]">
-              <div class="min-w-0 px-3 py-2.5"><div class="flex min-w-0 items-center gap-2"><span class="icon-[mdi--source-branch] shrink-0 text-[15px] text-[#75b7e8]" aria-hidden="true" /><span class="truncate font-mono text-xs text-[#e0e0e0]">{{ protocolSessionLabel(protocolSession) }}</span><span v-if="protocolSession.multitask" class="shrink-0 rounded-[4px] border border-sky-300/15 bg-sky-300/[0.07] px-1.5 py-0.5 text-[9px] text-sky-200/80">Multitask</span></div><div class="mt-1 flex flex-wrap gap-x-2 text-[9px] text-[#696969]"><span v-if="protocolSession.subagentActions.length">子代理 {{ protocolSession.subagentActions.join('、') }}</span><span v-if="protocolSession.decodeErrors.length" class="text-orange-200/75">解析 {{ protocolSession.decodeErrors.join('、') }}</span></div></div>
-              <div class="border-l border-white/[0.045] px-3 py-2.5 tabular-nums">{{ protocolSession.eventCount }}</div><div class="border-l border-white/[0.045] px-3 py-2.5 text-[10px]"><span>上行 {{ protocolSession.upstreamCount }}</span><span class="ml-1.5">下行 {{ protocolSession.downstreamCount }}</span></div><div class="border-l border-white/[0.045] px-3 py-2.5 truncate text-[10px] text-[#8d8d8d]">{{ protocolSession.agentMode || '-' }}</div><div class="border-l border-white/[0.045] px-3 py-2.5 tabular-nums text-[10px] text-[#8d8d8d]">{{ formatModifiedTime(protocolSession.lastSeenAtUnixMs) }}</div>
-              <div class="flex items-center justify-end gap-2 border-l border-white/[0.045] px-3 py-2.5"><span :class="protocolSession.terminal ? 'text-[#74d5a1]' : 'text-[#8d8d8d]'">{{ protocolSession.terminal ? '已收口' : '进行中' }}</span><button type="button" class="grid size-6 place-items-center rounded-[4px] text-[#8a8a8a] transition-colors hover:bg-white/[0.08] hover:text-white" :aria-expanded="expandedProtocolSessions.has(protocolSession.requestIdHash)" :aria-label="expandedProtocolSessions.has(protocolSession.requestIdHash) ? '收起协议事件' : '展开协议事件'" @click="toggleProtocolSession(protocolSession.requestIdHash)"><span class="icon-[mdi--chevron-down] text-[15px] transition-transform" :class="expandedProtocolSessions.has(protocolSession.requestIdHash) ? '' : '-rotate-90'" aria-hidden="true" /></button></div>
+          <div v-for="protocolSession in cursorProtocolSessions" :key="protocolSession.requestIdHash" class="border-b border-[var(--border-1)]">
+            <div class="grid grid-cols-[minmax(220px,1fr)_80px_80px_100px_108px_72px] items-center hover:bg-[var(--bg-hover)]">
+              <div class="min-w-0 px-3 py-2.5"><div class="flex min-w-0 items-center gap-2"><span class="icon-[mdi--source-branch] shrink-0 text-[15px] text-[#75b7e8]" aria-hidden="true" /><span class="truncate font-mono text-xs text-[var(--text-primary)]">{{ protocolSessionLabel(protocolSession) }}</span><span v-if="protocolSession.multitask" class="shrink-0 border border-sky-300/15 bg-sky-300/[0.07] px-1.5 py-0.5 text-[9px] text-sky-200/80">Multitask</span></div><div class="mt-1 flex flex-wrap gap-x-2 text-[9px] text-[var(--text-faint)]"><span v-if="protocolSession.subagentActions.length">子代理 {{ protocolSession.subagentActions.join('、') }}</span><span v-if="protocolSession.decodeErrors.length" class="text-orange-200/75">解析 {{ protocolSession.decodeErrors.join('、') }}</span></div></div>
+              <div class="border-l border-[var(--border-1)] px-3 py-2.5 tabular-nums" style="font-family: var(--font-num)">{{ protocolSession.eventCount }}</div><div class="border-l border-[var(--border-1)] px-3 py-2.5 text-[10px]"><span>上行 <span class="tabular-nums" style="font-family: var(--font-num)">{{ protocolSession.upstreamCount }}</span></span><span class="ml-1.5">下行 <span class="tabular-nums" style="font-family: var(--font-num)">{{ protocolSession.downstreamCount }}</span></span></div><div class="border-l border-[var(--border-1)] px-3 py-2.5 truncate text-[10px] text-[var(--text-secondary)]">{{ protocolSession.agentMode || '-' }}</div><div class="border-l border-[var(--border-1)] px-3 py-2.5 tabular-nums text-[10px] text-[var(--text-secondary)]" style="font-family: var(--font-num)">{{ formatModifiedTime(protocolSession.lastSeenAtUnixMs) }}</div>
+              <div class="flex items-center justify-end gap-2 border-l border-[var(--border-1)] px-3 py-2.5"><span :class="protocolSession.terminal ? 'text-[#74d5a1]' : 'text-[var(--text-secondary)]'">{{ protocolSession.terminal ? '已收口' : '进行中' }}</span><button type="button" class="grid size-6 place-items-center text-[var(--text-faint)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]" :aria-expanded="expandedProtocolSessions.has(protocolSession.requestIdHash)" :aria-label="expandedProtocolSessions.has(protocolSession.requestIdHash) ? '收起协议事件' : '展开协议事件'" @click="toggleProtocolSession(protocolSession.requestIdHash)"><span class="icon-[mdi--chevron-down] text-[15px] transition-transform" :class="expandedProtocolSessions.has(protocolSession.requestIdHash) ? '' : '-rotate-90'" aria-hidden="true" /></button></div>
             </div>
-            <div v-if="expandedProtocolSessions.has(protocolSession.requestIdHash)" class="border-t border-white/[0.045] bg-black/[0.1] px-3 py-2"><div v-for="event in protocolSession.events" :key="[event.timestampUnixMs, event.sequence, event.eventKind].join('-')" class="grid grid-cols-[78px_64px_160px_minmax(0,1fr)_64px] gap-2 border-b border-white/[0.04] py-1.5 last:border-b-0"><span class="tabular-nums text-[#777]">{{ formatTime(event.timestampUnixMs) }}</span><span :class="event.direction === 'request' ? 'text-sky-200/80' : 'text-[#74d5a1]'">{{ event.direction === 'request' ? '上行' : '下行' }}</span><span class="font-mono text-[#d3d3d3]">{{ event.eventKind }}</span><span class="min-w-0 truncate text-[#777]">{{ protocolEventDetails(event).join(' · ') || '-' }}</span><span class="text-right text-[#777]">{{ event.terminal ? '终态' : '' }}</span></div></div>
+            <div v-if="expandedProtocolSessions.has(protocolSession.requestIdHash)" class="border-t border-[var(--border-1)] bg-[var(--bg-app)] px-3 py-2"><div v-for="event in protocolSession.events" :key="[event.timestampUnixMs, event.sequence, event.eventKind].join('-')" class="grid grid-cols-[78px_64px_160px_minmax(0,1fr)_64px] gap-2 border-b border-[var(--border-1)] py-1.5 last:border-b-0"><span class="tabular-nums text-[var(--text-faint)]" style="font-family: var(--font-num)">{{ formatTime(event.timestampUnixMs) }}</span><span :class="event.direction === 'request' ? 'text-sky-200/80' : 'text-[#74d5a1]'">{{ event.direction === 'request' ? '上行' : '下行' }}</span><span class="font-mono text-[var(--text-primary)]">{{ event.eventKind }}</span><span class="min-w-0 truncate text-[var(--text-faint)]">{{ protocolEventDetails(event).join(' · ') || '-' }}</span><span class="text-right text-[var(--text-faint)]">{{ event.terminal ? '终态' : '' }}</span></div></div>
           </div>
         </div>
       </div>
@@ -705,12 +707,12 @@ onMounted(() => {
       <div
         v-else-if="historyViewMode === 'icons'"
         data-testid="history-list-viewport"
-        class="mt-2.5 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[8px] border border-white/[0.08] bg-[#202124]"
+        class="mt-2.5 flex min-h-0 flex-1 flex-col overflow-hidden border border-[var(--border-1)] bg-[var(--bg-card)]"
       >
-        <div class="flex min-h-10 shrink-0 items-center gap-2 border-b border-white/[0.08] bg-[#292a2d] px-2">
+        <div class="flex min-h-10 shrink-0 items-center gap-2 border-b border-[var(--border-1)] bg-[var(--bg-hover)] px-2">
           <button
             type="button"
-            class="grid size-7 shrink-0 place-items-center rounded-[5px] text-[#8a8a8a] transition-colors hover:bg-white/[0.06] hover:text-white disabled:opacity-30"
+            class="grid size-7 shrink-0 place-items-center text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:opacity-30"
             :disabled="historyPath.length === 0"
             title="返回上级"
             aria-label="返回上级"
@@ -718,13 +720,13 @@ onMounted(() => {
           >
             <span class="icon-[mdi--arrow-up] text-[16px]" aria-hidden="true" />
           </button>
-          <nav aria-label="历史路径" class="flex min-w-0 items-center overflow-hidden rounded-[5px] border border-white/[0.07] bg-black/[0.1] px-1 py-0.5">
+          <nav aria-label="历史路径" class="flex min-w-0 items-center overflow-hidden border border-[var(--border-1)] bg-[var(--bg-app)] px-1 py-0.5">
             <template v-for="(crumb, index) in historyBreadcrumbs" :key="crumb.key">
-              <span v-if="index > 0" class="icon-[mdi--chevron-right] shrink-0 text-[14px] text-[#555]" aria-hidden="true" />
+              <span v-if="index > 0" class="icon-[mdi--chevron-right] shrink-0 text-[14px] text-[var(--text-faint)]" aria-hidden="true" />
               <button
                 type="button"
-                class="max-w-[180px] truncate rounded-[4px] px-2 py-1 text-[11px] transition-colors hover:bg-white/[0.06] hover:text-white"
-                :class="index === historyBreadcrumbs.length - 1 ? 'text-[#d0d0d0]' : 'text-[#858585]'"
+                class="max-w-[180px] truncate px-2 py-1 text-[11px] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+                :class="index === historyBreadcrumbs.length - 1 ? 'text-[var(--text-primary)]' : 'text-[var(--text-secondary)]'"
                 @click="navigateHistoryPath(crumb.depth)"
               >
                 {{ crumb.label }}
@@ -751,23 +753,23 @@ onMounted(() => {
             <button
               v-if="item.kind === 'folder'"
               type="button"
-              class="group flex h-[76px] w-full min-w-0 items-center gap-3 rounded-[5px] px-3 text-left transition-colors hover:bg-white/[0.055] focus-visible:bg-white/[0.055] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#10AD5D]/40"
+              class="group flex h-[76px] w-full min-w-0 items-center gap-3 px-3 text-left transition-colors hover:bg-[var(--bg-hover)] focus-visible:bg-[var(--bg-hover)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--brand)]"
               :aria-label="`${item.label}，${item.sessionCount} 个会话`"
               @dblclick="enterHistoryFolder(item)"
             >
               <span class="relative grid size-12 shrink-0 place-items-center text-[#e5b93f]">
-                <span class="icon-[mdi--folder] text-[44px] drop-shadow-[0_2px_1px_rgba(0,0,0,0.35)]" aria-hidden="true" />
+                <span class="icon-[mdi--folder] text-[44px]" aria-hidden="true" />
               </span>
               <span class="min-w-0">
-                <span class="block truncate text-xs text-[#e3e3e3]">{{ item.label }}</span>
-                <span class="mt-1 block text-[10px] tabular-nums text-[#6f6f6f]">{{ item.sessionCount }} 个会话</span>
+                <span class="block truncate text-xs text-[var(--text-primary)]">{{ item.label }}</span>
+                <span class="mt-1 block text-[10px] tabular-nums text-[var(--text-faint)]" style="font-family: var(--font-num)">{{ item.sessionCount }} 个会话</span>
               </span>
             </button>
 
             <div
               v-else
-              class="group relative flex h-[76px] min-w-0 cursor-pointer items-center gap-3 rounded-[5px] border px-3 transition-colors"
-              :class="selectedIDs.has(item.session.id) ? 'border-[#10AD5D]/35 bg-[#10AD5D]/[0.12]' : 'border-transparent hover:border-white/[0.08] hover:bg-white/[0.05]'"
+              class="group relative flex h-[76px] min-w-0 cursor-pointer items-center gap-3 border px-3 transition-colors"
+              :class="selectedIDs.has(item.session.id) ? 'border-[var(--brand)] bg-[var(--active-bg)]' : 'border-transparent hover:border-[var(--border-1)] hover:bg-[var(--bg-hover)]'"
             >
               <input
                 type="checkbox"
@@ -781,10 +783,10 @@ onMounted(() => {
                 <span class="icon-[mdi--file-document-outline] text-[40px]" aria-hidden="true" />
               </span>
               <span class="min-w-0 flex-1">
-                <span class="block truncate text-xs text-[#e3e3e3]" :title="item.label">{{ item.label }}</span>
-                <span class="mt-1 flex min-w-0 items-center gap-2 text-[10px] text-[#707070]">
+                <span class="block truncate text-xs text-[var(--text-primary)]" :title="item.label">{{ item.label }}</span>
+                <span class="mt-1 flex min-w-0 items-center gap-2 text-[10px] text-[var(--text-faint)]">
                   <span v-if="item.session.statusPresentation.label" class="shrink-0">{{ item.session.statusPresentation.label }}</span>
-                  <span class="truncate tabular-nums">{{ formatModifiedTime(item.session.updatedAtUnixMs || item.session.createdAtUnixMs) }}</span>
+                  <span class="truncate tabular-nums" style="font-family: var(--font-num)">{{ formatModifiedTime(item.session.updatedAtUnixMs || item.session.createdAtUnixMs) }}</span>
                   <span v-if="item.session.hasDebug" class="icon-[mdi--bug-outline] shrink-0 text-[12px] text-amber-300/65" title="包含调试日志" aria-label="包含调试日志" />
                 </span>
               </span>
@@ -793,11 +795,11 @@ onMounted(() => {
         </ul>
         <div
           v-if="historyPath.length === 3 && currentDay && hasMoreSessions(currentDay)"
-          class="flex shrink-0 justify-center border-t border-white/[0.08] py-2"
+          class="flex shrink-0 justify-center border-t border-[var(--border-1)] py-2"
         >
           <button
             type="button"
-            class="px-3 py-1 text-[11px] text-[#9ecfb5] hover:text-[#c8f2da]"
+            class="px-3 py-1 text-[11px] text-[var(--brand-soft)] hover:text-[var(--brand)]"
             @click="loadMoreSessions(currentDay)"
           >
             加载更多
@@ -808,49 +810,49 @@ onMounted(() => {
       <div
         v-else
         data-testid="history-list-viewport"
-        class="mt-2.5 min-h-0 flex-1 overflow-auto overscroll-contain rounded-[8px] border border-white/[0.08] bg-[#202124]"
+        class="mt-2.5 min-h-0 flex-1 overflow-auto overscroll-contain border border-[var(--border-1)] bg-[var(--bg-card)]"
       >
-        <div role="grid" aria-label="历史详细信息列表" class="min-w-[920px] text-[11px] text-[#b8b8b8]">
-          <div role="row" class="sticky top-0 z-10 grid grid-cols-[minmax(320px,1fr)_90px_138px_112px_112px_86px] border-b border-white/[0.09] bg-[#292a2d] text-[#9a9a9a] shadow-[0_1px_0_rgba(0,0,0,0.35)]">
-            <div role="columnheader" class="border-r border-white/[0.06] px-3 py-2">名称</div>
-            <div role="columnheader" class="border-r border-white/[0.06] px-3 py-2">状态</div>
-            <div role="columnheader" class="border-r border-white/[0.06] px-3 py-2">修改日期</div>
-            <div role="columnheader" class="border-r border-white/[0.06] px-3 py-2">类型</div>
-            <div role="columnheader" class="border-r border-white/[0.06] px-3 py-2">调试日志</div>
+        <div role="grid" aria-label="历史详细信息列表" class="min-w-[920px] text-[11px] text-[var(--text-secondary)]">
+          <div role="row" class="sticky top-0 z-10 grid grid-cols-[minmax(320px,1fr)_90px_138px_112px_112px_86px] border-b border-[var(--border-1)] bg-[var(--bg-hover)] text-[var(--text-secondary)]">
+            <div role="columnheader" class="border-r border-[var(--border-1)] px-3 py-2">名称</div>
+            <div role="columnheader" class="border-r border-[var(--border-1)] px-3 py-2">状态</div>
+            <div role="columnheader" class="border-r border-[var(--border-1)] px-3 py-2">修改日期</div>
+            <div role="columnheader" class="border-r border-[var(--border-1)] px-3 py-2">类型</div>
+            <div role="columnheader" class="border-r border-[var(--border-1)] px-3 py-2">调试日志</div>
             <div role="columnheader" class="px-3 py-2 text-right">大小</div>
           </div>
 
           <div v-for="year in groupedTree" :key="year.key" role="rowgroup">
-            <div role="row" class="border-b border-white/[0.055] bg-white/[0.018]">
+            <div role="row" class="border-b border-[var(--border-1)] bg-[var(--bg-hover)]">
               <div role="gridcell" class="col-span-full">
-                <button type="button" class="flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-medium text-[#e3e3e3] hover:bg-white/[0.04]" :aria-expanded="!isCollapsed(year.key)" @click="toggleCollapsed(year.key)">
-                  <span class="icon-[mdi--chevron-down] text-[15px] text-[#777] transition-transform" :class="isCollapsed(year.key) ? '-rotate-90' : ''" aria-hidden="true" />
+                <button type="button" class="flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)]" :aria-expanded="!isCollapsed(year.key)" @click="toggleCollapsed(year.key)">
+                  <span class="icon-[mdi--chevron-down] text-[15px] text-[var(--text-faint)] transition-transform" :class="isCollapsed(year.key) ? '-rotate-90' : ''" aria-hidden="true" />
                   <span class="icon-[mdi--folder-outline] text-[15px] text-[#d6b35f]" aria-hidden="true" />
                   <span>{{ year.label }}</span>
-                  <span class="ml-1 text-[10px] font-normal tabular-nums text-[#686868]">{{ year.sessionCount }} 项</span>
+                  <span class="ml-1 text-[10px] font-normal tabular-nums text-[var(--text-faint)]" style="font-family: var(--font-num)">{{ year.sessionCount }} 项</span>
                 </button>
               </div>
             </div>
             <template v-if="!isCollapsed(year.key)">
               <div v-for="month in year.months" :key="month.key" role="rowgroup">
-                <div role="row" class="border-b border-white/[0.05]">
+                <div role="row" class="border-b border-[var(--border-1)]">
                   <div role="gridcell" class="col-span-full">
-                    <button type="button" class="flex w-full items-center gap-2 py-1.5 pl-7 pr-3 text-left text-[#c0c0c0] hover:bg-white/[0.035]" :aria-expanded="!isCollapsed(month.key)" @click="toggleCollapsed(month.key)">
-                      <span class="icon-[mdi--chevron-down] text-[14px] text-[#666] transition-transform" :class="isCollapsed(month.key) ? '-rotate-90' : ''" aria-hidden="true" />
+                    <button type="button" class="flex w-full items-center gap-2 py-1.5 pl-7 pr-3 text-left text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]" :aria-expanded="!isCollapsed(month.key)" @click="toggleCollapsed(month.key)">
+                      <span class="icon-[mdi--chevron-down] text-[14px] text-[var(--text-faint)] transition-transform" :class="isCollapsed(month.key) ? '-rotate-90' : ''" aria-hidden="true" />
                       <span class="icon-[mdi--folder-outline] text-[14px] text-[#b99a52]" aria-hidden="true" />
                       <span>{{ formatMonthLabel(month.label) }}</span>
-                      <span class="ml-1 text-[10px] tabular-nums text-[#626262]">{{ month.sessionCount }} 项</span>
+                      <span class="ml-1 text-[10px] tabular-nums text-[var(--text-faint)]" style="font-family: var(--font-num)">{{ month.sessionCount }} 项</span>
                     </button>
                   </div>
                 </div>
                 <template v-if="!isCollapsed(month.key)">
                   <div v-for="day in month.days" :key="day.key" role="rowgroup">
-                    <div role="row" class="border-b border-white/[0.045]">
+                    <div role="row" class="border-b border-[var(--border-1)]">
                       <div role="gridcell" class="col-span-full">
-                        <button type="button" class="flex w-full items-center gap-2 py-1.5 pl-11 pr-3 text-left text-[#8e8e8e] hover:bg-white/[0.03]" :aria-expanded="!isCollapsed(day.key)" @click="toggleCollapsed(day.key)">
-                          <span class="icon-[mdi--chevron-down] text-[13px] text-[#5e5e5e] transition-transform" :class="isCollapsed(day.key) ? '-rotate-90' : ''" aria-hidden="true" />
+                        <button type="button" class="flex w-full items-center gap-2 py-1.5 pl-11 pr-3 text-left text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]" :aria-expanded="!isCollapsed(day.key)" @click="toggleCollapsed(day.key)">
+                          <span class="icon-[mdi--chevron-down] text-[13px] text-[var(--text-faint)] transition-transform" :class="isCollapsed(day.key) ? '-rotate-90' : ''" aria-hidden="true" />
                           <span>{{ formatDayLabel(day.label) }}</span>
-                          <span class="ml-1 text-[10px] tabular-nums text-[#595959]">{{ day.sessionCount }} 项</span>
+                          <span class="ml-1 text-[10px] tabular-nums text-[var(--text-faint)]" style="font-family: var(--font-num)">{{ day.sessionCount }} 项</span>
                         </button>
                       </div>
                     </div>
@@ -859,35 +861,35 @@ onMounted(() => {
                       :key="session.id"
                       role="row"
                       :aria-selected="selectedIDs.has(session.id) ? 'true' : 'false'"
-                      class="group grid cursor-pointer grid-cols-[minmax(320px,1fr)_90px_138px_112px_112px_86px] border-b border-white/[0.045] transition-colors hover:bg-white/[0.045]"
-                      :class="selectedIDs.has(session.id) ? 'bg-[#10AD5D]/[0.12] hover:bg-[#10AD5D]/[0.15]' : session.statusPresentation.row"
+                      class="group grid cursor-pointer grid-cols-[minmax(320px,1fr)_90px_138px_112px_112px_86px] border-b border-[var(--border-1)] transition-colors hover:bg-[var(--bg-hover)]"
+                      :class="selectedIDs.has(session.id) ? 'bg-[var(--active-bg)] hover:bg-[var(--active-bg)]' : session.statusPresentation.row"
                     >
-                      <div role="gridcell" class="flex min-w-0 items-center gap-2 border-r border-white/[0.045] py-2 pl-12 pr-3">
+                      <div role="gridcell" class="flex min-w-0 items-center gap-2 border-r border-[var(--border-1)] py-2 pl-12 pr-3">
                         <input type="checkbox" class="size-3.5 shrink-0 accent-[#10AD5D]" :checked="selectedIDs.has(session.id)" @change="toggleSession(session.id)" />
-                        <span class="icon-[mdi--message-text-outline] shrink-0 text-[14px] text-[#777]" aria-hidden="true" />
+                        <span class="icon-[mdi--message-text-outline] shrink-0 text-[14px] text-[var(--text-faint)]" aria-hidden="true" />
                         <div class="min-w-0">
-                          <div class="truncate text-xs text-[#e0e0e0]" :title="sessionTitle(session)">{{ sessionTitle(session) }}</div>
-                          <div class="mt-0.5 flex min-w-0 items-center gap-2 text-[9px] text-[#626262]">
-                            <button type="button" class="min-w-0 truncate hover:text-[#bdbdbd]" :title="`复制会话 ID：${session.id}`" @click.stop="copyID(session.id, '会话 ID')">{{ shortID(session.id) }}</button>
-                            <button v-if="session.requestId" type="button" class="min-w-0 truncate hover:text-[#bdbdbd]" :title="`复制请求 ID：${session.requestId}`" @click.stop="copyID(session.requestId, '请求 ID')">请求 {{ shortID(session.requestId) }}</button>
+                          <div class="truncate text-xs text-[var(--text-primary)]" :title="sessionTitle(session)">{{ sessionTitle(session) }}</div>
+                          <div class="mt-0.5 flex min-w-0 items-center gap-2 text-[9px] text-[var(--text-faint)]">
+                            <button type="button" class="min-w-0 truncate hover:text-[var(--text-primary)]" :title="`复制会话 ID：${session.id}`" @click.stop="copyID(session.id, '会话 ID')">{{ shortID(session.id) }}</button>
+                            <button v-if="session.requestId" type="button" class="min-w-0 truncate hover:text-[var(--text-primary)]" :title="`复制请求 ID：${session.requestId}`" @click.stop="copyID(session.requestId, '请求 ID')">请求 {{ shortID(session.requestId) }}</button>
                           </div>
                         </div>
                       </div>
-                      <div role="gridcell" class="flex items-center border-r border-white/[0.045] px-3">
-                        <span v-if="session.statusPresentation.label" class="rounded-[4px] border px-1.5 py-0.5 text-[9px]" :class="session.statusPresentation.badge">{{ session.statusPresentation.label }}</span>
-                        <span v-else class="text-[#6f6f6f]">已完成</span>
+                      <div role="gridcell" class="flex items-center border-r border-[var(--border-1)] px-3">
+                        <span v-if="session.statusPresentation.label" class="border px-1.5 py-0.5 text-[9px]" :class="session.statusPresentation.badge">{{ session.statusPresentation.label }}</span>
+                        <span v-else class="text-[var(--text-faint)]">已完成</span>
                       </div>
-                      <div role="gridcell" class="flex items-center border-r border-white/[0.045] px-3 tabular-nums text-[#8f8f8f]">{{ formatModifiedTime(session.updatedAtUnixMs || session.createdAtUnixMs) }}</div>
-                      <div role="gridcell" class="flex min-w-0 items-center border-r border-white/[0.045] px-3"><span class="truncate" :title="sessionType(session)">{{ sessionType(session) }}</span></div>
-                      <div role="gridcell" class="flex items-center border-r border-white/[0.045] px-3">
+                      <div role="gridcell" class="flex items-center border-r border-[var(--border-1)] px-3 tabular-nums text-[var(--text-secondary)]" style="font-family: var(--font-num)">{{ formatModifiedTime(session.updatedAtUnixMs || session.createdAtUnixMs) }}</div>
+                      <div role="gridcell" class="flex min-w-0 items-center border-r border-[var(--border-1)] px-3"><span class="truncate" :title="sessionType(session)">{{ sessionType(session) }}</span></div>
+                      <div role="gridcell" class="flex items-center border-r border-[var(--border-1)] px-3">
                         <button v-if="session.hasDebug" type="button" class="flex items-center gap-1 text-amber-300/70 hover:text-amber-200" title="在诊断中打开该会话的调试日志" @click.prevent.stop="openInDiagnostics(session.id)"><span class="icon-[mdi--bug-outline] text-[12px]" /><span>{{ formatSize(session.debugSizeBytes) }}</span></button>
-                        <span v-else class="text-[#5e5e5e]">-</span>
+                        <span v-else class="text-[var(--text-faint)]">-</span>
                       </div>
-                      <div role="gridcell" class="flex items-center justify-end px-3 tabular-nums text-[#8b8b8b]">{{ formatSize(session.sizeBytes) }}</div>
+                      <div role="gridcell" class="flex items-center justify-end px-3 tabular-nums text-[var(--text-secondary)]" style="font-family: var(--font-num)">{{ formatSize(session.sizeBytes) }}</div>
                     </label>
-                    <div v-if="!isCollapsed(day.key) && hasMoreSessions(day)" role="row" class="border-b border-white/[0.045]">
+                    <div v-if="!isCollapsed(day.key) && hasMoreSessions(day)" role="row" class="border-b border-[var(--border-1)]">
                       <div role="gridcell" class="col-span-full flex justify-center py-2">
-                        <button type="button" class="px-3 py-1 text-[11px] text-[#9ecfb5] hover:text-[#c8f2da]" @click="loadMoreSessions(day)">加载更多</button>
+                        <button type="button" class="px-3 py-1 text-[11px] text-[var(--brand-soft)] hover:text-[var(--brand)]" @click="loadMoreSessions(day)">加载更多</button>
                       </div>
                     </div>
                   </div>

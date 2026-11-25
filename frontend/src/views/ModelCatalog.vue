@@ -392,11 +392,11 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="flex h-full flex-col text-[#e5e5e5]">
-    <div class="flex shrink-0 items-center justify-between gap-3 border-b border-[#343434] px-4 py-3">
+  <div class="flex h-full flex-col text-[var(--text-primary)]">
+    <div class="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--border-1)] px-4 py-3">
       <div class="min-w-0">
         <h2 class="text-base font-medium text-white">拉取模型</h2>
-        <p class="truncate text-xs text-[#8f8f8f]">
+        <p class="truncate text-xs text-[var(--text-secondary)]">
           {{ sourceLabel || "从供应商 /models 拉取并批量添加" }}
           · {{ isNameMode ? "按渠道归类" : "按 URL 归类" }}
         </p>
@@ -413,46 +413,46 @@ onMounted(async () => {
       </div>
     </div>
 
-    <div v-if="loading" class="flex flex-1 items-center justify-center text-sm text-[#a3a3a3]">
+    <div v-if="loading" class="flex flex-1 items-center justify-center text-sm text-[var(--text-secondary)]">
       加载中...
     </div>
 
     <div v-else class="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-4">
       <div
         v-if="isNameMode"
-        class="flex flex-col gap-1 rounded-[8px] border border-[#343434] bg-[#252525] p-3"
+        class="flex flex-col gap-1 border border-[var(--border-1)] bg-[var(--bg-card)] p-3"
       >
-        <span class="text-sm text-[#d4d4d4]">渠道名称</span>
+        <span class="text-sm text-[var(--text-primary)]">渠道名称</span>
         <input
           v-model="channelName"
           type="text"
           placeholder="例如：官方 / 中转A / 公司内网"
-          class="h-9 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+          class="h-9 border border-[var(--border-2)] bg-[var(--bg-card)] px-3 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
         />
-        <span class="text-xs text-[#8f8f8f]">按渠道归类时，本页所选模型会写入同一渠道名。</span>
+        <span class="text-xs text-[var(--text-secondary)]">按渠道归类时，本页所选模型会写入同一渠道名。</span>
       </div>
 
       <div
         v-else
-        class="rounded-[8px] border border-[#343434] bg-[#252525] px-3 py-2 text-xs text-[#a3a3a3]"
+        class="border border-[var(--border-1)] bg-[var(--bg-card)] px-3 py-2 text-xs text-[var(--text-secondary)]"
       >
         按 URL 归类：添加后将按接口地址
-        <span class="text-[#d4d4d4]">{{ draft?.baseURL || "-" }}</span>
+        <span class="text-[var(--text-primary)]">{{ draft?.baseURL || "-" }}</span>
         汇总到同一连接。
       </div>
 
       <div
         v-if="catalogLoading && !models.length"
-        class="flex min-h-[160px] items-center justify-center rounded-[8px] border border-dashed border-[#3a3a3a] bg-[#232323] text-sm text-[#a3a3a3]"
+        class="flex min-h-[160px] items-center justify-center border border-dashed border-[var(--border-2)] bg-[var(--bg-card)] text-sm text-[var(--text-secondary)]"
       >
         正在拉取模型列表...
       </div>
 
       <div
         v-else-if="models.length"
-        class="flex min-h-0 flex-1 flex-col gap-2 rounded-[8px] border border-[#343434] bg-[#252525] p-3"
+        class="flex min-h-0 flex-1 flex-col gap-2 border border-[var(--border-1)] bg-[var(--bg-card)] p-3"
       >
-        <div class="flex items-center justify-between gap-2 text-xs text-[#a3a3a3]">
+        <div class="flex items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
           <span>已选 {{ selectedCount }}/{{ models.length }}</span>
           <button type="button" class="text-[#6ee7a5]" @click="toggleAll">
             {{ allSelected ? "取消全选" : "全选" }}
@@ -462,7 +462,7 @@ onMounted(async () => {
           <label
             v-for="model in models"
             :key="model.id"
-            class="flex items-center gap-2 border-b border-[#2f2f2f] py-1.5 text-sm text-[#d4d4d4] last:border-b-0"
+            class="flex items-center gap-2 border-b border-[var(--border-1)] py-1.5 text-sm text-[var(--text-primary)] last:border-b-0"
           >
             <input
               type="checkbox"
@@ -471,7 +471,7 @@ onMounted(async () => {
               @change="toggleModel(model.id)"
             />
             <span class="min-w-0 flex-1 truncate">{{ model.id }}</span>
-            <span class="hidden shrink-0 text-[11px] text-[#8f8f8f] sm:inline">{{ pricingSummary(model.pricing) }}</span>
+            <span class="hidden shrink-0 text-[11px] text-[var(--text-secondary)] sm:inline">{{ pricingSummary(model.pricing) }}</span>
             <span
               v-if="catalogProbe.statusOf(selectionKey(model.id)) === 'checking'"
               class="shrink-0 rounded-full border border-[#164e63] bg-[#0b2530] px-1.5 py-0.5 text-[10px] text-[#67e8f9]"
@@ -509,14 +509,14 @@ onMounted(async () => {
 
       <div
         v-else-if="!catalogLoading"
-        class="flex min-h-[160px] items-center justify-center rounded-[8px] border border-dashed border-[#3a3a3a] bg-[#232323] text-sm text-[#a3a3a3]"
+        class="flex min-h-[160px] items-center justify-center border border-dashed border-[var(--border-2)] bg-[var(--bg-card)] text-sm text-[var(--text-secondary)]"
       >
         暂无模型列表，可点击「重新拉取」。
       </div>
 
       <div
         v-if="catalogError"
-        class="rounded-[8px] border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]"
+        class="border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]"
       >
         {{ catalogError }}
       </div>

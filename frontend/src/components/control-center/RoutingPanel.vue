@@ -93,7 +93,7 @@ onMounted(() => {
 
 <template>
   <div class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">
-    <div v-if="loading" class="py-10 text-center text-sm text-[#8a8a8a]">
+    <div v-if="loading" class="py-10 text-center text-sm text-[var(--text-faint)]">
       <span class="icon-[mdi--loading] animate-spin text-[20px]" /> 加载路由策略…
     </div>
 
@@ -106,15 +106,15 @@ onMounted(() => {
         >
           <Switch label="启用自适应路由" :enabled="policy.enabled" compact @change="policy.enabled = $event" />
           <div class="mt-3 grid gap-3 sm:grid-cols-2">
-            <label class="flex flex-col gap-1 text-xs text-[#a3a3a3]">
+            <label class="flex flex-col gap-1 text-xs text-[var(--text-secondary)]">
               策略模式
-              <select v-model="policy.strategy" class="rounded-[6px] border border-[#343434] bg-[#1f1f1f] px-2 py-2 text-sm text-white outline-none focus:border-[#10AD5D]">
+              <select v-model="policy.strategy" class="border border-[var(--border-2)] bg-[var(--bg-card)] px-2 py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]">
                 <option v-for="(label, key) in STRATEGY_LABELS" :key="key" :value="key">{{ label }}</option>
               </select>
             </label>
-            <label class="flex flex-col gap-1 text-xs text-[#a3a3a3]">
+            <label class="flex flex-col gap-1 text-xs text-[var(--text-secondary)]">
               最大故障切换次数
-              <input v-model.number="policy.maxFailoverAttempts" type="number" min="0" max="5" class="rounded-[6px] border border-[#343434] bg-[#1f1f1f] px-2 py-2 text-sm text-white outline-none focus:border-[#10AD5D]" />
+              <input v-model.number="policy.maxFailoverAttempts" type="number" min="0" max="5" class="border border-[var(--border-2)] bg-[var(--bg-card)] px-2 py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]" />
             </label>
           </div>
         </ControlCenterSection>
@@ -128,9 +128,9 @@ onMounted(() => {
               { key: 'costWeight', label: '成本' },
               { key: 'reliabilityWeight', label: '可靠' },
               { key: 'balanceWeight', label: '余额' },
-            ]" :key="item.key" class="flex flex-col gap-1 text-xs text-[#a3a3a3]">
+            ]" :key="item.key" class="flex flex-col gap-1 text-xs text-[var(--text-secondary)]">
               {{ item.label }}
-              <input v-model.number="policy[item.key]" type="number" min="0" max="100" class="rounded-[6px] border border-[#343434] bg-[#1f1f1f] px-2 py-2 text-sm text-white outline-none focus:border-[#10AD5D]" />
+              <input v-model.number="policy[item.key]" type="number" min="0" max="100" class="border border-[var(--border-2)] bg-[var(--bg-card)] px-2 py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]" />
             </label>
           </div>
           <div class="mt-2 text-[11px]" :class="weightTotal === 100 ? 'text-[#6ee7a5]' : 'text-[#fcd34d]'">
@@ -147,23 +147,23 @@ onMounted(() => {
       <Card>
         <ControlCenterSection title="只读预览" description="输入模型 ID，查看当前策略下的候选排序（不发起真实请求）。" icon="icon-[mdi--eye-outline]">
           <div class="flex flex-col gap-2 sm:flex-row sm:items-end">
-            <label class="min-w-0 flex-1 text-xs text-[#a3a3a3]">
+            <label class="min-w-0 flex-1 text-xs text-[var(--text-secondary)]">
               模型 ID
-              <input v-model="modelId" placeholder="例如 gpt-4.1" class="mt-1 w-full rounded-[6px] border border-[#343434] bg-[#1f1f1f] px-2 py-2 text-sm text-white outline-none focus:border-[#10AD5D]" />
+              <input v-model="modelId" placeholder="例如 gpt-4.1" class="mt-1 w-full border border-[var(--border-2)] bg-[var(--bg-card)] px-2 py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]" />
             </label>
             <Button :disabled="previewing" @click="previewDecision">{{ previewing ? "预览中…" : "预览排序" }}</Button>
           </div>
-          <div v-if="preview?.candidates?.length" class="mt-3 overflow-hidden rounded-[8px] border border-[#343434]">
+          <div v-if="preview?.candidates?.length" class="mt-3 overflow-hidden border border-[var(--border-1)]">
             <div
               v-for="(item, index) in preview.candidates"
               :key="item.channelId"
-              class="flex items-center justify-between gap-3 border-b border-[#343434] px-3 py-2 text-xs last:border-b-0"
+              class="flex items-center justify-between gap-3 border-b border-[var(--border-1)] px-3 py-2 text-xs last:border-b-0"
             >
               <div class="min-w-0">
                 <span class="mr-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#1f3a2c] text-[11px] text-[#7dd3a0]">{{ index + 1 }}</span>
-                <span class="text-white">{{ item.channelId }}</span>
+                <span class="text-[var(--text-primary)]">{{ item.channelId }}</span>
               </div>
-              <div class="shrink-0 text-[#a3a3a3]">
+              <div class="shrink-0 text-[var(--text-secondary)]">
                 分数 {{ item.score }}
                 <span v-if="item.reasonCodes?.length"> · {{ item.reasonCodes.join(", ") }}</span>
               </div>
@@ -174,20 +174,20 @@ onMounted(() => {
 
       <Card>
         <ControlCenterSection title="决策历史" :description="`最近 ${history.length} 条路由决策，不含请求正文。`" icon="icon-[mdi--history]">
-          <div v-if="!history.length" class="rounded-[8px] border border-dashed border-[#3f3f3f] px-3 py-6 text-center text-sm text-[#8a8a8a]">
+          <div v-if="!history.length" class="border border-dashed border-[var(--border-2)] px-3 py-6 text-center text-sm text-[var(--text-faint)]">
             暂无决策记录。启用路由并产生请求后会出现在这里。
           </div>
-          <div v-else class="max-h-[280px] overflow-y-auto rounded-[8px] border border-[#343434]">
+          <div v-else class="max-h-[280px] overflow-y-auto border border-[var(--border-1)]">
             <div
               v-for="item in history"
               :key="item.decisionId || `${item.modelId}-${item.timestampUnixMs}`"
-              class="border-b border-[#343434] px-3 py-2 text-xs last:border-b-0"
+              class="border-b border-[var(--border-1)] px-3 py-2 text-xs last:border-b-0"
             >
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-white">{{ item.modelId || "未知模型" }}</span>
-                <span class="text-[#737373]">{{ formatTime(item.timestampUnixMs) }}</span>
+                <span class="text-[var(--text-primary)]">{{ item.modelId || "未知模型" }}</span>
+                <span class="text-[var(--text-faint)]">{{ formatTime(item.timestampUnixMs) }}</span>
               </div>
-              <div class="mt-1 text-[#a3a3a3]">
+              <div class="mt-1 text-[var(--text-secondary)]">
                 选中 {{ item.selectedChannelId || "—" }}
                 <span v-if="item.attemptCount != null"> · 尝试 {{ item.attemptCount }}</span>
               </div>

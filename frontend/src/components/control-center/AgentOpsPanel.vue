@@ -73,17 +73,17 @@ onMounted(() => {
 
 <template>
   <div class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">
-    <div v-if="loading" class="py-10 text-center text-sm text-[#8a8a8a]">
+    <div v-if="loading" class="py-10 text-center text-sm text-[var(--text-faint)]">
       <span class="icon-[mdi--loading] animate-spin text-[20px]" /> 加载运行记录…
     </div>
 
     <div
       v-else-if="!runs.length"
-      class="flex flex-1 flex-col items-center justify-center rounded-[8px] border border-dashed border-[#3f3f3f] px-6 py-12 text-center"
+      class="flex flex-1 flex-col items-center justify-center border border-dashed border-[var(--border-2)] px-6 py-12 text-center"
     >
-      <span class="icon-[mdi--robot-outline] text-[40px] text-[#4a4a4a]" aria-hidden="true" />
-      <p class="mt-3 text-sm text-[#a3a3a3]">暂无 Agent 运行记录</p>
-      <p class="mt-1 max-w-md text-xs text-[#737373]">委派任务开始执行后，可在此查看状态、取消运行或导出脱敏报告。</p>
+      <span class="icon-[mdi--robot-outline] text-[40px] text-[var(--text-faint)]" aria-hidden="true" />
+      <p class="mt-3 text-sm text-[var(--text-secondary)]">暂无 Agent 运行记录</p>
+      <p class="mt-1 max-w-md text-xs text-[var(--text-faint)]">委派任务开始执行后，可在此查看状态、取消运行或导出脱敏报告。</p>
       <Button class="mt-4" @click="load">刷新</Button>
     </div>
 
@@ -99,13 +99,13 @@ onMounted(() => {
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="min-w-0">
               <div class="center-row gap-2">
-                <span class="truncate text-sm font-medium text-white">{{ run.modelName || "未命名运行" }}</span>
-                <span class="rounded-full border px-2 py-0.5 text-[10px]" :class="statusClass(run.status)">{{ run.status || "未知" }}</span>
+                <span class="truncate text-sm font-medium text-[var(--text-primary)]">{{ run.modelName || "未命名运行" }}</span>
+                <span class="border px-2 py-0.5 text-[10px]" :class="statusClass(run.status)">{{ run.status || "未知" }}</span>
               </div>
-              <div class="mt-2 flex flex-wrap gap-3 text-xs text-[#a3a3a3]">
+              <div class="mt-2 flex flex-wrap gap-3 text-xs text-[var(--text-secondary)]">
                 <span>工具调用 {{ run.toolCallCount ?? 0 }}</span>
                 <span>尝试 {{ run.attemptCount ?? 0 }}</span>
-                <span v-if="run.runId" class="font-mono text-[#737373]">{{ run.runId.slice(0, 8) }}…</span>
+                <span v-if="run.runId" class="font-mono text-[var(--text-faint)]">{{ run.runId.slice(0, 8) }}…</span>
               </div>
             </div>
             <div class="center-row flex-wrap gap-2">

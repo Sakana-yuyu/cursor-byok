@@ -412,18 +412,18 @@ onBeforeUnmount(() => {
       ref="buttonRef"
       type="button"
       :disabled="disabled"
-      class="flex h-9 w-full items-center justify-between gap-2 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 text-left text-sm text-[#e5e5e5] outline-none transition-colors focus:border-[#10AD5D] disabled:cursor-not-allowed disabled:opacity-60"
+      class="flex h-9 w-full items-center justify-between gap-2 border border-[var(--border-2)] bg-[var(--bg-card)] px-3 text-left text-sm text-[var(--text-primary)] outline-none transition-colors focus:border-[#10AD5D] disabled:cursor-not-allowed disabled:opacity-60"
       :aria-expanded="isOpen"
       :aria-label="ariaLabel || undefined"
       aria-haspopup="listbox"
       @click="toggleMenu"
       @keydown="handleButtonKeydown"
     >
-      <span class="min-w-0 flex-1 truncate" :class="selectedCount > 0 ? 'text-[#e5e5e5]' : 'text-[#7b7b7b]'">
+      <span class="min-w-0 flex-1 truncate" :class="selectedCount > 0 ? 'text-[var(--text-primary)]' : 'text-[var(--text-faint)]'">
         {{ selectedLabel }}
       </span>
       <span
-        class="pointer-events-none center-row shrink-0 text-[#8f8f8f] transition-transform duration-200"
+        class="pointer-events-none center-row shrink-0 text-[var(--text-faint)] transition-transform duration-200"
         :class="isOpen ? 'rotate-180' : ''"
       >
         <span class="icon-[mdi--chevron-down] text-[18px]"></span>
@@ -443,26 +443,26 @@ onBeforeUnmount(() => {
       <div
         v-if="isOpen"
         ref="menuRef"
-        class="fixed z-[10010] overflow-hidden rounded-[8px] border border-[#3f3f3f] bg-[#232323] p-1 shadow-[0_16px_30px_-12px_rgba(0,0,0,0.7)]"
+        class="fixed z-[10010] overflow-hidden border border-[var(--border-2)] bg-[var(--bg-card)]"
         :style="menuStyle"
       >
         <div
           ref="scrollRef"
           role="listbox"
           aria-multiselectable="true"
-          class="model-tree-scroll max-h-[min(60vh,360px)] overflow-y-auto overscroll-contain py-1"
+          class="model-tree-scroll max-h-[min(60vh,360px)] overflow-y-auto overscroll-contain"
           @wheel.stop
         >
           <div
             v-for="group in modelGroups"
             :key="group.key"
-            class="mt-1 first:mt-0"
+            class="border-b border-[var(--border-1)] last:border-b-0"
             role="group"
             :aria-label="group.label"
           >
             <div
               :ref="(el) => setGroupHeaderRef(el, group.key)"
-              class="flex w-full items-center gap-2 rounded-[6px] px-2.5 py-1.5 text-left text-[11px] font-medium text-[#8f8f8f] outline-none transition-colors hover:bg-[#303030] hover:text-[#d4d4d4]"
+              class="flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-[11px] font-medium text-[var(--text-secondary)] outline-none transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
             >
               <button
                 type="button"
@@ -478,12 +478,12 @@ onBeforeUnmount(() => {
                   <span class="icon-[mdi--chevron-right]"></span>
                 </span>
                 <span class="min-w-0 flex-1 truncate">{{ group.label }}</span>
-                <span class="shrink-0 text-[10px] text-[#666]">{{ groupStates.get(group.key)?.selected || 0 }}/{{ group.models.length }}</span>
+                <span class="shrink-0 text-[10px] text-[var(--text-faint)]">{{ groupStates.get(group.key)?.selected || 0 }}/{{ group.models.length }}</span>
               </button>
               <button
                 type="button"
-                class="center-row size-4 shrink-0 text-[16px] outline-none transition-colors hover:text-[#d4d4d4]"
-                :class="groupStates.get(group.key)?.all ? 'text-[#10d06f]' : (groupStates.get(group.key)?.partial ? 'text-[#fbbf24]' : 'text-[#666]')"
+                class="center-row size-4 shrink-0 text-[16px] outline-none transition-colors hover:text-[var(--text-primary)]"
+                :class="groupStates.get(group.key)?.all ? 'text-[#10d06f]' : (groupStates.get(group.key)?.partial ? 'text-[#fbbf24]' : 'text-[var(--text-faint)]')"
                 :aria-label="groupStates.get(group.key)?.all ? `取消全选 ${group.label}` : `全选 ${group.label}`"
                 @click="toggleGroupAll(group)"
                 @keydown="handleGroupKeydown($event, group)"
@@ -507,12 +507,12 @@ onBeforeUnmount(() => {
                 :ref="(el) => setOptionRef(el, model.selectableIndex)"
                 type="button"
                 role="option"
-                class="flex w-full min-w-0 items-center gap-2 rounded-[6px] px-3 py-2 text-left text-sm outline-none transition-colors"
+                class="flex w-full min-w-0 items-center gap-2 px-3 py-2 text-left text-sm outline-none transition-colors"
                 :class="[
                   isSelected(model.value)
-                    ? 'bg-[#10AD5D]/15 text-[#10d06f]'
-                    : 'text-[#e5e5e5] hover:bg-[#303030]',
-                  activeIndex === model.selectableIndex ? 'bg-[#303030]' : '',
+                    ? 'bg-[var(--active-bg)] text-[var(--active-text)]'
+                    : 'text-[var(--text-primary)] hover:bg-[var(--bg-hover)]',
+                  activeIndex === model.selectableIndex ? 'bg-[var(--bg-hover)]' : '',
                 ]"
                 :aria-selected="isSelected(model.value)"
                 tabindex="0"
@@ -523,7 +523,7 @@ onBeforeUnmount(() => {
               >
                 <span
                   class="shrink-0 text-[16px]"
-                  :class="isSelected(model.value) ? 'icon-[mdi--check-box] text-[#10d06f]' : 'icon-[mdi--checkbox-blank-outline] text-[#666]'"
+                  :class="isSelected(model.value) ? 'icon-[mdi--check-box] text-[#10d06f]' : 'icon-[mdi--checkbox-blank-outline] text-[var(--text-faint)]'"
                 ></span>
                 <span class="min-w-0 truncate">{{ model.label }}</span>
               </button>
@@ -532,7 +532,7 @@ onBeforeUnmount(() => {
 
           <div
             v-if="!modelGroups.length"
-            class="px-3 py-3 text-xs text-[#858585]"
+            class="px-3 py-3 text-xs text-[var(--text-faint)]"
           >
             暂无可用模型，请先在模型配置中添加模型适配器。
           </div>
@@ -555,13 +555,12 @@ onBeforeUnmount(() => {
 
 .model-tree-scroll::-webkit-scrollbar-thumb {
   border: 2px solid transparent;
-  border-radius: 999px;
-  background: #4a4a4a;
+  background: var(--border-2);
   background-clip: padding-box;
 }
 
 .model-tree-scroll::-webkit-scrollbar-thumb:hover {
-  background: #626262;
+  background: var(--text-faint);
   background-clip: padding-box;
 }
 

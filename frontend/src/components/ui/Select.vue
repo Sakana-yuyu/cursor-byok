@@ -263,10 +263,10 @@ onBeforeUnmount(() => {
       ref="buttonRef"
       type="button"
       :disabled="disabled"
-      class="flex h-9 items-center rounded-[6px] bg-[#232323] px-3 text-left text-sm text-[#e5e5e5] outline-none transition-colors disabled:cursor-not-allowed disabled:opacity-60"
+      class="flex h-9 items-center bg-[var(--bg-card)] px-3 text-left text-sm text-[var(--text-primary)] outline-none transition-colors disabled:cursor-not-allowed disabled:opacity-60"
       :class="[
         border
-          ? 'w-full justify-between gap-2 border border-[#3f3f3f] focus:border-[#10AD5D]'
+          ? 'w-full justify-between gap-2 border border-[var(--border-2)] focus:border-[#10AD5D]'
           : 'w-auto justify-start gap-2 border border-transparent focus-visible:ring-2 focus-visible:ring-[#10AD5D]/35',
         buttonClass,
       ]"
@@ -281,8 +281,8 @@ onBeforeUnmount(() => {
         :class="[
           border ? 'flex-1' : 'shrink-0',
           selectedOption
-            ? (border ? 'text-[#e5e5e5]' : 'text-current')
-            : 'text-[#7b7b7b]',
+            ? (border ? 'text-[var(--text-primary)]' : 'text-current')
+            : 'text-[var(--text-faint)]',
         ]"
       >
         <img
@@ -297,7 +297,7 @@ onBeforeUnmount(() => {
       </span>
       <span
         class="pointer-events-none center-row transition-transform duration-200"
-        :class="[border ? 'text-[#8f8f8f]' : 'text-current', isOpen ? 'rotate-180' : '']"
+        :class="[border ? 'text-[var(--text-faint)]' : 'text-current', isOpen ? 'rotate-180' : '']"
       >
         <span class="icon-[mdi--chevron-down] text-[18px]"></span>
       </span>
@@ -316,22 +316,22 @@ onBeforeUnmount(() => {
       <div
         v-if="isOpen"
         ref="menuRef"
-        class="fixed z-[10010] overscroll-contain overflow-y-auto rounded-[8px] border border-[#3f3f3f] bg-[#232323] p-1 shadow-[0_16px_30px_-12px_rgba(0,0,0,0.7)]"
+        class="fixed z-[10010] overscroll-contain overflow-y-auto border border-[var(--border-2)] bg-[var(--bg-card)]"
         :class="menuClass"
         :style="menuStyle"
       >
-        <ul role="listbox" class="py-1">
-          <li v-for="(option, index) in normalizedOptions" :key="option.value">
+        <ul role="listbox">
+          <li v-for="(option, index) in normalizedOptions" :key="option.value" class="border-b border-[var(--border-1)] last:border-b-0">
             <button
               :ref="(el) => setOptionRef(el, index)"
               type="button"
               role="option"
-              class="flex w-full items-center rounded-[6px] px-3 py-2 text-left text-sm outline-none transition-colors"
+              class="flex w-full items-center px-3 py-2 text-left text-sm outline-none transition-colors"
               :class="[
                 option.value === modelValue
-                  ? 'bg-[#10AD5D]/15 text-[#10d06f]'
-                  : 'text-[#e5e5e5] hover:bg-[#303030]',
-                activeIndex === index ? 'bg-[#303030]' : '',
+                  ? 'bg-[var(--active-bg)] text-[var(--active-text)]'
+                  : 'text-[var(--text-primary)] hover:bg-[var(--bg-hover)]',
+                activeIndex === index ? 'bg-[var(--bg-hover)]' : '',
               ]"
               :aria-selected="option.value === modelValue"
               tabindex="0"

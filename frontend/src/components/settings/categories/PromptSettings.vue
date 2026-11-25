@@ -452,11 +452,11 @@ onMounted(() => {
       description="管理注入模板、仓库来源、自定义内容和中文化策略。"
     >
       <div class="space-y-4">
-        <div class="rounded-[8px] border border-[#343434] bg-[#252525]/40 px-4 py-3">
+        <div class="border border-[var(--border-1)] bg-[var(--bg-card)] px-4 py-3">
           <div class="flex flex-wrap items-center gap-3">
             <div class="min-w-0 flex-1">
-              <div class="text-sm font-medium text-white">提示词注入</div>
-              <div class="mt-1 text-xs text-[#8f8f8f]">{{ promptSummary }}</div>
+              <div class="text-sm font-medium text-[var(--text-primary)]">提示词注入</div>
+              <div class="mt-1 text-xs text-[var(--text-secondary)]">{{ promptSummary }}</div>
             </div>
             <div class="flex items-center gap-2">
               <Button
@@ -468,7 +468,7 @@ onMounted(() => {
               </Button>
               <button
                 type="button"
-                class="flex h-9 w-9 items-center justify-center rounded-[8px] border border-[#343434] bg-[#202020] text-[#a3a3a3] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10AD5D]/35 disabled:cursor-not-allowed disabled:opacity-60"
+                class="flex h-9 w-9 items-center justify-center border border-[var(--border-1)] bg-[var(--bg-app)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-2)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10AD5D]/35 disabled:cursor-not-allowed disabled:opacity-60"
                 :disabled="promptState.refreshing || !promptState.loaded"
                 aria-label="刷新提示词"
                 title="刷新提示词"
@@ -485,7 +485,7 @@ onMounted(() => {
 
           <div
             v-if="promptState.error"
-            class="mt-3 flex flex-wrap items-center gap-3 rounded-[8px] border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-xs text-[#f2a7a7]"
+            class="mt-3 flex flex-wrap items-center gap-3 border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-xs text-[#f2a7a7]"
           >
             <span class="min-w-0 flex-1 break-words">{{ promptState.error }}</span>
             <button
@@ -498,7 +498,7 @@ onMounted(() => {
           </div>
         </div>
 
-        <div v-if="!promptState.loaded || promptState.loading" class="rounded-[8px] border border-[#343434] bg-[#252525]/40 px-4 py-6 text-sm text-[#8f8f8f]">
+        <div v-if="!promptState.loaded || promptState.loading" class="border border-[var(--border-1)] bg-[var(--bg-card)] px-4 py-6 text-sm text-[var(--text-secondary)]">
           正在加载提示词设置...
         </div>
 
@@ -617,23 +617,23 @@ onMounted(() => {
           >
             <div
               v-if="prompt.templates.length"
-              class="overflow-hidden rounded-[8px] border border-[#343434] bg-[#252525]/40"
+              class="overflow-hidden border border-[var(--border-1)] bg-[var(--bg-card)]"
             >
               <article
                 v-for="template in prompt.templates"
                 :key="template.name"
-                class="grid gap-4 border-b border-[#343434] px-4 py-4 last:border-b-0 md:grid-cols-[minmax(0,1fr)_auto]"
+                class="grid gap-4 border-b border-[var(--border-1)] px-4 py-4 last:border-b-0 md:grid-cols-[minmax(0,1fr)_auto]"
               >
                 <div class="min-w-0 space-y-2">
                   <div class="flex min-w-0 flex-wrap items-center gap-2">
-                    <h3 class="min-w-0 text-sm font-medium text-white" :title="template.name">
+                    <h3 class="min-w-0 text-sm font-medium text-[var(--text-primary)]" :title="template.name">
                       {{ template.name }}
                     </h3>
-                    <span class="rounded-full border border-[#3b3b3b] px-2 py-0.5 text-[11px] text-[#8f8f8f]">
+                    <span class="border border-[var(--border-2)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]">
                       {{ template.enabled ? "已启用" : "已停用" }}
                     </span>
                   </div>
-                  <p class="line-clamp-3 whitespace-pre-wrap break-words text-xs leading-5 text-[#8f8f8f]">
+                  <p class="line-clamp-3 whitespace-pre-wrap break-words text-xs leading-5 text-[var(--text-secondary)]">
                     {{ template.content || "暂无内容" }}
                   </p>
                 </div>
@@ -660,7 +660,7 @@ onMounted(() => {
 
             <div
               v-else
-              class="rounded-[8px] border border-[#343434] bg-[#252525]/40 px-4 py-6 text-sm text-[#8f8f8f]"
+              class="border border-[var(--border-1)] bg-[var(--bg-card)] px-4 py-6 text-sm text-[var(--text-secondary)]"
             >
               当前没有可用模板。你仍然可以手动输入模板文件名并刷新。
             </div>
@@ -733,7 +733,7 @@ onMounted(() => {
                 <textarea
                   :value="prompt.customContent"
                   :disabled="promptControlsDisabled"
-                  class="min-h-[120px] w-full resize-y rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 py-2 text-sm text-[#e5e5e5] outline-none transition-colors focus:border-[#10AD5D]"
+                  class="min-h-[120px] w-full resize-y border border-[var(--border-1)] bg-[var(--bg-app)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--brand)]"
                   placeholder="输入自定义注入内容，留空则不注入..."
                   @input="(event) => updatePromptField('customContent', event?.target?.value || '')"
                   @blur="flushPromptSave"

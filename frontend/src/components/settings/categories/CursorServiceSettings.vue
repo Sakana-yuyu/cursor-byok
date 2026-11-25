@@ -560,7 +560,7 @@ onUnmounted(() => {
           <p v-if="detectedPath" class="break-all text-xs text-[#8ddcb3]">
             当前使用：{{ detectedPath }}
           </p>
-          <p v-else class="text-xs text-[#8f8f8f]">
+          <p v-else class="text-xs text-[var(--text-secondary)]">
             未检测到 Cursor，可填写完整的 Cursor.exe 路径。
           </p>
         </div>
@@ -592,16 +592,16 @@ onUnmounted(() => {
         @retry="retryState(terminalEnvironmentState)"
       >
         <div class="w-full max-w-[460px] space-y-2">
-          <div v-if="terminalEnvironment" class="rounded-[6px] border border-white/10 bg-black/15 px-3 py-2 text-xs text-[#a3a3a3]">
-            <p><span class="text-[#737373]">终端：</span>{{ terminalEnvironment.shellName || "未检测到" }}<span v-if="terminalEnvironment.shellVersion"> · {{ terminalEnvironment.shellVersion }}</span></p>
-            <p class="mt-1 break-all"><span class="text-[#737373]">Python：</span>{{ terminalEnvironment.pythonPath || "未检测到 Python 3" }}<span v-if="terminalEnvironment.pythonVersion"> · {{ terminalEnvironment.pythonVersion }}</span></p>
-            <p v-if="terminalEnvironment.configurationNotice" class="mt-1 text-[#737373]">{{ terminalEnvironment.configurationNotice }}</p>
+          <div v-if="terminalEnvironment" class="border border-[var(--border-1)] bg-[var(--bg-app)] px-3 py-2 text-xs text-[var(--text-secondary)]">
+            <p><span class="text-[var(--text-faint)]">终端：</span>{{ terminalEnvironment.shellName || "未检测到" }}<span v-if="terminalEnvironment.shellVersion"> · {{ terminalEnvironment.shellVersion }}</span></p>
+            <p class="mt-1 break-all"><span class="text-[var(--text-faint)]">Python：</span>{{ terminalEnvironment.pythonPath || "未检测到 Python 3" }}<span v-if="terminalEnvironment.pythonVersion"> · {{ terminalEnvironment.pythonVersion }}</span></p>
+            <p v-if="terminalEnvironment.configurationNotice" class="mt-1 text-[var(--text-faint)]">{{ terminalEnvironment.configurationNotice }}</p>
             <p v-if="terminalEnvironment.upgradeRecommended" class="mt-2 text-[#f0c674]">{{ terminalEnvironment.upgradeMessage }}</p>
           </div>
-          <p v-else class="text-xs text-[#737373]">正在检测本机终端和 Python 3。</p>
+          <p v-else class="text-xs text-[var(--text-faint)]">正在检测本机终端和 Python 3。</p>
 
           <!-- 一键安装：缺失时显示，安装中显示进度，winget 会弹 UAC -->
-          <div v-if="needsPowerShell7 || needsPython3" class="space-y-2 rounded-[6px] border border-[#3f3f3f] bg-[#1b1b1b] px-3 py-2">
+          <div v-if="needsPowerShell7 || needsPython3" class="space-y-2 border border-[var(--border-2)] bg-[var(--bg-app)] px-3 py-2">
             <div class="flex flex-wrap items-center gap-2">
               <Button
                 v-if="needsPowerShell7"
@@ -622,7 +622,7 @@ onUnmounted(() => {
               <span v-if="dependencyInstallState.busy" class="text-xs text-[#10d06f]">{{ dependencyInstallState.message }}</span>
             </div>
             <p v-if="dependencyInstallState.error" class="break-all text-xs text-[#f87171]">{{ dependencyInstallState.error }}</p>
-            <p class="text-[11px] leading-4 text-[#777]">通过系统 winget 安装，安装时会弹出 UAC 提权确认，请点击「是」继续。</p>
+            <p class="text-[11px] leading-4 text-[var(--text-faint)]">通过系统 winget 安装，安装时会弹出 UAC 提权确认，请点击「是」继续。</p>
           </div>
         </div>
         <div class="flex shrink-0 gap-2">

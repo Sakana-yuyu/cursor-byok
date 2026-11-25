@@ -605,8 +605,8 @@ function handleCacheFieldInput(field, state, valueRef, value) {
       >
         <div class="flex min-w-0 flex-wrap items-center gap-2">
           <span
-            class="inline-flex min-h-[24px] items-center rounded-[5px] border px-2 text-xs"
-            :class="mirrorCaptureStatusState.fileExists ? 'border-[#1b6b45] bg-[#123524] text-[#8ce0af]' : (mirrorCaptureStatusState.enabled ? 'border-[#6b4f1a] bg-[#302512] text-[#f2c66d]' : 'border-[#3f3f3f] bg-[#292929] text-[#a3a3a3]')"
+            class="inline-flex min-h-[24px] items-center border px-2 text-xs"
+            :class="mirrorCaptureStatusState.fileExists ? 'border-[#1b6b45] bg-[#123524] text-[#8ce0af]' : (mirrorCaptureStatusState.enabled ? 'border-[#6b4f1a] bg-[#302512] text-[#f2c66d]' : 'border-[var(--border-2)] bg-[var(--bg-card)] text-[var(--text-secondary)]')"
           >
             {{ mirrorCaptureStatusLabel }}
           </span>

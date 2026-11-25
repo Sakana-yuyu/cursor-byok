@@ -75,12 +75,12 @@ onMounted(() => {
 <template>
   <div class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">
     <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
-      <div class="rounded-[6px] border px-2 py-1.5" :class="step >= 1 ? 'border-[#2f6b49] bg-[#1f3a2c] text-white' : 'border-[#343434] text-[#737373]'">1. 选官方镜像</div>
-      <div class="rounded-[6px] border px-2 py-1.5" :class="step >= 2 ? 'border-[#2f6b49] bg-[#1f3a2c] text-white' : 'border-[#343434] text-[#737373]'">2. 选本地 Provider</div>
-      <div class="rounded-[6px] border px-2 py-1.5" :class="step >= 3 ? 'border-[#2f6b49] bg-[#1f3a2c] text-white' : 'border-[#343434] text-[#737373]'">3. 查看结构差异</div>
+      <div class="border px-2 py-1.5" :class="step >= 1 ? 'border-[#10AD5D]/40 bg-[var(--active-bg)] text-[var(--active-text)]' : 'border-[var(--border-1)] text-[var(--text-faint)]'">1. 选官方镜像</div>
+      <div class="border px-2 py-1.5" :class="step >= 2 ? 'border-[#10AD5D]/40 bg-[var(--active-bg)] text-[var(--active-text)]' : 'border-[var(--border-1)] text-[var(--text-faint)]'">2. 选本地 Provider</div>
+      <div class="border px-2 py-1.5" :class="step >= 3 ? 'border-[#10AD5D]/40 bg-[var(--active-bg)] text-[var(--active-text)]' : 'border-[var(--border-1)] text-[var(--text-faint)]'">3. 查看结构差异</div>
     </div>
 
-    <div v-if="loading" class="py-10 text-center text-sm text-[#8a8a8a]">
+    <div v-if="loading" class="py-10 text-center text-sm text-[var(--text-faint)]">
       <span class="icon-[mdi--loading] animate-spin text-[20px]" /> 加载请求来源…
     </div>
 
@@ -93,13 +93,13 @@ onMounted(() => {
                 v-for="item in official"
                 :key="item.ref.id"
                 type="button"
-                class="mb-1.5 w-full rounded-[6px] border px-2.5 py-2 text-left text-xs transition-colors"
-                :class="left?.id === item.ref.id ? 'border-[#2f6b49] bg-[#1f3a2c] text-white' : 'border-[#343434] bg-[#252525]/70 text-[#d4d4d4] hover:border-[#4a4a4a]'"
+                class="mb-1.5 w-full border px-2.5 py-2 text-left text-xs transition-colors"
+                :class="left?.id === item.ref.id ? 'border-[#10AD5D]/40 bg-[var(--active-bg)] text-[var(--active-text)]' : 'border-[var(--border-1)] text-[var(--text-secondary)] hover:border-[var(--border-2)] hover:text-[var(--text-primary)]'"
                 @click="left = item.ref; comparison = null"
               >
                 {{ sourceLabel(item) }}
               </button>
-              <div v-if="!official.length" class="rounded-[8px] border border-dashed border-[#3f3f3f] px-3 py-6 text-center text-xs text-[#8a8a8a]">
+              <div v-if="!official.length" class="border border-dashed border-[var(--border-2)] px-3 py-6 text-center text-xs text-[var(--text-faint)]">
                 暂无官方镜像记录。开启镜像捕获并产生请求后会出现。
               </div>
             </div>
@@ -113,13 +113,13 @@ onMounted(() => {
                 v-for="item in local"
                 :key="item.ref.id"
                 type="button"
-                class="mb-1.5 w-full rounded-[6px] border px-2.5 py-2 text-left text-xs transition-colors"
-                :class="right?.id === item.ref.id ? 'border-[#2f6b49] bg-[#1f3a2c] text-white' : 'border-[#343434] bg-[#252525]/70 text-[#d4d4d4] hover:border-[#4a4a4a]'"
+                class="mb-1.5 w-full border px-2.5 py-2 text-left text-xs transition-colors"
+                :class="right?.id === item.ref.id ? 'border-[#10AD5D]/40 bg-[var(--active-bg)] text-[var(--active-text)]' : 'border-[var(--border-1)] text-[var(--text-secondary)] hover:border-[var(--border-2)] hover:text-[var(--text-primary)]'"
                 @click="right = item.ref; comparison = null"
               >
                 {{ sourceLabel(item) }}
               </button>
-              <div v-if="!local.length" class="rounded-[8px] border border-dashed border-[#3f3f3f] px-3 py-6 text-center text-xs text-[#8a8a8a]">
+              <div v-if="!local.length" class="border border-dashed border-[var(--border-2)] px-3 py-6 text-center text-xs text-[var(--text-faint)]">
                 暂无本地 Provider 记录。
               </div>
             </div>
@@ -136,15 +136,15 @@ onMounted(() => {
 
       <Card v-if="comparison">
         <ControlCenterSection title="对比结果" :description="`匹配等级：${comparison.matchLevel || '—'}`" icon="icon-[mdi--compare-horizontal]">
-          <div v-if="!comparison.sections?.length" class="text-sm text-[#8a8a8a]">未发现可展示的结构差异。</div>
+          <div v-if="!comparison.sections?.length" class="text-sm text-[var(--text-faint)]">未发现可展示的结构差异。</div>
           <div v-for="section in comparison.sections" :key="section.name" class="mb-3 last:mb-0">
-            <div class="mb-1 text-xs font-medium uppercase tracking-wide text-[#737373]">{{ section.name }}</div>
+            <div class="mb-1 text-xs font-medium uppercase tracking-wide text-[var(--text-faint)]">{{ section.name }}</div>
             <div
               v-for="diff in section.diffs"
               :key="diff.path"
-              class="mb-1 rounded-[6px] border border-[#343434] bg-[#252525]/70 px-2.5 py-2 text-xs"
+              class="mb-1 border border-[var(--border-1)] bg-[var(--bg-card)] px-2.5 py-2 text-xs"
             >
-              <div class="font-mono text-[#e5e5e5]">{{ diff.path }}</div>
+              <div class="font-mono text-[var(--text-primary)]">{{ diff.path }}</div>
               <div class="mt-1 grid gap-1 sm:grid-cols-2">
                 <div class="text-[#fca5a5]">官方：{{ diff.leftSummary || "—" }}</div>
                 <div class="text-[#6ee7a5]">本地：{{ diff.rightSummary || "—" }}</div>

@@ -27,8 +27,8 @@ const emit = defineEmits(["add", "remove", "flush"]);
     :default-expanded="false"
   >
     <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-      <div class="text-sm text-[#8f8f8f]">
-        内置角色：<span class="text-[#a3a3a3]">explore</span>（代码库探索）、<span class="text-[#a3a3a3]">generalPurpose</span>（通用编码）、<span class="text-[#a3a3a3]">browserUse</span>（浏览器自动化）——配置后覆盖内置。
+      <div class="text-sm text-[var(--text-secondary)]">
+        内置角色：<span class="text-[var(--text-primary)]">explore</span>（代码库探索）、<span class="text-[var(--text-primary)]">generalPurpose</span>（通用编码）、<span class="text-[var(--text-primary)]">browserUse</span>（浏览器自动化）——配置后覆盖内置。
       </div>
       <Button variant="default" :disabled="disabled" @click="emit('add')">
         新增角色
@@ -37,7 +37,7 @@ const emit = defineEmits(["add", "remove", "flush"]);
 
     <div
       v-if="!rows.length"
-      class="rounded-[8px] border border-dashed border-[#444] px-3 py-5 text-sm text-[#858585]"
+      class="border border-dashed border-[var(--border-2)] px-3 py-5 text-sm text-[var(--text-faint)]"
     >
       尚未配置自定义子代理角色，本地委派使用内置角色。
     </div>
@@ -46,14 +46,14 @@ const emit = defineEmits(["add", "remove", "flush"]);
       <div
         v-for="(row, index) in rows"
         :key="index"
-        class="rounded-[8px] border border-[#343434] bg-[#232323] p-3"
+        class="border border-[var(--border-1)] bg-[var(--bg-card)] p-3"
       >
         <div class="flex items-center justify-between gap-3">
-          <label class="w-48 shrink-0 text-xs text-[#a3a3a3]">
+          <label class="w-48 shrink-0 text-xs text-[var(--text-secondary)]">
             子代理类型
             <input
               v-model="row.subagentType"
-              class="mt-1 h-8 w-full rounded-[6px] border border-[#3f3f3f] bg-[#1e1e1e] px-2 text-xs text-white outline-none transition-colors focus:border-[#10AD5D]"
+              class="mt-1 h-8 w-full border border-[var(--border-1)] bg-[var(--bg-app)] px-2 text-xs text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--brand)]"
               placeholder="如 explore / generalPurpose"
               @change="emit('flush', index)"
             />
@@ -62,12 +62,12 @@ const emit = defineEmits(["add", "remove", "flush"]);
             删除
           </Button>
         </div>
-        <label class="mt-2 block text-xs text-[#a3a3a3]">
+        <label class="mt-2 block text-xs text-[var(--text-secondary)]">
           角色片段（留空 = 禁用注入）
           <textarea
             v-model="row.promptFragment"
             rows="3"
-            class="mt-1 w-full resize-y rounded-[6px] border border-[#3f3f3f] bg-[#1e1e1e] px-2 py-1.5 text-xs leading-5 text-white outline-none transition-colors focus:border-[#10AD5D]"
+            class="mt-1 w-full resize-y border border-[var(--border-1)] bg-[var(--bg-app)] px-2 py-1.5 text-xs leading-5 text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--brand)]"
             placeholder="描述该类型子代理的工作方式与约束，将拼接到 Task prompt 之后"
             @change="emit('flush', index)"
           ></textarea>

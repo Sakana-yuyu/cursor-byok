@@ -84,7 +84,7 @@ function statusPillClass(item) {
   const phase = item?.supervisionPhase;
   if (phase === "completed" || item?.status === "completed") return "border-[#14432c] bg-[#12291d] text-[#6ee7a5]";
   if (phase === "failed" || phase === "canceled" || phase === "circuit_open" || item?.status === "failed" || item?.status === "timed_out") return "border-[#4b1d1d] bg-[#2a1313] text-[#fca5a5]";
-  return "border-white/10 bg-white/5 text-[#a3a3a3]";
+  return "border-[var(--border-1)] bg-[var(--bg-hover)] text-[var(--text-secondary)]";
 }
 
 function supervisionParts(item) {
@@ -266,47 +266,47 @@ usePolling(refresh, {
     <div v-if="detailItem" class="flex flex-col gap-4 p-5">
       <div>
         <div class="text-[12px] uppercase tracking-wide text-[var(--text-muted)]">任务描述</div>
-        <div class="mt-1 text-sm text-white">{{ taskDescription(detailItem) }}</div>
+        <div class="mt-1 text-sm text-[var(--text-primary)]">{{ taskDescription(detailItem) }}</div>
       </div>
       <div class="grid grid-cols-2 gap-3 text-xs sm:grid-cols-3">
-        <div class="rounded-[6px] border border-white/10 bg-black/15 p-2.5">
+        <div class="border border-[var(--border-1)] bg-[var(--bg-app)] p-2.5">
           <div class="text-[12px] uppercase tracking-wide text-[var(--text-muted)]">状态</div>
           <div class="mt-1 font-medium" :class="taskStateClass(detailItem)">{{ taskStateLabel(detailItem) }}</div>
         </div>
-        <div class="rounded-[6px] border border-white/10 bg-black/15 p-2.5">
+        <div class="border border-[var(--border-1)] bg-[var(--bg-app)] p-2.5">
           <div class="text-[12px] uppercase tracking-wide text-[var(--text-muted)]">执行模型</div>
-          <div class="mt-1 break-words text-[#d4d4d4]">{{ taskModel(detailItem) }}</div>
+          <div class="mt-1 break-words text-[var(--text-secondary)]">{{ taskModel(detailItem) }}</div>
         </div>
-        <div class="rounded-[6px] border border-white/10 bg-black/15 p-2.5">
+        <div class="border border-[var(--border-1)] bg-[var(--bg-app)] p-2.5">
           <div class="text-[12px] uppercase tracking-wide text-[var(--text-muted)]">执行方式</div>
-          <div class="mt-1 text-[#d4d4d4]">{{ executionModeLabel(detailItem) }}</div>
+          <div class="mt-1 text-[var(--text-secondary)]">{{ executionModeLabel(detailItem) }}</div>
         </div>
-        <div class="rounded-[6px] border border-white/10 bg-black/15 p-2.5">
+        <div class="border border-[var(--border-1)] bg-[var(--bg-app)] p-2.5">
           <div class="text-[12px] uppercase tracking-wide text-[var(--text-muted)]">耗时</div>
-          <div class="mt-1 text-[#d4d4d4]">{{ formatDuration(detailItem.durationMs) }}</div>
+          <div class="mt-1 text-[var(--text-secondary)]">{{ formatDuration(detailItem.durationMs) }}</div>
         </div>
-        <div class="rounded-[6px] border border-white/10 bg-black/15 p-2.5">
+        <div class="border border-[var(--border-1)] bg-[var(--bg-app)] p-2.5">
           <div class="text-[12px] uppercase tracking-wide text-[var(--text-muted)]">工具调用</div>
-          <div class="mt-1 text-[#d4d4d4]">{{ detailItem.toolCallCount || 0 }} 次</div>
+          <div class="mt-1 text-[var(--text-secondary)]">{{ detailItem.toolCallCount || 0 }} 次</div>
         </div>
-        <div class="rounded-[6px] border border-white/10 bg-black/15 p-2.5">
+        <div class="border border-[var(--border-1)] bg-[var(--bg-app)] p-2.5">
           <div class="text-[12px] uppercase tracking-wide text-[var(--text-muted)]">任务 ID</div>
           <div class="mt-1 break-all font-[family-name:var(--font-num)] text-[12px] text-[var(--text-secondary)]">{{ detailItem.id }}</div>
         </div>
       </div>
-      <div v-if="detailItem.isSupervised" class="rounded-[6px] border border-white/10 bg-black/15 p-2.5 text-xs">
+      <div v-if="detailItem.isSupervised" class="border border-[var(--border-1)] bg-[var(--bg-app)] p-2.5 text-xs">
         <div class="text-[12px] uppercase tracking-wide text-[var(--text-muted)]">监督信息</div>
-        <div class="mt-1 break-words text-[#d4d4d4]">{{ compactSupervision(detailItem) }}</div>
+        <div class="mt-1 break-words text-[var(--text-secondary)]">{{ compactSupervision(detailItem) }}</div>
       </div>
-      <div v-if="detailItem.issueCategory" class="rounded-[6px] border border-[#4b3a14] bg-[#2a2313] p-2.5 text-xs">
+      <div v-if="detailItem.issueCategory" class="border border-[#4b3a14] bg-[#2a2313] p-2.5 text-xs">
         <div class="text-[12px] uppercase tracking-wide text-[#facc15]">问题分类</div>
         <div class="mt-1 break-words text-[#facc15]">{{ detailItem.issueCategory }}</div>
       </div>
-      <div v-if="detailItem.progressSummary" class="rounded-[6px] border border-white/10 bg-black/15 p-2.5 text-xs">
+      <div v-if="detailItem.progressSummary" class="border border-[var(--border-1)] bg-[var(--bg-app)] p-2.5 text-xs">
         <div class="text-[12px] uppercase tracking-wide text-[var(--text-muted)]">进度</div>
-        <div class="mt-1 whitespace-pre-wrap break-words text-[#d4d4d4]">{{ detailItem.progressSummary }}</div>
+        <div class="mt-1 whitespace-pre-wrap break-words text-[var(--text-secondary)]">{{ detailItem.progressSummary }}</div>
       </div>
-      <div v-if="detailItem.error" class="rounded-[6px] border border-[#4b1d1d] bg-[#2a1313] p-2.5 text-xs">
+      <div v-if="detailItem.error" class="border border-[#4b1d1d] bg-[#2a1313] p-2.5 text-xs">
         <div class="text-[12px] uppercase tracking-wide text-[#f0b0a8]">错误</div>
         <div class="mt-1 whitespace-pre-wrap break-words text-[#fca5a5]">{{ detailItem.error }}</div>
       </div>

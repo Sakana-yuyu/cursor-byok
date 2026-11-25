@@ -61,7 +61,7 @@ const activeCategoryComponent = computed(() =>
 </script>
 
 <template>
-  <div class="flex h-full min-h-0 flex-col overflow-hidden text-[#e5e5e5]">
+  <div class="flex h-full min-h-0 flex-col overflow-hidden text-[var(--text-primary)]">
     <!-- 顶部横排分类 chips（无页内纵向侧栏，避免与全局侧边栏叠层） -->
     <SettingsSidebar
       v-model="selectedCategory"

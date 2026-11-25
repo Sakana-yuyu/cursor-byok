@@ -213,18 +213,18 @@ onBeforeUnmount(() => {
         ref="bubbleRef"
         role="dialog"
         aria-label="使用引导"
-        class="fixed z-[90001] w-[340px] max-w-[calc(100vw-24px)] rounded-[10px] border border-[#3f3f3f] bg-[#1f1f1f] p-4 shadow-[0_12px_32px_rgba(0,0,0,0.5)]"
+        class="fixed z-[90001] w-[340px] max-w-[calc(100vw-24px)] border border-[var(--border-2)] bg-[var(--bg-card)] p-4"
         :class="[state.mode === 'center' ? 'left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2' : '', state.mode === 'spotlight' && nudging ? 'tour-nudge' : '']"
         :style="state.mode === 'spotlight' ? bubbleStyle : null"
       >
-        <div v-if="state.mode === 'spotlight'" ref="arrowRef" class="absolute h-[10px] w-[10px] rotate-45 border border-[#3f3f3f] bg-[#1f1f1f]" :style="arrowStyle" aria-hidden="true"></div>
-        <div class="mb-1 text-[11px] tabular-nums text-[#8a8a8a]">{{ state.index + 1 }} / {{ controller.stepCount }}</div>
+        <div v-if="state.mode === 'spotlight'" ref="arrowRef" class="absolute h-[10px] w-[10px] rotate-45 border border-[var(--border-2)] bg-[var(--bg-app)]" :style="arrowStyle" aria-hidden="true"></div>
+        <div class="mb-1 text-[11px] tabular-nums text-[var(--text-faint)]">{{ state.index + 1 }} / {{ controller.stepCount }}</div>
         <h3 class="text-sm font-semibold text-white">{{ step.title }}</h3>
-        <p class="mt-2 whitespace-pre-wrap text-[13px] leading-relaxed text-[#c9c9c9]">{{ step.body }}</p>
+        <p class="mt-2 whitespace-pre-wrap text-[13px] leading-relaxed text-[var(--text-primary)]">{{ step.body }}</p>
         <div class="mt-4 flex items-center justify-between">
           <button
             type="button"
-            class="cursor-pointer text-xs text-[#8a8a8a] transition-colors duration-150 hover:text-[#e5e5e5]"
+            class="cursor-pointer text-xs text-[var(--text-faint)] transition-colors duration-150 hover:text-[var(--text-primary)]"
             @click="controller.skip()"
           >跳过引导</button>
           <div class="flex items-center gap-2">

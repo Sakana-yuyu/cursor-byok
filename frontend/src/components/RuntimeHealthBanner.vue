@@ -28,7 +28,7 @@ function retryNow() {
   <Transition name="runtime-health">
     <aside
       v-if="visible"
-      class="fixed bottom-4 left-1/2 z-[10020] flex max-w-[min(560px,calc(100vw-32px))] -translate-x-1/2 items-center gap-3 rounded-xl border border-white/10 bg-[#191919]/95 px-4 py-3 text-sm text-[#d4d4d4] shadow-2xl backdrop-blur"
+      class="fixed bottom-4 left-1/2 z-[10020] flex max-w-[min(560px,calc(100vw-32px))] -translate-x-1/2 items-center gap-3 border border-[var(--border-2)] bg-[var(--bg-card)] px-4 py-3 text-sm text-[var(--text-secondary)]"
       role="status"
       aria-live="polite"
       :title="title"
@@ -38,7 +38,7 @@ function retryNow() {
       <button
         v-if="canRetry"
         type="button"
-        class="shrink-0 rounded-md border border-white/10 px-2.5 py-1 text-xs text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70"
+        class="shrink-0 border border-[var(--border-2)] px-2.5 py-1 text-xs text-[var(--text-primary)] transition hover:bg-[var(--bg-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70"
         @click="retryNow"
       >
         {{ messages.retry }}

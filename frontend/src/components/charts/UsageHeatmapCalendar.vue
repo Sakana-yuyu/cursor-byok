@@ -134,10 +134,10 @@ const summary = computed(() => {
 </script>
 
 <template>
-  <div class="rounded-[8px] border border-[#343434] bg-[#1a1a1a] px-4 py-3">
+  <div class="border border-[var(--border-1)] bg-[var(--bg-card)] px-4 py-3">
     <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
       <div class="text-sm font-medium text-white">年度使用热力图</div>
-      <div class="text-xs text-[#8f8f8f]">
+      <div class="text-xs text-[var(--text-secondary)]">
         {{ summary.activeDays }} 个活跃日 · {{ formatCompactInteger(summary.totalCount) }} 次调用 ·
         {{ formatCompactInteger(summary.totalTokens) }} tokens
       </div>
@@ -149,7 +149,7 @@ const summary = computed(() => {
           <div
             v-for="(label, i) in monthLabels"
             :key="i"
-            class="w-[11px] text-[9px] leading-4 text-[#8f8f8f]"
+            class="w-[11px] text-[9px] leading-4 text-[var(--text-secondary)]"
           >{{ label }}</div>
         </div>
         <div class="flex gap-[3px]">
@@ -157,7 +157,7 @@ const summary = computed(() => {
             <div
               v-for="(label, i) in WEEKDAY_LABELS"
               :key="i"
-              class="h-[11px] text-[9px] leading-[11px] text-[#8f8f8f]"
+              class="h-[11px] text-[9px] leading-[11px] text-[var(--text-secondary)]"
             >{{ label }}</div>
           </div>
           <div class="flex gap-[3px]">
@@ -179,7 +179,7 @@ const summary = computed(() => {
       </div>
     </div>
 
-    <div class="mt-2 flex items-center justify-end gap-1 text-[10px] text-[#8f8f8f]">
+    <div class="mt-2 flex items-center justify-end gap-1 text-[10px] text-[var(--text-secondary)]">
       <span>少</span>
       <div
         v-for="(color, i) in LEVEL_COLORS"

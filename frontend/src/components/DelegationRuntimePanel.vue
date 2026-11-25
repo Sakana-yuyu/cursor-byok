@@ -401,8 +401,8 @@ onUnmounted(() => {
       <div class="flex h-full min-w-0 flex-col gap-3">
         <div class="flex items-start justify-between gap-3">
           <div class="min-w-0">
-            <h2 class="text-base font-medium text-white">委派任务</h2>
-            <div class="mt-1 text-sm text-[#a3a3a3]">查看当前任务状态，并按任务粒度取消正在运行的委派。</div>
+            <h2 class="text-base font-medium text-[var(--text-primary)]">委派任务</h2>
+            <div class="mt-1 text-sm text-[var(--text-secondary)]">查看当前任务状态，并按任务粒度取消正在运行的委派。</div>
           </div>
           <DelegationIconButton
             icon="icon-[mdi--refresh]"
@@ -412,35 +412,35 @@ onUnmounted(() => {
             @click="refreshRuntime()"
           />
         </div>
-        <div v-if="taskState.error" class="break-words rounded-[6px] border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-xs text-[#fca5a5]">{{ taskState.error }}</div>
-        <div v-if="!taskItems.length" class="rounded-[6px] border border-dashed border-[#444] px-3 py-5 text-center text-xs text-[#858585]">暂无数据</div>
+        <div v-if="taskState.error" class="break-words border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-xs text-[#fca5a5]">{{ taskState.error }}</div>
+        <div v-if="!taskItems.length" class="border border-dashed border-[var(--border-2)] px-3 py-5 text-center text-xs text-[var(--text-faint)]">暂无数据</div>
         <div v-else class="max-h-[320px] space-y-2 overflow-y-auto pr-1">
-          <article v-for="task in taskItems" :key="task.id" class="min-w-0 rounded-[6px] border border-white/10 bg-black/15 p-3">
+          <article v-for="task in taskItems" :key="task.id" class="min-w-0 border border-[var(--border-1)] bg-[var(--bg-app)] p-3">
             <div class="flex min-w-0 items-start gap-3">
               <div class="min-w-0 flex-1">
                 <div class="flex min-w-0 items-center gap-2 text-xs">
-                  <span class="truncate font-medium text-white" :title="task.modelName || task.modelId">{{ task.modelName || task.modelId || "模型" }}</span>
+                  <span class="truncate font-medium text-[var(--text-primary)]" :title="task.modelName || task.modelId">{{ task.modelName || task.modelId || "模型" }}</span>
                   <span class="shrink-0" :class="taskStateClass(task)">{{ taskStateLabel(task) }}</span>
                 </div>
-                <div class="mt-1 truncate text-[11px] text-[#858585]" :title="task.description || task.id">{{ task.description || task.id }}</div>
-                <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[#a3a3a3]">
+                <div class="mt-1 truncate text-[11px] text-[var(--text-faint)]" :title="task.description || task.id">{{ task.description || task.id }}</div>
+                <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[var(--text-secondary)]">
                   <span>{{ executionModeLabel(task.executionMode) }}</span>
                   <span v-if="task.executorId">{{ executorLabel(task.executorId) }}</span>
                   <span>{{ formatDuration(task.durationMs) }}</span>
                   <span>{{ task.toolCallCount || 0 }} 工具</span>
                 </div>
-                <div v-if="task.isSupervised" class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[#858585]">
+                <div v-if="task.isSupervised" class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[var(--text-faint)]">
                   <span v-for="item in taskSupervisionMeta(task)" :key="item">{{ item }}</span>
                 </div>
                 <div v-if="task.issueCategory" class="mt-2 line-clamp-2 break-words text-[11px] text-[#facc15]" :title="task.issueCategory">{{ task.issueCategory }}</div>
-                <div v-if="task.progressSummary" class="mt-2 line-clamp-3 break-words text-[11px] text-[#a3a3a3]" :title="task.progressSummary">{{ task.progressSummary }}</div>
+                <div v-if="task.progressSummary" class="mt-2 line-clamp-3 break-words text-[11px] text-[var(--text-secondary)]" :title="task.progressSummary">{{ task.progressSummary }}</div>
                 <div v-if="task.error" class="mt-2 line-clamp-2 break-words text-[11px] text-[#fca5a5]" :title="task.error">{{ task.error }}</div>
-                <div v-if="task.attempts?.length" class="mt-2 border-t border-white/10 pt-2">
-                  <div class="truncate text-[11px] text-[#d4d4d4]" :title="attemptPath(task)">{{ attemptPath(task) }}</div>
+                <div v-if="task.attempts?.length" class="mt-2 border-t border-[var(--border-1)] pt-2">
+                  <div class="truncate text-[11px] text-[var(--text-secondary)]" :title="attemptPath(task)">{{ attemptPath(task) }}</div>
                   <div class="mt-1 space-y-1">
                     <div v-for="attempt in task.attempts" :key="`${attempt.attempt}-${attempt.executorId}`" class="flex min-w-0 items-start gap-2 text-[11px]">
-                      <span class="w-4 shrink-0 text-right text-[#666]">{{ attempt.attempt }}</span>
-                      <span class="min-w-0 flex-1 truncate text-[#a3a3a3]" :title="attempt.error || attempt.diagnosticCode">{{ executorLabel(attempt.executorId) }} · {{ attemptStatusLabels[attempt.status] || attempt.status }}<template v-if="attemptDuration(attempt)"> · {{ attemptDuration(attempt) }}</template><template v-if="attempt.error"> · <span class="text-[#fca5a5]">{{ attempt.error }}</span></template></span>
+                      <span class="w-4 shrink-0 text-right text-[var(--text-faint)]">{{ attempt.attempt }}</span>
+                      <span class="min-w-0 flex-1 truncate text-[var(--text-secondary)]" :title="attempt.error || attempt.diagnosticCode">{{ executorLabel(attempt.executorId) }} · {{ attemptStatusLabels[attempt.status] || attempt.status }}<template v-if="attemptDuration(attempt)"> · {{ attemptDuration(attempt) }}</template><template v-if="attempt.error"> · <span class="text-[#fca5a5]">{{ attempt.error }}</span></template></span>
                     </div>
                   </div>
                 </div>
@@ -463,22 +463,22 @@ onUnmounted(() => {
     <component :is="props.framed ? Card : 'section'">
       <div class="flex h-full min-w-0 flex-col gap-3">
         <div>
-          <h2 class="text-base font-medium text-white">MCP 运行时</h2>
-          <div class="mt-1 text-sm text-[#a3a3a3]">状态、能力检查与连接控制。</div>
+          <h2 class="text-base font-medium text-[var(--text-primary)]">MCP 运行时</h2>
+          <div class="mt-1 text-sm text-[var(--text-secondary)]">状态、能力检查与连接控制。</div>
         </div>
-        <label class="text-xs text-[#a3a3a3]">工作区目录（可选）<input v-model="workspaceRoot" class="mt-1 h-8 w-full rounded-[6px] border border-white/10 bg-black/20 px-2 text-xs text-white" placeholder="E:\\workspace" @change="handleWorkspaceRootChange" /></label>
-        <div v-if="mcpState.error" class="break-words rounded-[6px] border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-xs text-[#fca5a5]">{{ mcpState.error }}</div>
-        <div v-if="!mcpState.items.length" class="rounded-[6px] border border-dashed border-[#444] px-3 py-5 text-center text-xs text-[#858585]">暂无数据</div>
+        <label class="text-xs text-[var(--text-secondary)]">工作区目录（可选）<input v-model="workspaceRoot" class="mt-1 h-8 w-full border border-[var(--border-2)] bg-[var(--bg-app)] px-2 text-xs text-[var(--text-primary)]" placeholder="E:\\workspace" @change="handleWorkspaceRootChange" /></label>
+        <div v-if="mcpState.error" class="break-words border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-xs text-[#fca5a5]">{{ mcpState.error }}</div>
+        <div v-if="!mcpState.items.length" class="border border-dashed border-[var(--border-2)] px-3 py-5 text-center text-xs text-[var(--text-faint)]">暂无数据</div>
         <div v-else class="max-h-[320px] space-y-2 overflow-y-auto pr-1">
-          <article v-for="server in mcpState.items" :key="mcpServerStateKey(server)" class="min-w-0 rounded-[6px] border border-white/10 bg-black/15 p-3">
+          <article v-for="server in mcpState.items" :key="mcpServerStateKey(server)" class="min-w-0 border border-[var(--border-1)] bg-[var(--bg-app)] p-3">
             <div class="flex min-w-0 items-start gap-3">
               <div class="min-w-0 flex-1">
                 <div class="flex min-w-0 items-center gap-2 text-xs">
-                  <span class="truncate font-medium text-white" :title="server.identifier">{{ server.name || server.identifier }}</span>
+                  <span class="truncate font-medium text-[var(--text-primary)]" :title="server.identifier">{{ server.name || server.identifier }}</span>
                   <span class="shrink-0" :class="statusClass(server.status)">{{ mcpStatusLabels[server.status] || server.status }}</span>
                 </div>
-                <div class="mt-1 truncate text-[11px] text-[#858585]">{{ server.transport || "stdio" }} · {{ server.sourceLabel || server.source }}</div>
-                <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[#a3a3a3]">
+                <div class="mt-1 truncate text-[11px] text-[var(--text-faint)]">{{ server.transport || "stdio" }} · {{ server.sourceLabel || server.source }}</div>
+                <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[var(--text-secondary)]">
                   <span>{{ server.toolCount || 0 }} 工具</span>
                   <span>{{ mcpScopeLabel(server) }}</span>
                   <span :class="statusClass(server.capabilityStatus || server.status)">能力：{{ mcpCapabilityLabels[server.capabilityStatus || server.status] || "未检查" }}</span>

@@ -95,44 +95,47 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex h-full min-h-0 flex-col text-[#e5e5e5]">
+  <div class="flex h-full min-h-0 flex-col text-[var(--text-primary)]">
     <!-- 顶部横排 tab：避免与全局侧边栏形成双层侧边栏；行尾并入概览统计 -->
-    <nav
-      class="flex shrink-0 flex-wrap items-center gap-1 border-b border-[#242424] px-4 py-2"
-      role="tablist"
-      aria-label="控制中心模块"
-    >
-      <button
-        v-for="tab in TABS"
-        :key="tab.id"
-        type="button"
-        role="tab"
-        class="flex h-[30px] shrink-0 items-center gap-[8px] rounded-full px-3 text-[13px] transition-colors"
-        :class="activeTab === tab.id
-          ? 'bg-[var(--active-bg)] text-[var(--active-text)]'
-          : 'text-[#9a9a9a] hover:bg-[var(--bg-hover)] hover:text-[#e5e5e5]'"
-        :aria-selected="activeTab === tab.id ? 'true' : 'false'"
-        :title="overviewTitle(tab)"
-        @click="selectTab(tab.id)"
+    <!-- dir-1「仪器面板」：hairline 分段控件，直角、无阴影，激活态只用品牌绿 -->
+    <nav class="flex shrink-0 flex-wrap items-center gap-2 border-b border-[var(--border-1)] px-4 py-2">
+      <div
+        class="inline-flex flex-wrap border border-[var(--border-1)]"
+        role="tablist"
+        aria-label="控制中心模块"
       >
-        <span
-          :class="tab.icon"
-          class="shrink-0 text-[16px]"
-          aria-hidden="true"
-        />
-        <span class="whitespace-nowrap leading-none">{{ tab.label }}</span>
-        <span class="text-[11px] tabular-nums leading-none text-[#6f6f6f]">{{ overviewCount(tab) }}</span>
-        <span
-          class="h-[6px] w-[6px] shrink-0 rounded-full"
-          :class="overviewDotClass(tab)"
-          :title="{ ready: '就绪', empty: '暂无', warning: '需关注', error: '异常' }[overviewState(tab)] || ''"
-        />
-      </button>
+        <button
+          v-for="tab in TABS"
+          :key="tab.id"
+          type="button"
+          role="tab"
+          class="flex h-[30px] shrink-0 items-center gap-[8px] border-l border-[var(--border-1)] px-3 text-[13px] transition-colors first:border-l-0"
+          :class="activeTab === tab.id
+            ? 'bg-[var(--active-bg)] text-[var(--active-text)]'
+            : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'"
+          :aria-selected="activeTab === tab.id ? 'true' : 'false'"
+          :title="overviewTitle(tab)"
+          @click="selectTab(tab.id)"
+        >
+          <span
+            :class="tab.icon"
+            class="shrink-0 text-[16px]"
+            aria-hidden="true"
+          />
+          <span class="whitespace-nowrap leading-none">{{ tab.label }}</span>
+          <span class="text-[12px] tabular-nums leading-none text-[var(--text-faint)]" style="font-family: var(--font-num)">{{ overviewCount(tab) }}</span>
+          <span
+            class="h-[6px] w-[6px] shrink-0 rounded-full"
+            :class="overviewDotClass(tab)"
+            :title="{ ready: '就绪', empty: '暂无', warning: '需关注', error: '异常' }[overviewState(tab)] || ''"
+          />
+        </button>
+      </div>
 
       <button
         v-if="overviewError"
         type="button"
-        class="ml-2 rounded-[6px] border border-[#5c2b2b] bg-[#2a1515] px-2 py-1 text-[11px] text-[#fca5a5] transition-colors hover:border-[#7c3b3b]"
+        class="border border-[#5c2b2b] bg-[#2a1515] px-2 py-1 text-[12px] text-[#fca5a5] transition-colors hover:border-[#7c3b3b]"
         @click="loadOverview"
       >
         概览加载失败，点击重试
@@ -142,7 +145,7 @@ onMounted(() => {
     <!-- 内容区：限宽居中，避免超宽屏拉伸 -->
     <main class="min-h-0 flex-1 overflow-y-auto">
       <div class="mx-auto flex w-full max-w-[1400px] flex-col p-4">
-        <div class="mb-3 shrink-0 border-b border-[#343434] pb-3">
+        <div class="mb-3 shrink-0 border-b border-[var(--border-1)] pb-3">
           <div class="center-row gap-2">
             <span
               :class="activeMeta.icon"
@@ -153,7 +156,7 @@ onMounted(() => {
               <h2 class="text-base font-medium text-white">
                 {{ activeMeta.label }}
               </h2>
-              <p class="text-xs text-[#8a8a8a]">
+              <p class="text-xs text-[var(--text-faint)]">
                 {{ activeMeta.description }}
               </p>
             </div>

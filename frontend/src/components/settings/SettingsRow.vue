@@ -18,10 +18,10 @@ function formatError(error) {
 </script>
 
 <template>
-  <div class="settings-row grid gap-4 border-b border-[#343434] py-4 last:border-b-0">
+  <div class="settings-row grid gap-4 border-b border-[var(--border-1)] py-4 last:border-b-0">
     <div class="min-w-0 space-y-1">
-      <div class="text-sm font-medium text-white">{{ label }}</div>
-      <div v-if="description" class="text-xs leading-5 text-[#8f8f8f]">
+      <div class="text-sm font-medium text-[var(--text-primary)]">{{ label }}</div>
+      <div v-if="description" class="text-xs leading-5 text-[var(--text-secondary)]">
         {{ description }}
       </div>
     </div>
@@ -41,7 +41,7 @@ function formatError(error) {
         <span class="min-w-0 flex-1 break-words">{{ formatError(error) }}</span>
         <button
           type="button"
-          class="shrink-0 text-[#10AD5D] transition-colors hover:text-[#33c476]"
+          class="shrink-0 text-[var(--brand)] transition-colors hover:text-[var(--brand-soft)]"
           @click="emit('retry')"
         >
           重试

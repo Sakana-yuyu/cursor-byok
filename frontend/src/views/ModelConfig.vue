@@ -365,12 +365,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="flex h-full min-h-0 text-[#e5e5e5]">
+  <div class="flex h-full min-h-0 text-[var(--text-primary)]">
     <!-- 左栏：供应商 + 模型树 -->
-    <div class="flex w-[280px] shrink-0 flex-col border-r border-[#242424]">
-      <div class="flex flex-col gap-2 border-b border-[#242424] p-3">
+    <div class="flex w-[280px] shrink-0 flex-col border-r border-[var(--border-1)]">
+      <div class="flex flex-col gap-2 border-b border-[var(--border-1)] p-3">
         <div class="flex items-center justify-between gap-2">
-          <div class="min-w-0 truncate text-[12px] text-[#8f8f8f]">
+          <div class="min-w-0 truncate text-[12px] text-[var(--text-secondary)]">
             <span class="text-white">{{ suppliers.length }}</span> 供应商 ·
             <span class="text-white">{{ appState.modelAdapters.length }}</span> 模型
           </div>
@@ -379,36 +379,36 @@ onBeforeUnmount(() => {
             aria-label="新增模型"
             data-tour-target="model-config-add"
             :title="$ls('e552c2accdbf5178')"
-            class="flex h-[24px] w-[24px] shrink-0 cursor-pointer items-center justify-center rounded-[6px] bg-gradient-to-b from-[#10AD5D] to-[#0F8A4C] text-white transition-transform duration-150 hover:from-[#12b966] hover:to-[#119a55] active:scale-105"
+            class="flex h-[24px] w-[24px] shrink-0 cursor-pointer items-center justify-center bg-[#10AD5D] text-[var(--brand-ink)] transition-transform duration-150 hover:bg-[#13c168] active:scale-105"
             @click="openNewModel"
           >
             <span class="icon-[mdi--plus] shrink-0 text-[16px]"></span>
           </button>
         </div>
-        <label class="flex items-start gap-2 rounded-[8px] border border-[#343434] bg-[#232323] px-2 py-1.5 text-[11px]">
+        <label class="flex items-start gap-2 border border-[var(--border-1)] bg-[var(--bg-card)] px-2 py-1.5 text-[11px]">
           <input
             type="checkbox"
             class="mt-0.5 size-3.5 accent-[#10AD5D]"
             :checked="appState.autoDisableFailedModels"
             @change="setAutoDisableFailedModels($event.target.checked)"
           />
-          <span class="min-w-0 text-[#a3a3a3]">
-            <span class="block text-[#d4d4d4]">测试失败自动停用</span>
+          <span class="min-w-0 text-[var(--text-secondary)]">
+            <span class="block text-[var(--text-primary)]">测试失败自动停用</span>
             <span class="block leading-4">失败模型不会进入 Cursor 列表</span>
           </span>
         </label>
         <div class="relative">
-          <span class="icon-[mdi--magnify] pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-[16px] text-[#737373]"></span>
+          <span class="icon-[mdi--magnify] pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-[16px] text-[var(--text-faint)]"></span>
           <input
             v-model="searchQuery"
             type="text"
             placeholder="搜索供应商 / 模型 / host"
-            class="h-8 w-full rounded-[8px] border border-[#3f3f3f] bg-[#232323] pl-7 pr-7 text-[12px] text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+            class="h-8 w-full border border-[var(--border-2)] bg-[var(--bg-card)] pl-7 pr-7 text-[12px] text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
           />
           <button
             v-if="searchQuery"
             type="button"
-            class="absolute right-2 top-1/2 -translate-y-1/2 text-[#737373] hover:text-white"
+            class="absolute right-2 top-1/2 -translate-y-1/2 text-[var(--text-faint)] hover:text-white"
             @click="searchQuery = ''"
           >
             <span class="icon-[mdi--close-circle] text-[14px]"></span>
@@ -416,22 +416,22 @@ onBeforeUnmount(() => {
         </div>
         <div class="flex items-center gap-2">
           <div
-            class="inline-flex flex-1 rounded-[8px] border border-[#3f3f3f] bg-[#232323] p-0.5 text-[12px]"
+            class="inline-flex flex-1 border border-[var(--border-1)] text-[12px]"
             role="group"
             aria-label="供应商分组方式"
           >
             <button
               type="button"
-              class="flex-1 rounded-[6px] px-2 py-1 transition-colors"
-              :class="groupMode === SUPPLIER_GROUP_MODE_NAME ? 'bg-[#10AD5D]/25 text-[#6ee7a5]' : 'text-[#a3a3a3] hover:text-white'"
+              class="flex-1 whitespace-nowrap border-l border-[var(--border-1)] px-2 py-1 transition-colors first:border-l-0"
+              :class="groupMode === SUPPLIER_GROUP_MODE_NAME ? 'bg-[var(--active-bg)] text-[var(--active-text)]' : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'"
               @click="groupMode = SUPPLIER_GROUP_MODE_NAME"
             >
               名称分组
             </button>
             <button
               type="button"
-              class="flex-1 rounded-[6px] px-2 py-1 transition-colors"
-              :class="groupMode === SUPPLIER_GROUP_MODE_CONNECTION ? 'bg-[#10AD5D]/25 text-[#6ee7a5]' : 'text-[#a3a3a3] hover:text-white'"
+              class="flex-1 whitespace-nowrap border-l border-[var(--border-1)] px-2 py-1 transition-colors first:border-l-0"
+              :class="groupMode === SUPPLIER_GROUP_MODE_CONNECTION ? 'bg-[var(--active-bg)] text-[var(--active-text)]' : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]'"
               @click="groupMode = SUPPLIER_GROUP_MODE_CONNECTION"
             >
               连接分组
@@ -439,7 +439,7 @@ onBeforeUnmount(() => {
           </div>
           <button
             type="button"
-            class="center-row h-[26px] shrink-0 justify-center rounded-[8px] border border-[#3f3f3f] bg-[#232323] px-2 text-[#a3a3a3] transition-colors hover:text-white"
+            class="center-row h-[26px] shrink-0 justify-center border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-[var(--text-secondary)] transition-colors hover:text-white"
             :title="diagnosing ? '诊断中...' : '一键诊断优化'"
             :disabled="diagnosing"
             @click="handleDiagnose"
@@ -449,7 +449,7 @@ onBeforeUnmount(() => {
         </div>
         <div
           v-if="focusedGroupKey"
-          class="flex items-center justify-between gap-2 rounded-[8px] border border-[#10AD5D]/40 bg-[#10AD5D]/10 px-2 py-1.5 text-[11px] text-[#6ee7a5]"
+          class="flex items-center justify-between gap-2 border border-[#10AD5D]/40 bg-[#10AD5D]/10 px-2 py-1.5 text-[11px] text-[#6ee7a5]"
         >
           <span class="min-w-0 truncate">分组「{{ focusedGroupLabel || focusedGroupKey }}」</span>
           <button type="button" class="shrink-0 underline-offset-2 hover:underline" @click="clearGroupFocus">查看全部</button>
@@ -457,22 +457,22 @@ onBeforeUnmount(() => {
       </div>
 
       <div class="min-h-0 flex-1 overflow-y-auto px-2 py-2">
-        <div v-if="!suppliers.length && searchQuery.trim()" class="px-2 py-6 text-center text-[12px] text-[#8f8f8f]">
+        <div v-if="!suppliers.length && searchQuery.trim()" class="px-2 py-6 text-center text-[12px] text-[var(--text-secondary)]">
           没有匹配「{{ searchQuery.trim() }}」的结果。
         </div>
-        <div v-else-if="!suppliers.length" class="px-2 py-6 text-center text-[12px] text-[#8f8f8f]">
+        <div v-else-if="!suppliers.length" class="px-2 py-6 text-center text-[12px] text-[var(--text-secondary)]">
           还没有配置任何模型，点击「新增模型」开始添加。
         </div>
 
         <div v-for="supplier in suppliers" :key="supplier.key" class="mb-0.5">
           <div
-            class="group flex h-[30px] cursor-pointer items-center gap-1.5 rounded-[6px] px-1.5 text-[13px] transition-colors"
-            :class="selection?.type === 'supplier' && selection.key === supplier.key ? 'bg-[#1f3a2c] text-[#4ade80]' : 'text-[#d4d4d4] hover:bg-[#252525]'"
+            class="group flex h-[30px] cursor-pointer items-center gap-1.5 px-1.5 text-[13px] transition-colors"
+            :class="selection?.type === 'supplier' && selection.key === supplier.key ? 'bg-[var(--active-bg)] text-[var(--active-text)]' : 'text-[var(--text-primary)] hover:bg-[var(--bg-card)]'"
             @click="selectSupplier(supplier)"
           >
             <button
               type="button"
-              class="center-row h-[20px] w-[16px] shrink-0 justify-center text-[#737373]"
+              class="center-row h-[20px] w-[16px] shrink-0 justify-center text-[var(--text-faint)]"
               :title="expandedSupplierKeys.has(supplier.key) ? '收起' : '展开'"
               @click.stop="toggleExpanded(supplier.key)"
             >
@@ -489,7 +489,7 @@ onBeforeUnmount(() => {
               :class="healthSummary(supplier).fail > 0 ? 'bg-[#f87171]/15 text-[#fca5a5]' : 'bg-[#10AD5D]/15 text-[#6ee7a5]'"
               :title="`已测 ${healthSummary(supplier).tested}/${healthSummary(supplier).total}，可用 ${healthSummary(supplier).ok}，失败 ${healthSummary(supplier).fail}`"
             >{{ healthSummary(supplier).ok }}/{{ healthSummary(supplier).total }}</span>
-            <span class="shrink-0 text-[11px] text-[#6f6f6f]">{{ supplier.models.length }}</span>
+            <span class="shrink-0 text-[11px] text-[var(--text-faint)]">{{ supplier.models.length }}</span>
           </div>
 
           <div v-if="expandedSupplierKeys.has(supplier.key) || (selection?.type === 'model' && selectedSupplierOfModel?.key === supplier.key)">
@@ -497,8 +497,8 @@ onBeforeUnmount(() => {
               v-for="model in supplier.models"
               :key="model.id"
               type="button"
-              class="flex h-[26px] w-full cursor-pointer items-center gap-2 rounded-[6px] pl-[38px] pr-2 text-[12px] transition-colors"
-              :class="selection?.type === 'model' && selection.id === model.id ? 'bg-[#1f3a2c] text-[#4ade80]' : 'text-[#a3a3a3] hover:bg-[#252525] hover:text-[#e5e5e5]'"
+              class="flex h-[26px] w-full cursor-pointer items-center gap-2 pl-[38px] pr-2 text-[12px] transition-colors"
+              :class="selection?.type === 'model' && selection.id === model.id ? 'bg-[var(--active-bg)] text-[var(--active-text)]' : 'text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]'"
               @click="selectModel(supplier, model)"
             >
               <span
@@ -521,7 +521,7 @@ onBeforeUnmount(() => {
             <button
               v-if="!isCursorAccountSupplier(supplier)"
               type="button"
-              class="flex h-[26px] w-full cursor-pointer items-center gap-2 rounded-[6px] pl-[38px] pr-2 text-[12px] text-[#6f6f6f] transition-colors hover:text-[#6ee7a5]"
+              class="flex h-[26px] w-full cursor-pointer items-center gap-2 pl-[38px] pr-2 text-[12px] text-[var(--text-faint)] transition-colors hover:text-[#6ee7a5]"
               @click="openNewModelInSupplier(supplier)"
             >
               <span class="icon-[mdi--plus] text-[14px]"></span>
@@ -545,7 +545,7 @@ onBeforeUnmount(() => {
           <template #actions>
             <button
               type="button"
-              class="center-row gap-1 text-xs text-[#a3a3a3] transition-colors hover:text-[#f87171]"
+              class="center-row gap-1 text-xs text-[var(--text-secondary)] transition-colors hover:text-[#f87171]"
               :disabled="deletingSupplierKey === selectedSupplier.key"
               :title="deletingSupplierKey === selectedSupplier.key ? '删除中...' : '删除该供应商'"
               @click="handleDeleteSupplier(selectedSupplier)"
@@ -560,7 +560,7 @@ onBeforeUnmount(() => {
             @deleted="backToList"
           />
         </div>
-        <div v-else class="flex h-full flex-col items-center justify-center gap-3 text-[#6f6f6f]">
+        <div v-else class="flex h-full flex-col items-center justify-center gap-3 text-[var(--text-faint)]">
           <span class="icon-[mdi--layers-triple-outline] text-[40px] opacity-50" aria-hidden="true"></span>
           <div class="text-sm">左侧选择供应商或模型查看详情</div>
           <Button variant="primary" @click="openNewModel">新增模型</Button>

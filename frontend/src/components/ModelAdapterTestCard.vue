@@ -106,16 +106,16 @@ const summaryClass = computed(() => {
 </script>
 
 <template>
-  <div class="rounded-[8px] border px-3 py-3" :class="panelClass">
+  <div class="border px-3 py-3" :class="panelClass">
     <div class="flex items-start justify-between gap-3">
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-1.5">
           <div
-            :class="compact ? 'text-[11px] uppercase tracking-[0.08em] text-[#666]' : 'text-sm font-medium text-white'"
+            :class="compact ? 'text-[11px] uppercase tracking-[0.08em] text-[var(--text-faint)]' : 'text-sm font-medium text-[var(--text-primary)]'"
           >
             {{ title }}
           </div>
-          <div v-if="rawResponseText" class="center-row gap-1 text-[11px] text-[#8f8f8f]">
+          <div v-if="rawResponseText" class="center-row gap-1 text-[11px] text-[var(--text-secondary)]">
             <span>原始返回</span>
             <Tooltip :content="rawResponseText" copyable />
           </div>
@@ -126,7 +126,7 @@ const summaryClass = computed(() => {
       </div>
       <span
         v-if="stale"
-        class="shrink-0 rounded-[999px] border border-[#8a6d1a] px-2 py-1 text-xs text-[#f6d77a]"
+        class="shrink-0 border border-[#8a6d1a] px-2 py-1 text-xs text-[#f6d77a]"
       >
         需重测
       </span>
@@ -138,49 +138,49 @@ const summaryClass = computed(() => {
 
     <div
       v-if="showMetrics && normalizedStatus === 'success'"
-      class="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4"
+      class="mt-3 grid grid-cols-2 gap-px border border-[var(--border-1)] bg-[var(--border-1)] md:grid-cols-4"
     >
-      <div class="rounded-[8px] bg-[#1c1c1c] px-3 py-2">
-        <div class="text-[11px] uppercase tracking-[0.08em] text-[#666]">总生成 TPS</div>
-        <div class="mt-1 text-sm text-[#d4d4d4]">{{ Math.round(result?.tokensPerSecond ?? 0) }} t/s</div>
+      <div class="bg-[var(--bg-card)] px-3 py-2">
+        <div class="text-[11px] uppercase tracking-[0.08em] text-[var(--text-faint)]">总生成 TPS</div>
+        <div class="mt-1 text-sm text-[var(--text-secondary)]">{{ Math.round(result?.tokensPerSecond ?? 0) }} t/s</div>
       </div>
-      <div class="rounded-[8px] bg-[#1c1c1c] px-3 py-2">
-        <div class="text-[11px] uppercase tracking-[0.08em] text-[#666]">正文 TPS</div>
-        <div class="mt-1 text-sm text-[#d4d4d4]">{{ Math.round(result?.visibleTokensPerSecond ?? 0) }} t/s</div>
+      <div class="bg-[var(--bg-card)] px-3 py-2">
+        <div class="text-[11px] uppercase tracking-[0.08em] text-[var(--text-faint)]">正文 TPS</div>
+        <div class="mt-1 text-sm text-[var(--text-secondary)]">{{ Math.round(result?.visibleTokensPerSecond ?? 0) }} t/s</div>
       </div>
-      <div class="rounded-[8px] bg-[#1c1c1c] px-3 py-2">
-        <div class="text-[11px] uppercase tracking-[0.08em] text-[#666]">首响应</div>
-        <div class="mt-1 text-sm text-[#d4d4d4]">{{ formatDuration(result?.firstResponseMS) }}</div>
+      <div class="bg-[var(--bg-card)] px-3 py-2">
+        <div class="text-[11px] uppercase tracking-[0.08em] text-[var(--text-faint)]">首响应</div>
+        <div class="mt-1 text-sm text-[var(--text-secondary)]">{{ formatDuration(result?.firstResponseMS) }}</div>
       </div>
-      <div class="rounded-[8px] bg-[#1c1c1c] px-3 py-2">
-        <div class="text-[11px] uppercase tracking-[0.08em] text-[#666]">首字</div>
-        <div class="mt-1 text-sm text-[#d4d4d4]">{{ formatDuration(result?.firstTextTokenMS) }}</div>
+      <div class="bg-[var(--bg-card)] px-3 py-2">
+        <div class="text-[11px] uppercase tracking-[0.08em] text-[var(--text-faint)]">首字</div>
+        <div class="mt-1 text-sm text-[var(--text-secondary)]">{{ formatDuration(result?.firstTextTokenMS) }}</div>
       </div>
-      <div class="rounded-[8px] bg-[#1c1c1c] px-3 py-2">
-        <div class="text-[11px] uppercase tracking-[0.08em] text-[#666]">总耗时</div>
-        <div class="mt-1 text-sm text-[#d4d4d4]">{{ formatDuration(result?.totalDurationMS) }}</div>
+      <div class="bg-[var(--bg-card)] px-3 py-2">
+        <div class="text-[11px] uppercase tracking-[0.08em] text-[var(--text-faint)]">总耗时</div>
+        <div class="mt-1 text-sm text-[var(--text-secondary)]">{{ formatDuration(result?.totalDurationMS) }}</div>
       </div>
-      <div class="rounded-[8px] bg-[#1c1c1c] px-3 py-2">
-        <div class="text-[11px] uppercase tracking-[0.08em] text-[#666]">输出 Token</div>
-        <div class="mt-1 text-sm text-[#d4d4d4]">{{ result?.outputTokens ?? 0 }}</div>
+      <div class="bg-[var(--bg-card)] px-3 py-2">
+        <div class="text-[11px] uppercase tracking-[0.08em] text-[var(--text-faint)]">输出 Token</div>
+        <div class="mt-1 text-sm text-[var(--text-secondary)]">{{ result?.outputTokens ?? 0 }}</div>
       </div>
-      <div class="rounded-[8px] bg-[#1c1c1c] px-3 py-2">
-        <div class="text-[11px] uppercase tracking-[0.08em] text-[#666]">正文 Token</div>
-        <div class="mt-1 text-sm text-[#d4d4d4]">{{ result?.visibleOutputTokens ?? 0 }}</div>
+      <div class="bg-[var(--bg-card)] px-3 py-2">
+        <div class="text-[11px] uppercase tracking-[0.08em] text-[var(--text-faint)]">正文 Token</div>
+        <div class="mt-1 text-sm text-[var(--text-secondary)]">{{ result?.visibleOutputTokens ?? 0 }}</div>
       </div>
-      <div class="rounded-[8px] bg-[#1c1c1c] px-3 py-2">
-        <div class="text-[11px] uppercase tracking-[0.08em] text-[#666]">推理 Token</div>
-        <div class="mt-1 text-sm text-[#d4d4d4]">{{ result?.reasoningTokens ?? 0 }}</div>
+      <div class="bg-[var(--bg-card)] px-3 py-2">
+        <div class="text-[11px] uppercase tracking-[0.08em] text-[var(--text-faint)]">推理 Token</div>
+        <div class="mt-1 text-sm text-[var(--text-secondary)]">{{ result?.reasoningTokens ?? 0 }}</div>
       </div>
-      <div class="rounded-[8px] bg-[#1c1c1c] px-3 py-2">
-        <div class="text-[11px] uppercase tracking-[0.08em] text-[#666]">实际推理强度</div>
-        <div class="mt-1 text-sm text-[#d4d4d4]">{{ result?.effectiveThinkingEffort || '默认' }}</div>
+      <div class="bg-[var(--bg-card)] px-3 py-2">
+        <div class="text-[11px] uppercase tracking-[0.08em] text-[var(--text-faint)]">实际推理强度</div>
+        <div class="mt-1 text-sm text-[var(--text-secondary)]">{{ result?.effectiveThinkingEffort || '默认' }}</div>
       </div>
     </div>
 
     <div
       v-if="normalizedStatus === 'success' && result?.tokensEstimated"
-      class="mt-2 text-xs text-[#8f8f8f]"
+      class="mt-2 text-xs text-[var(--text-secondary)]"
     >
       输出 Token 为估算值
     </div>

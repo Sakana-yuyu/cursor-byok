@@ -327,20 +327,20 @@ onBeforeUnmount(() => {
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div class="min-w-0">
           <div class="center-row gap-2">
-            <h2 class="text-base font-semibold text-white">Cursor 账号</h2>
+            <h2 class="text-base font-semibold text-[var(--text-primary)]">Cursor 账号</h2>
             <Tooltip content="用于 Skills / MCP 的独立 Cursor 身份，可保存多个账号。">
-              <span class="icon-[mdi--information-outline] text-[15px] text-[#858585]" />
+              <span class="icon-[mdi--information-outline] text-[15px] text-[var(--text-faint)]" />
             </Tooltip>
           </div>
-          <p v-if="!isPanel" class="mt-1 text-xs text-[#8a8a8a]">
+          <p v-if="!isPanel" class="mt-1 text-xs text-[var(--text-secondary)]">
             感谢
             <button type="button" class="text-[#7dd3a0] underline-offset-2 hover:underline" @click="Browser.OpenURL(CURSOR_ACCOUNT_CONTRIBUTOR_URL)">@aike0210</button>
             赞助开发
           </p>
-          <p v-else class="mt-1 text-xs text-[#8a8a8a]">
+          <p v-else class="mt-1 text-xs text-[var(--text-secondary)]">
             管理控制面身份与 Cursor 客户端登录；切换后会自动刷新各厂商余额。
           </p>
-          <p class="mt-1 text-xs leading-5 text-[#8f8f8f]">
+          <p class="mt-1 text-xs leading-5 text-[var(--text-faint)]">
             Agent 内置模型执行通道仍需与真实 Cursor 请求协议完成比对验证，当前不会将账户授权用于第三方 API。
           </p>
         </div>
@@ -371,42 +371,42 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div v-if="busy && !accounts.length" class="rounded-[8px] border border-[#343434] bg-[#252525]/70 px-3 py-6 text-center text-sm text-[#8a8a8a]">
+      <div v-if="busy && !accounts.length" class="border border-[var(--border-1)] bg-[var(--bg-card)] px-3 py-6 text-center text-sm text-[var(--text-faint)]">
         <span class="icon-[mdi--loading] animate-spin text-[18px]" /> 读取账号…
       </div>
 
       <div
         v-else-if="accounts.length === 0"
-        class="flex flex-col items-center rounded-[8px] border border-dashed border-[#3f3f3f] bg-[#252525]/40 px-4 py-8 text-center"
+        class="flex flex-col items-center border border-dashed border-[var(--border-2)] bg-[var(--bg-card)] px-4 py-8 text-center"
       >
-        <span class="icon-[mdi--account-plus-outline] text-[36px] text-[#4a4a4a]" aria-hidden="true" />
-        <p class="mt-3 text-sm text-[#a3a3a3]">还没有保存的 Cursor 账号</p>
-        <p class="mt-1 max-w-sm text-xs text-[#737373]">添加后可分别设置控制面当前账号，或写入 Cursor 客户端登录态。</p>
+        <span class="icon-[mdi--account-plus-outline] text-[36px] text-[var(--text-faint)]" aria-hidden="true" />
+        <p class="mt-3 text-sm text-[var(--text-secondary)]">还没有保存的 Cursor 账号</p>
+        <p class="mt-1 max-w-sm text-xs text-[var(--text-faint)]">添加后可分别设置控制面当前账号，或写入 Cursor 客户端登录态。</p>
       </div>
 
       <div v-else class="flex flex-col gap-2">
         <div
           v-for="account in accounts"
           :key="account.id"
-          class="rounded-[8px] border px-3 py-3 transition-colors"
-          :class="account.isCurrent ? 'border-[#2f6b49]/60 bg-[#1f3a2c]/40' : 'border-[#343434] bg-[#252525]/70'"
+          class="border px-3 py-3 transition-colors"
+          :class="account.isCurrent ? 'border-[#2f6b49]/60 bg-[#1f3a2c]/40' : 'border-[var(--border-1)] bg-[var(--bg-card)]'"
         >
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="center-row min-w-0 gap-3">
               <div
                 class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-sm font-semibold"
-                :class="account.isCurrent ? 'border-[#2f6b49] bg-[#1f3a2c] text-[#7dd3a0]' : 'border-[#3f3f3f] bg-[#232323] text-[#d4d4d4]'"
+                :class="account.isCurrent ? 'border-[#2f6b49] bg-[#1f3a2c] text-[#7dd3a0]' : 'border-[var(--border-2)] bg-[var(--bg-card)] text-[var(--text-secondary)]'"
               >
                 {{ accountInitial(account.email) }}
               </div>
               <div class="min-w-0">
                 <div class="center-row min-w-0 flex-wrap gap-2">
-                  <span class="truncate text-sm font-medium text-white">{{ account.email || "未命名账号" }}</span>
-                  <span v-if="account.isCurrent" class="rounded-full border border-[#2f6b49] px-2 py-0.5 text-[10px] text-[#7dd3a0]">控制面当前</span>
+                  <span class="truncate text-sm font-medium text-[var(--text-primary)]">{{ account.email || "未命名账号" }}</span>
+                  <span v-if="account.isCurrent" class="border border-[#2f6b49] px-2 py-0.5 text-[10px] text-[#7dd3a0]">控制面当前</span>
                 </div>
-                <div v-if="accountHint(account)" class="mt-0.5 text-[11px] text-[#737373]">{{ accountHint(account) }}</div>
+                <div v-if="accountHint(account)" class="mt-0.5 text-[11px] text-[var(--text-faint)]">{{ accountHint(account) }}</div>
                 <div v-if="account.tags?.length" class="mt-2 flex flex-wrap gap-1">
-                  <span v-for="tag in account.tags" :key="tag" class="rounded-full border border-[#3f3f3f] px-2 py-0.5 text-[10px] text-[#a3a3a3]">{{ tag }}</span>
+                  <span v-for="tag in account.tags" :key="tag" class="border border-[var(--border-2)] px-2 py-0.5 text-[10px] text-[var(--text-secondary)]">{{ tag }}</span>
                 </div>
               </div>
             </div>
@@ -451,12 +451,12 @@ onBeforeUnmount(() => {
       class="fixed inset-0 z-[100000] flex items-center justify-center bg-black/50 p-4"
       @click.self="clearImportDialog"
     >
-      <div class="w-full max-w-[420px] rounded-[8px] border border-[#343434] bg-[#292929] p-5" role="dialog" aria-modal="true" :aria-label="importDialog === 'token' ? '导入 Token' : '导入恢复包'">
-        <h3 class="mb-3 text-base font-medium text-white">{{ importDialog === "token" ? "导入 Token" : "导入恢复包" }}</h3>
-        <p class="mb-3 text-sm text-[#a3a3a3]">{{ importDialog === "token" ? "粘贴 Cursor Token，提交后立即从内存清除。" : "粘贴恢复包 JSON，提交后立即从内存清除。" }}</p>
+      <div class="w-full max-w-[420px] border border-[var(--border-1)] bg-[var(--bg-card)] p-5" role="dialog" aria-modal="true" :aria-label="importDialog === 'token' ? '导入 Token' : '导入恢复包'">
+        <h3 class="mb-3 text-base font-medium text-[var(--text-primary)]">{{ importDialog === "token" ? "导入 Token" : "导入恢复包" }}</h3>
+        <p class="mb-3 text-sm text-[var(--text-secondary)]">{{ importDialog === "token" ? "粘贴 Cursor Token，提交后立即从内存清除。" : "粘贴恢复包 JSON，提交后立即从内存清除。" }}</p>
         <textarea
           v-model="importValue"
-          class="mb-4 h-28 w-full rounded-[6px] border border-[#3f3f3f] bg-[#232323] p-2 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+          class="mb-4 h-28 w-full border border-[var(--border-2)] bg-[var(--bg-card)] p-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
           :placeholder="importDialog === 'token' ? 'Token' : '{ }'"
           autocomplete="off"
         />
@@ -471,11 +471,11 @@ onBeforeUnmount(() => {
       class="fixed inset-0 z-[100000] flex items-center justify-center bg-black/50 p-4"
       @click.self="clearTagDialog"
     >
-      <div class="w-full max-w-[380px] rounded-[8px] border border-[#343434] bg-[#292929] p-5" role="dialog" aria-modal="true" aria-label="编辑标签">
-        <h3 class="mb-3 text-base font-medium text-white">编辑标签</h3>
+      <div class="w-full max-w-[380px] border border-[var(--border-1)] bg-[var(--bg-card)] p-5" role="dialog" aria-modal="true" aria-label="编辑标签">
+        <h3 class="mb-3 text-base font-medium text-[var(--text-primary)]">编辑标签</h3>
         <input
           v-model="tagValue"
-          class="mb-4 h-9 w-full rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 text-sm text-[#e5e5e5] outline-none focus:border-[#10AD5D]"
+          class="mb-4 h-9 w-full border border-[var(--border-2)] bg-[var(--bg-card)] px-3 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
           placeholder="用逗号分隔"
         />
         <div class="flex justify-end gap-2">
@@ -498,7 +498,7 @@ onBeforeUnmount(() => {
   text-align: left;
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: #d4d4d4;
+  color: var(--text-secondary);
 }
 .menu-item:hover {
   background: rgb(255 255 255 / 0.05);

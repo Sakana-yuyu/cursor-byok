@@ -1115,8 +1115,8 @@ onMounted(() => {
       :default-expanded="false"
     >
       <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div class="text-sm text-[#8f8f8f]">
-          当前共 {{ appState.delegation.groups.length }} 个模型组
+        <div class="text-sm text-[var(--text-secondary)]">
+          当前共 <span class="tabular-nums" style="font-family: var(--font-num)">{{ appState.delegation.groups.length }}</span> 个模型组
         </div>
         <Button variant="default" :disabled="!appState.configReady || groupCreating" @click="handleAddGroup">
           新增模型组
@@ -1125,7 +1125,7 @@ onMounted(() => {
 
       <div
         v-if="!appState.delegation.groups.length"
-        class="rounded-[8px] border border-dashed border-[#444] px-3 py-5 text-sm text-[#858585]"
+        class="border border-dashed border-[var(--border-2)] px-3 py-5 text-sm text-[var(--text-secondary)]"
       >
         尚未配置委派模型组，请先在模型配置中添加模型适配器。
       </div>

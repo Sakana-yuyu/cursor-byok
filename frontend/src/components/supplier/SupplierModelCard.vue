@@ -65,41 +65,41 @@ const isCursorAccountModel = (adapter) => adapter?.source === SUPPLIER_MODEL_SOU
           </label>
           <div class="min-w-0 flex-1">
             <div class="center-row gap-1.5">
-              <span class="truncate text-base font-medium text-white">{{ adapter.displayName }}</span>
+              <span class="truncate text-base font-medium text-[var(--text-primary)]">{{ adapter.displayName }}</span>
               <span
                 v-if="health === 'ok'"
-                class="shrink-0 rounded-full bg-[#10AD5D]/15 px-1.5 py-0.5 text-[10px] text-[#6ee7a5]"
+                class="shrink-0 border border-[#10AD5D]/40 bg-[#10AD5D]/10 px-1.5 py-0.5 text-[10px] text-[#6ee7a5]"
               >可用</span>
               <span
                 v-else-if="health === 'fail'"
-                class="shrink-0 rounded-full bg-[#f87171]/15 px-1.5 py-0.5 text-[10px] text-[#fca5a5]"
+                class="shrink-0 border border-[#f87171]/40 bg-[#f87171]/10 px-1.5 py-0.5 text-[10px] text-[#fca5a5]"
               >失败</span>
               <span
                 v-if="adapter.disabled"
                 title="该模型不会进入 Cursor 模型列表"
-                class="shrink-0 rounded-full bg-[#f59e0b]/15 px-1.5 py-0.5 text-[10px] text-[#fcd34d]"
+                class="shrink-0 border border-[#f59e0b]/40 bg-[#f59e0b]/10 px-1.5 py-0.5 text-[10px] text-[#fcd34d]"
               >已停用</span>
             </div>
-            <div class="mt-1 truncate text-sm text-[#8f8f8f]">{{ adapter.modelID }}</div>
-            <div v-if="adapter.type === 'openai'" class="mt-1 flex flex-wrap gap-1.5 text-xs text-[#737373]">
-              <span class="rounded-full border border-[#3a3a3a] bg-[#232323] px-2 py-0.5">
+            <div class="mt-1 truncate text-sm text-[var(--text-secondary)]">{{ adapter.modelID }}</div>
+            <div v-if="adapter.type === 'openai'" class="mt-1 flex flex-wrap gap-1.5 text-xs text-[var(--text-faint)]">
+              <span class="border border-[var(--border-1)] bg-[var(--bg-card)] px-2 py-0.5">
                 {{ resolvedOpenAIEndpoint(adapter) }}
               </span>
-              <span class="rounded-full border border-[#24553c] bg-[#173524] px-2 py-0.5 text-[#86efac]">
+              <span class="border border-[#24553c] bg-[#173524] px-2 py-0.5 text-[#86efac]">
                 {{ formatOpenAIRequestGroup(resolvedOpenAIRequestGroup(adapter), resolvedOpenAIEndpoint(adapter)) }}
               </span>
             </div>
           </div>
           <span :class="[providerIcon(adapter.type), 'text-[20px] shrink-0']"></span>
         </div>
-        <div class="grid grid-cols-2 gap-2 text-sm text-[#a3a3a3]">
-          <div class="rounded-[8px] bg-[#232323] px-3 py-2">
-            <div class="text-[12px] uppercase tracking-[0.08em] text-[#666]">Host</div>
-            <div class="mt-1 truncate text-[#d4d4d4]">{{ isCursorAccountModel(adapter) ? '账户通道' : formatHost(adapter.baseURL) }}</div>
+        <div class="grid grid-cols-2 gap-2 text-sm text-[var(--text-secondary)]">
+          <div class="bg-[var(--bg-card)] px-3 py-2">
+            <div class="text-[12px] uppercase tracking-[0.08em] text-[var(--text-faint)]">Host</div>
+            <div class="mt-1 truncate text-[var(--text-primary)]">{{ isCursorAccountModel(adapter) ? '账户通道' : formatHost(adapter.baseURL) }}</div>
           </div>
-          <div class="rounded-[8px] bg-[#232323] px-3 py-2">
-            <div class="text-[12px] uppercase tracking-[0.08em] text-[#666]">{{ isCursorAccountModel(adapter) ? '执行状态' : 'API Key' }}</div>
-            <div class="mt-1 truncate text-[#d4d4d4]">{{ isCursorAccountModel(adapter) ? '待真实协议验证' : maskSecret(adapter.apiKey) }}</div>
+          <div class="bg-[var(--bg-card)] px-3 py-2">
+            <div class="text-[12px] uppercase tracking-[0.08em] text-[var(--text-faint)]">{{ isCursorAccountModel(adapter) ? '执行状态' : 'API Key' }}</div>
+            <div class="mt-1 truncate text-[var(--text-primary)]">{{ isCursorAccountModel(adapter) ? '待真实协议验证' : maskSecret(adapter.apiKey) }}</div>
           </div>
         </div>
         <ModelAdapterTestCard
@@ -109,7 +109,7 @@ const isCursorAccountModel = (adapter) => adapter?.source === SUPPLIER_MODEL_SOU
           :result="result"
         />
       </div>
-      <div class="center-row flex-wrap justify-end gap-2 border-t border-[#343434] pt-3">
+      <div class="center-row flex-wrap justify-end gap-2 border-t border-[var(--border-1)] pt-3">
         <Button variant="default" :disabled="saving || testing || isCursorAccountModel(adapter)" @click="emit('test')">
           {{ isCursorAccountModel(adapter) ? "账户通道待验证" : (testing ? "测试中..." : "测试") }}
         </Button>

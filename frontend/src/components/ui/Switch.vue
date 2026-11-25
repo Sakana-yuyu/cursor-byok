@@ -34,14 +34,14 @@ function handleToggle() {
       <div
         v-if="description"
         :class="compact ? 'text-[11px] leading-[16px]' : 'text-xs'"
-        class="text-[#a3a3a3]"
+        class="text-[var(--text-secondary)]"
       >
         {{ description }}
       </div>
       <div
         :class="[
           compact ? 'text-[11px] leading-[16px]' : 'text-xs',
-          enabled ? 'text-[#10AD5D]' : 'text-[#a3a3a3]',
+          enabled ? 'text-[#10AD5D]' : 'text-[var(--text-secondary)]',
         ]"
       >
         {{ busy ? busyText : enabled ? enabledText : disabledText }}
@@ -54,13 +54,15 @@ function handleToggle() {
       :aria-checked="enabled"
       :aria-label="ariaLabel || label || undefined"
       :disabled="disabled || busy"
-      class="relative inline-flex h-[22px] w-[40px] shrink-0 cursor-pointer rounded-full outline-none transition-all duration-200 ease-out disabled:cursor-not-allowed disabled:opacity-55 focus-visible:ring-2 focus-visible:ring-[#10AD5D]/35"
-      :class="enabled ? 'bg-[#10AD5D]' : 'bg-[rgba(255,255,255,0.22)]'"
+      class="relative inline-flex h-[20px] w-[40px] shrink-0 cursor-pointer border border-[var(--border-2)] bg-[var(--bg-app)] outline-none transition-colors duration-150 ease-out disabled:cursor-not-allowed disabled:opacity-55 focus-visible:ring-2 focus-visible:ring-[#10AD5D]/35"
+      :class="{ '!border-[#10AD5D]': enabled }"
       @click="handleToggle"
     >
+      <!-- dir-1「仪器面板」：直角轨道 + 直角方块滑块；steps(2) 阶梯缓动的仪器感 -->
       <span
-        class="absolute left-[2px] top-[2px] inline-flex h-[18px] w-[18px] rounded-full bg-white shadow-[0_2px_5px_rgba(0,0,0,0.22)] transition-all duration-200 ease-out"
-        :class="enabled ? 'translate-x-[18px]' : 'translate-x-0'"
+        class="absolute left-[2px] top-[2px] inline-flex h-[14px] w-[14px] transition-transform duration-150"
+        style="transition-timing-function: steps(2, jump-end)"
+        :class="enabled ? 'translate-x-[20px] bg-[#10AD5D]' : 'translate-x-0 bg-[var(--text-faint)]'"
       />
     </button>
   </div>

@@ -55,7 +55,7 @@ function toggleVisibility() {
       :type="inputType"
       :placeholder="placeholder"
       :disabled="disabled"
-      class="h-9 w-full rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-3 text-sm text-[#e5e5e5] outline-none transition-colors focus:border-[#10AD5D] disabled:cursor-not-allowed disabled:opacity-60"
+      class="h-9 w-full border border-[var(--border-2)] bg-[var(--bg-card)] px-3 text-sm text-[var(--text-primary)] outline-none transition-colors focus:border-[#10AD5D] disabled:cursor-not-allowed disabled:opacity-60"
       :class="canToggleVisibility ? 'pr-10' : ''"
       @input="handleInput"
     />
@@ -63,7 +63,7 @@ function toggleVisibility() {
     <button
       v-if="canToggleVisibility"
       type="button"
-      class="absolute inset-y-0 right-0 center-row px-3 text-[#8f8f8f] transition-colors hover:text-[#d4d4d4] focus:text-[#d4d4d4] focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+      class="absolute inset-y-0 right-0 center-row px-3 text-[var(--text-faint)] transition-colors hover:text-[var(--text-primary)] focus:text-[var(--text-primary)] focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
       :aria-label="isPasswordVisible ? '隐藏访问密钥' : '显示访问密钥'"
       :aria-pressed="isPasswordVisible"
       :disabled="disabled"

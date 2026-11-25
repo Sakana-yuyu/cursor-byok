@@ -133,17 +133,17 @@ onMounted(() => {
   <div class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">
     <Card>
       <ControlCenterSection title="保存当前配置" description="导出不含 API Key 的配置快照，便于在多环境间迁移。" icon="icon-[mdi--content-save-outline]">
-        <label class="flex flex-col gap-1 text-xs text-[#a3a3a3]">
+        <label class="flex flex-col gap-1 text-xs text-[var(--text-secondary)]">
           档案名称
-          <input v-model="name" class="rounded-[6px] border border-[#343434] bg-[#1f1f1f] px-2 py-2 text-sm text-white outline-none focus:border-[#10AD5D]" />
+          <input v-model="name" class="border border-[var(--border-2)] bg-[var(--bg-card)] px-2 py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[#10AD5D]" />
         </label>
         <div class="mt-3 flex flex-wrap gap-2">
           <button
             v-for="item in DOMAIN_OPTIONS"
             :key="item.id"
             type="button"
-            class="center-row gap-1 rounded-[6px] border px-2.5 py-1.5 text-xs transition-colors"
-            :class="domains.includes(item.id) ? 'border-[#2f6b49] bg-[#1f3a2c] text-white' : 'border-[#343434] text-[#a3a3a3] hover:border-[#4a4a4a]'"
+            class="center-row gap-1 border px-2.5 py-1.5 text-xs transition-colors"
+            :class="domains.includes(item.id) ? 'border-[#10AD5D]/40 bg-[var(--active-bg)] text-[var(--active-text)]' : 'border-[var(--border-1)] text-[var(--text-secondary)] hover:border-[var(--border-2)] hover:text-[var(--text-primary)]'"
             @click="toggleDomain(item.id)"
           >
             <span :class="item.icon" class="text-[13px]" aria-hidden="true" />
@@ -159,18 +159,18 @@ onMounted(() => {
     </Card>
 
     <ControlCenterSection title="已保存档案" description="应用前会预览变更；凭据需在本机重新绑定。" icon="icon-[mdi--folder-multiple-outline]">
-      <div v-if="loading" class="py-8 text-center text-sm text-[#8a8a8a]">
+      <div v-if="loading" class="py-8 text-center text-sm text-[var(--text-faint)]">
         <span class="icon-[mdi--loading] animate-spin text-[20px]" /> 加载档案…
       </div>
-      <div v-else-if="!profiles.length" class="rounded-[8px] border border-dashed border-[#3f3f3f] px-3 py-8 text-center text-sm text-[#8a8a8a]">
+      <div v-else-if="!profiles.length" class="border border-dashed border-[var(--border-2)] px-3 py-8 text-center text-sm text-[var(--text-faint)]">
         还没有配置档案。保存当前配置或导入 JSON 后会显示在这里。
       </div>
       <div v-else class="grid gap-3">
         <Card v-for="profile in profiles" :key="profile.id">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <div class="text-sm font-medium text-white">{{ profile.name }}</div>
-              <div class="mt-1 text-xs text-[#737373]">
+              <div class="text-sm font-medium text-[var(--text-primary)]">{{ profile.name }}</div>
+              <div class="mt-1 text-xs text-[var(--text-faint)]">
                 {{ profile.domains?.length ? profile.domains.join(" · ") : "未标注域" }}
               </div>
             </div>
@@ -189,23 +189,23 @@ onMounted(() => {
       <ControlCenterSection title="档案预览" icon="icon-[mdi--file-eye-outline]">
         <div class="grid gap-2 text-sm">
           <div class="center-row justify-between gap-2">
-            <span class="text-[#a3a3a3]">可应用</span>
+            <span class="text-[var(--text-secondary)]">可应用</span>
             <span :class="preview.canApply ? 'text-[#6ee7a5]' : 'text-[#fca5a5]'">{{ preview.canApply ? "是" : "否" }}</span>
           </div>
           <div class="center-row justify-between gap-2">
-            <span class="text-[#a3a3a3]">变更项</span>
-            <span class="text-white">{{ preview.changes?.length || 0 }}</span>
+            <span class="text-[var(--text-secondary)]">变更项</span>
+            <span class="text-[var(--text-primary)]">{{ preview.changes?.length || 0 }}</span>
           </div>
         </div>
-        <div v-if="preview.changes?.length" class="mt-3 max-h-[200px] overflow-y-auto rounded-[8px] border border-[#343434]">
+        <div v-if="preview.changes?.length" class="mt-3 max-h-[200px] overflow-y-auto border border-[var(--border-1)]">
           <div
             v-for="change in preview.changes"
             :key="`${change.domain}-${change.path}`"
-            class="border-b border-[#343434] px-3 py-2 text-xs last:border-b-0"
+            class="border-b border-[var(--border-1)] px-3 py-2 text-xs last:border-b-0"
           >
-            <span class="text-[#737373]">{{ change.domain }}</span>
-            <span class="mx-1 text-[#525252]">·</span>
-            <span class="font-mono text-[#e5e5e5]">{{ change.path }}</span>
+            <span class="text-[var(--text-faint)]">{{ change.domain }}</span>
+            <span class="mx-1 text-[var(--text-faint)]">·</span>
+            <span class="font-mono text-[var(--text-primary)]">{{ change.path }}</span>
           </div>
         </div>
       </ControlCenterSection>

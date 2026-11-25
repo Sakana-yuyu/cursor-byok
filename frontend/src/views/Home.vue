@@ -414,21 +414,21 @@ void maybePromptDefenderExclusion().catch(() => {});
               <template #items="{ close }">
                 <button
                   type="button"
-                  class="flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-left text-sm text-[#d4d4d4] transition-colors hover:bg-white/5 disabled:cursor-not-allowed disabled:text-[#5f5f5f]"
+                  class="flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-left text-sm text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-hover)] disabled:cursor-not-allowed disabled:text-[var(--text-faint)]"
                   :disabled="restartingCursor"
                   role="menuitem"
                   @click="() => { close(); void handleRestartCursor(); }"
-                ><span class="icon-[mdi--restart] text-[15px] text-[#a3a3a3]" /><span>{{ restartingCursor ? "重启中..." : restartLabel }}</span></button>
+                ><span class="icon-[mdi--restart] text-[15px] text-[var(--text-secondary)]" /><span>{{ restartingCursor ? "重启中..." : restartLabel }}</span></button>
               </template>
             </ActionMenu>
             <Button variant="primary" :disabled="appState.serviceBusy" data-tour-target="home-service-toggle" @click="handleToggleService"><span class="icon-[mdi--pause] text-[15px]" v-if="appState.serviceRunning" /><span class="icon-[mdi--play] text-[15px]" v-else /><span>{{ appViewState.serviceButtonText }}</span></Button>
             <ActionMenu>
               <template #trigger><Button variant="default">更多<span class="icon-[mdi--chevron-down] text-[13px]" /></Button></template>
               <template #items="{ close }">
-                <button type="button" class="flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-left text-sm text-[#d4d4d4] transition-colors hover:bg-white/5" role="menuitem" @click="() => { close(); void handleOpenRequestMetrics(); }"><span class="icon-[mdi--text-box-search-outline] text-[15px] text-[#a3a3a3]" />请求明细</button>
-                <button type="button" class="flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-left text-sm text-[#d4d4d4] transition-colors hover:bg-white/5 disabled:cursor-not-allowed disabled:text-[#5f5f5f]" :disabled="repairingProxy" role="menuitem" @click="() => { close(); void handleRepairProxy(); }"><span class="icon-[mdi--wrench-outline] text-[15px] text-[#a3a3a3]" />{{ repairingProxy ? "修复中..." : "修复代理" }}</button>
-                <button type="button" class="flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-left text-sm text-[#d4d4d4] transition-colors hover:bg-white/5 disabled:cursor-not-allowed disabled:text-[#5f5f5f]" :disabled="exportingLogs" role="menuitem" @click="() => { close(); void handleExportLogs(); }"><span class="icon-[mdi--archive-arrow-down-outline] text-[15px] text-[#a3a3a3]" />{{ exportingLogs ? "导出中..." : "导出日志 ZIP" }}</button>
-                <button type="button" class="flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-left text-sm text-[#d4d4d4] transition-colors hover:bg-white/5" role="menuitem" @click="() => { close(); void handleOpenLogsDirectory(); }"><span class="icon-[mdi--folder-open-outline] text-[15px] text-[#a3a3a3]" />打开日志目录</button>
+                <button type="button" class="flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-left text-sm text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-hover)]" role="menuitem" @click="() => { close(); void handleOpenRequestMetrics(); }"><span class="icon-[mdi--text-box-search-outline] text-[15px] text-[var(--text-secondary)]" />请求明细</button>
+                <button type="button" class="flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-left text-sm text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-hover)] disabled:cursor-not-allowed disabled:text-[var(--text-faint)]" :disabled="repairingProxy" role="menuitem" @click="() => { close(); void handleRepairProxy(); }"><span class="icon-[mdi--wrench-outline] text-[15px] text-[var(--text-secondary)]" />{{ repairingProxy ? "修复中..." : "修复代理" }}</button>
+                <button type="button" class="flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-left text-sm text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-hover)] disabled:cursor-not-allowed disabled:text-[var(--text-faint)]" :disabled="exportingLogs" role="menuitem" @click="() => { close(); void handleExportLogs(); }"><span class="icon-[mdi--archive-arrow-down-outline] text-[15px] text-[var(--text-secondary)]" />{{ exportingLogs ? "导出中..." : "导出日志 ZIP" }}</button>
+                <button type="button" class="flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-left text-sm text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-hover)]" role="menuitem" @click="() => { close(); void handleOpenLogsDirectory(); }"><span class="icon-[mdi--folder-open-outline] text-[15px] text-[var(--text-secondary)]" />打开日志目录</button>
               </template>
             </ActionMenu>
             <Button variant="default" @click="guidedTour.start()"><span class="icon-[mdi--compass-outline] text-[14px]" />使用引导</Button>

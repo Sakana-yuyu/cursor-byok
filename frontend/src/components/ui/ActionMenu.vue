@@ -159,7 +159,7 @@ onBeforeUnmount(() => document.removeEventListener("click", handleDocumentClick)
       aria-haspopup="menu"
       :aria-expanded="open"
       :aria-controls="menuId"
-      class="inline-block outline-none focus-visible:ring-2 focus-visible:ring-[#10AD5D]/45 focus-visible:rounded-[6px]"
+      class="inline-block outline-none focus-visible:ring-2 focus-visible:ring-[#10AD5D]/45"
       @click="toggle"
       @keydown="onTriggerKeydown"
     >
@@ -169,7 +169,7 @@ onBeforeUnmount(() => document.removeEventListener("click", handleDocumentClick)
       v-if="open"
       :id="menuId"
       :class="[
-        'absolute top-full z-50 mt-1 overflow-hidden rounded-[8px] border border-[#343434] bg-[#222222] py-1 shadow-lg shadow-black/40',
+        'absolute top-full z-50 mt-1 overflow-hidden border border-[var(--border-2)] bg-[var(--bg-card)] py-1',
         matchTrigger ? 'left-0 right-0' : 'right-0',
       ]"
       :style="matchTrigger ? {} : { minWidth: minWidth }"

@@ -155,8 +155,7 @@ onBeforeUnmount(() => {
           <div
             ref="dialogRef"
             v-show="visible"
-            class="relative z-10 w-full max-w-[360px] overflow-hidden rounded-[8px] p-px shadow-[0_25px_50px_-12px_rgba(0,0,0,0.6)] focus:outline-none"
-            style="background: linear-gradient(to bottom, #656565 0%, #3A3A3A 10px, #3A3A3A 100%);"
+            class="relative z-10 w-full max-w-[360px] overflow-hidden border border-[var(--border-1)] bg-[var(--bg-card)] focus:outline-none"
             role="dialog"
             aria-modal="true"
             :aria-labelledby="titleId"
@@ -164,17 +163,17 @@ onBeforeUnmount(() => {
             @click.stop
             @keydown="onKeydown"
           >
-            <div class="rounded-[7px] bg-[#292929] p-5">
-              <h3 :id="titleId" class="mb-3 text-base font-medium text-white">
+            <div class="p-5">
+              <h3 :id="titleId" class="mb-3 text-base font-medium text-[var(--text-primary)]">
                 {{ title }}
               </h3>
               <!-- Markdown 解析器按需加载；加载或失败时保留原始文本，避免用户看到空白内容。 -->
               <div
                 v-if="markdown && markdownReady"
-                class="modal-md mb-5 max-h-[55vh] overflow-y-auto text-sm leading-relaxed text-[#a3a3a3]"
+                class="modal-md mb-5 max-h-[55vh] overflow-y-auto text-sm leading-relaxed text-[var(--text-secondary)]"
                 v-html="renderedHtml"
               />
-              <p v-else class="mb-5 max-h-[55vh] overflow-y-auto whitespace-pre-wrap text-sm leading-relaxed text-[#a3a3a3]">
+              <p v-else class="mb-5 max-h-[55vh] overflow-y-auto whitespace-pre-wrap text-sm leading-relaxed text-[var(--text-secondary)]">
                 {{ content }}
               </p>
               <div class="flex justify-end gap-2">
@@ -211,15 +210,15 @@ onBeforeUnmount(() => {
 }
 
 /* Markdown 渲染样式 */
-.modal-md { color: #a3a3a3; }
-.modal-md h1, .modal-md h2 { color: #e5e5e5; font-size: 13px; font-weight: 600; margin: 12px 0 6px; padding-bottom: 4px; border-bottom: 1px solid #3a3a3a; }
-.modal-md h3 { color: #d4d4d4; font-size: 12px; font-weight: 600; margin: 10px 0 4px; }
+.modal-md { color: var(--text-secondary); }
+.modal-md h1, .modal-md h2 { color: var(--text-primary); font-size: 13px; font-weight: 600; margin: 12px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--border-2); }
+.modal-md h3 { color: var(--text-secondary); font-size: 12px; font-weight: 600; margin: 10px 0 4px; }
 .modal-md h1:first-child, .modal-md h2:first-child { margin-top: 0; }
 .modal-md ul { margin: 4px 0 8px; padding-left: 16px; list-style: disc; }
 .modal-md li { margin: 3px 0; line-height: 1.5; }
-.modal-md strong { color: #e5e5e5; font-weight: 600; }
-.modal-md code { background: rgba(110,231,165,0.1); color: #6ee7a5; border-radius: 3px; padding: 1px 4px; font-size: 11px; font-family: ui-monospace, monospace; }
-.modal-md blockquote { border-left: 2px solid #444; margin: 8px 0 4px; padding: 4px 10px; color: #777; font-size: 11px; }
-.modal-md hr { border: none; border-top: 1px solid #3a3a3a; margin: 10px 0; }
+.modal-md strong { color: var(--text-primary); font-weight: 600; }
+.modal-md code { background: rgba(110,231,165,0.1); color: var(--brand-soft); padding: 1px 4px; font-size: 11px; font-family: ui-monospace, monospace; }
+.modal-md blockquote { border-left: 2px solid var(--border-2); margin: 8px 0 4px; padding: 4px 10px; color: var(--text-secondary); font-size: 11px; }
+.modal-md hr { border: none; border-top: 1px solid var(--border-2); margin: 10px 0; }
 .modal-md p { margin: 4px 0; }
 </style>

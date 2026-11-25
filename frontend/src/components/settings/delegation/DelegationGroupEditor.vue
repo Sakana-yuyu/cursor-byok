@@ -127,7 +127,7 @@ function handlePermissionToggle(permission, enabled) {
 </script>
 
 <template>
-  <article class="rounded-[8px] border border-white/10 bg-black/15 p-4">
+  <article class="border border-[var(--border-1)] bg-[var(--bg-card)] p-4">
     <div class="flex flex-wrap items-center gap-3">
       <DelegationIconButton
         :icon="expanded ? 'icon-[mdi--chevron-up]' : 'icon-[mdi--chevron-down]'"
@@ -138,19 +138,20 @@ function handlePermissionToggle(permission, enabled) {
 
       <div class="min-w-0 flex-1">
         <div class="flex min-w-0 items-center gap-2">
-          <span class="truncate text-sm font-medium text-white">{{ groupDisplayName }}</span>
+          <span class="truncate text-sm font-medium text-[var(--text-primary)]">{{ groupDisplayName }}</span>
           <span
-            class="shrink-0 rounded-[4px] px-1.5 py-0.5 text-[10px]"
-            :class="group.enabled ? 'bg-[#10AD5D]/15 text-[#42d487]' : 'bg-white/8 text-[#8f8f8f]'"
+            class="shrink-0 border px-1.5 py-0.5 text-[10px] tabular-nums"
+            style="font-family: var(--font-num)"
+            :class="group.enabled ? 'border-[var(--border-1)] bg-[var(--active-bg)] text-[var(--active-text)]' : 'border-[var(--border-1)] bg-[var(--bg-app)] text-[var(--text-secondary)]'"
           >
             {{ group.enabled ? "已启用" : "已停用" }}
           </span>
         </div>
-        <div class="mt-1 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#8f8f8f]">
-          <span>{{ selectedModelNames.length }} 个可用模型</span>
+        <div class="mt-1 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[var(--text-secondary)]">
+          <span class="tabular-nums" style="font-family: var(--font-num)">{{ selectedModelNames.length }} 个可用模型</span>
           <span>默认：{{ defaultModelLabel }}</span>
           <span>{{ executionModeLabel }}</span>
-          <span v-if="saveStatusLabel" :class="error ? 'text-[#f2a7a7]' : 'text-[#8f8f8f]'">{{ saveStatusLabel }}</span>
+          <span v-if="saveStatusLabel" :class="error ? 'text-[#f2a7a7]' : 'text-[var(--text-secondary)]'">{{ saveStatusLabel }}</span>
         </div>
       </div>
 
@@ -189,7 +190,7 @@ function handlePermissionToggle(permission, enabled) {
       </div>
     </div>
 
-    <div v-if="expanded" class="mt-4 space-y-4 border-t border-white/10 pt-4">
+    <div v-if="expanded" class="mt-4 space-y-4 border-t border-[var(--border-1)] pt-4">
       <Input
         :model-value="nameDraft"
         :disabled="busy"
@@ -202,7 +203,7 @@ function handlePermissionToggle(permission, enabled) {
 
       <div class="grid gap-3 lg:grid-cols-2">
         <div class="space-y-2">
-          <div class="text-[11px] font-medium text-[#8f8f8f]">执行模式</div>
+          <div class="text-[11px] font-medium text-[var(--text-secondary)]">执行模式</div>
           <Select
             :model-value="group.executionMode"
             :options="modeOptions"
@@ -213,7 +214,7 @@ function handlePermissionToggle(permission, enabled) {
         </div>
 
         <div class="space-y-2">
-          <div class="text-[11px] font-medium text-[#8f8f8f]">默认模型</div>
+          <div class="text-[11px] font-medium text-[var(--text-secondary)]">默认模型</div>
           <ModelTreeSelect
             :model-value="group.defaultModelID"
             :adapters="defaultModelAdapters"
@@ -225,8 +226,8 @@ function handlePermissionToggle(permission, enabled) {
         </div>
       </div>
 
-      <div class="space-y-2 border-t border-white/10 pt-3">
-        <div class="text-[11px] font-medium text-[#8f8f8f]">可用模型</div>
+      <div class="space-y-2 border-t border-[var(--border-1)] pt-3">
+        <div class="text-[11px] font-medium text-[var(--text-secondary)]">可用模型</div>
         <ModelTreeMultiSelect
           :model-value="group.modelIDs"
           :adapters="modelAdapters"
@@ -237,8 +238,8 @@ function handlePermissionToggle(permission, enabled) {
         />
       </div>
 
-      <div class="space-y-3 border-t border-white/10 pt-3">
-        <div class="text-[11px] font-medium text-[#8f8f8f]">工具权限</div>
+      <div class="space-y-3 border-t border-[var(--border-1)] pt-3">
+        <div class="text-[11px] font-medium text-[var(--text-secondary)]">工具权限</div>
         <div class="grid gap-2 lg:grid-cols-2">
           <Switch
             v-for="permission in permissionGroups"
@@ -255,12 +256,12 @@ function handlePermissionToggle(permission, enabled) {
 
       <div
         v-if="error"
-        class="flex min-w-0 items-center gap-3 rounded-[6px] border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-xs text-[#f2a7a7]"
+        class="flex min-w-0 items-center gap-3 border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-xs text-[#f2a7a7]"
       >
         <span class="min-w-0 flex-1 break-words">{{ error }}</span>
         <button
           type="button"
-          class="shrink-0 text-[#10AD5D] transition-colors hover:text-[#33c476]"
+          class="shrink-0 text-[var(--brand)] transition-colors hover:text-[var(--brand-soft)]"
           @click="emit('retry')"
         >
           重试

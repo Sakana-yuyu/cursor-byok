@@ -5,7 +5,7 @@ provideMessage();
 
 const MESSAGE_THEME = {
   success: {
-    containerClass: "bg-[#10AD5D] text-white",
+    containerClass: "bg-[#10AD5D] text-[var(--brand-ink)]",
     iconClass: "icon-[dashicons--yes]",
     iconExtraClass: "",
   },
@@ -37,7 +37,7 @@ function resolveTheme(type) {
       <div
         v-if="messageState.current"
         :key="messageState.current.id"
-        class="pointer-events-auto inline-flex max-w-full items-center gap-2 rounded-full px-4 py-2 text-sm shadow-[0_8px_24px_rgba(0,0,0,0.28)]"
+        class="pointer-events-auto inline-flex max-w-full items-center gap-2 px-4 py-2 text-sm"
         :class="resolveTheme(messageState.current.type).containerClass"
       >
         <span

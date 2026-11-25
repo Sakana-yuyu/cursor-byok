@@ -371,7 +371,7 @@ const cursorStatusText = computed(() => {
             type="button"
             aria-label="关闭窗口"
             :title="directlyClose || mainCloseAction === 'quit' ? '关闭' : '隐藏到托盘'"
-            class="flex w-[44px] cursor-pointer items-center justify-center border-l border-[var(--border-1)] text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[#e9e9e9] hover:text-[#101010]"
+            class="flex w-[44px] cursor-pointer items-center justify-center border-l border-[var(--border-1)] text-[var(--text-secondary)] transition-colors duration-150 hover:bg-[var(--text-primary)] hover:text-[var(--bg-app)]"
             @click="closeWindow"
           >
             <svg

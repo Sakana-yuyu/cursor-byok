@@ -236,11 +236,13 @@ watch([customStart, customEnd], () => {
   }
 });
 
+// dir-1「仪器面板」：直角 chip；激活态用 active-bg/active-text + 40% 绿框
+// （品牌绿实底配白字对比度约 2.9:1，达不到 4.5:1 底线）
 const chipBaseClass =
-  "rounded-[6px] px-3 py-1.5 text-xs transition-colors border";
-const chipActiveClass = "border-[#10AD5D] bg-[#10AD5D] text-white";
+  "px-3 py-1.5 text-xs transition-colors border";
+const chipActiveClass = "border-[#10AD5D]/40 bg-[var(--active-bg)] text-[var(--active-text)]";
 const chipIdleClass =
-  "border-[#3f3f3f] bg-[#232323] text-[#a0a0a0] hover:border-[#4a4a4a] hover:text-white";
+  "border-[var(--border-2)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]";
 
 // 相对时间范围（当日/近N小时等）的“现在”锚点：每次加载数据前刷新，
 // 避免 computed 缓存导致停留在页面打开时刻的冻结窗口。
@@ -498,15 +500,15 @@ function formatRate(v) {
 </script>
 
 <template>
-  <div class="flex h-full min-h-0 flex-col overflow-hidden p-4 pt-0 text-[#e5e5e5]">
+  <div class="flex h-full min-h-0 flex-col overflow-hidden p-4 pt-0 text-[var(--text-primary)]">
     <div class="min-h-0 flex-1 overflow-y-auto pr-1">
       <div class="flex flex-col gap-4 pb-2">
         <!-- 顶部：返回 + 标题 -->
-        <div class="flex items-center justify-end gap-3 border-b border-[#343434] pb-3">
+        <div class="flex items-center justify-end gap-3 border-b border-[var(--border-1)] pb-3">
           <Button variant="default" :disabled="loading" @click="() => { loadEvents(); loadSpend(); loadHeatmapEvents(); }">{{ loading ? "刷新中..." : "刷新数据" }}</Button>
         </div>
 
-        <div v-if="error" class="rounded-[8px] border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]">{{ error }}</div>
+        <div v-if="error" class="border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]">{{ error }}</div>
 
         <!-- 时间范围选择 + 模型筛选 -->
         <div class="flex flex-wrap items-center gap-3">
@@ -519,10 +521,10 @@ function formatRate(v) {
               @click="selectedRange = r.key"
             >{{ r.label }}</button>
           </div>
-          <div v-if="selectedRange === 'custom'" class="flex items-center gap-1 text-xs text-[#a0a0a0]">
-            <input v-model="customStart" type="date" class="h-8 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-xs text-white outline-none focus:border-[#10AD5D]" />
+          <div v-if="selectedRange === 'custom'" class="flex items-center gap-1 text-xs text-[var(--text-secondary)]">
+            <input v-model="customStart" type="date" class="h-8 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-xs text-[var(--text-primary)] outline-none focus:border-[#10AD5D]" />
             <span>~</span>
-            <input v-model="customEnd" type="date" class="h-8 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-xs text-white outline-none focus:border-[#10AD5D]" />
+            <input v-model="customEnd" type="date" class="h-8 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-xs text-[var(--text-primary)] outline-none focus:border-[#10AD5D]" />
           </div>
           <div
             class="ml-auto flex items-center gap-2"
@@ -532,7 +534,7 @@ function formatRate(v) {
               v-model="nlRangeInput"
               type="text"
               placeholder="自然语言时间范围，如：近3小时"
-              class="h-8 w-[220px] rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-xs text-white outline-none focus:border-[#10AD5D]"
+              class="h-8 w-[220px] border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-xs text-[var(--text-primary)] outline-none focus:border-[#10AD5D]"
               @keydown.enter.prevent="applyNaturalRange"
             />
             <Button variant="default" @click="applyNaturalRange">应用</Button>
@@ -541,48 +543,48 @@ function formatRate(v) {
             当前区间：{{ customRangeSummary }}（自然语言解析）
           </div>
           <div v-if="nlRangeError" class="w-full text-xs text-[#fca5a5]">{{ nlRangeError }}</div>
-          <select v-model="selectedModel" class="h-8 rounded-[6px] border border-[#3f3f3f] bg-[#232323] px-2 text-xs text-white outline-none focus:border-[#10AD5D]">
+          <select v-model="selectedModel" class="h-8 border border-[var(--border-2)] bg-[var(--bg-card)] px-2 text-xs text-[var(--text-primary)] outline-none focus:border-[#10AD5D]">
             <option value="">全部模型</option>
             <option v-for="m in modelList" :key="m" :value="m">{{ m }}</option>
           </select>
         </div>
 
         <!-- 汇总卡片 -->
-        <div class="grid grid-cols-3 gap-3 md:grid-cols-6">
-          <div class="rounded-[8px] border border-[#343434] bg-gradient-to-b from-[#242424] to-[#1d1d1d] px-3 py-2.5">
-            <div class="text-[11px] uppercase tracking-wider text-[#666]">输入</div>
-            <div class="mt-1 text-lg text-white" style="font-family: var(--font-num)">{{ formatCompactInteger(summary.input) }}</div>
+        <div class="grid grid-cols-3 gap-px border border-[var(--border-1)] bg-[var(--border-1)] md:grid-cols-6">
+          <div class="bg-[var(--bg-card)] px-3 py-2.5">
+            <div class="text-[11px] uppercase tracking-wider text-[var(--text-faint)]">输入</div>
+            <div class="mt-1 text-lg text-[var(--text-primary)]" style="font-family: var(--font-num)">{{ formatCompactInteger(summary.input) }}</div>
           </div>
-          <div class="rounded-[8px] border border-[#343434] bg-gradient-to-b from-[#242424] to-[#1d1d1d] px-3 py-2.5">
-            <div class="text-[11px] uppercase tracking-wider text-[#666]">输出</div>
-            <div class="mt-1 text-lg text-white" style="font-family: var(--font-num)">{{ formatCompactInteger(summary.output) }}</div>
+          <div class="bg-[var(--bg-card)] px-3 py-2.5">
+            <div class="text-[11px] uppercase tracking-wider text-[var(--text-faint)]">输出</div>
+            <div class="mt-1 text-lg text-[var(--text-primary)]" style="font-family: var(--font-num)">{{ formatCompactInteger(summary.output) }}</div>
           </div>
-          <div class="rounded-[8px] border border-[#343434] bg-gradient-to-b from-[#242424] to-[#1d1d1d] px-3 py-2.5">
-            <div class="text-[11px] uppercase tracking-wider text-[#666]">缓存读取</div>
-            <div class="mt-1 text-lg text-white" style="font-family: var(--font-num)">{{ formatCompactInteger(summary.cacheRead) }}</div>
+          <div class="bg-[var(--bg-card)] px-3 py-2.5">
+            <div class="text-[11px] uppercase tracking-wider text-[var(--text-faint)]">缓存读取</div>
+            <div class="mt-1 text-lg text-[var(--text-primary)]" style="font-family: var(--font-num)">{{ formatCompactInteger(summary.cacheRead) }}</div>
           </div>
-          <div class="rounded-[8px] border border-[#343434] bg-gradient-to-b from-[#242424] to-[#1d1d1d] px-3 py-2.5">
-            <div class="text-[11px] uppercase tracking-wider text-[#666]">缓存写入</div>
-            <div class="mt-1 text-lg text-white" style="font-family: var(--font-num)">{{ formatCompactInteger(summary.cacheWrite) }}</div>
+          <div class="bg-[var(--bg-card)] px-3 py-2.5">
+            <div class="text-[11px] uppercase tracking-wider text-[var(--text-faint)]">缓存写入</div>
+            <div class="mt-1 text-lg text-[var(--text-primary)]" style="font-family: var(--font-num)">{{ formatCompactInteger(summary.cacheWrite) }}</div>
           </div>
-          <div class="rounded-[8px] border border-[#343434] bg-gradient-to-b from-[#242424] to-[#1d1d1d] px-3 py-2.5">
-            <div class="text-[11px] uppercase tracking-wider text-[#666]">总消耗</div>
-            <div class="mt-1 text-lg text-white" style="font-family: var(--font-num)">{{ formatCompactInteger(summary.total) }}</div>
+          <div class="bg-[var(--bg-card)] px-3 py-2.5">
+            <div class="text-[11px] uppercase tracking-wider text-[var(--text-faint)]">总消耗</div>
+            <div class="mt-1 text-lg text-[var(--text-primary)]" style="font-family: var(--font-num)">{{ formatCompactInteger(summary.total) }}</div>
           </div>
-          <div class="rounded-[8px] border border-[#343434] bg-gradient-to-b from-[#242424] to-[#1d1d1d] px-3 py-2.5">
-            <div class="text-[11px] uppercase tracking-wider text-[#666]">缓存率</div>
-            <div class="mt-1 text-lg" :class="summary.cacheRate != null && summary.cacheRate > 0.3 ? 'text-[#6ee7a5]' : 'text-white'" style="font-family: var(--font-num)">{{ formatRate(summary.cacheRate) }}</div>
+          <div class="bg-[var(--bg-card)] px-3 py-2.5">
+            <div class="text-[11px] uppercase tracking-wider text-[var(--text-faint)]">缓存率</div>
+            <div class="mt-1 text-lg" :class="summary.cacheRate != null && summary.cacheRate > 0.3 ? 'text-[#6ee7a5]' : 'text-[var(--text-primary)]'" style="font-family: var(--font-num)">{{ formatRate(summary.cacheRate) }}</div>
           </div>
         </div>
 
         <!-- ECharts 折线图 -->
-        <div class="rounded-[8px] border border-[#343434] bg-[#1a1a1a] p-3">
+        <div class="border border-[var(--border-1)] bg-[var(--bg-card)] p-3">
           <div ref="chartContainer" class="h-[380px] w-full"></div>
         </div>
 
-        <div class="rounded-[8px] border border-[#343434] bg-[#1a1a1a] px-4 py-3">
-          <div class="mb-2 text-xs text-[#8f8f8f]">图例说明</div>
-          <div class="grid grid-cols-2 gap-2 text-xs text-[#d4d4d4] md:grid-cols-3">
+        <div class="border border-[var(--border-1)] bg-[var(--bg-card)] px-4 py-3">
+          <div class="mb-2 text-xs text-[var(--text-secondary)]">图例说明</div>
+          <div class="grid grid-cols-2 gap-2 text-xs text-[var(--text-secondary)] md:grid-cols-3">
             <span class="center-row gap-1.5"><i class="size-2.5 rounded-full bg-[#60a5fa]" />输入 Token（用户发送的内容）</span>
             <span class="center-row gap-1.5"><i class="size-2.5 rounded-full bg-[#34d399]" />输出 Token（模型生成的内容）</span>
             <span class="center-row gap-1.5"><i class="size-2.5 rounded-full bg-[#fbbf24]" />缓存读取（从缓存复用的内容）</span>
@@ -596,19 +598,19 @@ function formatRate(v) {
         <UsageHeatmapCalendar :events="heatmapEvents" />
 
         <!-- 站点消耗（按中转站聚合） -->
-        <div class="rounded-[8px] border border-[#343434] bg-[#1a1a1a] px-4 py-3">
+        <div class="border border-[var(--border-1)] bg-[var(--bg-card)] px-4 py-3">
           <div class="mb-3 flex items-center justify-between">
-            <div class="text-sm font-medium text-white">站点消耗</div>
+            <div class="text-sm font-medium text-[var(--text-primary)]">站点消耗</div>
             <div class="flex items-center gap-2">
               <span
                 v-if="spendLoading"
-                class="text-xs text-[#8f8f8f]"
+                class="text-xs text-[var(--text-secondary)]"
               >
                 加载中...
               </span>
               <span
                 v-if="invalidSpendRange"
-                class="text-xs text-[#a3a3a3]"
+                class="text-xs text-[var(--text-secondary)]"
               >
                 清除前请选择有效的起止日期
               </span>
@@ -620,11 +622,11 @@ function formatRate(v) {
               />
             </div>
           </div>
-          <div v-if="spendError" class="rounded-[8px] border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]">{{ spendError }}</div>
-          <div v-else-if="spendRows.length === 0" class="py-6 text-center text-xs text-[#8f8f8f]">暂无站点消耗数据</div>
+          <div v-if="spendError" class="border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]">{{ spendError }}</div>
+          <div v-else-if="spendRows.length === 0" class="py-6 text-center text-xs text-[var(--text-secondary)]">暂无站点消耗数据</div>
           <table v-else class="w-full text-xs">
             <thead>
-              <tr class="border-b border-[#2f2f2f] text-left text-[11px] uppercase tracking-wider text-[#666]">
+              <tr class="border-b border-[var(--border-1)] text-left text-[11px] uppercase tracking-wider text-[var(--text-faint)]">
                 <th class="py-2 pr-3 font-normal">站点</th>
                 <th class="py-2 pr-3 font-normal">渠道</th>
                 <th class="py-2 pr-3 text-right font-normal">请求数</th>
@@ -636,14 +638,14 @@ function formatRate(v) {
               </tr>
             </thead>
             <tbody>
-              <tr v-for="(row, i) in spendRows" :key="i" class="border-b border-[#262626] text-[#d4d4d4] last:border-0">
-                <td class="py-2 pr-3 text-white">{{ row.station || "-" }}</td>
-                <td class="py-2 pr-3 text-[#a0a0a0]">{{ row.provider || "-" }}</td>
+              <tr v-for="(row, i) in spendRows" :key="i" class="border-b border-[var(--border-1)] text-[var(--text-secondary)] last:border-0">
+                <td class="py-2 pr-3 text-[var(--text-primary)]">{{ row.station || "-" }}</td>
+                <td class="py-2 pr-3 text-[var(--text-secondary)]">{{ row.provider || "-" }}</td>
                 <td class="py-2 pr-3 text-right" style="font-family: var(--font-num)">{{ formatCompactInteger(row.providerCalls || 0) }}</td>
                 <td class="py-2 pr-3 text-right" style="font-family: var(--font-num)">{{ formatCompactInteger(row.totalTokens || 0) }}</td>
-                <td class="py-2 text-right" :class="row.estimatedCostUsd == null ? 'text-[#8f8f8f]' : 'text-[#6ee7a5]'" style="font-family: var(--font-num)">
+                <td class="py-2 text-right" :class="row.estimatedCostUsd == null ? 'text-[var(--text-secondary)]' : 'text-[#6ee7a5]'" style="font-family: var(--font-num)">
                   <div>{{ formatSpend(row) }}</div>
-                  <div v-if="row.pricingSource" class="mt-0.5 text-[10px] text-[#8f8f8f]">{{ pricingSourceLabel(row.pricingSource) }}</div>
+                  <div v-if="row.pricingSource" class="mt-0.5 text-[10px] text-[var(--text-secondary)]">{{ pricingSourceLabel(row.pricingSource) }}</div>
                 </td>
                 <td class="py-2 text-right">
                   <StationSpendClearButton
@@ -658,7 +660,7 @@ function formatRate(v) {
         </div>
 
         <!-- 请求明细数 -->
-        <div class="text-xs text-[#8f8f8f]">
+        <div class="text-xs text-[var(--text-secondary)]">
           范围内 {{ summary.count }} 次请求 · 分桶粒度 {{ bucketSizeHours }} 小时/桶
         </div>
       </div>
