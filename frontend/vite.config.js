@@ -6,6 +6,7 @@ import path from "path";
 import { defineConfig } from "vite";
 import topLevelAwait from "vite-plugin-top-level-await";
 import { staticI18nPlugin } from "./plugins/static-i18n-plugin.js";
+import { wailsRuntimePlugin } from "./plugins/wails-runtime-plugin.js";
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -64,6 +65,7 @@ export default defineConfig(({ mode }) => {
         hotKeys: ["ctrlKey"],
       }),
     !isBrowserPreview && wails("./bindings"),
+    !isBrowserPreview && wailsRuntimePlugin(),
     topLevelAwait(),
     staticI18nPlugin(),
     vue(),
