@@ -234,25 +234,48 @@ tasks:
         fi
       - |
         # 清理可能存在的旧挂载点和 DMG 文件
-        for vol in /Volumes/"{{.APP_NAME}}"*; do
-          [ -e "$vol" ] && hdiutil detach "$vol" -force 2>/dev/null || true
-        done
+        cleanup_dmg_mounts() {
+          for vol in /Volumes/"{{.APP_NAME}}"*; do
+            [ -e "$vol" ] && hdiutil detach "$vol" -force 2>/dev/null || true
+          done
+        }
+        create_dmg_with_hdiutil() {
+          local src_mb dmg_size_mb attempt
+          src_mb="$(du -sm "{{.STAGING_DIR}}" | awk '{print $1}')"
+          dmg_size_mb=$((src_mb + 128))
+          for attempt in 1 2 3; do
+            cleanup_dmg_mounts
+            sleep 1
+            rm -f "{{.BIN_DIR}}/{{.DMG_NAME}}"
+            # 显式指定 HFS+ 与富余容量，避免 macOS 上 hdiutil create -srcfolder
+            # 默认 APFS 自动估算容量偏紧导致 No space left on device。
+            if hdiutil create \
+              -volname "{{.APP_NAME}}" \
+              -srcfolder "{{.STAGING_DIR}}" \
+              -fs HFS+ \
+              -size "${dmg_size_mb}m" \
+              -ov \
+              -format UDZO \
+              "{{.BIN_DIR}}/{{.DMG_NAME}}"; then
+              return 0
+            fi
+            echo "hdiutil create attempt ${attempt} failed (size=${dmg_size_mb}m), retrying..."
+            dmg_size_mb=$((dmg_size_mb + 128))
+            sleep 2
+          done
+          return 1
+        }
+        cleanup_dmg_mounts
         sleep 0.5
         rm -f "{{.BIN_DIR}}/{{.DMG_NAME}}"
-        
+
         if command -v create-dmg >/dev/null 2>&1; then
           create-dmg --volname "{{.APP_NAME}}" --window-size 600 400 --icon-size 100 --app-drop-link 450 200 "{{.BIN_DIR}}/{{.DMG_NAME}}" "{{.STAGING_DIR}}" || {
             echo "create-dmg failed, falling back to hdiutil"
-            # 再次清理挂载点（create-dmg 失败时可能留下挂载）
-            for vol in /Volumes/"{{.APP_NAME}}"*; do
-              [ -e "$vol" ] && hdiutil detach "$vol" -force 2>/dev/null || true
-            done
-            sleep 1
-            rm -f "{{.BIN_DIR}}/{{.DMG_NAME}}"
-            hdiutil create -volname "{{.APP_NAME}}" -srcfolder "{{.STAGING_DIR}}" -ov -format UDZO "{{.BIN_DIR}}/{{.DMG_NAME}}"
+            create_dmg_with_hdiutil
           }
         else
-          hdiutil create -volname "{{.APP_NAME}}" -srcfolder "{{.STAGING_DIR}}" -ov -format UDZO "{{.BIN_DIR}}/{{.DMG_NAME}}"
+          create_dmg_with_hdiutil
         fi
       - rm -rf "{{.STAGING_DIR}}"
 
