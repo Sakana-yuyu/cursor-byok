@@ -6,14 +6,14 @@ import "google/protobuf/empty.proto";
 
 option go_package = "react-admin/cursor-server/gen/anyrun/v1;anyrunv1";
 
-// Copied from: local:anyrun.v1.BuildStatusLine (var: d0)
+// Copied from: local:anyrun.v1.BuildStatusLine (var: YLt)
 message BuildStatusLine {
   uint32 stream_id = 1;
   string timestamp = 2;
   string content = 3;
 }
 
-// Copied from: local:anyrun.v1.BuildStepStarted (var: m0)
+// Copied from: local:anyrun.v1.BuildStepStarted (var: QLt)
 message BuildStepStarted {
   uint32 stream_id = 1;
   uint32 step = 2;
@@ -21,35 +21,35 @@ message BuildStepStarted {
   string command = 4;
 }
 
-// Copied from: local:anyrun.v1.CloneCompleted (var: S0)
+// Copied from: local:anyrun.v1.CloneCompleted (var: oGt)
 message CloneCompleted {
   ClonePurpose purpose = 1;
 }
 
-// Copied from: local:anyrun.v1.ClonePurpose (var: Z1)
+// Copied from: local:anyrun.v1.ClonePurpose (var: MLt)
 enum ClonePurpose {
   CLONE_PURPOSE_UNSPECIFIED = 0;
   CLONE_PURPOSE_DOCKER_BUILD = 1;
   CLONE_PURPOSE_WORKSPACE_SETUP = 2;
 }
 
-// Copied from: local:anyrun.v1.CloneStarted (var: J0)
+// Copied from: local:anyrun.v1.CloneStarted (var: iGt)
 message CloneStarted {
   ClonePurpose purpose = 1;
 }
 
-// Copied from: local:anyrun.v1.ContainerWaitFailure (var: D0)
+// Copied from: local:anyrun.v1.ContainerWaitFailure (var: TGt)
 message ContainerWaitFailure {
   int64 exit_code = 1;
   string message = 2;
 }
 
-// Copied from: local:anyrun.v1.DockerBuildFailure (var: L0)
+// Copied from: local:anyrun.v1.DockerBuildFailure (var: xGt)
 message DockerBuildFailure {
   int64 exit_code = 1;
 }
 
-// Copied from: local:anyrun.v1.EnvironmentBuildBootInfo (var: P0)
+// Copied from: local:anyrun.v1.EnvironmentBuildBootInfo (var: dGt)
 message EnvironmentBuildBootInfo {
   optional string build_id = 1;
   string snapshot_id = 2;
@@ -58,9 +58,10 @@ message EnvironmentBuildBootInfo {
   bool fast_forward_default_branch = 5;
   EnvironmentBuildResolution resolution = 6;
   bool default_image_fallback = 7;
+  optional int64 build_created_at_ms = 8;
 }
 
-// Copied from: local:anyrun.v1.EnvironmentBuildResolution (var: k0)
+// Copied from: local:anyrun.v1.EnvironmentBuildResolution (var: mGt)
 enum EnvironmentBuildResolution {
   ENVIRONMENT_BUILD_RESOLUTION_UNSPECIFIED = 0;
   ENVIRONMENT_BUILD_RESOLUTION_RESOLVED = 1;
@@ -68,31 +69,53 @@ enum EnvironmentBuildResolution {
   ENVIRONMENT_BUILD_RESOLUTION_NO_HEALTHY_BUILDS = 3;
 }
 
-// Copied from: local:anyrun.v1.FeatureExitCode (var: l0)
+// Copied from: local:anyrun.v1.ErrorReason (var: hGt)
+enum ErrorReason {
+  ERROR_REASON_UNSPECIFIED = 0;
+  ERROR_REASON_NO_CAPACITY = 1;
+  ERROR_REASON_SCHEDULER_UNAVAILABLE = 2;
+  ERROR_REASON_PLACEMENT_FAILED = 3;
+  ERROR_REASON_POD_PORT_NOT_LISTENING = 4;
+  ERROR_REASON_STORE_UNAVAILABLE = 5;
+  ERROR_REASON_STORE_OVERLOADED = 6;
+  ERROR_REASON_CONCURRENT_MODIFICATION = 7;
+  ERROR_REASON_SNAPSHOT_NOT_FOUND = 8;
+  ERROR_REASON_POD_STARTING = 9;
+  ERROR_REASON_POD_HIBERNATED = 10;
+  ERROR_REASON_POD_MIGRATING = 11;
+  ERROR_REASON_PROCESS_EXECUTABLE_NOT_FOUND = 12;
+  ERROR_REASON_PROCESS_SPAWN_FAILED = 13;
+  ERROR_REASON_SNAPSHOT_RESTORE_FAILED = 14;
+  ERROR_REASON_SNAPSHOT_NOT_RESTORABLE = 15;
+  ERROR_REASON_TAR_GZIP_URL_SOURCE_EXPIRED = 16;
+  ERROR_REASON_POD_UNMIGRATABLE = 17;
+}
+
+// Copied from: local:anyrun.v1.FeatureExitCode (var: WLt)
 message FeatureExitCode {
   string feature_id = 1;
   int64 exit_code = 2;
 }
 
-// Copied from: local:anyrun.v1.FeatureOutput (var: c0)
+// Copied from: local:anyrun.v1.FeatureOutput (var: HLt)
 message FeatureOutput {
   string feature_id = 1;
   string output = 2;
 }
 
-// Copied from: local:anyrun.v1.HydrationProgress (var: a0)
+// Copied from: local:anyrun.v1.HydrationProgress (var: jLt)
 message HydrationProgress {
   uint64 transferred = 1;
   uint64 total = 2;
 }
 
-// Copied from: local:anyrun.v1.ImagePullCompleted (var: y0)
+// Copied from: local:anyrun.v1.ImagePullCompleted (var: nGt)
 message ImagePullCompleted {
   string image_name = 1;
   string pull_id = 2;
 }
 
-// Copied from: local:anyrun.v1.ImagePullFailure (var: G0)
+// Copied from: local:anyrun.v1.ImagePullFailure (var: RGt)
 message ImagePullFailure {
   ImagePullFailureCategory category = 1;
   bool retryable = 2;
@@ -100,7 +123,7 @@ message ImagePullFailure {
   optional string repository = 4;
 }
 
-// Copied from: local:anyrun.v1.ImagePullFailureCategory (var: C0)
+// Copied from: local:anyrun.v1.ImagePullFailureCategory (var: JGt)
 enum ImagePullFailureCategory {
   IMAGE_PULL_FAILURE_CATEGORY_UNSPECIFIED = 0;
   IMAGE_PULL_FAILURE_CATEGORY_DENIED = 1;
@@ -110,7 +133,7 @@ enum ImagePullFailureCategory {
   IMAGE_PULL_FAILURE_CATEGORY_UPSTREAM = 5;
 }
 
-// Copied from: local:anyrun.v1.ImagePullLayerUpdate (var: h0)
+// Copied from: local:anyrun.v1.ImagePullLayerUpdate (var: tGt)
 message ImagePullLayerUpdate {
   string image_name = 1;
   string pull_id = 2;
@@ -127,20 +150,20 @@ message ImagePullLayerUpdate {
   }
 }
 
-// Copied from: local:anyrun.v1.ImagePullStarted (var: p0)
+// Copied from: local:anyrun.v1.ImagePullStarted (var: ZLt)
 message ImagePullStarted {
   string image_name = 1;
   string pull_id = 2;
 }
 
-// Copied from: local:anyrun.v1.ImagePullStatusUpdate (var: _0)
+// Copied from: local:anyrun.v1.ImagePullStatusUpdate (var: eGt)
 message ImagePullStatusUpdate {
   string image_name = 1;
   string pull_id = 2;
   string status = 3;
 }
 
-// Copied from: local:anyrun.v1.InstallCommand (var: w0)
+// Copied from: local:anyrun.v1.InstallCommand (var: sGt)
 message InstallCommand {
   string name = 1;
   string command = 2;
@@ -149,24 +172,34 @@ message InstallCommand {
   bool failure_tolerant = 5;
 }
 
-// Copied from: local:anyrun.v1.InstallCommandFailure (var: F0)
+// Copied from: local:anyrun.v1.InstallCommandFailure (var: EGt)
 message InstallCommandFailure {
   bool is_system = 1;
+  InstallCommandStderr stderr = 2;
+  bool timed_out = 3;
 }
 
-// Copied from: local:anyrun.v1.InternalBuildMessage (var: f0)
+// Copied from: local:anyrun.v1.InstallCommandStderr (var: SGt)
+enum InstallCommandStderr {
+  INSTALL_COMMAND_STDERR_UNSPECIFIED = 0;
+  INSTALL_COMMAND_STDERR_EMPTY = 1;
+  INSTALL_COMMAND_STDERR_PRINTED = 2;
+  INSTALL_COMMAND_STDERR_REPORTS_TIMEOUT = 3;
+}
+
+// Copied from: local:anyrun.v1.InternalBuildMessage (var: XLt)
 message InternalBuildMessage {
   uint32 stream_id = 1;
   string content = 2;
 }
 
-// Copied from: local:anyrun.v1.LifecycleProcessExited (var: n0)
+// Copied from: local:anyrun.v1.LifecycleProcessExited (var: LLt)
 message LifecycleProcessExited {
   int32 exit_code = 1;
   string command_name = 2;
 }
 
-// Copied from: local:anyrun.v1.LifecycleProcessRestarted (var: e0)
+// Copied from: local:anyrun.v1.LifecycleProcessRestarted (var: FLt)
 message LifecycleProcessRestarted {
   uint32 attempt = 1;
   int32 previous_exit_code = 2;
@@ -174,7 +207,7 @@ message LifecycleProcessRestarted {
   string command_name = 4;
 }
 
-// Copied from: local:anyrun.v1.PodCreatingPhase (var: R0)
+// Copied from: local:anyrun.v1.PodCreatingPhase (var: wGt)
 enum PodCreatingPhase {
   POD_CREATING_PHASE_UNSPECIFIED = 0;
   POD_CREATING_PHASE_CLONE = 1;
@@ -185,17 +218,18 @@ enum PodCreatingPhase {
   POD_CREATING_PHASE_QUEUED = 6;
 }
 
-// Copied from: local:anyrun.v1.PodCreatingStatus (var: A0)
+// Copied from: local:anyrun.v1.PodCreatingStatus (var: kGt)
 message PodCreatingStatus {
   PodCreatingPhase phase = 1;
+  PodStartupStep slow_step = 2;
 }
 
-// Copied from: local:anyrun.v1.PodErrorEvent (var: u0)
+// Copied from: local:anyrun.v1.PodErrorEvent (var: VLt)
 message PodErrorEvent {
   string error_message = 1;
 }
 
-// Copied from: local:anyrun.v1.PodEvent (var: r0)
+// Copied from: local:anyrun.v1.PodEvent (var: $Lt)
 message PodEvent {
   uint64 creation_timestamp = 49;
   oneof payload {
@@ -255,13 +289,14 @@ message PodEvent {
   }
 }
 
-// Copied from: local:anyrun.v1.PodFailedStatus (var: N0)
+// Copied from: local:anyrun.v1.PodFailedStatus (var: vGt)
 message PodFailedStatus {
   string reason = 1;
   optional PodFailureDetails failure_details = 2;
+  ErrorReason error_reason = 3;
 }
 
-// Copied from: local:anyrun.v1.PodFailureDetails (var: $0)
+// Copied from: local:anyrun.v1.PodFailureDetails (var: PGt)
 message PodFailureDetails {
   oneof details {
     InstallCommandFailure install_command_failure = 1;
@@ -271,18 +306,25 @@ message PodFailureDetails {
   }
 }
 
-// Copied from: local:anyrun.v1.PodIdentity (var: t0)
+// Copied from: local:anyrun.v1.PodIdentity (var: DLt)
 message PodIdentity {
   string tenant_id = 1;
   string pod_id = 2;
 }
 
-// Copied from: local:anyrun.v1.PodRunningStatus (var: O0)
+// Copied from: local:anyrun.v1.PodRunningStatus (var: bGt)
 message PodRunningStatus {
   optional uint64 missed_heartbeat_deadline = 1;
 }
 
-// Copied from: local:anyrun.v1.PodStatus (var: U0)
+// Copied from: local:anyrun.v1.PodStartupStep (var: qGt)
+message PodStartupStep {
+  string name = 1;
+  uint64 start_timestamp = 2;
+  string output_tail = 3;
+}
+
+// Copied from: local:anyrun.v1.PodStatus (var: BGt)
 message PodStatus {
   oneof status {
     PodCreatingStatus creating = 1;
@@ -292,13 +334,13 @@ message PodStatus {
   }
 }
 
-// Copied from: local:anyrun.v1.PodTerminatedStatus (var: M0)
+// Copied from: local:anyrun.v1.PodTerminatedStatus (var: IGt)
 message PodTerminatedStatus {
   string reason = 1;
   optional uint32 exit_code = 2;
 }
 
-// Copied from: local:anyrun.v1.PrivateWorkerWaitReason (var: X1)
+// Copied from: local:anyrun.v1.PrivateWorkerWaitReason (var: NLt)
 enum PrivateWorkerWaitReason {
   PRIVATE_WORKER_WAIT_REASON_UNSPECIFIED = 0;
   PRIVATE_WORKER_WAIT_REASON_NO_CONNECTED_WORKERS = 1;
@@ -306,22 +348,23 @@ enum PrivateWorkerWaitReason {
   PRIVATE_WORKER_WAIT_REASON_OWNER_FILTERED = 3;
   PRIVATE_WORKER_WAIT_REASON_SHARED_ASSIGNMENT_FILTERED = 4;
   PRIVATE_WORKER_WAIT_REASON_ALL_BUSY = 5;
+  PRIVATE_WORKER_WAIT_REASON_REPO_BACKED_WORKERS_EXCLUDED = 6;
 }
 
-// Copied from: local:anyrun.v1.ProgressDetail (var: g0)
+// Copied from: local:anyrun.v1.ProgressDetail (var: rGt)
 message ProgressDetail {
   uint64 current = 1;
   uint64 total = 2;
 }
 
-// Copied from: local:anyrun.v1.RestartReason (var: W1)
+// Copied from: local:anyrun.v1.RestartReason (var: ULt)
 enum RestartReason {
   RESTART_REASON_UNSPECIFIED = 0;
   RESTART_REASON_PROCESS_EXITED = 1;
   RESTART_REASON_HEALTH_CHECK_FAILED = 2;
 }
 
-// Copied from: local:anyrun.v1.SnapshotState (var: z0)
+// Copied from: local:anyrun.v1.SnapshotState (var: UGt)
 enum SnapshotState {
   SNAPSHOT_STATE_UNSPECIFIED = 0;
   SNAPSHOT_STATE_CREATING = 1;
@@ -330,12 +373,12 @@ enum SnapshotState {
   SNAPSHOT_STATE_FINALIZING = 4;
 }
 
-// Copied from: local:anyrun.v1.SpanEnded (var: i0)
+// Copied from: local:anyrun.v1.SpanEnded (var: KLt)
 message SpanEnded {
   string span_id = 1;
 }
 
-// Copied from: local:anyrun.v1.SpanStarted (var: s0)
+// Copied from: local:anyrun.v1.SpanStarted (var: GLt)
 message SpanStarted {
   string span_id = 1;
   string name = 2;
@@ -343,14 +386,14 @@ message SpanStarted {
   optional string href = 5;
 }
 
-// Copied from: local:anyrun.v1.WaitingForWorkerStatus (var: o0)
+// Copied from: local:anyrun.v1.WaitingForWorkerStatus (var: zLt)
 message WaitingForWorkerStatus {
   int32 retry_count = 1;
   int32 max_retries = 2;
   PrivateWorkerWaitReason wait_reason = 3;
 }
 
-// Copied from: local:anyrun.v1.WarmForkMode (var: v0)
+// Copied from: local:anyrun.v1.WarmForkMode (var: lGt)
 enum WarmForkMode {
   WARM_FORK_MODE_UNSPECIFIED = 0;
   WARM_FORK_MODE_NONE = 1;
@@ -360,7 +403,7 @@ enum WarmForkMode {
   WARM_FORK_MODE_COLD_FALLBACK_LAZY_LOAD = 5;
 }
 
-// Copied from: local:anyrun.v1.WorkspaceGitSetupMode (var: b0)
+// Copied from: local:anyrun.v1.WorkspaceGitSetupMode (var: cGt)
 enum WorkspaceGitSetupMode {
   WORKSPACE_GIT_SETUP_MODE_UNSPECIFIED = 0;
   WORKSPACE_GIT_SETUP_MODE_REUSE = 1;

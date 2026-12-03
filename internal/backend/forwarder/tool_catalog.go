@@ -114,16 +114,10 @@ func CursorCapabilityMap() []CursorCapabilityEntry {
 		control("ExecServerMessage.mcp_allowlist_precheck_args (McpAllowlistPrecheckArgs)", "Client allowlist precheck control arm."),
 		control("ExecServerMessage.web_fetch_allowlist_precheck_args (WebFetchAllowlistPrecheckArgs)", "Client allowlist precheck control arm."),
 		exec("ExecServerMessage.git_diff_request (GetDiffRequest)", "internal/backend/agent/bridge/exec/exec_open_git.go: Bridge.openGitDiff"),
-		unsupported("ExecServerMessage.pi_read_args (PiReadExecArgs)", "Pi compatibility transport is not routed by the local exec bridge."),
-		unsupported("ExecServerMessage.pi_bash_args (PiBashExecArgs)", "Pi compatibility transport is not routed by the local exec bridge."),
-		unsupported("ExecServerMessage.pi_edit_args (PiEditExecArgs)", "Pi compatibility transport is not routed by the local exec bridge."),
-		unsupported("ExecServerMessage.pi_write_args (PiWriteExecArgs)", "Pi compatibility transport is not routed by the local exec bridge."),
-		unsupported("ExecServerMessage.pi_grep_args (PiGrepExecArgs)", "Pi compatibility transport is not routed by the local exec bridge."),
-		unsupported("ExecServerMessage.pi_find_args (PiFindExecArgs)", "Pi compatibility transport is not routed by the local exec bridge."),
-		unsupported("ExecServerMessage.pi_ls_args (PiLsExecArgs)", "Pi compatibility transport is not routed by the local exec bridge."),
 		unsupported("ExecServerMessage.mini_swe_agent_bash_args (ShellArgs)", "The local Shell route emits shell_stream_args and does not opt into the mini-SWE transport."),
 		exec("ExecServerMessage.conversation_search_args (ConversationSearchArgs)", "internal/backend/agent/bridge/exec/exec_open_conversation_search.go: Bridge.openSearchConversations"),
 		control("ExecServerMessage.agent_store_conflict_args (AgentStoreConflictArgs)", "Agent-store conflict synchronization control arm."),
+		control("ExecServerMessage.computer_use_end_turn_args (ComputerUseEndTurnArgs)", "Computer Use 轮次结束控制信号（Cursor 3.32），本地执行桥无对应发送路径。"),
 
 		// ToolCall.oneof inventory. Implemented entries are constructed by real
 		// started/completed routes; the remainder are retained as reviewed protocol support.
@@ -178,13 +172,6 @@ func CursorCapabilityMap() []CursorCapabilityEntry {
 		support("ToolCall.send_message_tool_call (SendMessageToolCall)", "Cloud-agent messaging presentation; no local route builds it."),
 		support("ToolCall.fetch_cloud_agent_data_tool_call (FetchCloudAgentDataToolCall)", "Cloud-agent data retrieval presentation; no local route builds it."),
 		support("ToolCall.send_to_user_tool_call (SendToUserToolCall)", "Direct user-message presentation; no local prompt tool emits it."),
-		support("ToolCall.pi_read_tool_call (PiReadToolCall)", "Pi transport presentation; the local exec bridge implements no pi_read_args sender."),
-		support("ToolCall.pi_bash_tool_call (PiBashToolCall)", "Pi transport presentation; the local exec bridge implements no pi_bash_args sender."),
-		support("ToolCall.pi_edit_tool_call (PiEditToolCall)", "Pi transport presentation; the local exec bridge implements no pi_edit_args sender."),
-		support("ToolCall.pi_write_tool_call (PiWriteToolCall)", "Pi transport presentation; the local exec bridge implements no pi_write_args sender."),
-		support("ToolCall.pi_grep_tool_call (PiGrepToolCall)", "Pi transport presentation; the local exec bridge implements no pi_grep_args sender."),
-		support("ToolCall.pi_find_tool_call (PiFindToolCall)", "Pi transport presentation; the local exec bridge implements no pi_find_args sender."),
-		support("ToolCall.pi_ls_tool_call (PiLsToolCall)", "Pi transport presentation; the local exec bridge implements no pi_ls_args sender."),
 		support("ToolCall.connect_scm_tool_call (ConnectScmToolCall)", "SCM connect presentation; no local prompt tool or route drives SCM onboarding."),
 		toolCall("ToolCall.search_conversations_tool_call (SearchConversationsToolCall)", "internal/backend/agent/bridge/exec/exec_open_conversation_search.go: buildSearchConversationsCompletedToolCall"),
 		support("ToolCall.create_goal_tool_call (CreateGoalToolCall)", "Cursor native /goal presentation; cursor-byok does not synthesize local goal tool calls."),
@@ -209,6 +196,11 @@ func CursorCapabilityMap() []CursorCapabilityEntry {
 		support("ToolCall.get_pr_code_tour_tool_call (GetPrCodeTourToolCall)", "PR 代码导览展示类型，本地未实现对应工具。"),
 		support("ToolCall.write_canvas_tool_call (WriteCanvasToolCall)", "独立 Canvas 写入展示类型，本地继续使用既有文件编辑与诊断路径。"),
 		support("ToolCall.read_canvas_tool_call (ReadCanvasToolCall)", "独立 Canvas 读取展示类型，本地继续使用既有文件读取路径。"),
+		// Cursor 3.32 新增的工具展示类型；本地 prompt 目录不暴露对应工具，也没有执行发送路径。
+		support("ToolCall.stop_project_updates_tool_call (StopProjectUpdatesToolCall)", "项目更新停止展示类型（Cursor 3.32），本地未实现对应工具。"),
+		support("ToolCall.start_project_updates_tool_call (StartProjectUpdatesToolCall)", "项目更新启动展示类型（Cursor 3.32），本地未实现对应工具。"),
+		support("ToolCall.manage_access_tool_call (ManageAccessToolCall)", "访问权限管理展示类型（Cursor 3.32），本地未实现对应工具。"),
+		support("ToolCall.execute_tool_call (ExecuteToolCall)", "代码执行展示类型（Cursor 3.32），本地继续使用既有 Shell 路由。"),
 
 		// Every tool schema exposed by any static prompt catalog.
 		promptTool("AskQuestion", "internal/backend/forwarder/interaction_tools.go: Service.handleInteractionToolInvocation -> interaction.Bridge.OpenQuery"),

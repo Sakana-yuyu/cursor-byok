@@ -133,7 +133,7 @@ var (
 	mapValueTRe          = regexp.MustCompile(`[,\s]T:\s*([\w$.]+)`)
 	oneofNameRe          = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*$`)
 	fieldNameRe          = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*$`)
-	placeholderRe        = regexp.MustCompile(`^\s*(optional\s+|repeated\s+)?[A-Za-z_][A-Za-z0-9_.<>]*\s+(field_\d+|unknown(?:_\d+)?)\s*=\s*\d+\s*;`)
+	placeholderRe        = regexp.MustCompile(`^\s*(?:optional\s+|repeated\s+)?(?:[A-Za-z_][A-Za-z0-9_.<>]*\s+(?:field_\d+|unknown_\d+)|[a-z][a-z0-9_]*\s+unknown)\s*=\s*\d+\s*;`)
 	varAliasRe           = regexp.MustCompile(`\b(?:let|const|var)\s+([\w$]+)\s*=\s*([\w$]+)\s*(?:[,;])`)
 	streamCloseRe        = regexp.MustCompile(`(?s)message\s+ExecClientControlMessage\s*\{.*?ExecClientStreamClose\s+stream_close\s*=\s*1\s*;`)
 	shellStdoutRe        = regexp.MustCompile(`(?s)message\s+ShellStream\s*\{.*?ShellStreamStdout\s+stdout\s*=\s*1\s*;`)

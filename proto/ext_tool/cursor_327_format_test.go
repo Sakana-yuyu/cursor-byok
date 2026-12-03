@@ -78,12 +78,19 @@ func TestNewFieldListAcceptsExtraParen(t *testing.T) {
 	}
 }
 
-// 真实字段名以 unknown_ 开头时不应被当成占位字段；真正的占位形态仍要拦截。
+// 真实字段名以 unknown_ 开头，或以已定义消息类型承载 unknown 分支（如 Cursor 3.32 的
+// PluginMcpServerLink.Unknown unknown = 10）时不应被当成占位字段；真正的占位形态仍要拦截。
 func TestPlaceholderDetectionAllowsRealUnknownPrefixedFields(t *testing.T) {
-	if placeholderRe.MatchString(`  string unknown_tool_error_template = 1;`) {
-		t.Fatal("real field unknown_tool_error_template flagged as placeholder")
+	for _, line := range []string{
+		`  string unknown_tool_error_template = 1;`,
+		`    Unknown unknown = 10;`,
+		`  optional PluginMcpServerLink.Unknown unknown = 10;`,
+	} {
+		if placeholderRe.MatchString(line) {
+			t.Fatalf("real field %q flagged as placeholder", line)
+		}
 	}
-	for _, line := range []string{`  bytes field_12 = 12;`, `  string unknown = 3;`, `  string unknown_4 = 4;`} {
+	for _, line := range []string{`  bytes field_12 = 12;`, `  string unknown = 3;`, `  bytes unknown = 10;`, `  string unknown_4 = 4;`} {
 		if !placeholderRe.MatchString(line) {
 			t.Fatalf("placeholder %q not detected", line)
 		}

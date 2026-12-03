@@ -303,14 +303,15 @@ func convertMcpResult(result *agentv1.McpResult) *agentv1.McpToolResult {
 			}
 			errorText += "MCP authentication required (needs_auth=true)."
 		}
-		// Cursor 3.27 起错误附带 HTTP 状态、重试间隔与工具定义恢复信息，工具结果类型无对应字段，
-		// 一并转成模型可见文本，模型才能据此改用新 schema 或换用可用工具。
+		// Cursor 3.27 起错误附带 HTTP 状态、重试间隔与工具定义恢复信息，Cursor 3.32 起新增策略拦截原因；
+		// 工具结果类型无对应字段，一并转成模型可见文本，模型才能据此改用新 schema、换用可用工具或停止重试被禁工具。
 		if status := item.Error.GetHttpStatus(); status > 0 {
 			errorText = appendMcpErrorLine(errorText, fmt.Sprintf("HTTP status: %d", status))
 		}
 		if retryAfter := item.Error.GetRetryAfterMs(); retryAfter > 0 {
 			errorText = appendMcpErrorLine(errorText, fmt.Sprintf("Retry after: %dms", retryAfter))
 		}
+		errorText = appendMcpErrorLine(errorText, mcpPolicyBlockedNotice(item.Error.GetPolicyBlockedReason()))
 		errorText = appendMcpErrorLine(errorText, mcpRecoveryNotice(item.Error.GetRecovery()))
 		return &agentv1.McpToolResult{
 			Result: &agentv1.McpToolResult_Error{
@@ -365,6 +366,17 @@ func truncateMcpToolResultForReplay(result *agentv1.McpToolResult) *agentv1.McpT
 			})
 			success.StructuredContent = replacement
 			notices = append(notices, replayTruncationNotice("MCP structured_content", mcpReplayStructuredLimit, 0, len(encoded)))
+		}
+	}
+	if appDoc := success.GetMcpAppDocument(); appDoc != nil {
+		if original := appDoc.GetText(); len(original) > mcpReplayTextItemLimit {
+			appDoc.Text = truncateReplayText("MCP app_document text", original, mcpReplayTextItemLimit)
+			notices = append(notices, replayTruncationNotice("MCP app_document text", mcpReplayTextItemLimit, len(appDoc.Text), len(original)))
+		}
+		if original := appDoc.GetMetaJson(); len(original) > mcpReplayStructuredLimit {
+			truncated := truncateReplayText("MCP app_document meta_json", original, mcpReplayStructuredLimit)
+			appDoc.MetaJson = &truncated
+			notices = append(notices, replayTruncationNotice("MCP app_document meta_json", mcpReplayStructuredLimit, len(truncated), len(original)))
 		}
 	}
 	content := success.GetContent()
@@ -584,6 +596,26 @@ func mcpRecoveryNotice(recovery *agentv1.McpRecovery) string {
 		lines = append(lines, line)
 	}
 	return strings.Join(lines, "\n")
+}
+
+// mcpPolicyBlockedNotice 把 Cursor 3.32 客户端上报的 MCP 策略拦截枚举转成模型可见说明。
+func mcpPolicyBlockedNotice(reason agentv1.McpPolicyBlockedReason) string {
+	switch reason {
+	case agentv1.McpPolicyBlockedReason_MCP_POLICY_BLOCKED_REASON_MCP_SERVERS_OFF:
+		return "Policy blocked reason: MCP servers are turned off by policy."
+	case agentv1.McpPolicyBlockedReason_MCP_POLICY_BLOCKED_REASON_MCP_ALLOWLIST:
+		return "Policy blocked reason: MCP server is not on the allowlist."
+	case agentv1.McpPolicyBlockedReason_MCP_POLICY_BLOCKED_REASON_CLOUD_AGENT_ALLOWLIST:
+		return "Policy blocked reason: MCP server is not on the cloud agent allowlist."
+	case agentv1.McpPolicyBlockedReason_MCP_POLICY_BLOCKED_REASON_DENYLIST:
+		return "Policy blocked reason: MCP server is on the denylist."
+	case agentv1.McpPolicyBlockedReason_MCP_POLICY_BLOCKED_REASON_APPLIES_TO:
+		return "Policy blocked reason: MCP server policy does not apply to this context."
+	case agentv1.McpPolicyBlockedReason_MCP_POLICY_BLOCKED_REASON_TOOL_ACCESS:
+		return "Policy blocked reason: access to this MCP tool is blocked by policy."
+	default:
+		return ""
+	}
 }
 
 const (
