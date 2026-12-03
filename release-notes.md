@@ -1,4 +1,6 @@
-## v1.0.27
+## v1.0.28
+
+> 本版包含未能发布的 v1.0.27 的全部改动；原标签保留，不替换已推送的版本。
 
 ### 兼容
 
@@ -8,6 +10,10 @@
 - **MCP 应用文档重放保护**：新增的 `McpAppDocument`（text/meta_json）纳入重放截断，超大文档不再撑爆会话上下文。
 - **工具能力清单同步 3.32**：移除已删除的 14 条 Pi* 工具族条目，补登 ComputerUseEndTurn、Start/StopProjectUpdates、ManageAccess、Execute 展示类型。
 
+### 修复
+
+- **修复 macOS DMG 打包空间不足失败**：显式指定 `-fs HFS+` 与按源目录动态加余量的 `-size`（含重试扩容），避免 macOS runner 上 `hdiutil create -srcfolder` 默认 APFS 卷估算偏紧导致 `No space left on device`。
+
 ### 工程验证
 
 - 两次协议提取字节级一致性校验；MCP 策略拦截文本与文档截断保护新增回归测试；proto、backend、forwarder 全量测试通过。
@@ -16,9 +22,9 @@
 
 ### 下载哪个文件？（按系统选择）
 
-- **Windows 64 位**：`cursor-byok-1.0.27-windows-x64-installer.exe`（安装版）或 `cursor-byok-1.0.27-windows-x64.zip`（绿色版）
-- **Windows ARM64**：`cursor-byok-1.0.27-windows-arm64-installer.exe` 或 `cursor-byok-1.0.27-windows-arm64.zip`
-- **Windows 32 位**：`cursor-byok-1.0.27-windows-x32-installer.exe` 或 `cursor-byok-1.0.27-windows-x32.zip`
-- **macOS Apple Silicon**：`cursor-byok-1.0.27-macos-arm64.dmg` 或 `cursor-byok-1.0.27-macos-arm64.tar.gz`
-- **macOS Intel**：`cursor-byok-1.0.27-macos-x64.dmg` 或 `cursor-byok-1.0.27-macos-x64.tar.gz`
-- **Linux 64 位**：`cursor-byok-1.0.27-linux-x64.tar.gz`
+- **Windows 64 位**：`cursor-byok-1.0.28-windows-x64-installer.exe`（安装版）或 `cursor-byok-1.0.28-windows-x64.zip`（绿色版）
+- **Windows ARM64**：`cursor-byok-1.0.28-windows-arm64-installer.exe` 或 `cursor-byok-1.0.28-windows-arm64.zip`
+- **Windows 32 位**：`cursor-byok-1.0.28-windows-x32-installer.exe` 或 `cursor-byok-1.0.28-windows-x32.zip`
+- **macOS Apple Silicon**：`cursor-byok-1.0.28-macos-arm64.dmg` 或 `cursor-byok-1.0.28-macos-arm64.tar.gz`
+- **macOS Intel**：`cursor-byok-1.0.28-macos-x64.dmg` 或 `cursor-byok-1.0.28-macos-x64.tar.gz`
+- **Linux 64 位**：`cursor-byok-1.0.28-linux-x64.tar.gz`
