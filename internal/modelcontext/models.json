@@ -1,8 +1,58 @@
 {
-  "_comment": "模型能力目录。first-match-wins：pattern 按数组顺序匹配，越靠前优先级越高。pattern 经 normalizeModelID 处理后再匹配（小写、去 models/ 前缀、空格/下划线转连字符）。数据源：官方文档 + aiven.io 排行榜 + 社区核实。gpt-5.6-luna/sol/terra 实际为 Codex 上限 272K（非理论 1M）。reasoningEfforts 记录该模型 API 接受的思考强度档位（厂商原生枚举；GLM-5.3/5.3-Flash 与 Claude Fable 5.1 等新模型不可禁用思考，档位中无 none/disabled）。2026-09 按 bigmodel.cn / docs.z.ai / docs.claude.com / developers.openai.com 官方文档校正 GLM 全系与三大厂新模型。2026-10 增补 grok-4.6/4.7(+fast)、claude-opus-5.5、claude-sonnet-5.5、claude-haiku-5.5、gpt-6-luna、gpt-6.1-sol（标准处理上限 272K）、composer-2.5、MiniMax-M3.1-Flash、DeepSeek V4.1-Flash、Qwen3.8-Flash、Doubao Seed 2.1 Pro，grok-4.5 兼容 Cursor 渠道 cursor-grok-4.5-* 命名。",
+  "_comment": "模型能力目录。first-match-wins：pattern 按数组顺序匹配，越靠前优先级越高。pattern 经 normalizeModelID 处理后再匹配（小写、去 models/ 前缀、空格/下划线转连字符）。数据源：官方文档 + aiven.io 排行榜 + 社区核实。gpt-5.6-luna/sol/terra 实际为 Codex 上限 272K（非理论 1M）。reasoningEfforts 记录该模型 API 接受的思考强度档位（厂商原生枚举；GLM-5.3/5.3-Flash 与 Claude Fable 5.1 等新模型不可禁用思考，档位中无 none/disabled）。2026-09 按 bigmodel.cn / docs.z.ai / docs.claude.com / developers.openai.com 官方文档校正 GLM 全系与三大厂新模型。2026-10 增补 grok-4.6/4.7(+fast)、claude-opus-5.5、claude-sonnet-5.5、claude-haiku-5.5、gpt-6-luna、gpt-6.1-sol、composer-2.5、MiniMax-M3.1-Flash、DeepSeek V4.1-Flash、Qwen3.8-Flash、Doubao Seed 2.1 Pro，grok-4.5 兼容 Cursor 渠道 cursor-grok-4.5-* 命名。2026-12 按厂商 API 文档校正，资料和口径见 docs/model-catalog-2026-12.md。",
   "_source": "主流大模型列表.xlsx + 官方文档校正",
   "_matching": "前后端共用数组顺序 first-match-wins；完整 ID 优先，再尝试末段内置别名。pattern 使用 Go/JavaScript 共有正则子集；空格及下划线逐字符替换为连字符。source=family_estimate 表示家族估算，其余为已有内置目录记录，不代表本次重新核实官方上限。",
   "rules": [
+    {
+      "pattern": "^claude-?fable-?5[.-]?2(?:-|$)",
+      "displayName": "Claude Fable 5.2",
+      "contextWindowTokens": 1000000,
+      "maxOutputTokens": 128000,
+      "supportsVision": true,
+      "supportsAudio": false,
+      "supportsTools": true,
+      "supportsThinking": true,
+      "reasoningEfforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "pricing": {
+        "input": 8,
+        "output": 40,
+        "cacheRead": 0.2,
+        "cacheWrite": 10,
+        "currency": "USD",
+        "source": "official"
+      }
+    },
+    {
+      "pattern": "^claude-?mythos-?5[.-]?2(?:-|$)",
+      "displayName": "Claude Mythos 5.2",
+      "contextWindowTokens": 1000000,
+      "maxOutputTokens": 128000,
+      "supportsVision": true,
+      "supportsAudio": false,
+      "supportsTools": true,
+      "supportsThinking": true,
+      "reasoningEfforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "pricing": {
+        "input": 8,
+        "output": 40,
+        "cacheRead": 0.2,
+        "cacheWrite": 10,
+        "currency": "USD",
+        "source": "official"
+      }
+    },
     {
       "pattern": "^claude-?fable-?5[.-]?1(?:-|$)",
       "displayName": "Claude Fable 5.1",
@@ -317,9 +367,84 @@
       }
     },
     {
-      "pattern": "^gpt-?6[.-]?1-sol(?:-|$)",
-      "displayName": "GPT-6.1 Sol",
-      "contextWindowTokens": 272000,
+      "pattern": "^gpt-?6[.-]?3-astra(?:-|$)",
+      "displayName": "GPT-6.3 Astra",
+      "contextWindowTokens": 1050000,
+      "maxOutputTokens": 128000,
+      "supportsVision": true,
+      "supportsAudio": true,
+      "supportsTools": true,
+      "supportsThinking": true,
+      "reasoningEfforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "pricing": {
+        "input": 8,
+        "output": 40,
+        "cacheRead": 0.4,
+        "cacheWrite": 10,
+        "currency": "USD",
+        "source": "official"
+      }
+    },
+    {
+      "pattern": "^gpt-?6[.-]?2-astra(?:-|$)",
+      "displayName": "GPT-6.2 Astra",
+      "contextWindowTokens": 1050000,
+      "maxOutputTokens": 128000,
+      "supportsVision": true,
+      "supportsAudio": false,
+      "supportsTools": true,
+      "supportsThinking": true,
+      "reasoningEfforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "pricing": {
+        "input": 8,
+        "output": 40,
+        "cacheRead": 0.4,
+        "cacheWrite": 10,
+        "currency": "USD",
+        "source": "official"
+      }
+    },
+    {
+      "pattern": "^gpt-?6[.-]?2-sol(?:-|$)",
+      "displayName": "GPT-6.2 Sol",
+      "contextWindowTokens": 1050000,
+      "maxOutputTokens": 128000,
+      "supportsVision": true,
+      "supportsAudio": false,
+      "supportsTools": true,
+      "supportsThinking": true,
+      "reasoningEfforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "pricing": {
+        "input": 2,
+        "output": 10,
+        "cacheRead": 0.1,
+        "cacheWrite": 2.5,
+        "currency": "USD",
+        "source": "official"
+      }
+    },
+    {
+      "pattern": "^gpt-?6[.-]?1-terra(?:-|$)",
+      "displayName": "GPT-6.1 Terra",
+      "contextWindowTokens": 1050000,
       "maxOutputTokens": 128000,
       "supportsVision": true,
       "supportsAudio": false,
@@ -327,6 +452,82 @@
       "supportsThinking": true,
       "reasoningEfforts": [
         "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "pricing": {
+        "input": 1,
+        "output": 5,
+        "cacheRead": 0.05,
+        "cacheWrite": 1.25,
+        "currency": "USD",
+        "source": "official"
+      }
+    },
+    {
+      "pattern": "^gpt-?6-sol(?:-|$)",
+      "displayName": "GPT-6 Sol",
+      "contextWindowTokens": 1050000,
+      "maxOutputTokens": 128000,
+      "supportsVision": true,
+      "supportsAudio": false,
+      "supportsTools": true,
+      "supportsThinking": true,
+      "reasoningEfforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "pricing": {
+        "input": 2,
+        "output": 10,
+        "cacheRead": 0.2,
+        "cacheWrite": 2.5,
+        "currency": "USD",
+        "source": "official"
+      }
+    },
+    {
+      "pattern": "^gpt-?6-astra(?:-|$)",
+      "displayName": "GPT-6 Astra",
+      "contextWindowTokens": 1050000,
+      "maxOutputTokens": 128000,
+      "supportsVision": true,
+      "supportsAudio": false,
+      "supportsTools": true,
+      "supportsThinking": true,
+      "reasoningEfforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "pricing": {
+        "input": 10,
+        "output": 50,
+        "cacheRead": 1,
+        "cacheWrite": 12.5,
+        "currency": "USD",
+        "source": "official"
+      }
+    },
+    {
+      "pattern": "^gpt-?6[.-]?1-sol(?:-|$)",
+      "displayName": "GPT-6.1 Sol",
+      "contextWindowTokens": 1050000,
+      "maxOutputTokens": 128000,
+      "supportsVision": true,
+      "supportsAudio": false,
+      "supportsTools": true,
+      "supportsThinking": true,
+      "reasoningEfforts": [
         "low",
         "medium",
         "high",
@@ -344,7 +545,7 @@
     {
       "pattern": "^gpt-?6-luna(?:-|$)",
       "displayName": "GPT-6 Luna",
-      "contextWindowTokens": 1048576,
+      "contextWindowTokens": 1050000,
       "maxOutputTokens": 128000,
       "supportsVision": true,
       "supportsAudio": false,
@@ -355,7 +556,8 @@
         "low",
         "medium",
         "high",
-        "xhigh"
+        "xhigh",
+        "max"
       ],
       "pricing": {
         "input": 0.1,
@@ -610,6 +812,74 @@
       }
     },
     {
+      "pattern": "^gemini-?4-carbon(?:-|$)",
+      "displayName": "Gemini 4 Carbon",
+      "contextWindowTokens": 1048576,
+      "maxOutputTokens": 65536,
+      "supportsVision": true,
+      "supportsAudio": true,
+      "supportsTools": true,
+      "supportsThinking": true,
+      "reasoningEfforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "pricing": {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2,
+        "currency": "USD",
+        "source": "official"
+      }
+    },
+    {
+      "pattern": "^gemini-?4-neon(?:-|$)",
+      "displayName": "Gemini 4 Neon",
+      "contextWindowTokens": 1048576,
+      "maxOutputTokens": 65536,
+      "supportsVision": true,
+      "supportsAudio": true,
+      "supportsTools": true,
+      "supportsThinking": true,
+      "reasoningEfforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "pricing": {
+        "input": 3,
+        "output": 15,
+        "cacheRead": 0.15,
+        "currency": "USD",
+        "source": "official"
+      }
+    },
+    {
+      "pattern": "^gemini-?4-hydrogen(?:-|$)",
+      "displayName": "Gemini 4 Hydrogen",
+      "contextWindowTokens": 1048576,
+      "maxOutputTokens": 65536,
+      "supportsVision": true,
+      "supportsAudio": true,
+      "supportsTools": true,
+      "supportsThinking": true,
+      "reasoningEfforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "pricing": {
+        "input": 1.5,
+        "output": 7.5,
+        "cacheRead": 0.075,
+        "currency": "USD",
+        "source": "official"
+      }
+    },
+    {
       "pattern": "^gemini-3[.-]?8-flash",
       "displayName": "Gemini 3.8 Flash",
       "contextWindowTokens": 1048576,
@@ -774,7 +1044,7 @@
       }
     },
     {
-      "pattern": "^grok-?4[.-]?7-fast(?:-|$)",
+      "pattern": "^(?:cursor-)?grok-?4[.-]?7-fast(?:-|$)",
       "displayName": "Grok 4.7 Fast",
       "contextWindowTokens": 500000,
       "maxOutputTokens": 32768,
@@ -791,7 +1061,7 @@
       }
     },
     {
-      "pattern": "^grok-?4[.-]?7(?:-|$)",
+      "pattern": "^(?:cursor-)?grok-?4[.-]?7(?:-|$)",
       "displayName": "Grok 4.7",
       "contextWindowTokens": 500000,
       "maxOutputTokens": 32768,
@@ -808,7 +1078,7 @@
       }
     },
     {
-      "pattern": "^grok-?4[.-]?6(?:-|$)",
+      "pattern": "^(?:cursor-)?grok-?4[.-]?6(?:-|$)",
       "displayName": "Grok 4.6",
       "contextWindowTokens": 500000,
       "maxOutputTokens": 32768,
@@ -944,6 +1214,23 @@
       }
     },
     {
+      "pattern": "^qwen-?3[.-]?8-max(?:-|$)",
+      "displayName": "Qwen3.8-Max",
+      "contextWindowTokens": 1000000,
+      "maxOutputTokens": 131072,
+      "supportsVision": true,
+      "supportsAudio": false,
+      "supportsTools": true,
+      "supportsThinking": true,
+      "pricing": {
+        "input": 1.65,
+        "output": 4.951,
+        "cacheRead": 0.206,
+        "currency": "USD",
+        "source": "official"
+      }
+    },
+    {
       "pattern": "^qwen-?3[.-]?7-max(?:-|$)",
       "displayName": "Qwen3-7-Max",
       "contextWindowTokens": 1000000,
@@ -1013,14 +1300,20 @@
       }
     },
     {
-      "pattern": "^deepseek-?v?4[.-]?1-flash(?:-|$)",
+      "pattern": "^deepseek-?(?:v?4[.-]?1-)?flash(?:-|$)",
       "displayName": "DeepSeek V4.1 Flash",
       "contextWindowTokens": 1048576,
-      "maxOutputTokens": 32768,
+      "maxOutputTokens": 393216,
       "supportsVision": true,
       "supportsAudio": false,
       "supportsTools": true,
-      "supportsThinking": false,
+      "supportsThinking": true,
+      "reasoningEfforts": [
+        "none",
+        "low",
+        "high",
+        "max"
+      ],
       "pricing": {
         "input": 0.3,
         "output": 1.2,
@@ -1032,16 +1325,22 @@
     {
       "pattern": "^deepseek-?v?4-flash(?:-|$)",
       "displayName": "DeepSeek V4 Flash",
-      "contextWindowTokens": 1000000,
-      "maxOutputTokens": 32768,
-      "supportsVision": false,
+      "contextWindowTokens": 1048576,
+      "maxOutputTokens": 393216,
+      "supportsVision": true,
       "supportsAudio": false,
       "supportsTools": true,
-      "supportsThinking": false,
+      "supportsThinking": true,
+      "reasoningEfforts": [
+        "none",
+        "low",
+        "high",
+        "max"
+      ],
       "pricing": {
-        "input": 0.14,
-        "output": 0.28,
-        "cacheRead": 0.014,
+        "input": 0.3,
+        "output": 1.2,
+        "cacheRead": 0.006,
         "currency": "USD",
         "source": "official"
       }
@@ -1049,16 +1348,22 @@
     {
       "pattern": "^deepseek-?v?4-pro(?:-|$)",
       "displayName": "DeepSeek V4 Pro",
-      "contextWindowTokens": 1000000,
-      "maxOutputTokens": 32768,
+      "contextWindowTokens": 1048576,
+      "maxOutputTokens": 393216,
       "supportsVision": false,
       "supportsAudio": false,
       "supportsTools": true,
-      "supportsThinking": false,
+      "supportsThinking": true,
+      "reasoningEfforts": [
+        "none",
+        "low",
+        "high",
+        "max"
+      ],
       "pricing": {
-        "input": 0.27,
-        "output": 1.1,
-        "cacheRead": 0.027,
+        "input": 1.32,
+        "output": 3.96,
+        "cacheRead": 0.044,
         "currency": "USD",
         "source": "official"
       }

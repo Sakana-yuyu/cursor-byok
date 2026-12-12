@@ -5,11 +5,13 @@ package modeladapter
 import (
 	"encoding/json"
 	"fmt"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
 
 	"cursor/internal/modelchannel"
+	"cursor/internal/modelcontext"
 )
 
 func normalizeOpenAIProviderMessages(messages []Message, thinkingEnabled bool, kimiReasoningReplay bool) ([]map[string]any, error) {
@@ -567,7 +569,11 @@ func applyOpenAIParallelToolCalls(body map[string]any, modelID string) {
 
 func openAIModelSupportsReasoningNone(model string) bool {
 	model = strings.ToLower(strings.TrimSpace(model))
-	if strings.HasPrefix(model, "gpt-6") {
+	if strings.HasPrefix(modelcontext.NormalizeModelID(model), "gpt-6") {
+		// Sol 和 Astra 的部分版本拒绝 none，已知型号按目录声明发送。
+		if cap := modelcontext.Capabilities(model); cap != nil && cap.Source == "builtin_catalog" && len(cap.ReasoningEfforts) > 0 {
+			return slices.Contains(cap.ReasoningEfforts, "none")
+		}
 		return true
 	}
 	if strings.Contains(model, "gpt-5.1") {
