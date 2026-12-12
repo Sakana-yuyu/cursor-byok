@@ -8,6 +8,7 @@ import (
 	"io"
 	"net/http"
 	"strings"
+	"sync"
 	"time"
 
 	"connectrpc.com/connect"
@@ -63,7 +64,46 @@ func (service *Service) streamInference(ctx context.Context, r *connect.Request[
 		return err
 	}
 	requestID := firstNonEmpty(strings.TrimSpace(r.Header().Get("X-Request-Id")), uuid.NewString())
-	return service.invokeInference(ctx, nil, model, requestID, firstNonEmpty(r.Msg.GetInvocationId(), requestID), r.Msg, out.Send)
+	return service.invokeInference(ctx, nil, model, requestID, firstNonEmpty(r.Msg.GetInvocationId(), requestID), r.Msg, out.Send, nil)
+}
+
+// 一次运行可包含多次工具回传和重试。只用最后发起的主模型调用判定结果，
+// 并行调用倒序结束、空预热、选模指令及子代理都不应产生额外轮次。
+type inferenceTurn struct {
+	mu     sync.Mutex
+	last   string
+	status string
+}
+
+func (turn *inferenceTurn) start(id string) {
+	turn.mu.Lock()
+	defer turn.mu.Unlock()
+	turn.last, turn.status = id, "canceled"
+}
+
+func (turn *inferenceTurn) finish(id, status string) {
+	turn.mu.Lock()
+	defer turn.mu.Unlock()
+	if turn.last == id {
+		turn.status = status
+	}
+}
+
+func (turn *inferenceTurn) record(store *UsageFileStore, requestID string, finish *ai.RunInferenceFinishRun, err error) {
+	turn.mu.Lock()
+	status := turn.status
+	turn.mu.Unlock()
+	if status == "" {
+		return
+	}
+	if err != nil || finish.GetAborted() || (finish != nil && finish.TurnCompleted != nil && !finish.GetTurnCompleted()) {
+		status = "canceled"
+	}
+	if err := store.UpsertEvent(usageFileEvent{
+		EventID: turnUsageEventID("", 0, requestID), Kind: usageEventKindTurn, Status: status,
+	}); err != nil {
+		logger.Warnf("本地推理轮次写入失败")
+	}
 }
 
 type inferenceInput = ai.RunInferenceClientMessage
@@ -120,7 +160,7 @@ func inferenceHeartbeat(ack uint64) *inferenceOutput {
 }
 
 // 每个运行只有此循环可以发送消息和修改调用表。阻塞的模型不能阻止客户端取消或发起并行调用。
-func (service *Service) serveInference(ctx context.Context, requestID string, input <-chan *inferenceInput, send func(*inferenceOutput) error) error {
+func (service *Service) serveInference(ctx context.Context, requestID string, input <-chan *inferenceInput, send func(*inferenceOutput) error) (runErr error) {
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
 	var first *inferenceInput
@@ -159,7 +199,10 @@ func (service *Service) serveInference(ctx context.Context, requestID string, in
 	defer heartbeat.Stop()
 	active := make(map[string]context.CancelFunc)
 	var events int
+	var turn inferenceTurn
+	var finished *ai.RunInferenceFinishRun
 	defer func() {
+		turn.record(service.usageStore, requestID, finished, runErr)
 		if events > 0 {
 			logger.Infof("Grok Build 本机运行事件 count=%d", events)
 		}
@@ -197,7 +240,8 @@ func (service *Service) serveInference(ctx context.Context, requestID string, in
 			ack = max(ack, msg.AppendSeq)
 			switch v := msg.Message.(type) {
 			case *ai.RunInferenceClientMessage_FinishRun:
-				if v.FinishRun.GetAborted() {
+				finished = v.FinishRun
+				if finished.GetAborted() {
 					return nil
 				}
 				input = nil
@@ -271,7 +315,7 @@ func (service *Service) serveInference(ctx context.Context, requestID string, in
 							return callCtx.Err()
 						}
 					}
-					finish(service.invokeInference(callCtx, run, model, requestID, id, call.Request, push))
+					finish(service.invokeInference(callCtx, run, model, requestID, id, call.Request, push, &turn))
 				}, func(error) { finish(errors.New("模型调用异常")) })
 			case *ai.RunInferenceClientMessage_RunRequest, *ai.RunInferenceClientMessage_Resume:
 				return connect.NewError(connect.CodeFailedPrecondition, errors.New("当前推理会话已经握手"))

@@ -159,7 +159,7 @@ func inferenceFailure(err error) *ai.InferenceStreamError {
 	return failure
 }
 
-func (service *Service) invokeInference(ctx context.Context, run *ai.RunInferenceRunRequest, model inferenceModel, requestID, invocationID string, req *ai.InferenceStreamRequest, send inferenceSender) error {
+func (service *Service) invokeInference(ctx context.Context, run *ai.RunInferenceRunRequest, model inferenceModel, requestID, invocationID string, req *ai.InferenceStreamRequest, send inferenceSender, turn *inferenceTurn) error {
 	if req == nil {
 		return connect.NewError(connect.CodeInvalidArgument, errors.New("缺少模型请求"))
 	}
@@ -182,7 +182,7 @@ func (service *Service) invokeInference(ctx context.Context, run *ai.RunInferenc
 		return err
 	}
 	out := inferenceResponse{send: send, message: &ai.InferenceResponseMessage{Id: uuid.NewString(), Role: ai.InferenceMessageRole_INFERENCE_MESSAGE_ROLE_ASSISTANT},
-		usage: turnUsageSnapshot{Model: model.name, LogicalModel: model.name, Provider: model.provider, Role: request.Role}}
+		usage: turnUsageSnapshot{Model: model.name, LogicalModel: model.name, Provider: model.provider, Role: request.Role, ExecutionMode: request.ExecutionMode}}
 	if model.pickerOnly {
 		request.ModelID = ""
 	}
@@ -199,6 +199,10 @@ func (service *Service) invokeInference(ctx context.Context, run *ai.RunInferenc
 	if service.needsVisionProxy(request.ModelID, request.ModelName, request.Messages) {
 		request.Messages = service.synthesizeImageDescriptions(ctx, requestID, request.ConversationID, request.Messages, model.name)
 	}
+	primary := turn != nil && request.Role == "parent" && !run.GetIsSummarizeAction()
+	if primary {
+		turn.start(invocationID)
+	}
 	err = service.provider.StartStream(ctx, request, out.event)
 	if err == nil {
 		err = out.complete(model)
@@ -211,6 +215,9 @@ func (service *Service) invokeInference(ctx context.Context, run *ai.RunInferenc
 		failure = inferenceFailure(err)
 		status, detail = "provider_error", failure.Message
 		out.usage.ErrorCode = firstNonEmpty(extractUsageErrorCodeFromCause(err), failure.Code)
+	}
+	if primary {
+		turn.finish(invocationID, status)
 	}
 	if usageErr := upsertStandaloneUsageSnapshot(service.usageStore, requestID, invocationID, status, out.usage, detail); usageErr != nil {
 		logger.Warnf("本地推理用量写入失败")
