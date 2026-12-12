@@ -129,7 +129,8 @@ jobs:
           if command -v unzip >/dev/null 2>&1; then
             (cd "$INSTALL_DIR" && unzip -o protoc.zip >/dev/null)
           else
-            powershell -NoProfile -Command "Expand-Archive -LiteralPath '$INSTALL_DIR/protoc.zip' -DestinationPath '$INSTALL_DIR' -Force"
+            # Git Bash 的 /c/... 路径无法在 PowerShell 里直接使用，进入下载目录后用相对路径解压。
+            (cd "$INSTALL_DIR" && pwsh -NoProfile -Command "Expand-Archive -LiteralPath 'protoc.zip' -DestinationPath '.' -Force -ErrorAction Stop")
           fi
           # macOS Gatekeeper 会阻止 curl 下载并解压出的二进制（com.apple.quarantine）
           # 即使二进制本身签名正常，属性存在时执行会被拒绝。统一递归清除。
