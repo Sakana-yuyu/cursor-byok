@@ -10,7 +10,8 @@ import (
 )
 
 type usageFileDocument struct {
-	Totals struct {
+	RecentEvents []usageFileEvent `json:"recent_events"`
+	Totals       struct {
 		ProviderCalls     int64 `json:"provider_calls"`
 		TurnsTotal        int64 `json:"turns_total"`
 		ValidTurnsTotal   int64 `json:"valid_turns_total"`
@@ -177,7 +178,7 @@ func LoadRecentTurnEvents(path string) ([]RequestMetric, error) {
 	if err := json.Unmarshal(body, &doc); err != nil {
 		return nil, fmt.Errorf("decode usage file: %w", err)
 	}
-	result := make([]RequestMetric, 0, len(doc.RecentEvents))
+	result := legacyGrokTurns(doc.RecentEvents)
 	for _, event := range doc.RecentEvents {
 		if !IsTurnFinalized(event.Kind) {
 			continue
@@ -284,6 +285,22 @@ func LoadUsageSummary(path string, includeCacheWrite bool, lookup *PriceLookup) 
 		PromptTokensTotal:  doc.Totals.InputTokens + doc.Totals.CacheReadTokens + doc.Totals.CacheWriteTokens,
 		RequestTokensTotal: doc.Totals.TotalTokens,
 	}
+	// 老文件可能只有明细。存在累计值时不能用被截断的最近明细代替。
+	if doc.Totals.TurnsTotal == 0 {
+		for _, event := range doc.RecentEvents {
+			if IsTurnFinalized(event.Kind) {
+				doc.Totals.TurnsTotal++
+				if strings.TrimSpace(event.Status) == "completed" {
+					doc.Totals.ValidTurnsTotal++
+				} else {
+					doc.Totals.InvalidTurnsTotal++
+				}
+			}
+		}
+	}
+	recovered := int64(len(legacyGrokTurns(doc.RecentEvents)))
+	doc.Totals.TurnsTotal += recovered
+	doc.Totals.ValidTurnsTotal += recovered
 	summary := Summary{
 		ProviderCallsTotal: int(doc.Totals.ProviderCalls),
 		TurnsTotal:         int(doc.Totals.TurnsTotal),

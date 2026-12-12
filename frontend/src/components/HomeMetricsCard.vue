@@ -80,7 +80,7 @@ const rangeStart = computed(() => {
     case "all":
       return 0;
     case "custom":
-      return customStart.value ? new Date(customStart.value).getTime() : 0;
+      return customStart.value ? new Date(customStart.value + "T00:00:00").getTime() : 0;
     default:
       return 0;
   }
@@ -88,7 +88,8 @@ const rangeStart = computed(() => {
 
 const rangeEnd = computed(() => {
   if (selectedRange.value === "custom" && customEnd.value) {
-    return new Date(customEnd.value).getTime() + 86400_000;
+    const next = new Date(customEnd.value + "T00:00:00");
+    return next.setDate(next.getDate() + 1);
   }
   return rangeNow.value;
 });
@@ -113,7 +114,7 @@ async function loadEvents() {
   try {
     const [data, summaryData] = await Promise.all([
       fetchRecentRequestMetrics(0),
-      fetchMetricsRangeSummary(start, end).catch(() => null),
+      fetchMetricsRangeSummary(start, selectedRange.value === "all" ? 0 : end).catch(() => null),
     ]);
     if (seq !== loadEventsSeq) return;
     allEvents.value = Array.isArray(data) ? data : [];

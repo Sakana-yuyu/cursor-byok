@@ -111,12 +111,21 @@ func (service *MetricsService) GetMetricsRangeSummary(startUnixMs, endUnixMs int
 	summary := historymetrics.SummarizeEvents(events, service.includeCacheWrite())
 	// 轮次独立聚合：turn_finalized 与 provider_call 分离，不重复计入 token。
 	start, end := unixMsRange(startUnixMs, endUnixMs)
-	if turnEvents, terr := service.loadTurnEvents(start, end); terr == nil {
-		turns, valid, invalid := historymetrics.SummarizeTurns(turnEvents)
-		summary.TurnsTotal = turns
-		summary.ValidTurnsTotal = valid
-		summary.InvalidTurnsTotal = invalid
+	if startUnixMs <= 0 && endUnixMs <= 0 {
+		totals, err := historymetrics.LoadUsageSummary(appdata.UsageFilePath(), service.includeCacheWrite(), nil)
+		if err != nil {
+			return historymetrics.RangeSummary{}, err
+		}
+		summary.TurnsTotal = totals.TurnsTotal
+		summary.ValidTurnsTotal = totals.ValidTurnsTotal
+		summary.InvalidTurnsTotal = totals.InvalidTurnsTotal
+		return summary, nil
 	}
+	turnEvents, err := service.loadTurnEvents(start, end)
+	if err != nil {
+		return historymetrics.RangeSummary{}, err
+	}
+	summary.TurnsTotal, summary.ValidTurnsTotal, summary.InvalidTurnsTotal = historymetrics.SummarizeTurns(turnEvents)
 	return summary, nil
 }
 
