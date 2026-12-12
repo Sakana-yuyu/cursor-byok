@@ -282,6 +282,11 @@ function applyConfigToState(config, { modelAdaptersOnly = false } = {}) {
   appState.configBackendListenAddr = normalized.backendListenAddr;
   appState.configProxyListenAddr = normalized.proxyListenAddr;
   appState.routingMode = normalized.routing.mode;
+  appState.grokBuildMode = normalized.routing.grokBuildMode;
+  appState.grokBuildProfile = normalized.routing.grokBuildProfile;
+  appState.grokBuildLocalModelID = normalized.routing.grokBuildLocalModelID;
+  appState.grokBuildModelID = normalized.routing.grokBuildModelID;
+  appState.grokBuildChatPicker = normalized.routing.grokBuildChatPicker;
   appState.computerUseMode = normalized.computerUse.mode;
   appState.computerUseBrowserStartURL = normalized.computerUse.browserStartURL;
   appState.includeCacheWriteInHitRate = normalized.homeMetrics.includeCacheWriteInHitRate;
@@ -326,6 +331,7 @@ function applyProxyState(raw) {
   const state = raw && typeof raw === "object" ? raw : {};
   appState.backendRunning = asBoolean(state.backendRunning);
   appState.proxyRunning = asBoolean(state.proxyRunning ?? state.running);
+  appState.grokBuildDetected = asBoolean(state.grokBuildDetected);
   // serviceRunning 表示「服务完整可用」＝ backend 与代理同时在跑。此前它只等于
   // proxyRunning，于是 backend 挂掉、代理还在时首页仍显示绿灯「服务运行中」，
   // 而用户的请求其实已经失败了。两者状态不一致时用 servicePartiallyRunning
@@ -508,6 +514,11 @@ export const appState = reactive({
   configBackendListenAddr: cachedConfig.backendListenAddr,
   configProxyListenAddr: cachedConfig.proxyListenAddr,
   routingMode: cachedConfig.routing.mode,
+  grokBuildMode: cachedConfig.routing.grokBuildMode,
+  grokBuildProfile: cachedConfig.routing.grokBuildProfile,
+  grokBuildLocalModelID: cachedConfig.routing.grokBuildLocalModelID,
+  grokBuildModelID: cachedConfig.routing.grokBuildModelID,
+  grokBuildChatPicker: cachedConfig.routing.grokBuildChatPicker,
   computerUseMode: cachedConfig.computerUse.mode,
   computerUseBrowserStartURL: cachedConfig.computerUse.browserStartURL,
   includeCacheWriteInHitRate: cachedConfig.homeMetrics.includeCacheWriteInHitRate,
@@ -533,6 +544,7 @@ export const appState = reactive({
   serviceRunning: asBoolean(cachedState.serviceRunning),
   backendRunning: asBoolean(cachedState.backendRunning),
   proxyRunning: asBoolean(cachedState.proxyRunning),
+  grokBuildDetected: false,
   // servicePartiallyRunning 表示 backend 与代理只起来了一个，属于不可用的中间态。
   servicePartiallyRunning: false,
   serviceBusy: false,
@@ -978,6 +990,39 @@ export async function saveAutoMatchContextWindow(enabled) {
 
 export async function saveRoutingMode(mode) {
   return persistConfigPatch({ routing: { mode: normalizeRouteMode(mode) } });
+}
+
+export async function saveGrokBuildMode(grokBuildMode) {
+  return persistConfigPatch({ routing: { grokBuildMode } });
+}
+
+export async function saveGrokBuildProfile(profile) {
+  return persistConfigPatch(({ routing }) => {
+    const next = { grokBuildProfile: profile === "local" ? "local" : "account" };
+    // 首次进入本地资料沿用已选渠道，避免无意间向另一个供应商发送下一条消息。
+    if (profile === "local" && !routing.grokBuildLocalAuto && !routing.grokBuildLocalModelID && routing.grokBuildModelID) {
+      next.grokBuildLocalModelID = routing.grokBuildModelID;
+      if (routing.grokBuildEffort) next.grokBuildLocalEffort = routing.grokBuildEffort;
+    }
+    return { routing: next };
+  });
+}
+
+export async function saveGrokBuildModel(grokBuildModelID) {
+  const local = appState.grokBuildProfile === "local";
+  const field = local ? "grokBuildLocalModelID" : "grokBuildModelID";
+  const effort = local ? "grokBuildLocalEffort" : "grokBuildEffort";
+  return persistConfigPatch(({ routing }) => ({
+    routing: {
+      [field]: grokBuildModelID,
+      ...(routing[effort] ? { [effort]: "" } : {}),
+      ...(local && (!grokBuildModelID || routing.grokBuildLocalAuto) ? { grokBuildLocalAuto: !grokBuildModelID } : {}),
+    },
+  }));
+}
+
+export async function saveGrokBuildChatPicker(grokBuildChatPicker) {
+  return persistConfigPatch({ routing: { grokBuildChatPicker } });
 }
 
 export async function saveComputerUse(partial) {

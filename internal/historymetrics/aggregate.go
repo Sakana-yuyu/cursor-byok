@@ -1,6 +1,7 @@
 package historymetrics
 
 import (
+	"errors"
 	"net/url"
 	"sort"
 	"strings"
@@ -195,6 +196,32 @@ func BucketEvents(events []RequestMetric, start, end time.Time, bucketHours int,
 	return result
 }
 
+// ProviderSpendScope 与站点汇总共用站点名及左闭右开的时间范围。清空所有站点必须显式指定。
+type ProviderSpendScope struct {
+	AllStations bool   `json:"allStations"`
+	Station     string `json:"station"`
+	StartUnixMs int64  `json:"startUnixMs"`
+	EndUnixMs   int64  `json:"endUnixMs"`
+}
+
+func (scope ProviderSpendScope) Validate() error {
+	if scope.AllStations && scope.Station != "" || !scope.AllStations && strings.TrimSpace(scope.Station) == "" {
+		return errors.New("请选择要清除的站点")
+	}
+	if scope.StartUnixMs < 0 || scope.EndUnixMs < 0 || (scope.EndUnixMs != 0 && scope.StartUnixMs >= scope.EndUnixMs) {
+		return errors.New("站点消耗的时间范围无效")
+	}
+	return nil
+}
+
+func (scope ProviderSpendScope) Matches(at time.Time, groupName, baseURL, provider string) bool {
+	ms := at.UnixMilli()
+	if scope.StartUnixMs > 0 && ms < scope.StartUnixMs || scope.EndUnixMs > 0 && ms >= scope.EndUnixMs {
+		return false
+	}
+	return scope.AllStations || stationLabel(groupName, baseURL, provider) == strings.TrimSpace(scope.Station)
+}
+
 // ProviderSpend 表示按中转站（relay station）聚合后的用量与花费。
 // 分组标签优先取 GroupName，其次 baseURL 主机名，最后 provider 类型。
 type ProviderSpend struct {
@@ -225,7 +252,7 @@ func SummarizeProviderSpend(events []RequestMetric) []ProviderSpend {
 	order := make([]string, 0)
 	byKey := make(map[string]*acc)
 	for _, event := range events {
-		if !IsProviderCall(event.Kind) {
+		if event.spendCleared || !IsProviderCall(event.Kind) {
 			continue
 		}
 		station := stationLabel(event.GroupName, event.BaseURL, event.Provider)

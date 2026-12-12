@@ -97,6 +97,8 @@ type StreamRequest struct {
 	RequestedContextWindowTokens int
 	// ContextWindowTokens is the hard ceiling used by the forwarder to compile this request; zero supports legacy callers.
 	ContextWindowTokens int
+	// OutputSafetyTokens 大于零时，允许按发送前的输入估算收紧动态输出上限，并保留指定余量。
+	OutputSafetyTokens int
 	// Provider 表示目标 provider 类型，例如 openai 或 anthropic。
 	Provider string
 	// ModelSource 表示请求的凭据和执行来源。账户来源只能交由专用网关处理。

@@ -321,6 +321,55 @@ func TestProjectCheckpointProjectionKeepsVisibleTurnsAcrossCompaction(t *testing
 	}
 }
 
+func TestGrokBuildCheckpointRoundTrip(t *testing.T) {
+	stubDiskKVBlobs(t, nil)
+	projector := NewHistoryProjector()
+	history := testConversation([]HistoryEntry{
+		{Kind: "compaction_summary", Payload: json.RawMessage(`{"summary":"上轮摘要"}`)},
+		{Kind: "compaction_summary", Payload: json.RawMessage(`{"summary":"本轮摘要"}`)},
+		{Kind: "runtime_state", Payload: json.RawMessage(`{"plan_text":"回放计划","todos":[{"id":"1","content":"验证待办"}]}`)},
+		testUserMessageEntry(t, 1, "request-1", "只回复 OK"),
+		newAssistantTextEntry(1, "request-1", "OK", "", ""),
+	})
+	projection, err := projector.projectCheckpointProjection(history, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	state := projection.State
+	if len(state.SummaryArchives) != 2 || len(state.Summary) != sha256.Size || len(state.Plan) != sha256.Size ||
+		len(state.Todos) != 1 || len(state.Todos[0]) != sha256.Size || string(state.SummaryArchive) != string(state.SummaryArchives[0]) {
+		t.Fatal("未按独立窗口的格式保存摘要、计划和待办")
+	}
+	var prefetched []*agentv1.PreFetchedBlob
+	for _, blob := range projection.Blobs {
+		prefetched = append(prefetched, &agentv1.PreFetchedBlob{Id: blob.ID, Value: blob.Data})
+	}
+	blobs, err := newImportedBlobStore(prefetched)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i, want := range []string{"上轮摘要", "本轮摘要"} {
+		archive := &agentv1.ConversationSummaryArchive{}
+		if proto.Unmarshal(blobs[string(state.SummaryArchives[i])], archive) != nil || archive.Summary != want {
+			t.Fatalf("第 %d 条摘要存档无法恢复", i+1)
+		}
+	}
+	restored := testConversation(nil)
+	restored.Entries, err = (&Service{}).importConversationState(restored, state, prefetched)
+	if err != nil {
+		t.Fatal(err)
+	}
+	legacy, err := projector.ProjectLegacyCheckpoint(restored)
+	if err != nil {
+		t.Fatal(err)
+	}
+	messages, err := promptengine.DecodeReplayMessages(legacy.RootPromptMessagesJson)
+	if err != nil || len(messages) < 2 || messages[len(messages)-1].Content != "OK" || string(legacy.Plan) != string(blobs[string(state.Plan)]) ||
+		len(legacy.Todos) != 1 || string(legacy.Todos[0]) != string(blobs[string(state.Todos[0])]) {
+		t.Fatal("回放对话后正文、计划或待办丢失")
+	}
+}
+
 func TestImportedConversationStateSkipsUnhydratableBlobTurnIDs(t *testing.T) {
 	stubDiskKVBlobs(t, nil)
 	turnID := sha256.Sum256([]byte("imported turn"))

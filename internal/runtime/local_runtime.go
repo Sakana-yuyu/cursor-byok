@@ -95,6 +95,8 @@ type ModelAdapterConfig struct {
 	// CustomThinkingEfforts 表示该渠道额外接受的自定义思考档位（厂商原生枚举值）。
 	// 仅 openai 渠道生效：档位出现在客户端 Effort 列表，运行时原样透传上游。
 	CustomThinkingEfforts []string `json:"customThinkingEfforts,omitempty"`
+	// 仅作用于 Grok Build 的目录副本，不改变供应商配置。
+	PickerEffortLimit string `json:"-"`
 	// OpenAIEndpoint 表示 OpenAI 兼容适配器使用的 API 端点。
 	OpenAIEndpoint string `json:"openAIEndpoint"`
 	// OpenAIRequestGroup 表示 OpenAI 兼容适配器使用的请求分组。

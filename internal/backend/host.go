@@ -20,12 +20,12 @@ import (
 	"cursor/internal/backend/server"
 	serverconfig "cursor/internal/backend/server/config"
 	"cursor/internal/backend/server/upstream"
+	"cursor/internal/cursor"
 	"cursor/internal/historymetrics"
 	"cursor/internal/logger"
 	"cursor/internal/netproxy"
 	"cursor/internal/promptinject"
 	"cursor/internal/routing"
-	legacyruntime "cursor/internal/runtime"
 	"cursor/internal/safego"
 )
 
@@ -327,6 +327,19 @@ func (host *Host) DelegationTaskSnapshots() []forwarder.DelegationTaskSnapshot {
 	return module.Service.DelegationTaskSnapshots()
 }
 
+// ClearProviderSpend 优先合并活动写入队列，停服时对同一份用量文件加锁操作。
+func (host *Host) ClearProviderSpend(scope historymetrics.ProviderSpendScope) error {
+	if host != nil {
+		host.runMu.RLock()
+		module := host.agentModule
+		host.runMu.RUnlock()
+		if module != nil && module.Service != nil {
+			return module.Service.ClearProviderSpend(scope)
+		}
+	}
+	return forwarder.NewUsageFileStore(appdata.HistoryRootPath()).ClearProviderSpend(scope)
+}
+
 // ResetUsageMetrics 清空活动 forwarder 持有的用量统计；没有活动 writer 时直接重置文件。
 func (host *Host) ResetUsageMetrics() error {
 	if host == nil {
@@ -515,7 +528,11 @@ func (host *Host) Start() error {
 		return err
 	}
 
+	protocols := new(http.Protocols)
+	protocols.SetHTTP1(true)
+	protocols.SetUnencryptedHTTP2(true)
 	httpServer := &http.Server{
+		Protocols:         protocols,
 		Addr:              host.listenAddr,
 		Handler:           host.mux,
 		ReadHeaderTimeout: 10 * time.Second,
@@ -671,7 +688,7 @@ func (host *Host) rebuildLocked(cfg serverconfig.Config) error {
 	legacyBidiAppendProcedure := "/aiserver.v1.BidiService/BidiAppend"
 	legacyRunSSEProcedure := "/agent.v1.AgentService/RunSSE"
 	routeDeps := upstream.Dependencies{
-		SystemSettingService: &serverSystemSettings{configs: host.configs},
+		SystemSettingService: host.configs,
 		HTTPClient:           netproxy.NewHTTPClient(30000 * time.Second),
 	}
 
@@ -698,6 +715,21 @@ func (host *Host) rebuildLocked(cfg serverconfig.Config) error {
 			server.Name("run_sse"),
 			server.ConnectStream(),
 			server.Local(server.HTTPHandlerAction(agentModule.LocalRunSSE)),
+		),
+		server.POST("/agent.v1.AgentService/Run",
+			server.Name("agent_run"),
+			server.ConnectStream(),
+			server.Local(server.HTTPHandlerAction(agentModule.LocalRun)),
+		),
+		server.POST("/agent.v1.AgentService/RunPoll",
+			server.Name("agent_run_poll"),
+			server.ConnectStream(),
+			server.Local(server.HTTPHandlerAction(agentModule.LocalRunPoll)),
+		),
+		server.Any("/aiserver.v1.InferenceService/*",
+			server.Name("inference_service"),
+			server.ConnectStream(),
+			server.Local(server.HTTPHandlerAction(agentModule.InferenceHandler)),
 		),
 		server.POST("/aiserver.v1.AiService/ServerTime",
 			server.Name("server_time"),
@@ -739,25 +771,16 @@ func (host *Host) rebuildLocked(cfg serverconfig.Config) error {
 				MockBuilder:   upstream.AvailableModelsMockBuilder,
 			})),
 		),
-		server.POST("/aiserver.v1.AiService/GetUsableModels",
-			server.Name("usable_models"),
+		modelCatalogProcedures(routeDeps),
+		server.POST("/aiserver.v1.ComposerSuggestionsService/ClassifyDraft",
+			server.Name("composer_classify_draft"),
 			server.ConnectUnary(),
-			server.Local(upstream.MockProtoAction(routeDeps, upstream.CompatRouteConfig{
-				Name:          "usable_models",
-				StatusCode:    http.StatusOK,
-				MockProtoType: "aiserver.v1.GetUsableModelsResponse",
-				MockBuilder:   upstream.UsableModelsMockBuilder,
-			})),
+			server.Local(server.HTTPHandlerAction(agentModule.AiHandler)),
 		),
-		server.POST("/aiserver.v1.AiService/GetDefaultModelForCli",
-			server.Name("default_model_for_cli"),
-			server.ConnectUnary(),
-			server.Local(upstream.MockProtoAction(routeDeps, upstream.CompatRouteConfig{
-				Name:          "default_model_for_cli",
-				StatusCode:    http.StatusOK,
-				MockProtoType: "aiserver.v1.GetDefaultModelForCliResponse",
-				MockBuilder:   upstream.DefaultModelForCliMockBuilder,
-			})),
+		server.Any("/agent.v1.AgentService/*",
+			server.Name("agent_utilities"),
+			server.HTTP(),
+			server.Local(server.HTTPHandlerAction(agentModule.AiHandler)),
 		),
 		server.POST("/aiserver.v1.AiService/GetDefaultModel",
 			server.Name("default_model"),
@@ -869,7 +892,7 @@ func (host *Host) rebuildLocked(cfg serverconfig.Config) error {
 			host.controlPlaneAuth,
 			routeDeps,
 		),
-		tabServerProcedure("/aiserver.v1.AiService/WriteGitBranchName", "ai_write_git_branch_name", server.ConnectUnary(), routeDeps),
+		branchNameProcedure(agentModule.AiHandler, routeDeps),
 		repositoryServiceProcedure(forwarder.RepositoryServiceFastRepoInitHandshakeV2Procedure, "repository_fast_repo_init_handshake_v2", server.ConnectUnary(), agentModule),
 		repositoryServiceProcedure(forwarder.RepositoryServiceFastRepoInitHandshakeProcedure, "repository_fast_repo_init_handshake", server.ConnectUnary(), agentModule),
 		repositoryServiceProcedure(forwarder.RepositoryServiceFastRepoSyncCompleteProcedure, "repository_fast_repo_sync_complete", server.ConnectUnary(), agentModule),
@@ -1149,6 +1172,20 @@ func (host *Host) rebuildLocked(cfg serverconfig.Config) error {
 	return nil
 }
 
+func modelCatalogProcedures(deps upstream.Dependencies) server.Option {
+	return func(app *server.App) {
+		add := func(path, name, protoType string, build func(*upstream.RequestContext) (map[string]any, error)) {
+			action := upstream.MockProtoAction(deps, upstream.CompatRouteConfig{Name: name, StatusCode: http.StatusOK, MockProtoType: protoType, MockBuilder: build})
+			server.POST(path, server.Name(name), server.ConnectUnary(), server.Local(action))(app)
+		}
+		for service, prefix := range map[string]string{"/aiserver.v1.AiService/": "", "/agent.v1.AgentService/": "agent_"} {
+			add(service+"GetUsableModels", prefix+"usable_models", "aiserver.v1.GetUsableModelsResponse", upstream.UsableModelsMockBuilder)
+			add(service+"GetDefaultModelForCli", prefix+"default_model_for_cli", "aiserver.v1.GetDefaultModelForCliResponse", upstream.DefaultModelForCliMockBuilder)
+		}
+		add("/agent.v1.AgentService/GetAllowedModelIntents", "agent_allowed_models", "agent.v1.GetAllowedModelIntentsResponse", upstream.AllowedModelIntentsBuilder)
+	}
+}
+
 func repositoryServiceProcedure(pattern string, name string, protocol server.RouteOption, module *forwarder.Module) server.Option {
 	localAction := server.HTTPHandlerAction(module.RepositoryServiceHandler)
 	return server.POST(pattern,
@@ -1167,18 +1204,23 @@ func uploadServiceProcedure(pattern string, name string, protocol server.RouteOp
 	)
 }
 
+func branchNameProcedure(handler http.Handler, deps upstream.Dependencies) server.Option {
+	const name = "ai_write_git_branch_name"
+	legacy := tabServerForwardAction(name, deps)
+	local := server.HTTPHandlerAction(handler)
+	return server.POST("/aiserver.v1.AiService/WriteGitBranchName", server.Name(name), server.ConnectUnary(), server.Local(func(ctx *server.Context) error {
+		if cursor.HasGrokBuildProfile() {
+			return local(ctx)
+		}
+		return legacy(ctx)
+	}))
+}
+
 func tabServerProcedure(pattern string, name string, protocol server.RouteOption, deps upstream.Dependencies) server.Option {
-	forward := upstream.ForwardAction(deps, upstream.CompatRouteConfig{Name: name})
+	forward := tabServerForwardAction(name, deps)
 	action := func(ctx *server.Context) error {
-		if ctx != nil && ctx.Request != nil && ctx.Request.URL != nil {
-			baseURL, err := url.Parse(tabServerBaseURL)
-			if err != nil {
-				return fmt.Errorf("解析 tab server 地址失败: %w", err)
-			}
-			targetURL := *ctx.Request.URL
-			targetURL.Scheme = baseURL.Scheme
-			targetURL.Host = baseURL.Host
-			ctx.UpstreamURL = &targetURL
+		if cursor.HasGrokBuildProfile() {
+			return localGrokTab(ctx)
 		}
 		return forward(ctx)
 	}
@@ -1196,7 +1238,7 @@ func tabServerProcedure(pattern string, name string, protocol server.RouteOption
 //   - local  → localHandler（forwarder agentModule.AiHandler）：本地 BYOK provider
 //     生成，语言硬约束（commitLanguageHardPrompts）在此生效，跟随界面语言。
 //   - leokun → 转发 https://tab.leokun.cn（原作者自建补全服务）。
-//   - cursor → 走 Cursor 官方 api2.cursor.sh（需登录 Cursor 账号，未登录回退 leokun）。
+//   - cursor → 走 Cursor 官方 api2.cursor.sh，Grok Build 未登录时保留账号错误，旧版仍回退 leokun。
 func writeGitCommitMessageDispatchProcedure(
 	pattern string,
 	name string,
@@ -1207,7 +1249,13 @@ func writeGitCommitMessageDispatchProcedure(
 	deps upstream.Dependencies,
 ) server.Option {
 	leokunForward := tabServerForwardAction(name, deps)
-	cursorForward := cursorControlPlaneAction(authorizationProvider, deps, name, leokunForward)
+	cursorForward := cursorControlPlaneAction(authorizationProvider, deps, name, func(ctx *server.Context) error {
+		if cursor.HasGrokBuildProfile() {
+			http.Error(ctx.Writer, "请先在助手中登录所选提交信息服务的账号", http.StatusUnauthorized)
+			return nil
+		}
+		return leokunForward(ctx)
+	})
 	local := server.HTTPHandlerAction(localHandler)
 	action := func(ctx *server.Context) error {
 		switch promptinject.NormalizeCommitMessageSource(source()) {
@@ -1286,16 +1334,4 @@ func cursorControlPlaneAction(
 		ctx.UpstreamURL = &targetURL
 		return forward(ctx)
 	}
-}
-
-type serverSystemSettings struct {
-	configs *serverconfig.Manager
-}
-
-func (settings *serverSystemSettings) ResolveModelAdapters(ctx context.Context) ([]legacyruntime.ModelAdapterConfig, error) {
-	snapshot, err := settings.configs.LegacyRuntimeSnapshot(ctx)
-	if err != nil {
-		return nil, err
-	}
-	return snapshot.ModelAdapters, nil
 }

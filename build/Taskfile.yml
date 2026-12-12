@@ -60,8 +60,11 @@ tasks:
       - proto/*.proto
     generates:
       - gen/agentv1/*.go
+      - gen/agentv1/agentv1connect/*.go
       - gen/aiserverv1/*.go
       - gen/aiserverv1/aiserverv1connect/*.go
+      - gen/aiserverv1/grok_composer.pb.go
+      - gen/aiserverv1/aiserverv1connect/grok_composer.connect.go
     preconditions:
       - sh: protoc --version
         msg: "未检测到 protoc，请先安装 Protocol Buffers 编译器。"
@@ -77,7 +80,7 @@ tasks:
       - protoc --version
       - protoc-gen-go --version
       - protoc-gen-connect-go --version
-      - protoc -I ./proto --go_out=. --go_opt=module=cursor --connect-go_out=. --connect-go_opt=module=cursor ./proto/agent_v1.proto ./proto/aiserver_v1.proto
+      - protoc -I ./proto --go_out=. --go_opt=module=cursor --connect-go_out=. --connect-go_opt=module=cursor ./proto/agent_v1.proto ./proto/aiserver_v1.proto ./proto/grok_composer.proto
       - cmd: powershell -NoProfile -Command '$files = Get-ChildItem -Path gen -Recurse -Filter *.go | Select-Object -ExpandProperty FullName; if ($files) { gofmt -w $files }'
         platforms: [windows]
       - cmd: gofmt -w $(find ./gen -name '*.go' -type f)

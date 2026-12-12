@@ -536,16 +536,16 @@ func (projector *HistoryProjector) ProjectLegacyCheckpoint(conversation *Convers
 
 // ProjectCheckpointProjection 同时返回 checkpoint 状态及其引用的内容寻址 Blob。
 func (projector *HistoryProjector) ProjectCheckpointProjection(conversation *ConversationFile) (*CheckpointProjection, error) {
+	return projector.projectCheckpointProjection(conversation, false)
+}
+
+func (projector *HistoryProjector) projectCheckpointProjection(conversation *ConversationFile, grokBuild bool) (*CheckpointProjection, error) {
 	blobs := newCheckpointBlobGraph()
 	state := &agentv1.ConversationStateStructure{
 		TokenDetails: &agentv1.ConversationTokenDetails{
 			UsedTokens: conversationTokenDetailsUsedTokens(conversation),
 			MaxTokens:  conversationTokenDetailsMaxTokens(conversation),
 		},
-		Summary:          latestCompactionSummaryBytes(conversation),
-		SummaryArchive:   previousCompactionSummaryBytes(conversation),
-		SummaryArchives:  compactionSummaryArchives(conversation),
-		SelfSummaryCount: uint32(len(compactionSummaryTexts(conversation))),
 	}
 	if conversation == nil {
 		mode := agentv1.AgentMode_AGENT_MODE_AGENT
@@ -607,6 +607,37 @@ func (projector *HistoryProjector) ProjectCheckpointProjection(conversation *Con
 		return nil, err
 	}
 	state.RootPromptMessagesJson = rootPromptMessages
+	summaries := compactionSummaryTexts(conversation)
+	state.SelfSummaryCount = uint32(len(summaries))
+	if n := len(summaries); n > 0 {
+		state.Summary = encodeConversationSummaryBytes(summaries[n-1])
+	}
+	for _, text := range summaries {
+		// 旧格式的存档使用 ConversationSummary，新客户端存档有独立的消息类型。
+		if grokBuild {
+			raw, err := proto.Marshal(&agentv1.ConversationSummaryArchive{Summary: text})
+			if err != nil {
+				return nil, err
+			}
+			state.SummaryArchives = append(state.SummaryArchives, blobs.add(raw))
+		} else {
+			state.SummaryArchives = append(state.SummaryArchives, encodeConversationSummaryBytes(text))
+		}
+	}
+	if n := len(state.SummaryArchives); n > 1 {
+		state.SummaryArchive = state.SummaryArchives[n-2]
+	}
+	if grokBuild {
+		// Grok Build 会在保存前校验引用。轮次已经是 ID，其余内容也必须先通过 KV 确认写入。
+		for i, raw := range state.RootPromptMessagesJson {
+			state.RootPromptMessagesJson[i] = blobs.add(raw)
+		}
+		for i, raw := range state.Todos {
+			state.Todos[i] = blobs.add(raw)
+		}
+		state.Plan = blobs.add(state.Plan)
+		state.Summary = blobs.add(state.Summary)
+	}
 	return &CheckpointProjection{State: state, Blobs: blobs.list()}, nil
 }
 
@@ -825,36 +856,6 @@ func conversationTokenDetailsMaxTokens(conversation *ConversationFile) uint32 {
 		return projectedConversationMaxTokens
 	}
 	return conversation.TokenDetailsMaxTokens
-}
-
-func latestCompactionSummaryBytes(conversation *ConversationFile) []byte {
-	texts := compactionSummaryTexts(conversation)
-	if len(texts) == 0 {
-		return nil
-	}
-	return encodeConversationSummaryBytes(texts[len(texts)-1])
-}
-
-func previousCompactionSummaryBytes(conversation *ConversationFile) []byte {
-	texts := compactionSummaryTexts(conversation)
-	if len(texts) < 2 {
-		return nil
-	}
-	return encodeConversationSummaryBytes(texts[len(texts)-2])
-}
-
-func compactionSummaryArchives(conversation *ConversationFile) [][]byte {
-	texts := compactionSummaryTexts(conversation)
-	if len(texts) == 0 {
-		return nil
-	}
-	archives := make([][]byte, 0, len(texts))
-	for _, text := range texts {
-		if encoded := encodeConversationSummaryBytes(text); len(encoded) > 0 {
-			archives = append(archives, encoded)
-		}
-	}
-	return archives
 }
 
 func compactionSummaryTexts(conversation *ConversationFile) []string {

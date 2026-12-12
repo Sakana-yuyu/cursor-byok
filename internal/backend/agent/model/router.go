@@ -716,7 +716,7 @@ func (router *Router) streamChannel(ctx context.Context, req StreamRequest, chan
 		if resolved.BaseURL != "" || resolved.APIKey != "" || channel.CustomHeadersEnabled || strings.TrimSpace(channel.CustomHeadersJSON) != "" {
 			return fmt.Errorf("Cursor 账户模型不能携带第三方接口地址、API Key 或自定义请求头")
 		}
-		if err := validateContextInput(resolved); err != nil {
+		if err := validateContextInput(&resolved); err != nil {
 			return err
 		}
 		return router.accountGateway.Stream(ctx, resolved, sink)
@@ -860,7 +860,7 @@ func (router *Router) dispatchByProvider(ctx context.Context, resolved StreamReq
 	// A complete wire override replaces these logical messages/output fields;
 	// judging the superseded projection would reject otherwise valid requests.
 	if len(resolved.RequestBodyOverride) == 0 {
-		if err := validateContextInput(resolved); err != nil {
+		if err := validateContextInput(&resolved); err != nil {
 			return err
 		}
 	}
@@ -1342,18 +1342,7 @@ func trimDanglingAssistantToolCalls(input []Message) []Message {
 }
 
 func normalizeRuntimeThinkingEffort(raw string) string {
-	switch strings.ToLower(strings.TrimSpace(raw)) {
-	case "disabled", "low", "medium", "high", "xhigh", "max":
-		return strings.ToLower(strings.TrimSpace(raw))
-	case "disable", "off", "none", "false", "no", "0":
-		return "disabled"
-	case "very_high", "very-high", "veryhigh", "x-high", "extra_high", "extra-high", "extrahigh":
-		return "xhigh"
-	case "maximum":
-		return "max"
-	default:
-		return ""
-	}
+	return modelcontext.NormalizeStandardThinkingEffort(raw)
 }
 
 func openAIReasoningEffortFromRuntime(runtimeThinkingEffort string) string {

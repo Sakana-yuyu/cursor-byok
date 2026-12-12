@@ -2,6 +2,7 @@ package config
 
 import (
 	"context"
+	"slices"
 	"strings"
 
 	modeladapter "cursor/internal/backend/agent/model"
@@ -24,17 +25,34 @@ func (manager *Manager) SelectChannelForModel(ctx context.Context, modelID strin
 	return channels[0], nil
 }
 
-// ModelSourceForModel 返回当前配置中模型应使用的来源，仅供缓存等不应跨来源共享
-// 的本地元数据域使用。它不推进轮询游标，也不触发任何网络请求。
-func (manager *Manager) ModelSourceForModel(_ context.Context, modelID string) string {
-	if manager == nil {
-		return legacyruntime.ModelSourceThirdParty
-	}
-	adapters, err := NormalizeModelAdapterConfigs(manager.Current().ModelAdapters)
+// DescribeModel 只解析已启用的模型。握手、预热及子模型查询都不能推进密钥轮换游标。
+func (manager *Manager) DescribeModel(modelID string) (*legacyruntime.ResolvedChannel, error) {
+	adapters, err := manager.enabledModelAdapters()
 	if err != nil {
-		return legacyruntime.ModelSourceThirdParty
+		return nil, err
 	}
-	matches := modelchannel.ResolveAdapterIndexes(
+	matches := modelAdapterIndexes(adapters, modelID)
+	if len(matches) == 0 {
+		return nil, legacyruntime.ErrChannelNotAvailable
+	}
+	source := selectModelSource(adapters, matches, modelID)
+	for _, index := range matches {
+		a := adapters[index]
+		if a.Source != source {
+			continue
+		}
+		// 原生客户端区分“未设置输出上限”和显式 4096。握手只取能力声明，不复制密钥和请求头。
+		return &legacyruntime.ResolvedChannel{
+			ID: a.ID, Model: a.ModelID, Provider: a.Type, Source: a.Source,
+			ReasoningEffort: a.ReasoningEffort, AnthropicThinkingEffort: a.AnthropicThinkingEffort,
+			ContextWindowTokens: a.ContextWindowTokens, MaxTokens: a.MaxCompletionTokens, AnthropicMaxTokens: a.AnthropicMaxTokens,
+		}, nil
+	}
+	return nil, legacyruntime.ErrChannelNotAvailable
+}
+
+func modelAdapterIndexes(adapters []ModelAdapterConfig, modelID string) []int {
+	return modelchannel.ResolveAdapterIndexes(
 		adapters,
 		modelID,
 		func(adapter ModelAdapterConfig) string { return adapter.ID },
@@ -46,6 +64,28 @@ func (manager *Manager) ModelSourceForModel(_ context.Context, modelID string) s
 			return modelchannel.BuildChannelID(adapter.BaseURL, adapter.ModelID, adapter.APIKey, adapter.DisplayName, adapter.OpenAIEndpoint)
 		},
 	)
+}
+
+// 客户端的 default、auto 和 fast 指向首个渠道，必须在解析别名之前剔除已停用的渠道。
+func (manager *Manager) enabledModelAdapters() ([]ModelAdapterConfig, error) {
+	adapters, err := NormalizeModelAdapterConfigs(manager.Current().ModelAdapters)
+	if err != nil {
+		return nil, err
+	}
+	return slices.DeleteFunc(adapters, func(a ModelAdapterConfig) bool { return a.Disabled }), nil
+}
+
+// ModelSourceForModel 返回当前配置中模型应使用的来源，仅供缓存等不应跨来源共享
+// 的本地元数据域使用。它不推进轮询游标，也不触发任何网络请求。
+func (manager *Manager) ModelSourceForModel(_ context.Context, modelID string) string {
+	if manager == nil {
+		return legacyruntime.ModelSourceThirdParty
+	}
+	adapters, err := manager.enabledModelAdapters()
+	if err != nil {
+		return legacyruntime.ModelSourceThirdParty
+	}
+	matches := modelAdapterIndexes(adapters, modelID)
 	if len(matches) == 0 {
 		return legacyruntime.ModelSourceThirdParty
 	}
@@ -59,23 +99,12 @@ func (manager *Manager) SelectChannelsForModel(_ context.Context, modelID string
 	if manager == nil {
 		return nil, legacyruntime.ErrChannelNotAvailable
 	}
-	adapters, err := NormalizeModelAdapterConfigs(manager.Current().ModelAdapters)
+	adapters, err := manager.enabledModelAdapters()
 	if err != nil {
 		return nil, err
 	}
 	syncExplicitCompatibilityKindOverrides(adapters)
-	matches := modelchannel.ResolveAdapterIndexes(
-		adapters,
-		modelID,
-		func(adapter ModelAdapterConfig) string { return adapter.ID },
-		func(adapter ModelAdapterConfig) string { return adapter.ModelID },
-		func(adapter ModelAdapterConfig) string {
-			return modelchannel.BuildLegacyChannelID(adapter.BaseURL, adapter.ModelID, adapter.APIKey, adapter.DisplayName)
-		},
-		func(adapter ModelAdapterConfig) string {
-			return modelchannel.BuildChannelID(adapter.BaseURL, adapter.ModelID, adapter.APIKey, adapter.DisplayName, adapter.OpenAIEndpoint)
-		},
-	)
+	matches := modelAdapterIndexes(adapters, modelID)
 	if len(matches) == 0 {
 		return nil, legacyruntime.ErrChannelNotAvailable
 	}
@@ -85,10 +114,6 @@ func (manager *Manager) SelectChannelsForModel(_ context.Context, modelID string
 	}
 	filteredMatches := make([]int, 0, len(matches))
 	for _, index := range matches {
-		// 已停用渠道不参与路由（测试失败自动停用的模型不再被选中）
-		if adapters[index].Disabled {
-			continue
-		}
 		if adapters[index].Source == selectedSource {
 			filteredMatches = append(filteredMatches, index)
 		}
@@ -160,18 +185,7 @@ func selectModelSource(adapters []ModelAdapterConfig, matches []int, requestedMo
 }
 
 func resolveModelAdapterChannel(adapters []ModelAdapterConfig, requestedModel string) (*legacyruntime.ResolvedChannel, error) {
-	matchIndexes := modelchannel.ResolveAdapterIndexes(
-		adapters,
-		requestedModel,
-		func(adapter ModelAdapterConfig) string { return adapter.ID },
-		func(adapter ModelAdapterConfig) string { return adapter.ModelID },
-		func(adapter ModelAdapterConfig) string {
-			return modelchannel.BuildLegacyChannelID(adapter.BaseURL, adapter.ModelID, adapter.APIKey, adapter.DisplayName)
-		},
-		func(adapter ModelAdapterConfig) string {
-			return modelchannel.BuildChannelID(adapter.BaseURL, adapter.ModelID, adapter.APIKey, adapter.DisplayName, adapter.OpenAIEndpoint)
-		},
-	)
+	matchIndexes := modelAdapterIndexes(adapters, requestedModel)
 	if len(matchIndexes) == 0 {
 		return nil, legacyruntime.ErrChannelNotAvailable
 	}

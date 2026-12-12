@@ -45,9 +45,36 @@ func requestContextWindow(req StreamRequest, modelID string) int {
 	}).EffectiveTokens
 }
 
-// validateContextInput provides a cheap channel-local guard even for injected
-// adapters/account gateways. Real HTTP adapters also check their final wire body.
-func validateContextInput(req StreamRequest) error {
+const defaultContextOutputTokens = 4096
+
+// 渠道切换和协议转换都可能改变可用空间。按实际模型收紧自动生成的上限，原始请求体覆盖仍按原值校验。
+func fitContextOutput(req StreamRequest, modelID string, input int64, output int) int {
+	if req.OutputSafetyTokens <= 0 || len(req.RequestBodyOverride) != 0 {
+		return output
+	}
+	fitted := output
+	if limit := modelcontext.MaxOutputTokens(modelID); limit > 0 {
+		fitted = min(fitted, limit)
+	}
+	remaining := int64(requestContextWindow(req, modelID)) - input - int64(req.OutputSafetyTokens)
+	// 4096 是未配置时的默认值，小窗口仍可以使用更短的回复。
+	if remaining > 0 && remaining < int64(fitted) {
+		fitted = int(remaining)
+	}
+	if fitted < output && req.RequestKnobs != nil {
+		req.RequestKnobs["max_tokens"] = fitted
+		req.RequestKnobs["dynamic_max_tokens"] = fitted
+		for _, key := range []string{"anthropic_max_tokens", "max_output_tokens"} {
+			if _, ok := req.RequestKnobs[key]; ok {
+				req.RequestKnobs[key] = fitted
+			}
+		}
+	}
+	return fitted
+}
+
+// 先限制渠道本地请求，再由 HTTP 适配器复核最终序列化后的大小。
+func validateContextInput(req *StreamRequest) error {
 	input := int64(256)
 	for _, message := range req.Messages {
 		input += 8 + EstimateContextTextTokens(message.Role) + EstimateContextTextTokens(message.Content)
@@ -69,12 +96,19 @@ func validateContextInput(req StreamRequest) error {
 	}
 	output := req.MaxTokens
 	if req.Provider == "anthropic" {
-		output = maxAnthropicTokens(req)
+		output = maxAnthropicTokens(*req)
 	}
 	if output <= 0 {
-		output = 4096
+		output = defaultContextOutputTokens
 	}
-	return checkContextBudget(req, req.ProviderModelID, input, output)
+	if fitted := fitContextOutput(*req, req.ProviderModelID, input, output); fitted < output {
+		output = fitted
+		req.MaxTokens = fitted
+		if req.Provider == "anthropic" {
+			req.AnthropicMaxTokens = fitted
+		}
+	}
+	return checkContextBudget(*req, req.ProviderModelID, input, output)
 }
 
 func checkContextBudget(req StreamRequest, modelID string, input int64, output int) error {
@@ -157,7 +191,7 @@ func validateProviderContextBudget(req StreamRequest, modelID string, body map[s
 			output = req.AnthropicMaxTokens
 		}
 		if output <= 0 {
-			output = 4096
+			output = defaultContextOutputTokens
 		}
 		container[outputField] = output
 	}
@@ -181,6 +215,14 @@ func validateProviderContextBudget(req StreamRequest, modelID string, body map[s
 		if wireModel, ok := body["model"].(string); ok && strings.TrimSpace(wireModel) != "" {
 			modelID = wireModel
 		}
+	}
+	if fitted := fitContextOutput(req, modelID, input, output); fitted < output {
+		for _, field := range fields {
+			if budgetInt(container[field]) > fitted {
+				container[field] = fitted
+			}
+		}
+		output = fitted
 	}
 	return checkContextBudget(req, modelID, input, output)
 }

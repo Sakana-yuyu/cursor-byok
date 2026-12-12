@@ -8,6 +8,7 @@ import (
 	"cursor/internal/certs"
 	"cursor/internal/client"
 	"cursor/internal/cursor"
+	"cursor/internal/historymetrics"
 	"cursor/internal/logger"
 	"cursor/internal/mitm"
 	"cursor/internal/promptinject"
@@ -176,6 +177,11 @@ func (s *ProxyService) StartProxy() (ProxyState, error) {
 // StopProxy 用于处理与 StopProxy 相关的逻辑。
 func (s *ProxyService) StopProxy() (ProxyState, error) {
 	return s.core.StopProxy()
+}
+
+// ClearProviderSpend 只影响站点汇总，保留会话统计和请求明细。
+func (s *ProxyService) ClearProviderSpend(scope historymetrics.ProviderSpendScope) error {
+	return s.core.ClearProviderSpend(scope)
 }
 
 // ResetUsageMetrics 清空会话与站点消耗共用的用量记录。
@@ -362,31 +368,33 @@ func (s *ProxyService) InstallTerminalDependency(target string) error {
 	return nil
 }
 
-// PrepareCursorLaunch ensures local-mode Cursor starts only after the proxy
-// listener, backend, and Cursor proxy configuration are all ready. Upstream
-// mode deliberately bypasses this requirement because it does not use BYOK.
-func (s *ProxyService) PrepareCursorLaunch() error {
+// PrepareCursorLaunch 只在本地服务就绪且用户没有另选代理时返回子进程代理地址。
+func (s *ProxyService) PrepareCursorLaunch() (string, error) {
 	if s == nil || s.core == nil {
-		return errors.New("本地代理服务未初始化")
+		return "", errors.New("本地代理服务未初始化")
 	}
 	cfg, err := s.core.LoadUserConfig()
 	if err != nil {
-		return fmt.Errorf("读取本地代理配置失败: %w", err)
+		return "", fmt.Errorf("读取本地代理配置失败: %w", err)
 	}
 	if cfg.Routing.Mode == "upstream" {
-		return nil
+		return "", nil
 	}
-	if isCursorProxyReady(s.core.GetState()) {
-		return nil
-	}
-	state, err := s.core.StartProxy()
-	if err != nil {
-		return fmt.Errorf("启动本地代理失败: %w", err)
+	state := s.core.GetState()
+	if !isCursorProxyReady(state) {
+		state, err = s.core.StartProxy()
+		if err != nil {
+			return "", fmt.Errorf("启动本地代理失败: %w", err)
+		}
 	}
 	if !isCursorProxyReady(state) {
-		return errors.New("本地代理启动后未完成监听或 Cursor 配置校验")
+		return "", errors.New("本地代理启动后未完成监听或 Cursor 配置校验")
 	}
-	return nil
+	addr := cursor.ProxyURLFromListenAddr(state.ProxyListenAddr)
+	if applied, _, _, err := cursor.VerifyUserProxySettings(addr); err != nil || !applied {
+		return "", err
+	}
+	return addr, nil
 }
 
 func isCursorProxyReady(state client.ProxyState) bool {

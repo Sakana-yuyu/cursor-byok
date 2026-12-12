@@ -1,5 +1,7 @@
 <script setup>
 import SettingsRow from "@/components/settings/SettingsRow.vue";
+import GrokBuildModelSelect from "@/components/GrokBuildModelSelect.vue";
+import GrokBuildProfileSwitch from "@/components/GrokBuildProfileSwitch.vue";
 import SettingsSection from "@/components/settings/SettingsSection.vue";
 import Button from "@/components/ui/Button.vue";
 import Input from "@/components/ui/Input.vue";
@@ -13,6 +15,7 @@ import {
   getCursorManualPath,
   saveAutoMatchContextWindow,
   saveRoutingMode,
+  saveGrokBuildMode,
   saveComputerUse,
   saveExternalAPI,
   setCursorManualPath,
@@ -36,6 +39,16 @@ const router = useRouter();
 const message = useMessage();
 
 const routeModeDraft = ref(appState.routingMode);
+const grokBuildState = reactive({ busy: false, error: "", retry: null });
+const grokBuildOptions = [
+  { value: "native", label: "本地模型" },
+  { value: "connected", label: "本地模型 + 官方服务" },
+  { value: "compat", label: "兼容模式" },
+];
+const grokBuildDescription = computed(() => {
+  if (appState.grokBuildMode === "compat") return "保留新版窗口，改用兼容对话协议。切换后请重启 Grok Build。";
+  return "自选模型由助手调用，账号和订阅状态由官方提供。启用官方服务后，补全、审查、语音、云端任务和协作等功能可能发送工作区数据并使用官方额度。切换后请重启 Grok Build。";
+});
 const manualPath = ref("");
 const detectedPath = ref("");
 const terminalEnvironment = ref(null);
@@ -207,6 +220,22 @@ async function saveRouteMode(value) {
     routeModeState.error = toUserError(error);
   } finally {
     routeModeState.busy = false;
+  }
+}
+
+async function changeGrokBuildMode(value) {
+  grokBuildState.busy = true;
+  grokBuildState.error = "";
+  grokBuildState.retry = () => changeGrokBuildMode(value);
+  try {
+    await props.autosave.run("cursor-service.grok-build", async () => {
+      const result = await saveGrokBuildMode(value);
+      if (!result?.ok) throw new Error(result?.error || "切换失败");
+    });
+  } catch (error) {
+    grokBuildState.error = toUserError(error);
+  } finally {
+    grokBuildState.busy = false;
   }
 }
 
@@ -623,6 +652,39 @@ onUnmounted(() => {
         </div>
       </SettingsRow>
 
+      <GrokBuildProfileSwitch
+        v-if="routeModeDraft === 'local'"
+        :disabled="routeModeBusy || grokBuildState.busy"
+        class="border-b border-[#343434] py-4"
+      />
+      <SettingsRow
+        v-if="routeModeDraft === 'local' && appState.grokBuildProfile !== 'local'"
+        label="Grok Build 接入方式"
+        :description="grokBuildDescription"
+        :busy="grokBuildState.busy"
+        :error="grokBuildState.error"
+        @retry="retryState(grokBuildState)"
+      >
+        <div class="w-[220px] max-w-full">
+          <Select
+            :model-value="appState.grokBuildMode"
+            :options="grokBuildOptions"
+            aria-label="Grok Build 接入方式"
+            :disabled="routeModeBusy || grokBuildState.busy"
+            @change="changeGrokBuildMode"
+          />
+        </div>
+      </SettingsRow>
+
+      <SettingsRow
+        v-if="routeModeDraft === 'local'"
+        label="Grok Build 本地模型"
+        :description="appState.grokBuildProfile === 'local' || appState.grokBuildChatPicker
+          ? '从助手启动 Grok Build，点击输入框右下角的模型名。原生菜单锁定时，Windows 版会在原位置提供可搜索的本地菜单。'
+          : '新一轮对话使用所选模型。客户端可能仍显示官方名称。'"
+      >
+        <GrokBuildModelSelect :disabled="routeModeBusy || grokBuildState.busy" />
+      </SettingsRow>
       <SettingsRow
         label="ComputerUse 执行模式"
         description="控制 AI 的屏幕操作工具由谁执行。桌面模式操作真实屏幕；浏览器模式驱动 headless 浏览器，适合前端 UI 验证。"

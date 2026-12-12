@@ -10,6 +10,7 @@ import (
 	"sync"
 	"time"
 
+	"cursor/internal/historymetrics"
 	"cursor/internal/logger"
 )
 
@@ -73,6 +74,7 @@ type usageFileDaily struct {
 }
 
 type usageFileEvent struct {
+	SpendCleared     bool      `json:"spend_cleared,omitempty"`
 	EventID          string    `json:"event_id"`
 	Kind             string    `json:"kind,omitempty"`
 	Status           string    `json:"status,omitempty"`
@@ -200,12 +202,32 @@ func (store *UsageFileStore) Flush() error {
 // 事件在写盘成功后才真正出队：锁竞争/磁盘抖动等任一步失败时回填 pending 并重挂
 // 防抖定时器重试，避免整批 token/花费统计被静默丢弃（防抖回调本身只打日志）。
 func (store *UsageFileStore) flushPendingEventsLocked() error {
-	if len(store.pendingEvents) == 0 {
+	return store.saveUsageLocked(nil)
+}
+
+// ClearProviderSpend 只重置站点汇总，已入队的调用也在本次原子写入中处理。
+func (store *UsageFileStore) ClearProviderSpend(scope historymetrics.ProviderSpendScope) error {
+	if err := scope.Validate(); err != nil {
+		return err
+	}
+	if store == nil || store.path == "" {
+		return errors.New("用量存储不可用")
+	}
+	store.mu.Lock()
+	defer store.mu.Unlock()
+	return store.saveUsageLocked(&scope)
+}
+
+func (store *UsageFileStore) saveUsageLocked(clear *historymetrics.ProviderSpendScope) error {
+	if len(store.pendingEvents) == 0 && clear == nil {
 		return nil
 	}
 
 	events := store.pendingEvents
 	restoreOnFailure := func() {
+		if len(events) == 0 {
+			return
+		}
 		store.pendingEvents = events
 		if store.debounceTimer != nil {
 			store.debounceTimer.Stop()
@@ -243,6 +265,8 @@ func (store *UsageFileStore) flushPendingEventsLocked() error {
 	for _, event := range events {
 		oldEvent, found := doc.EventIndex[event.EventID]
 		if found {
+			// 同一调用在结算时可能补写 token，沿用原先的清除标记。
+			event.SpendCleared = oldEvent.SpendCleared
 			applyUsageFileDelta(&doc, oldEvent.At, negateUsageFileDelta(usageFileEventDelta(oldEvent)))
 		}
 		applyUsageFileDelta(&doc, event.At, usageFileEventDelta(event))
@@ -257,6 +281,19 @@ func (store *UsageFileStore) flushPendingEventsLocked() error {
 		doc.EventIndex[event.EventID] = event
 	}
 
+	if clear != nil {
+		changed := false
+		for i := range doc.RecentEvents {
+			e := &doc.RecentEvents[i]
+			if !e.SpendCleared && historymetrics.IsProviderCall(e.Kind) && clear.Matches(e.At, e.GroupName, e.BaseURL, e.Provider) {
+				e.SpendCleared = true
+				changed = true
+			}
+		}
+		if !changed && len(events) == 0 {
+			return nil
+		}
+	}
 	doc.UpdatedAt = time.Now().UTC()
 	if err := writeJSONFileAtomic(store.path, doc); err != nil {
 		restoreOnFailure()

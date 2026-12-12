@@ -304,6 +304,7 @@ type ActiveStream struct {
 
 	Backlog                []StreamEvent
 	BacklogStartCursor     int
+	poll                   runPollState
 	Subscribers            map[string]*StreamSubscriber
 	CheckpointConversation *ConversationFile
 	// CheckpointPersistMu 串行化 persistCheckpointDelta 的完整执行（快照→落盘→回写）

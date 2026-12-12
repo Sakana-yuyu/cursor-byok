@@ -250,6 +250,10 @@ const gatewayStatusColor = computed(() => {
   return "#b23b3b";
 });
 const cursorStatusText = computed(() => {
+  if (appState.grokBuildDetected) {
+    if (!cursorRunningKnown.value) return "Grok Build 状态未知";
+    return cursorRunning.value ? "Grok Build 运行中" : "Grok Build 未运行";
+  }
   if (!cursorRunningKnown.value) return "Cursor 状态未知";
   return cursorRunning.value ? "Cursor 运行中" : "Cursor 未运行";
 });

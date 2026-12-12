@@ -6,6 +6,7 @@ import (
 	"cursor/gen/agentv1"
 	"cursor/internal/apperror"
 	modeladapter "cursor/internal/backend/agent/model"
+	"cursor/internal/cursor"
 	"cursor/internal/logger"
 	"cursor/internal/modelcontext"
 	"cursor/internal/safego"
@@ -70,6 +71,11 @@ func (service *Service) driveProvider(stream *ActiveStream) error {
 	stream.CurrentModelCallID = uuid.NewString()
 	stream.CurrentProviderToken++
 	currentToken := stream.CurrentProviderToken
+	// 仅本次调用的输出会阻止发送前的预算恢复，续写不能继承上一轮的增量。
+	stream.ProviderTextDeltaCount = 0
+	stream.ProviderThinkingDeltaCount = 0
+	stream.ProviderThinkingCompletedCount = 0
+	stream.ProviderThinkingSuppressedCount = 0
 	stream.ProviderAccumulatedText = nil
 	stream.ProviderAccumulatedReasoning = nil
 	stream.ProviderAccumulatedReasoningSignature = ""
@@ -96,6 +102,7 @@ func (service *Service) driveProvider(stream *ActiveStream) error {
 	requestedContextWindowTokens := stream.RequestedContextWindowTokens
 	mode := stream.Mode
 	latestUserText := stream.LatestUserText
+	allowChatPicker := currentPass == 1 && stream.CheckpointConversation != nil && stream.CheckpointConversation.SubagentTypeName == ""
 	customSystemPrompt := stream.CustomSystemPrompt
 	thinkingCompletedPublished := stream.ProviderSyntheticThinkingPublished
 	thinkingDeltaCount := stream.ProviderThinkingDeltaCount
@@ -109,6 +116,18 @@ func (service *Service) driveProvider(stream *ActiveStream) error {
 			"thinking_completed_published": thinkingCompletedPublished,
 			"thinking_delta_count":         thinkingDeltaCount,
 		})
+	}
+
+	if allowChatPicker && parsePickerCommand(latestUserText) != nil && cursor.HasGrokBuildProfile() {
+		if reply := service.chatPickerReply(conversationID, modelID, latestUserText); reply != "" {
+			if err := service.applyProviderModelEvent(stream, modeladapter.ModelEvent{Kind: modeladapter.ModelEventKindTextDelta, Text: reply}); err != nil {
+				return err
+			}
+			if err := service.applyProviderModelEvent(stream, modeladapter.ModelEvent{Kind: modeladapter.ModelEventKindTurnFinished, FinishReason: "stop"}); err != nil {
+				return err
+			}
+			return service.handleProviderDoneEvent(stream, &streamProviderEvent{})
+		}
 	}
 
 	// 后台化任务若在本回合运行期间跑完，在本次 pass 前把结果补进当前回合，
@@ -442,9 +461,6 @@ func (service *Service) resolveProviderOutputBudget(modelID string, modelName st
 		catalogModelKey = strings.TrimSpace(modelID)
 	}
 	catalogMax := int64(modelcontext.MaxOutputTokens(catalogModelKey))
-	// 思考模型不受 catalog 硬上限压制：目录若把思考模型的 maxOutput 记小了
-	//（如旧数据 4096/8192），思考 token 会耗尽预算复现零输出截断；极少数中转站
-	// 对超限 max_tokens 返回 400，由 recoverFromMaxTokensExceeded 降级兜底。
 	catalogSupportsThinking := false
 	if capability := modelcontext.Capabilities(catalogModelKey); capability != nil {
 		catalogSupportsThinking = capability.SupportsThinking
@@ -460,11 +476,6 @@ func (service *Service) resolveProviderOutputBudget(modelID string, modelName st
 	// 任一成立即可（推理恒开型模型如 GLM-5.3 系列不依赖 effort 信号）。
 	effortResolved := normalizeRuntimeThinkingEffort(thinkingEffort)
 	thinkingEnabled := effortResolved != "disabled" && (effortResolved != "" || catalogSupportsThinking)
-	// catalog 硬上限对思考模型同样生效：超限请求由 recoverFromMaxTokensExceeded
-	// 在 400 后按中转站真实限制降级并按渠道持久化，这里不做例外。
-	if catalogMax > 0 && catalogMax < requestMaxTokens {
-		requestMaxTokens = catalogMax
-	}
 	// 思考模型预算抬升：思考 token 计入 max_tokens，协议安全默认值 4096 会被纯思考
 	// 耗尽（finish_reason=max_tokens、零可见输出）。仅当预算来自协议默认值（渠道未
 	// 显式配置，也未因 400 学习到更小限制）时，把预算抬到目录记载的该模型最大输出——
@@ -477,6 +488,10 @@ func (service *Service) resolveProviderOutputBudget(modelID string, modelName st
 	// 不随恢复次数放大；最终仍受下方 context-window clamp 收口。
 	if recoveryFloor > 0 && int64(recoveryFloor) > requestMaxTokens {
 		requestMaxTokens = int64(recoveryFloor)
+	}
+	// 自动续写也必须遵守模型输出上限，先完成所有预算抬升，再统一收紧。
+	if catalogMax > 0 && catalogMax < requestMaxTokens {
+		requestMaxTokens = catalogMax
 	}
 	if contextWindowTokens > 0 && estimatedPromptTokens > 0 {
 		remainingTokens = contextWindowTokens - estimatedPromptTokens

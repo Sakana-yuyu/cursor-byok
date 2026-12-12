@@ -47,6 +47,11 @@ func WireCursorRuntime(service *ProxyService, windows *WindowService) {
 		return
 	}
 	service.core.AttachCursorRuntime(newCursorProcessRuntime(windows))
+	if windows != nil {
+		windows.mu.Lock()
+		windows.grokModels = service.core
+		windows.mu.Unlock()
+	}
 }
 
 func (s *ProxyService) GetControlCenterOverview() (ControlCenterOverview, error) {

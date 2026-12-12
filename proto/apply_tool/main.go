@@ -62,6 +62,9 @@ var compatibilityMessageFields = []compatibilityMessageField{
 	{"RequestedModel", "旧版 Cursor 客户端仍会发送的变体串标记。", false, []compatibilityField{
 		{"is_variant_string_representation", "TYPE_BOOL", "bool is_variant_string_representation = 8;", 8, false},
 	}},
+	{"CursorRule", "Grok Build 用此字段区分用户保存的规则和工作区文件。", false, []compatibilityField{
+		{"is_saved_user_rule", "TYPE_BOOL", "optional bool is_saved_user_rule = 18;", 18, true},
+	}},
 }
 
 // goPackageRewrite 描述一次 go_package 改写。
@@ -161,6 +164,11 @@ func main() {
 		if err != nil {
 			fail("%s: compatibility: %v", rewrite.File, err)
 		}
+		if rewrite.File == "aiserver_v1.proto" {
+			if text, err = linkGrokBuildRules(text); err != nil {
+				fail("%s: %v", rewrite.File, err)
+			}
+		}
 		outputs = append(outputs, output{source, target, text})
 	}
 	if err := os.MkdirAll(*to, 0o755); err != nil {
@@ -173,6 +181,35 @@ func main() {
 		fmt.Printf("applied %s -> %s\n", out.source, out.target)
 	}
 	fmt.Printf("extraction repairs: applied=%d already-correct=%d total=%d\n", applied, alreadyCorrect, len(extractionRepairs))
+}
+
+// 两个包各自声明了 CursorRule。原生握手里第 6 项引用 agent.v1 的 full_path、content、source。
+// 抽取器按短名称解析成了 aiserver.v1 的 name 和 description，在单文件校验后修复跨包引用。
+func linkGrokBuildRules(text string) (string, error) {
+	const local = "repeated CursorRule non_file_rules = 6;"
+	const linked = "repeated .agent.v1.CursorRule non_file_rules = 6;"
+	const dependency = `import "agent_v1.proto";`
+	start, end, err := messageBlock(text, "RunInferenceRunReady")
+	if err != nil {
+		return "", err
+	}
+	block := text[start:end]
+	if declCount(block, local)+declCount(block, linked) != 1 {
+		return "", fmt.Errorf("RunInferenceRunReady.non_file_rules 的声明已变化，请核对客户端协议")
+	}
+	text = text[:start] + replaceDecl(block, local, linked) + text[end:]
+	if declCount(text, dependency) == 0 {
+		const pkg = "package aiserver.v1;"
+		if declCount(text, pkg) != 1 {
+			return "", fmt.Errorf("没有找到 aiserver.v1 包声明")
+		}
+		newline := "\n"
+		if strings.Contains(text, "\r\n") {
+			newline = "\r\n"
+		}
+		text = replaceDecl(text, pkg, pkg+newline+newline+dependency)
+	}
+	return text, nil
 }
 
 // applyRepair 在 message 块内把退化声明替换回真实类型；已经正确时返回 changed=false。

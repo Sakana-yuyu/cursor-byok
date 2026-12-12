@@ -627,6 +627,10 @@ func isRunSSERequest(req *http.Request) bool {
 }
 
 func mirrorRunSSERequestID(req *http.Request, body []byte) (string, string) {
+	return bidiStreamRequestID(req, body, false)
+}
+
+func bidiStreamRequestID(req *http.Request, body []byte, poll bool) (string, string) {
 	contentType := ""
 	if req != nil {
 		contentType = strings.ToLower(strings.TrimSpace(strings.Split(req.Header.Get("Content-Type"), ";")[0]))
@@ -654,7 +658,16 @@ func mirrorRunSSERequestID(req *http.Request, body []byte) (string, string) {
 		return "", "runsse_request_end_stream"
 	}
 	requestID := &aiserverv1.BidiRequestId{}
-	if err := proto.Unmarshal(payload, requestID); err != nil || strings.TrimSpace(requestID.GetRequestId()) == "" {
+	if poll {
+		var start aiserverv1.BidiPollRequest
+		if proto.Unmarshal(payload, &start) != nil {
+			return "", "poll_request_unmarshal_failed"
+		}
+		requestID = start.GetRequestId()
+	} else if proto.Unmarshal(payload, requestID) != nil {
+		return "", "runsse_request_unmarshal_failed"
+	}
+	if strings.TrimSpace(requestID.GetRequestId()) == "" {
 		return "", "runsse_request_unmarshal_failed"
 	}
 	return strings.TrimSpace(requestID.GetRequestId()), ""

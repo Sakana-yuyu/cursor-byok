@@ -8,6 +8,7 @@ import {
   ReadSkillFile, SaveSkillFile, GenerateSkillSummary,
   GetRecentWorkspaceRoot,
   QueryAllProviderBalances,
+  ClearProviderSpend,
   SyncProviderBalancesAfterAccountChange,
   RepairProxySettings,
   GetDelegationConfig, SaveDelegationConfig, GetDelegationExecutorSnapshots, RefreshDelegationExecutorProbes, InstallDelegationExecutor,
@@ -73,6 +74,7 @@ const desktopMethods = {
   ReadSkillFile, SaveSkillFile, GenerateSkillSummary,
   GetRecentWorkspaceRoot,
   QueryAllProviderBalances,
+  ClearProviderSpend,
   SyncProviderBalancesAfterAccountChange,
   RepairProxySettings,
   GetDelegationConfig, SaveDelegationConfig, GetDelegationExecutorSnapshots, RefreshDelegationExecutorProbes, InstallDelegationExecutor,
@@ -417,7 +419,7 @@ export function getHomeMetricsSummary() {
 }
 
 export function resetUsageMetrics() {
-  return withApiLogging("ResetUsageMetrics", undefined, () => desktopOrMockRaw(undefined, "@bindings/cursor/internal/bridge/metricsservice.js", "ResetUsageMetrics"));
+  return withApiLogging("ResetUsageMetrics", undefined, () => desktopOrMockRaw(() => ResetUsageMetrics(), "@bindings/cursor/internal/bridge/metricsservice.js", "ResetUsageMetrics"));
 }
 
 export function getAdRuntime() {
@@ -608,11 +610,20 @@ export function syncProviderBalancesAfterAccountChange() {
 // 按中转站聚合区间内的用量与美元花费（GroupName → baseURL host → provider 类型）。
 export function fetchProviderSpendSummary(startUnixMs = 0, endUnixMs = 0) {
   return desktopOrMock(
-    [],
+    () => GetProviderSpendSummary(startUnixMs, endUnixMs),
     "@bindings/cursor/internal/bridge/metricsservice.js",
     "GetProviderSpendSummary",
     [startUnixMs, endUnixMs],
   );
+}
+
+export function clearProviderSpend(scope) {
+  return withApiLogging("ClearProviderSpend", undefined, () => desktopOrMockRaw(
+    () => ClearProviderSpend(scope),
+    "@bindings/cursor/internal/bridge/proxyservice.js",
+    "ClearProviderSpend",
+    [scope],
+  ));
 }
 
 // 本地（进程内）响应缓存命中统计，与 provider prompt-cache 分开展示。
@@ -633,8 +644,8 @@ export function refreshPromptInjectionCatalog() { return desktopOrMock(undefined
 
 export function detectCursorPath(manualPath = "") { return desktopOrMock("", "@bindings/cursor/internal/bridge/windowservice.js", "DetectCursorPath", [manualPath || ""]); }
 export function launchCursor(workspaceDir, manualPath = "") { return desktopOrMock(undefined, "@bindings/cursor/internal/bridge/windowservice.js", "LaunchCursor", [workspaceDir || "", manualPath || ""]); }
-export function restartCursor(workspaceDir, manualPath = "") { return desktopOrMock({}, "@bindings/cursor/internal/bridge/windowservice.js", "RestartCursor", [workspaceDir || "", manualPath || ""]); }
-export function isCursorRunning() { return desktopOrMock(false, "@bindings/cursor/internal/bridge/windowservice.js", "IsCursorRunning"); }
+export function restartCursor(workspaceDir, manualPath = "") { return desktopOrMock(() => RestartCursor(workspaceDir || "", manualPath || ""), "@bindings/cursor/internal/bridge/windowservice.js", "RestartCursor", [workspaceDir || "", manualPath || ""]); }
+export function isCursorRunning() { return desktopOrMock(() => IsCursorRunning(), "@bindings/cursor/internal/bridge/windowservice.js", "IsCursorRunning"); }
 
 // Skills & MCP 跨工具扫描：快照 / 重新扫描 / 保存开关配置。
 // 注意：这些 binding 由 wails 工具链自动生成；新增方法需在下次 wails dev/build 时重新生成 bindings。

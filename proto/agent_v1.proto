@@ -1657,6 +1657,8 @@ message CursorRule {
   optional bool is_required = 15;
   repeated string warnings = 16;
   optional bool body_omitted = 17;
+  // Grok Build 用此字段区分用户保存的规则和工作区文件。
+  optional bool is_saved_user_rule = 18;
 }
 
 // Copied from: local:agent.v1.CursorRuleSource (var: Jo)

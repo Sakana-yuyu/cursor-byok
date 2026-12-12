@@ -308,7 +308,7 @@ type fakeSystemSettingService struct {
 	adapters []legacyruntime.ModelAdapterConfig
 }
 
-func (f *fakeSystemSettingService) ResolveModelAdapters(context.Context) ([]legacyruntime.ModelAdapterConfig, error) {
+func (f *fakeSystemSettingService) ResolveModelAdapters(context.Context, bool) ([]legacyruntime.ModelAdapterConfig, error) {
 	return f.adapters, nil
 }
 
@@ -611,7 +611,7 @@ func TestAvailableModelsPayloadUsesCompactEffortPickerContract(t *testing.T) {
 					parameters := modelVariantParameters(variant)
 					effort := parameters["reasoning"]
 					displayName, _ := variant["displayName"].(string)
-					if !strings.Contains(displayName, "GPT-5.6 Sol") || !strings.Contains(displayName, thinkingEffortDisplayName(effort)) || variant["displayNameOutsidePicker"] != displayName {
+					if !strings.Contains(displayName, "GPT-5.6 Sol") || !strings.Contains(displayName, legacyruntime.ThinkingEffortDisplayName(effort)) || variant["displayNameOutsidePicker"] != displayName {
 						t.Fatalf("compact display names: %#v", variant)
 					}
 					seenEfforts[effort] = true

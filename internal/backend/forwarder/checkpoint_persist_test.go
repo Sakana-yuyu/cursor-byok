@@ -2,12 +2,133 @@ package forwarder
 
 import (
 	"path/filepath"
+	"strings"
 	"sync"
 	"testing"
 	"time"
 
 	"cursor/gen/agentv1"
 )
+
+func TestGrokBuildCheckpointKeepsProjectedUsageOnAppend(t *testing.T) {
+	root := t.TempDir()
+	store := NewConversationFileStore(root)
+	service := newServiceWithDependencies(store, NewHistoryProjector(), nil, nil, NewStreamBroker())
+	t.Cleanup(service.CloseDebugRecorder)
+	const id = "grok-projection-usage"
+	initial := &ConversationFile{ConversationID: id, RootConversationID: id, Mode: "agent", NextTurnSeq: 1, NextEntrySeq: 1, TokenDetailsMaxTokens: 32000}
+	previous, err := store.SaveConversationWithEntries(id, initial, []HistoryEntry{testUserMessageEntry(t, 1, "r", "长对话")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	stream, err := service.broker.OpenStream("r", id, 1, "model-a", "model-a", agentv1.AgentMode_AGENT_MODE_AGENT, "长对话")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := service.replaceCheckpointConversation(stream, previous); err != nil {
+		t.Fatal(err)
+	}
+	projection := &contextProjectionState{ModelKey: "model-a", ContextWindowTokens: 32000, Mode: contextProjectionModeSummary, Summary: "短摘要"}
+	if err := service.persistPreparedContextUsage(stream, 4322, projection); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := service.appendConversationEntries(stream, id, []HistoryEntry{newMetadataEntry(1, "r", "note", map[string]any{"done": true})}); err != nil {
+		t.Fatal(err)
+	}
+	if err := service.updateConversationTokenState(stream, id, turnUsageSnapshot{InputTokens: 8293}, "provider-a", false); err != nil {
+		t.Fatal(err)
+	}
+	if err := service.flushCheckpointPersistSync(stream, id); err != nil {
+		t.Fatal(err)
+	}
+	current, _, _, err := service.snapshotCheckpointConversation(stream)
+	if err != nil {
+		t.Fatal(err)
+	}
+	saved, err := NewConversationFileStore(root).LoadConversation(id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for place, item := range map[string]*ConversationFile{"内存": current, "重载": saved} {
+		if item == nil || item.TokenDetailsUsedTokens != 8293 || item.TokenDetailsUsageView != contextProjectionUsageView(projection) || len(item.Entries) != 2 {
+			t.Errorf("%s中的用量、压缩视图或历史在追加时丢失", place)
+		}
+	}
+}
+
+func TestGrokBuildCheckpointDuringBackgroundAppend(t *testing.T) {
+	root := t.TempDir()
+	store := NewConversationFileStore(root)
+	service := newServiceWithDependencies(store, NewHistoryProjector(), nil, nil, NewStreamBroker())
+	t.Cleanup(service.CloseDebugRecorder)
+	const id = "grok-background"
+	initial := &ConversationFile{ConversationID: id, RootConversationID: id, Mode: "agent", NextTurnSeq: 1, NextEntrySeq: 1}
+	current, err := store.SaveConversationWithEntries(id, initial, []HistoryEntry{testUserMessageEntry(t, 1, "r", "开始")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	stream := &ActiveStream{ConversationID: id}
+	if err := service.replaceCheckpointConversation(stream, current); err != nil {
+		t.Fatal(err)
+	}
+	note := func(name string) []HistoryEntry {
+		return []HistoryEntry{newMetadataEntry(1, "r", name, map[string]any{"step": name})}
+	}
+	if _, _, err := store.AppendEntries(id, note("background")); err != nil {
+		t.Fatal(err)
+	}
+	if err := service.appendCheckpointEntries(stream, note("snapshot")); err != nil {
+		t.Fatal(err)
+	}
+
+	// 阻塞磁盘写入，确保下一条消息发生在快照之后，避免依靠调度速度碰运气。
+	key := filepath.Clean(store.lockPath(id))
+	unlock := sync.OnceFunc(acquireConversationProcessLock(key))
+	defer unlock()
+	done := make(chan error, 1)
+	go func() { done <- service.flushCheckpointPersistSync(stream, id) }()
+	deadline := time.Now().Add(5 * time.Second)
+	for {
+		conversationProcessLocksMu.Lock()
+		waiting := conversationProcessLocks[key].refs >= 2
+		conversationProcessLocksMu.Unlock()
+		if waiting {
+			break
+		}
+		if time.Now().After(deadline) {
+			t.Fatal("写入没有进入等待状态")
+		}
+		time.Sleep(time.Millisecond)
+	}
+	if _, err := service.appendConversationEntries(stream, id, note("late")); err != nil {
+		t.Fatal(err)
+	}
+	unlock()
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	if err := service.flushCheckpointPersistSync(stream, id); err != nil {
+		t.Fatal(err)
+	}
+	saved, err := NewConversationFileStore(root).LoadConversation(id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	memory, _, _, err := service.snapshotCheckpointConversation(stream)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []*ConversationFile{saved, memory} {
+		if len(c.Entries) != 4 || c.NextEntrySeq != 5 {
+			t.Fatalf("写入过程中丢失或重复消息，数量 %d，下条编号 %d", len(c.Entries), c.NextEntrySeq)
+		}
+		for i, name := range []string{"background", "snapshot", "late"} {
+			if c.Entries[i+1].Seq != int64(i+2) || !strings.Contains(string(c.Entries[i+1].Payload), name) {
+				t.Fatalf("第 %d 条追加历史的顺序或内容错误", i+1)
+			}
+		}
+	}
+}
 
 func TestCheckpointPersistDebouncesDiskWrites(t *testing.T) {
 	historyRoot := t.TempDir()

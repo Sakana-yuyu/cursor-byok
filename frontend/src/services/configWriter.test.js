@@ -10,7 +10,7 @@ const settingsSource = appSource.slice(
 ).replaceAll("export async function", "async function");
 const makeSettingsActions = new Function(
   "persistConfigPatch", "appState", "asBoolean", "normalizeRouteMode", "normalizeExternalAPI",
-  `${settingsSource}\nreturn { saveAutoMatchContextWindow, saveRoutingMode, saveComputerUse, saveDebugLogEnabled, saveBillingQueryEnabled, saveExternalAPI, saveMirrorCaptureEnabled, saveMirrorCaptureProtocolFidelity };`,
+  `${settingsSource}\nreturn { saveAutoMatchContextWindow, saveRoutingMode, saveGrokBuildMode, saveGrokBuildProfile, saveGrokBuildModel, saveComputerUse, saveDebugLogEnabled, saveBillingQueryEnabled, saveExternalAPI, saveMirrorCaptureEnabled, saveMirrorCaptureProtocolFidelity };`,
 );
 
 function deferred() {
@@ -67,6 +67,62 @@ test("appState settings actions submit field patches without reading or resettin
     delegation: { groups: ["latest-group"] },
     autoMatchContextWindow: false,
   });
+});
+
+test("Grok Build 配套服务和运行模式分别保存，不改动既有路由规则", async () => {
+  const h = harness({ routing: { mode: "local", policy: { enabled: true }, grokBuildMode: "native" } });
+  const actions = makeSettingsActions(h.writer.patch, {}, Boolean, (mode) => mode, (value) => value);
+  await actions.saveGrokBuildMode("connected");
+  await actions.saveGrokBuildModel("adapter-b");
+  await actions.saveRoutingMode("upstream");
+  await actions.saveRoutingMode("local");
+  assert.deepEqual(h.stored().routing, { mode: "local", policy: { enabled: true }, grokBuildMode: "connected", grokBuildModelID: "adapter-b" });
+  await actions.saveGrokBuildModel("");
+  assert.equal(h.stored().routing.grokBuildModelID, "");
+});
+
+test("Grok Build 本地资料首次沿用已选渠道，之后独立保存默认模型", async () => {
+  const original = { mode: "local", grokBuildMode: "connected", grokBuildModelID: "one", grokBuildChatPicker: false };
+  const h = harness({ routing: original });
+  const state = { grokBuildProfile: "account" };
+  const actions = makeSettingsActions(h.writer.patch, state, Boolean, (mode) => mode, (value) => value);
+  await actions.saveGrokBuildProfile("local");
+  assert.equal(h.stored().routing.grokBuildLocalModelID, "one");
+  state.grokBuildProfile = "local";
+  await actions.saveGrokBuildModel("two");
+  await actions.saveGrokBuildProfile("account");
+  assert.deepEqual(h.stored().routing, { ...original, grokBuildProfile: "account", grokBuildLocalModelID: "two" });
+  await actions.saveGrokBuildProfile("local");
+  assert.equal(h.stored().routing.grokBuildLocalModelID, "two");
+  assert.deepEqual(Object.keys(h.stored()), ["routing"]);
+});
+
+test("Grok Build 本地选择 Auto 后切换资料不再复制原账号模型", async () => {
+  const h = harness({ routing: { grokBuildModelID: "a", grokBuildEffort: "high" } });
+  const state = { grokBuildProfile: "local" };
+  const actions = makeSettingsActions(h.writer.patch, state, Boolean, (mode) => mode, (value) => value);
+  await actions.saveGrokBuildProfile("local");
+  await actions.saveGrokBuildModel("");
+  await actions.saveGrokBuildProfile("account");
+  await actions.saveGrokBuildProfile("local");
+  assert.equal(h.stored().routing.grokBuildLocalModelID, "");
+  assert.equal(h.stored().routing.grokBuildLocalAuto, true);
+  assert.equal(h.stored().routing.grokBuildLocalEffort, "");
+  await actions.saveGrokBuildModel("b");
+  assert.equal(h.stored().routing.grokBuildLocalAuto, false);
+  assert.equal(h.stored().routing.grokBuildModelID, "a");
+});
+
+test("Grok Build 更换模型仅清除当前资料的推理档位", async () => {
+  const h = harness({ routing: { grokBuildModelID: "a", grokBuildEffort: "high" } });
+  const state = { grokBuildProfile: "account" };
+  const actions = makeSettingsActions(h.writer.patch, state, Boolean, (mode) => mode, (value) => value);
+  await actions.saveGrokBuildProfile("local");
+  assert.equal(h.stored().routing.grokBuildLocalEffort, "high");
+  state.grokBuildProfile = "local";
+  await actions.saveGrokBuildModel("b");
+  assert.equal(h.stored().routing.grokBuildLocalEffort, "");
+  assert.equal(h.stored().routing.grokBuildEffort, "high");
 });
 
 test("mirror capture disabling clears fidelity without resetting hosts", async () => {

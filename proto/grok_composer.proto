@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package aiserver.v1;
+
+option go_package = "cursor/gen/aiserverv1;aiserverv1";
+
+// Grok Build 3.34.14 的输入框建议接口。草稿和候选文本只在本机参与匹配。
+message ClassifyDraftRequest {
+  string draft = 1;
+  repeated ComposerDraftCandidate candidates = 2;
+}
+
+message ComposerDraftCandidate {
+  string kind = 1;
+  string id = 2;
+  string text = 3;
+}
+
+message ClassifyDraftResponse {
+  double scope = 1;
+  repeated ComposerDraftCandidateScore scores = 2;
+  string model = 3;
+}
+
+message ComposerDraftCandidateScore {
+  string kind = 1;
+  string id = 2;
+  double probability = 3;
+}
+
+service ComposerSuggestionsService {
+  rpc ClassifyDraft(ClassifyDraftRequest) returns (ClassifyDraftResponse);
+}

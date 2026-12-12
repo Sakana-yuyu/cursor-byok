@@ -180,6 +180,56 @@ func TestStartProxyOccupiedPortRestoresAuthAndOnlyStopsNewBackend(t *testing.T) 
 	}
 }
 
+func TestGrokBuildPreservesNativeLogin(t *testing.T) {
+	occupied, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer occupied.Close()
+	s, _, statePath := startupTestService(t, occupied.Addr().String())
+	if s.GetState().GrokBuildDetected {
+		t.Fatal("旧配置不应标记为 Grok Build")
+	}
+	if err := os.MkdirAll(filepath.Join(os.Getenv("HOME"), ".grok", "build-desktop"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	if !s.GetState().GrokBuildDetected {
+		t.Fatal("未将新版窗口状态同步给助手首页")
+	}
+	// 在监听失败前检测是否尝试了旧版账号接管，避免测试修改系统信任。
+	if err := os.MkdirAll(cursor.CursorAuthBackupPath(), 0700); err != nil {
+		t.Fatal(err)
+	}
+	state, err := s.StartProxy()
+	if err == nil || !strings.Contains(err.Error(), occupied.Addr().String()) {
+		t.Fatalf("应直接进入端口监听，实际错误 %v", err)
+	}
+	var networkError *net.OpError
+	if !strings.Contains(state.LastError, "已被占用") || !strings.Contains(state.LastError, "托盘") || !errors.As(err, &networkError) {
+		t.Errorf("应保留原始错误，且在界面提示检查托盘中的旧助手 %v", err)
+	}
+	if state.ProxyRunning || state.BackendRunning {
+		t.Error("启动冲突后应释放本次启动的服务")
+	}
+	assertStartupOriginalAuth(t, statePath)
+}
+
+func TestGrokBuildSwitchToUpstreamPreservesLogin(t *testing.T) {
+	s, _, statePath := startupTestService(t, startupTestAddress(t))
+	if err := os.MkdirAll(filepath.Join(os.Getenv("HOME"), ".grok", "build-desktop"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	cfg, err := s.LoadUserConfig()
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfg.Routing.Mode = "upstream"
+	if err := s.SaveUserConfig(cfg); err != nil {
+		t.Fatal(err)
+	}
+	assertStartupOriginalAuth(t, statePath)
+}
+
 func TestStartProxyBackupFailureStopsNewBackend(t *testing.T) {
 	s, _, statePath := startupTestService(t, startupTestAddress(t))
 	if err := os.MkdirAll(cursor.CursorAuthBackupPath(), 0700); err != nil {

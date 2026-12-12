@@ -20,6 +20,7 @@ import (
 	"time"
 
 	"cursor/internal/certs"
+	"cursor/internal/cursor"
 	"cursor/internal/logger"
 	"cursor/internal/netproxy"
 	"cursor/internal/safego"
@@ -54,7 +55,8 @@ type ProxyServer struct {
 	// runMu 表示当前声明中的 runMu。
 	runMu sync.RWMutex
 	// httpServer 表示当前声明中的 httpServer。
-	httpServer *http.Server
+	httpServer  *http.Server
+	agentServer *http.Server
 
 	// mirrorConfig 提供镜像记录配置；nil 表示不启用。
 	mirrorConfig MirrorCaptureConfig
@@ -295,6 +297,7 @@ func (s *ProxyServer) Start() error {
 	// 写入正确的客户端代理设置，避免误写不可连接的 :0。
 	s.addr = ln.Addr().String()
 	s.httpServer = httpServer
+	s.agentServer = s.newAgentServer()
 
 	safego.Go("mitm:http-serve", func() {
 		serveErr := httpServer.Serve(ln)
@@ -307,11 +310,16 @@ func (s *ProxyServer) Start() error {
 			serveErr = nil
 		}
 
+		var agentServer *http.Server
 		s.runMu.Lock()
 		if s.httpServer == httpServer {
-			s.httpServer = nil
+			agentServer = s.agentServer
+			s.httpServer, s.agentServer = nil, nil
 		}
 		s.runMu.Unlock()
+		if agentServer != nil {
+			_ = agentServer.Close()
+		}
 		if serveErr != nil {
 			s.closeMirrorRecorder()
 		}
@@ -328,9 +336,13 @@ func (s *ProxyServer) Stop(ctx context.Context) error {
 		s.runMu.Unlock()
 		return nil
 	}
-	s.httpServer = nil
+	agentServer := s.agentServer
+	s.httpServer, s.agentServer = nil, nil
 	s.runMu.Unlock()
 	err := httpServer.Shutdown(ctx)
+	if agentServer != nil {
+		err = errors.Join(err, agentServer.Close())
+	}
 	// 排空活跃请求后关闭镜像记录器，释放文件句柄。
 	s.closeMirrorRecorder()
 	return err
@@ -449,6 +461,14 @@ func (s *ProxyServer) newGoproxyHandler() *goproxy.ProxyHttpServer {
 		if mitmAction == nil {
 			return goproxy.OkConnect, host
 		}
+		local := s.routesCursorRelayLocally()
+		mode := s.grokBuildMode()
+		if local && (isAgentAPIHost(host) || grokAPIHost(host) && (mode == "profile" || cursor.HasGrokBuildProfile())) {
+			return s.agentConnect(host, mitmAction), host
+		}
+		if grokDirectHost(host, mode) {
+			return goproxy.OkConnect, host
+		}
 		if isWhitelistedRelayHost(host) || s.isMirrorHost(host) {
 			return mitmAction, host
 		}
@@ -465,6 +485,13 @@ func (s *ProxyServer) newGoproxyHandler() *goproxy.ProxyHttpServer {
 			if shouldHandleLocalCORSPreflight(req) {
 				return req, buildLocalCORSPreflightResponse(req)
 			}
+			// 窗口配置和明确启用的配套功能使用原始地址，推理、模型目录与聊天记录仍留在本地。
+			if official, reply := s.grokOfficialRequest(req); official {
+				if reply != grokOriginal {
+					ctx.UserData = reply
+				}
+				return req, nil
+			}
 			raw := requestURL(req)
 			if parsedRaw, rawErr := rawURLForRelay(req); rawErr == nil {
 				raw = parsedRaw
@@ -475,7 +502,8 @@ func (s *ProxyServer) newGoproxyHandler() *goproxy.ProxyHttpServer {
 			// 客户端超时，同步转发超时会断连。
 			var resp *http.Response
 			var err error
-			if isUnaryRPCNeedStreamingForward(req.URL.Path) {
+			// Grok Build 会协商 gzip，并按 HTTP 状态码解析 Connect 错误。预发 200 会丢失压缩头和真实错误。
+			if isUnaryRPCNeedStreamingForward(req.URL.Path) && !cursor.HasGrokBuildProfile() {
 				resp, err = s.forwardToServerStreaming(req)
 			} else {
 				resp, err = s.forwardToServer(req)
@@ -500,6 +528,10 @@ func (s *ProxyServer) newGoproxyHandler() *goproxy.ProxyHttpServer {
 	// 镜像记录响应流：SSE 逐 chunk tee 一份到记录器，客户端流不受影响。
 	proxy.OnResponse().DoFunc(func(resp *http.Response, ctx *goproxy.ProxyCtx) *http.Response {
 		if resp == nil || resp.Body == nil {
+			return resp
+		}
+		if reply, ok := ctx.UserData.(grokReply); ok {
+			s.applyGrokReply(resp, reply)
 			return resp
 		}
 		exchange, ok := mirrorExchangeFromProxyCtx(ctx)

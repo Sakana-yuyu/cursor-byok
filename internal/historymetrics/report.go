@@ -17,6 +17,7 @@ type Summary struct {
 }
 
 type RequestMetric struct {
+	spendCleared     bool
 	EventID          string    `json:"eventId"`
 	Kind             string    `json:"kind"`
 	Status           string    `json:"status"`

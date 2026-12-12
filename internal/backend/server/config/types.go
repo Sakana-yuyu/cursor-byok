@@ -138,8 +138,16 @@ type ModelAdapterConfig struct {
 }
 
 type RoutingConfig struct {
-	Mode   string         `json:"mode" yaml:"mode"`
-	Policy routing.Policy `json:"policy,omitempty" yaml:"policy,omitempty"`
+	Mode                  string         `json:"mode" yaml:"mode"`
+	GrokBuildProfile      string         `json:"grokBuildProfile,omitempty" yaml:"grokBuildProfile,omitempty"`
+	GrokBuildLocalModelID string         `json:"grokBuildLocalModelID,omitempty" yaml:"grokBuildLocalModelID,omitempty"`
+	GrokBuildLocalEffort  string         `json:"grokBuildLocalEffort,omitempty" yaml:"grokBuildLocalEffort,omitempty"`
+	GrokBuildLocalAuto    bool           `json:"grokBuildLocalAuto,omitempty" yaml:"grokBuildLocalAuto,omitempty"`
+	GrokBuildMode         string         `json:"grokBuildMode,omitempty" yaml:"grokBuildMode,omitempty"`
+	GrokBuildModelID      string         `json:"grokBuildModelID,omitempty" yaml:"grokBuildModelID,omitempty"`
+	GrokBuildEffort       string         `json:"grokBuildEffort,omitempty" yaml:"grokBuildEffort,omitempty"`
+	GrokBuildChatPicker   bool           `json:"grokBuildChatPicker,omitempty" yaml:"grokBuildChatPicker,omitempty"`
+	Policy                routing.Policy `json:"policy,omitempty" yaml:"policy,omitempty"`
 }
 
 // ComputerUseConfig 控制 ComputerUse 工具的本地执行后端。
@@ -302,8 +310,10 @@ func DefaultConfig() Config {
 		BillingQuery:                    BillingQueryConfig{Enabled: DefaultBillingQueryEnabled},
 		ExternalAPI:                     ExternalAPIConfig{},
 		Routing: RoutingConfig{
-			Mode:   DefaultRoutingMode,
-			Policy: routing.DefaultPolicy(),
+			Mode:             DefaultRoutingMode,
+			GrokBuildProfile: "account",
+			GrokBuildMode:    "native",
+			Policy:           routing.DefaultPolicy(),
 		},
 		SkillMCPScan: SkillMCPScanConfig{
 			Enabled: DefaultSkillMCPScanEnabled,
@@ -362,6 +372,28 @@ func NormalizeConfig(input Config) (Config, error) {
 	output.MCPTrustGrants = normalizeMCPTrustGrants(input.MCPTrustGrants)
 	output.LastAgentModelHash = strings.TrimSpace(input.LastAgentModelHash)
 	output.Routing.Mode = normalizeRoutingMode(input.Routing.Mode)
+	if strings.EqualFold(strings.TrimSpace(input.Routing.GrokBuildProfile), "local") {
+		output.Routing.GrokBuildProfile = "local"
+	}
+	output.Routing.GrokBuildLocalModelID = strings.TrimSpace(input.Routing.GrokBuildLocalModelID)
+	// 区分从未使用本地资料和明确选择 Auto，避免下次切换时又复制原账号的渠道。
+	if output.Routing.GrokBuildLocalModelID == "" {
+		output.Routing.GrokBuildLocalAuto = input.Routing.GrokBuildLocalAuto || output.Routing.GrokBuildProfile == "local"
+	} else {
+		output.Routing.GrokBuildLocalEffort = strings.TrimSpace(input.Routing.GrokBuildLocalEffort)
+	}
+	output.Routing.GrokBuildModelID = strings.TrimSpace(input.Routing.GrokBuildModelID)
+	if output.Routing.GrokBuildModelID != "" {
+		output.Routing.GrokBuildEffort = strings.TrimSpace(input.Routing.GrokBuildEffort)
+	}
+	output.Routing.GrokBuildChatPicker = input.Routing.GrokBuildChatPicker
+	// 官方配套服务只在用户明确选择后启用。旧配置与未知值维持本地推理。
+	switch mode := strings.ToLower(strings.TrimSpace(input.Routing.GrokBuildMode)); mode {
+	case "connected", "compat":
+		output.Routing.GrokBuildMode = mode
+	default:
+		output.Routing.GrokBuildMode = "native"
+	}
 	if output.Routing.Mode == "" {
 		output.Routing.Mode = DefaultRoutingMode
 	}

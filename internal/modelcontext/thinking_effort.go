@@ -13,14 +13,43 @@ const MaxCustomThinkingEfforts = 8
 // 拆分与 Cursor 参数透传都无歧义（不含冒号、空格等分隔符）。
 var customThinkingEffortPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9_-]{0,31}$`)
 
-// IsStandardThinkingEffort 报告 value 是否为标准思考档位（含 disabled）。
-func IsStandardThinkingEffort(value string) bool {
-	switch strings.ToLower(strings.TrimSpace(value)) {
+var thinkingEffortRank = map[string]int{
+	"disabled": 0,
+	"low":      1,
+	"medium":   2,
+	"high":     3,
+	"xhigh":    4,
+	"max":      5,
+}
+
+func NormalizeStandardThinkingEffort(raw string) string {
+	switch strings.ToLower(strings.TrimSpace(raw)) {
 	case "disabled", "low", "medium", "high", "xhigh", "max":
-		return true
+		return strings.ToLower(strings.TrimSpace(raw))
+	case "disable", "off", "none", "false", "no", "0":
+		return "disabled"
+	case "very_high", "very-high", "veryhigh", "x-high", "extra_high", "extra-high", "extrahigh":
+		return "xhigh"
+	case "maximum":
+		return "max"
 	default:
-		return false
+		return ""
 	}
+}
+
+func IsStandardThinkingEffort(value string) bool {
+	_, ok := thinkingEffortRank[strings.ToLower(strings.TrimSpace(value))]
+	return ok
+}
+
+// 菜单和供应商共用标准档位的上限。自定义值仅按所属渠道的白名单校验。
+func CapThinkingEffort(value, maximum string) string {
+	current, ok := thinkingEffortRank[value]
+	limit, restricted := thinkingEffortRank[maximum]
+	if ok && restricted && current > limit {
+		return maximum
+	}
+	return value
 }
 
 // NormalizeCustomThinkingEffort 校验单个自定义思考档位：须为安全 token 且不得

@@ -214,6 +214,9 @@ func (gateway *DefaultProviderGateway) StartStream(ctx context.Context, req Prov
 	if strings.TrimSpace(req.ThinkingEffort) != "" {
 		requestKnobs["runtime_thinking_effort"] = strings.TrimSpace(req.ThinkingEffort)
 	}
+	messages := withoutChatPickerHistory(req.Messages)
+	// 菜单移除后保守缩短可复用前缀，不能将原来的动态消息误判为稳定部分。
+	stableCount := max(0, req.StableMessageCount-(len(req.Messages)-len(messages)))
 	err := gateway.router.Stream(ctx, modeladapter.StreamRequest{
 		RequestID:                    req.RequestID,
 		RunID:                        req.RunID,
@@ -234,8 +237,9 @@ func (gateway *DefaultProviderGateway) StartStream(ctx context.Context, req Prov
 		MaxMode:                      req.MaxMode,
 		RequestedContextWindowTokens: req.RequestedContextWindowTokens,
 		ContextWindowTokens:          req.ContextWindowTokens,
-		Messages:                     req.Messages,
-		StableMessageCount:           req.StableMessageCount,
+		OutputSafetyTokens:           providerOutputSafetyTokens,
+		Messages:                     messages,
+		StableMessageCount:           stableCount,
 		Tools:                        append([]json.RawMessage(nil), req.Tools...),
 		MaxTokens:                    req.MaxTokens,
 		Stream:                       true,

@@ -8,10 +8,10 @@ import (
 	"runtime"
 )
 
-// killCursorProcesses 结束所有 Cursor 编辑器进程。
+// closeCursorProcesses 向现有 Cursor 进程发送退出信号。
 // darwin 进程名为 Cursor，linux 为 cursor；pkill -x 精确匹配进程名。
 // 「没有匹配进程」时 pkill 返回 1，视为正常（无可结束的进程）。
-func killCursorProcesses() error {
+func closeCursorProcesses(_ string) error {
 	name := "cursor"
 	if runtime.GOOS == "darwin" {
 		name = "Cursor"

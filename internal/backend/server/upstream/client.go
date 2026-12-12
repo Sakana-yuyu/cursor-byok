@@ -418,6 +418,8 @@ func newProtoMessage(typeName string) (proto.Message, error) {
 		return &aiserverv1.ListMarketplacesResponse{}, nil
 	case "aiserver.v1.GetUsableModelsResponse":
 		return &agentv1.GetUsableModelsResponse{}, nil
+	case "agent.v1.GetAllowedModelIntentsResponse":
+		return &agentv1.GetAllowedModelIntentsResponse{}, nil
 	case "aiserver.v1.GetDefaultModelForCliResponse":
 		return &agentv1.GetDefaultModelForCliResponse{}, nil
 	case "aiserver.v1.GetDefaultModelResponse":

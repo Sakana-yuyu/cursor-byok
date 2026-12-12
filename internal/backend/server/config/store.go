@@ -12,6 +12,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
+	"cursor/internal/cursor"
 	"cursor/internal/logger"
 )
 
@@ -77,6 +78,7 @@ func (store *Store) Load(_ context.Context) (Config, error) {
 	if err != nil {
 		if errors.Is(err, os.ErrNotExist) {
 			defaultConfig := DefaultConfig()
+			defaultConfig.Routing.GrokBuildChatPicker = cursor.HasGrokBuildProfile()
 			if err := store.saveLocked(defaultConfig); err != nil {
 				return DefaultConfig(), err
 			}
@@ -88,6 +90,11 @@ func (store *Store) Load(_ context.Context) (Config, error) {
 	var current Config
 	if err := yaml.Unmarshal(data, &current); err != nil {
 		return DefaultConfig(), fmt.Errorf("解析用户配置失败: %w", err)
+	}
+	// 仅在初次识别 Grok Build 且从未配置选模时启用对话菜单。沿用已有配置中的助手选模。
+	if current.Routing.GrokBuildMode == "" && current.Routing.GrokBuildProfile == "" && current.Routing.GrokBuildModelID == "" &&
+		!yamlHasNestedKey(data, "routing", "grokBuildChatPicker") && cursor.HasGrokBuildProfile() {
+		current.Routing.GrokBuildChatPicker = true
 	}
 	hasDelegation := yamlHasKey(data, "delegation")
 	hasDelegationEnabled := yamlHasNestedKey(data, "delegation", "enabled")

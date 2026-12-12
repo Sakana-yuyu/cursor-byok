@@ -34,6 +34,7 @@ const (
 
 func newAIHandler(service *Service) http.Handler {
 	mux := http.NewServeMux()
+	registerAgentUtilities(mux, service)
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		logger.Infof("newAIHandler unmapped path=%s method=%s", r.URL.Path, r.Method)
 		http.NotFound(w, r)
@@ -62,6 +63,10 @@ func newAIHandler(service *Service) http.Handler {
 		aiserverv1connect.AiServiceNameTabProcedure,
 		connect.NewUnaryHandler(aiserverv1connect.AiServiceNameTabProcedure, service.NameTab),
 	)
+	mux.Handle(aiserverv1connect.AiServiceNameAgentProcedure, connect.NewUnaryHandler(aiserverv1connect.AiServiceNameAgentProcedure, service.nameAgentAlias))
+	const draft = aiserverv1connect.ComposerSuggestionsServiceClassifyDraftProcedure
+	mux.Handle(draft, connect.NewUnaryHandler(draft, classifyDraft, connect.WithReadMaxBytes(2<<20)))
+	mux.Handle(aiserverv1connect.AiServiceWriteGitBranchNameProcedure, connect.NewUnaryHandler(aiserverv1connect.AiServiceWriteGitBranchNameProcedure, service.writeGitBranchName))
 	mux.Handle(
 		aiserverv1connect.AiServiceCreateExperimentalIndexProcedure,
 		connect.NewUnaryHandler(aiserverv1connect.AiServiceCreateExperimentalIndexProcedure, service.CreateExperimentalIndex),
@@ -132,35 +137,57 @@ func (service *Service) NameTab(ctx context.Context, req *connect.Request[aiserv
 		return connect.NewResponse(&aiserverv1.NameTabResponse{Name: fallback}), nil
 	}
 
-	requestID := "name-tab-" + uuid.NewString()
-	modelID, modelSource, _ := service.resolveCommitMessageModelID(ctx)
-	generated := ""
-	err := service.provider.StartStream(ctx, ProviderRequest{
+	generated, err := service.generateHelperText(ctx, "name-tab", req.Msg.GetConversationId(), "根据用户需求生成简短的任务标题。使用与用户相同的语言，中文 6 到 18 字，其他语言 2 到 6 个词。保留重要的标识符、命令、路径和产品名称。只返回标题，不带引号、标点、格式或解释。", source, nameTabMaxOutputTokens)
+	name := cleanTabName(generated)
+	if err != nil || name == "" {
+		name = fallback
+	}
+	return connect.NewResponse(&aiserverv1.NameTabResponse{Name: name}), nil
+}
+
+func (service *Service) generateHelperText(ctx context.Context, task, conversation, system, source string, limit int) (string, error) {
+	if strings.TrimSpace(source) == "" {
+		return "", connect.NewError(connect.CodeInvalidArgument, fmt.Errorf("缺少生成内容"))
+	}
+	if service == nil || service.provider == nil {
+		return "", connect.NewError(connect.CodeUnavailable, fmt.Errorf("本地模型服务未启动"))
+	}
+	requestID := task + "-" + uuid.NewString()
+	modelID, modelSource, _, err := service.resolveAuxiliaryModel(ctx)
+	if err != nil {
+		return "", err
+	}
+	var generated strings.Builder
+	err = service.provider.StartStream(ctx, ProviderRequest{
 		RequestID:      requestID,
-		ConversationID: strings.TrimSpace(req.Msg.GetConversationId()),
+		ConversationID: strings.TrimSpace(conversation),
 		RunID:          requestID,
 		ModelCallID:    requestID + "-model",
 		ModelID:        modelID,
 		Mode:           agentv1.AgentMode_AGENT_MODE_AGENT,
 		ThinkingEffort: "disabled",
 		Messages: []modeladapter.Message{
-			{Role: "system", Content: "Generate a concise task title from the user's request. Use the same language as the request. For Chinese use 6-18 characters; for other languages use 2-6 words. Preserve important code identifiers, commands, paths, and product names. Return only the title without quotes, markdown, punctuation, or explanation."},
+			{Role: "system", Content: system},
 			{Role: "user", Content: source},
 		},
-		MaxTokens:      nameTabMaxOutputTokens,
-		CompileSummary: "generate task title model_source=" + modelSource,
+		MaxTokens:      limit,
+		CompileSummary: task + " model_source=" + modelSource,
 	}, func(event modeladapter.ModelEvent) error {
-		if event.Kind == modeladapter.ModelEventKindTextDelta {
-			generated += event.Text
+		switch event.Kind {
+		case modeladapter.ModelEventKindTextDelta:
+			generated.WriteString(event.Text)
+		case modeladapter.ModelEventKindProviderError:
+			return fmt.Errorf("本地模型返回错误")
 		}
 		return nil
 	})
-	name := cleanTabName(generated)
-	if err != nil || name == "" {
-		logger.Infof("NameTab provider fallback conversation_id=%s error=%v", strings.TrimSpace(req.Msg.GetConversationId()), err)
-		name = fallback
+	if ctx.Err() != nil {
+		return "", ctx.Err()
 	}
-	return connect.NewResponse(&aiserverv1.NameTabResponse{Name: name}), nil
+	if err != nil || strings.TrimSpace(generated.String()) == "" {
+		return "", connect.NewError(connect.CodeUnavailable, fmt.Errorf("本地模型未返回可用内容"))
+	}
+	return strings.TrimSpace(generated.String()), nil
 }
 
 func nameTabSourceText(messages []*aiserverv1.ConversationMessage) string {

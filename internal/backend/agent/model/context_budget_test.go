@@ -46,6 +46,40 @@ func TestRouterContextBudgetLimitsSurviveMaxMode(t *testing.T) {
 	}
 }
 
+func TestRouterContextBudgetDeepSeekContinuation(t *testing.T) {
+	channel := &legacyruntime.ResolvedChannel{
+		ID: "local", Provider: "openai", Model: "deepseek-v4.1-flash-1017", ContextWindowTokens: 64000,
+	}
+	for _, tc := range []struct {
+		name                 string
+		requested, max, want int
+	}{
+		{"渠道上限生效", 1048576, 24085, 14821},
+		{"小输出不放大", 64000, 4096, 4096},
+		{"用户选择更小窗口", 56000, 24085, 6821},
+		{"输入过长需要压缩", 48000, 24085, 0},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			adapter := &capturingModelAdapter{}
+			router := NewRouter(&reasoningLimitResolver{channel: channel})
+			router.openai = adapter
+			req := StreamRequest{
+				ModelID: "local", RequestedContextWindowTokens: tc.requested, MaxTokens: tc.max, OutputSafetyTokens: 1024,
+				Messages: []Message{{Role: "user", Content: strings.Repeat("x", (48155-266)*3)}},
+			}
+			err := router.Stream(context.Background(), req, func(ModelEvent) error { return nil })
+			if tc.want == 0 {
+				var overflow *ContextBudgetExceededError
+				if !errors.As(err, &overflow) || overflow.ContextWindowTokens != tc.requested || adapter.request.ModelID != "" {
+					t.Fatalf("超限请求未在调用前拦截，错误 %v", err)
+				}
+			} else if err != nil || adapter.request.MaxTokens != tc.want {
+				t.Fatalf("输出上限 %d，期望 %d，错误 %v", adapter.request.MaxTokens, tc.want, err)
+			}
+		})
+	}
+}
+
 func TestRouterContextBudgetFailoverStopsBeforeSmallChannelHTTP(t *testing.T) {
 	var largeCalls, smallCalls atomic.Int32
 	var captured map[string]any

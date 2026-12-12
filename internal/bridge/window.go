@@ -5,6 +5,8 @@ import (
 	"cursor/internal/appdata"
 	"cursor/internal/buildinfo"
 	"cursor/internal/client"
+	"cursor/internal/cursor"
+	"cursor/internal/grokpicker"
 	"cursor/internal/i18n"
 	"cursor/internal/logger"
 	"cursor/internal/processutil"
@@ -44,7 +46,8 @@ type WindowService struct {
 	editorCtx             *modelEditorContext
 	locale                string
 	mainWindowCloseAction string
-	cursorLaunchPreflight func() error
+	cursorLaunchPreflight func() (string, error)
+	grokModels            grokpicker.Source
 	mu                    sync.RWMutex
 }
 
@@ -53,22 +56,11 @@ func NewWindowService() *WindowService {
 	return &WindowService{locale: i18n.DefaultLocale, mainWindowCloseAction: "tray"}
 }
 
-// SetCursorLaunchPreflight installs the local-mode readiness check that must
-// complete before this service starts a new Cursor process.
-func (s *WindowService) SetCursorLaunchPreflight(preflight func() error) {
+// SetCursorLaunchPreflight 在新进程启动前检查代理就绪状态，直连模式返回空地址。
+func (s *WindowService) SetCursorLaunchPreflight(preflight func() (string, error)) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.cursorLaunchPreflight = preflight
-}
-
-func (s *WindowService) ensureCursorLaunchReady() error {
-	s.mu.RLock()
-	preflight := s.cursorLaunchPreflight
-	s.mu.RUnlock()
-	if preflight == nil {
-		return nil
-	}
-	return preflight()
 }
 
 // SetLocale updates the locale used for subsequently created native windows.
@@ -920,10 +912,7 @@ func (s *WindowService) LaunchCursor(workspaceDir, manualPath string) error {
 	}
 
 	logger.Infof("launch cursor: path=%s workspace=%q", cursorPath, workspaceDir)
-	if err := s.ensureCursorLaunchReady(); err != nil {
-		return fmt.Errorf("本地代理尚未就绪，未启动 Cursor: %w", err)
-	}
-	if err := launchCursorProcess(cursorPath, workspaceDir); err != nil {
+	if err := s.launchEditor(cursorPath, workspaceDir); err != nil {
 		logger.Errorf("launch cursor failed: path=%s err=%v", cursorPath, err)
 		return fmt.Errorf("启动 Cursor 失败: %w", err)
 	}
@@ -948,24 +937,34 @@ type CursorRestartResult struct {
 // cursorRestartKillTimeout 是结束进程后等待 Cursor 完全退出的最长总时长。
 const cursorRestartKillTimeout = 15 * time.Second
 
-// RestartCursor 重启 Cursor 编辑器：先结束所有既有 Cursor 进程，等待其退出，
-// 再重新启动。调用方（前端）负责二次确认，本方法直接执行。
+// RestartCursor 先确认启动目标有效，再请求关闭。若客户端尚未退出，不强制重启。
 func (s *WindowService) RestartCursor(workspaceDir, manualPath string) (CursorRestartResult, error) {
 	details := make([]string, 0, 4)
 	appendDetail := func(text string) { details = append(details, text) }
 
 	result := CursorRestartResult{Details: details}
 
+	cursorPath := s.DetectCursorPath(manualPath)
+	if cursorPath == "" {
+		if strings.TrimSpace(manualPath) != "" {
+			return result, fmt.Errorf("指定的 Cursor 路径无效：%s", strings.TrimSpace(manualPath))
+		}
+		return result, fmt.Errorf("未检测到安装路径，请在设置中指定 Cursor.exe")
+	}
+	result.CursorPath = cursorPath
+	editor := "Cursor"
+	if cursor.HasGrokBuildProfile() || hasGrokBuildEngine(cursorPath) {
+		editor = "Grok Build"
+	}
 	wasRunning := client.IsCursorProcessRunning()
 	result.WasRunning = wasRunning
 	if wasRunning {
-		appendDetail("检测到 Cursor 正在运行，正在关闭…")
-		if err := killCursorProcesses(); err != nil {
-			logger.Errorf("restart cursor: kill failed: %v", err)
+		appendDetail("正在请求关闭 " + editor)
+		if err := closeCursorProcesses(cursorPath); err != nil {
+			logger.Errorf("restart cursor: close failed: %v", err)
 			result.Details = details
-			return result, fmt.Errorf("关闭 Cursor 失败: %w", err)
+			return result, fmt.Errorf("关闭 %s 失败: %w", editor, err)
 		}
-		result.Killed = true
 		appendDetail("已发出关闭命令，等待进程退出…")
 		// 轮询等待 Cursor 完全退出，避免在新进程启动前旧进程仍占用资源。
 		deadline := time.Now().Add(cursorRestartKillTimeout)
@@ -978,38 +977,22 @@ func (s *WindowService) RestartCursor(workspaceDir, manualPath string) (CursorRe
 		if client.IsCursorProcessRunning() {
 			logger.Errorf("restart cursor: cursor still running after %s", cursorRestartKillTimeout)
 			result.Details = details
-			return result, fmt.Errorf("Cursor 未能在 %s 内退出，请手动关闭后重试", cursorRestartKillTimeout)
+			return result, fmt.Errorf("%s 未能在 %s 内退出，请检查未保存的工作并手动退出后重试", editor, cursorRestartKillTimeout)
 		}
-		appendDetail("Cursor 已退出")
+		result.Killed = true
+		appendDetail(editor + " 已退出")
 	} else {
-		appendDetail("未检测到运行中的 Cursor")
-	}
-
-	// 检测路径并重新启动。
-	cursorPath := s.DetectCursorPath(manualPath)
-	if cursorPath == "" {
-		if strings.TrimSpace(manualPath) != "" {
-			result.Details = details
-			return result, fmt.Errorf("指定的 Cursor 路径无效：%s", strings.TrimSpace(manualPath))
-		}
-		result.Details = details
-		return result, fmt.Errorf("未检测到 Cursor 安装路径，请在设置中指定 Cursor.exe")
-	}
-	result.CursorPath = cursorPath
-
-	if err := s.ensureCursorLaunchReady(); err != nil {
-		result.Details = details
-		return result, fmt.Errorf("本地代理尚未就绪，未重新启动 Cursor: %w", err)
+		appendDetail("未检测到运行中的 " + editor)
 	}
 
 	logger.Infof("restart cursor: relaunch path=%s workspace=%q", cursorPath, workspaceDir)
-	if err := launchCursorProcess(cursorPath, workspaceDir); err != nil {
+	if err := s.launchEditor(cursorPath, workspaceDir); err != nil {
 		logger.Errorf("restart cursor: relaunch failed: path=%s err=%v", cursorPath, err)
 		result.Details = details
-		return result, fmt.Errorf("重新启动 Cursor 失败: %w", err)
+		return result, fmt.Errorf("重新启动 %s 失败: %w", editor, err)
 	}
 	result.Relaunched = true
-	appendDetail("Cursor 已重新启动")
+	appendDetail(editor + " 已重新启动")
 	logger.Infof("restart cursor ok: path=%s", cursorPath)
 
 	result.Details = details

@@ -140,6 +140,18 @@
         }
       ]
     },
+    "00e72e7d85347e64": {
+      "source": "仅为当前对话选择本地模型和推理强度。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildPicker.vue",
+          "line": 21,
+          "column": 28
+        }
+      ]
+    },
     "0106245d7137741c": {
       "source": "供应商状态读取失败",
       "kind": "text",
@@ -176,7 +188,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 547,
+          "line": 545,
           "column": 30
         }
       ]
@@ -256,12 +268,12 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 247,
+          "line": 274,
           "column": 19
         },
         {
           "file": "src/views/Home.vue",
-          "line": 257,
+          "line": 284,
           "column": 19
         }
       ]
@@ -321,7 +333,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 560,
+          "line": 589,
           "column": 9
         }
       ]
@@ -379,7 +391,7 @@
         },
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 747,
+          "line": 809,
           "column": 9
         },
         {
@@ -401,7 +413,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 259,
+          "line": 286,
           "column": 19
         }
       ]
@@ -461,8 +473,8 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 1141
+          "line": 381,
+          "column": 23
         }
       ]
     },
@@ -514,7 +526,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 187,
+          "line": 200,
           "column": 19
         }
       ]
@@ -526,7 +538,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 508,
+          "line": 506,
           "column": 127
         }
       ]
@@ -567,7 +579,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 609,
+          "line": 638,
           "column": 9
         }
       ]
@@ -639,7 +651,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 203,
+          "line": 230,
           "column": 29
         }
       ]
@@ -663,7 +675,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1416,
+          "line": 1436,
           "column": 70
         }
       ]
@@ -840,7 +852,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 762,
+          "line": 782,
           "column": 41
         }
       ]
@@ -888,12 +900,12 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 304,
+          "line": 333,
           "column": 23
         },
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 358,
+          "line": 387,
           "column": 27
         }
       ]
@@ -905,8 +917,8 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 132,
-          "column": 21
+          "line": 156,
+          "column": 70
         }
       ]
     },
@@ -1001,7 +1013,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 898,
+          "line": 918,
           "column": 12
         }
       ]
@@ -1054,7 +1066,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 763,
+          "line": 783,
           "column": 21
         }
       ]
@@ -1078,7 +1090,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1163,
+          "line": 1183,
           "column": 35
         }
       ]
@@ -1119,8 +1131,8 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 2480
+          "line": 412,
+          "column": 36
         }
       ]
     },
@@ -1131,7 +1143,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 52,
+          "line": 56,
           "column": 27
         }
       ]
@@ -1160,7 +1172,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 281,
+          "line": 269,
           "column": 16
         }
       ]
@@ -1261,8 +1273,8 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 391,
-          "column": 79
+          "line": 395,
+          "column": 83
         }
       ]
     },
@@ -1492,7 +1504,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 134,
+          "line": 158,
           "column": 27
         }
       ]
@@ -1509,7 +1521,7 @@
         },
         {
           "file": "src/services/browserBindings.js",
-          "line": 804,
+          "line": 824,
           "column": 78
         }
       ]
@@ -1586,7 +1598,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 326,
+          "line": 314,
           "column": 108
         }
       ]
@@ -1598,7 +1610,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 557,
+          "line": 586,
           "column": 22
         }
       ]
@@ -1848,7 +1860,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 117,
+          "line": 95,
           "column": 24
         }
       ]
@@ -1896,8 +1908,8 @@
       "refs": [
         {
           "file": "src/components/model-editor/ModelCapabilitiesSection.vue",
-          "line": 90,
-          "column": 1
+          "line": 89,
+          "column": 179
         }
       ]
     },
@@ -1920,7 +1932,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 255,
+          "line": 282,
           "column": 19
         }
       ]
@@ -2035,6 +2047,18 @@
           "file": "src/components/onboarding/GuidedTour.vue",
           "line": 45,
           "column": 14
+        }
+      ]
+    },
+    "12bf008b89584da3": {
+      "source": "最早记录",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/composables/useStationSpend.js",
+          "line": 19,
+          "column": 72
         }
       ]
     },
@@ -2211,8 +2235,8 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 7104
+          "line": 549,
+          "column": 154
         }
       ]
     },
@@ -2247,13 +2271,13 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 388,
-          "column": 80
+          "line": 392,
+          "column": 84
         },
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 389,
-          "column": 20
+          "line": 393,
+          "column": 24
         }
       ]
     },
@@ -2276,7 +2300,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 567,
+          "line": 596,
           "column": 58
         }
       ]
@@ -2372,7 +2396,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1307,
+          "line": 1327,
           "column": 100
         }
       ]
@@ -2420,7 +2444,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 634,
+          "line": 661,
           "column": 46
         }
       ]
@@ -2461,6 +2485,18 @@
         }
       ]
     },
+    "17bb25bce60b0230": {
+      "source": "跟随客户端",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildModelSelect.vue",
+          "line": 31,
+          "column": 64
+        }
+      ]
+    },
     "18045b8c40f135cd": {
       "source": "延迟",
       "kind": "text",
@@ -2480,7 +2516,7 @@
       "refs": [
         {
           "file": "src/layouts/MainLayout.vue",
-          "line": 305,
+          "line": 309,
           "column": 13
         }
       ]
@@ -2504,7 +2540,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 811,
+          "line": 831,
           "column": 90
         }
       ]
@@ -2528,7 +2564,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 96,
+          "line": 112,
           "column": 38
         }
       ]
@@ -2733,7 +2769,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 231,
+          "line": 258,
           "column": 16
         }
       ]
@@ -2786,7 +2822,7 @@
       "refs": [
         {
           "file": "src/layouts/MainLayout.vue",
-          "line": 353,
+          "line": 357,
           "column": 13
         }
       ]
@@ -2798,7 +2834,7 @@
       "refs": [
         {
           "file": "src/utils/configNormalize.js",
-          "line": 35,
+          "line": 40,
           "column": 12
         }
       ]
@@ -2899,7 +2935,7 @@
       "refs": [
         {
           "file": "src/state/appState.js",
-          "line": 1148,
+          "line": 1193,
           "column": 34
         }
       ]
@@ -3029,6 +3065,23 @@
         }
       ]
     },
+    "1cf44ae10a23eef7": {
+      "source": "Grok Build 已重新启动。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildProfileSwitch.vue",
+          "line": 52,
+          "column": 21
+        },
+        {
+          "file": "src/views/Home.vue",
+          "line": 188,
+          "column": 50
+        }
+      ]
+    },
     "1cf71c0300f81a35": {
       "source": "模型组",
       "kind": "text",
@@ -3065,7 +3118,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 485,
+          "line": 514,
           "column": 37
         }
       ]
@@ -3135,12 +3188,12 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 610,
+          "line": 611,
           "column": 61
         },
         {
           "file": "src/services/clientApi.js",
-          "line": 660,
+          "line": 671,
           "column": 66
         }
       ]
@@ -3164,7 +3217,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 628,
+          "line": 690,
           "column": 9
         }
       ]
@@ -3181,17 +3234,17 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 414,
+          "line": 412,
           "column": 26
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 454,
+          "line": 452,
           "column": 15
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 563,
+          "line": 561,
           "column": 75
         }
       ]
@@ -3268,7 +3321,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 725,
+          "line": 745,
           "column": 16
         }
       ]
@@ -3331,7 +3384,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 885,
+          "line": 905,
           "column": 12
         }
       ]
@@ -3343,7 +3396,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 591,
+          "line": 589,
           "column": 94
         }
       ]
@@ -3355,8 +3408,8 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 392,
-          "column": 83
+          "line": 396,
+          "column": 87
         }
       ]
     },
@@ -3396,17 +3449,17 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 414,
+          "line": 412,
           "column": 14
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 452,
+          "line": 450,
           "column": 15
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 555,
+          "line": 553,
           "column": 75
         },
         {
@@ -3625,7 +3678,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 122,
+          "line": 142,
           "column": 36
         }
       ]
@@ -3695,6 +3748,18 @@
         }
       ]
     },
+    "2427d697c71116ea": {
+      "source": "Grok Build 运行中",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/layouts/MainLayout.vue",
+          "line": 255,
+          "column": 34
+        }
+      ]
+    },
     "24343a2096988d42": {
       "source": "打开失败",
       "kind": "text",
@@ -3712,12 +3777,12 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 104,
+          "line": 120,
           "column": 122
         },
         {
           "file": "src/views/Home.vue",
-          "line": 113,
+          "line": 129,
           "column": 27
         }
       ]
@@ -3825,12 +3890,12 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 517,
+          "line": 546,
           "column": 9
         },
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 525,
+          "line": 554,
           "column": 13
         }
       ]
@@ -3883,7 +3948,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 284,
+          "line": 272,
           "column": 77
         }
       ]
@@ -3895,7 +3960,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 157,
+          "line": 183,
           "column": 29
         }
       ]
@@ -3907,7 +3972,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 417,
+          "line": 446,
           "column": 23
         }
       ]
@@ -4042,7 +4107,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1428,
+          "line": 1448,
           "column": 15
         }
       ]
@@ -4066,7 +4131,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 741,
+          "line": 803,
           "column": 171
         }
       ]
@@ -4204,7 +4269,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 253,
+          "line": 280,
           "column": 19
         }
       ]
@@ -4216,7 +4281,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 859,
+          "line": 879,
           "column": 12
         }
       ]
@@ -4281,6 +4346,18 @@
         }
       ]
     },
+    "29332c6dcc17574c": {
+      "source": "模型不可用，请重新选择",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildModelSelect.vue",
+          "line": 81,
+          "column": 11
+        }
+      ]
+    },
     "296c632ec857a0ba": {
       "source": "音频",
       "kind": "text",
@@ -4341,6 +4418,23 @@
         }
       ]
     },
+    "2a27d6fd63f6fe1a": {
+      "source": "清空站点消耗",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/StationSpendClearButton.vue",
+          "line": 13,
+          "column": 47
+        },
+        {
+          "file": "src/components/StationSpendClearButton.vue",
+          "line": 31,
+          "column": 33
+        }
+      ]
+    },
     "2a2e1b4f300f4fdb": {
       "source": "紫罗兰",
       "kind": "text",
@@ -4370,7 +4464,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 575,
+          "line": 573,
           "column": 75
         },
         {
@@ -4389,6 +4483,23 @@
           "file": "src/components/control-center/AgentOpsPanel.vue",
           "line": 43,
           "column": 37
+        }
+      ]
+    },
+    "2a8a17a11f88000a": {
+      "source": "从助手启动 Grok Build，点击输入框右下角的模型名。原生菜单锁定时，Windows 版会在原位置提供可搜索的本地菜单。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/settings/categories/CursorServiceSettings.vue",
+          "line": 682,
+          "column": 23
+        },
+        {
+          "file": "src/views/Home.vue",
+          "line": 500,
+          "column": 17
         }
       ]
     },
@@ -4411,7 +4522,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 542,
+          "line": 540,
           "column": 111
         }
       ]
@@ -4447,7 +4558,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1010,
+          "line": 1030,
           "column": 49
         }
       ]
@@ -4688,23 +4799,33 @@
           "column": 51
         },
         {
+          "file": "src/composables/useStationSpend.js",
+          "line": 72,
+          "column": 21
+        },
+        {
           "file": "src/state/updateViewState.js",
           "line": 74,
           "column": 44
         },
         {
           "file": "src/views/Home.vue",
-          "line": 116,
-          "column": 230
-        },
-        {
-          "file": "src/views/Home.vue",
-          "line": 149,
+          "line": 93,
           "column": 19
         },
         {
           "file": "src/views/Home.vue",
-          "line": 178,
+          "line": 132,
+          "column": 230
+        },
+        {
+          "file": "src/views/Home.vue",
+          "line": 175,
+          "column": 19
+        },
+        {
+          "file": "src/views/Home.vue",
+          "line": 205,
           "column": 17
         },
         {
@@ -4755,7 +4876,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 205,
+          "line": 232,
           "column": 30
         }
       ]
@@ -4815,13 +4936,25 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 230,
+          "line": 257,
           "column": 14
         },
         {
           "file": "src/views/Home.vue",
-          "line": 268,
+          "line": 295,
           "column": 14
+        }
+      ]
+    },
+    "2dad7b37988fb689": {
+      "source": "沿用 Grok Build 官方登录。登录后显示本地名称，暂停可选的官方配套服务。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildProfileSwitch.vue",
+          "line": 71,
+          "column": 1
         }
       ]
     },
@@ -4926,8 +5059,8 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 7539
+          "line": 560,
+          "column": 105
         }
       ]
     },
@@ -5037,8 +5170,8 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 502
+          "line": 369,
+          "column": 109
         }
       ]
     },
@@ -5162,7 +5295,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 615,
+          "line": 632,
           "column": 57
         }
       ]
@@ -5186,8 +5319,8 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 7057
+          "line": 549,
+          "column": 107
         }
       ]
     },
@@ -5246,7 +5379,7 @@
       "refs": [
         {
           "file": "src/layouts/MainLayout.vue",
-          "line": 253,
+          "line": 257,
           "column": 41
         }
       ]
@@ -5311,6 +5444,35 @@
           "file": "src/components/model-config/SupplierPanel.vue",
           "line": 1185,
           "column": 87
+        }
+      ]
+    },
+    "32db03414a982771": {
+      "source": "重新启动后，Grok Build 会读取当前连接设置。重启会中断正在执行的任务，请先保存工作。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/views/Home.vue",
+          "line": 172,
+          "column": 11
+        }
+      ]
+    },
+    "3316afd1ce72893d": {
+      "source": "返回模型菜单",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildPicker.vue",
+          "line": 209,
+          "column": 9
+        },
+        {
+          "file": "src/components/GrokBuildPicker.vue",
+          "line": 213,
+          "column": 15
         }
       ]
     },
@@ -5393,12 +5555,12 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 616,
+          "line": 617,
           "column": 97
         },
         {
           "file": "src/services/clientApi.js",
-          "line": 495,
+          "line": 497,
           "column": 99
         }
       ]
@@ -5422,7 +5584,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 232,
+          "line": 259,
           "column": 20
         }
       ]
@@ -5458,13 +5620,8 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 315,
-          "column": 64
-        },
-        {
-          "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 2377
+          "line": 25,
+          "column": 83
         }
       ]
     },
@@ -5499,7 +5656,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 198,
+          "line": 225,
           "column": 20
         }
       ]
@@ -5600,7 +5757,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 601,
+          "line": 602,
           "column": 169
         }
       ]
@@ -5611,9 +5768,14 @@
       "placeholders": 0,
       "refs": [
         {
+          "file": "src/components/GrokBuildProfileSwitch.vue",
+          "line": 49,
+          "column": 37
+        },
+        {
           "file": "src/views/Home.vue",
-          "line": 162,
-          "column": 52
+          "line": 189,
+          "column": 44
         }
       ]
     },
@@ -5807,8 +5969,8 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 3708
+          "line": 444,
+          "column": 45
         }
       ]
     },
@@ -5841,7 +6003,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 97,
+          "line": 75,
           "column": 68
         },
         {
@@ -5957,8 +6119,8 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 7208
+          "line": 554,
+          "column": 18
         }
       ]
     },
@@ -6080,12 +6242,12 @@
         },
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 541,
+          "line": 570,
           "column": 9
         },
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 551,
+          "line": 580,
           "column": 11
         }
       ]
@@ -6138,7 +6300,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1391,
+          "line": 1411,
           "column": 49
         }
       ]
@@ -6201,7 +6363,7 @@
         },
         {
           "file": "src/layouts/MainLayout.vue",
-          "line": 473,
+          "line": 477,
           "column": 13
         }
       ]
@@ -6266,7 +6428,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 593,
+          "line": 591,
           "column": 94
         }
       ]
@@ -6389,7 +6551,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 490,
+          "line": 519,
           "column": 52
         }
       ]
@@ -6484,23 +6646,23 @@
         },
         {
           "file": "src/layouts/MainLayout.vue",
-          "line": 354,
+          "line": 358,
           "column": 21
         },
         {
           "file": "src/views/Home.vue",
-          "line": 99,
+          "line": 115,
           "column": 109
         },
         {
           "file": "src/views/Home.vue",
-          "line": 315,
-          "column": 89
+          "line": 342,
+          "column": 95
         },
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 6762
+          "line": 543,
+          "column": 16
         }
       ]
     },
@@ -6552,7 +6714,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 811,
+          "line": 831,
           "column": 21
         }
       ]
@@ -6564,7 +6726,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 695,
+          "line": 757,
           "column": 13
         }
       ]
@@ -6882,6 +7044,11 @@
       "placeholders": 0,
       "refs": [
         {
+          "file": "src/components/settings/categories/CursorServiceSettings.vue",
+          "line": 44,
+          "column": 29
+        },
+        {
           "file": "src/components/settings/categories/PromptSettings.vue",
           "line": 64,
           "column": 28
@@ -6895,7 +7062,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 200,
+          "line": 227,
           "column": 20
         }
       ]
@@ -6997,7 +7164,7 @@
         },
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 355,
+          "line": 343,
           "column": 64
         }
       ]
@@ -7175,7 +7342,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 315,
+          "line": 303,
           "column": 25
         }
       ]
@@ -7245,7 +7412,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 648,
+          "line": 710,
           "column": 15
         }
       ]
@@ -7279,7 +7446,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 766,
+          "line": 786,
           "column": 27
         }
       ]
@@ -7431,6 +7598,18 @@
         }
       ]
     },
+    "4af03a517cd43ed9": {
+      "source": "Grok Build 状态未知",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/layouts/MainLayout.vue",
+          "line": 254,
+          "column": 43
+        }
+      ]
+    },
     "4b47dbae97ba938a": {
       "source": "提示词",
       "kind": "text",
@@ -7457,6 +7636,18 @@
           "file": "src/components/settings/categories/AdvancedSettings.vue",
           "line": 369,
           "column": 55
+        }
+      ]
+    },
+    "4b5e0ae1288a9695": {
+      "source": "没有匹配的模型",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildPicker.vue",
+          "line": 297,
+          "column": 1
         }
       ]
     },
@@ -7592,8 +7783,20 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 281,
+          "line": 269,
           "column": 16
+        }
+      ]
+    },
+    "4d69d24ad9bcd82b": {
+      "source": "Grok Build 未运行",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/layouts/MainLayout.vue",
+          "line": 255,
+          "column": 53
         }
       ]
     },
@@ -7719,7 +7922,7 @@
         },
         {
           "file": "src/layouts/MainLayout.vue",
-          "line": 354,
+          "line": 358,
           "column": 21
         }
       ]
@@ -7750,6 +7953,18 @@
           "file": "src/components/model-config/SupplierPanel.vue",
           "line": 1195,
           "column": 22
+        }
+      ]
+    },
+    "4e26ea79cc167d16": {
+      "source": "本地模型选择",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildPicker.vue",
+          "line": 155,
+          "column": 7
         }
       ]
     },
@@ -7794,13 +8009,13 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 177,
+          "line": 204,
           "column": 18
         },
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 6067
+          "line": 526,
+          "column": 18
         }
       ]
     },
@@ -7826,7 +8041,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 122,
+          "line": 100,
           "column": 27
         },
         {
@@ -7872,12 +8087,12 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 564,
+          "line": 565,
           "column": 284
         },
         {
           "file": "src/services/clientApi.js",
-          "line": 377,
+          "line": 379,
           "column": 24
         }
       ]
@@ -7942,7 +8157,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 582,
+          "line": 611,
           "column": 17
         }
       ]
@@ -8150,7 +8365,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 185,
+          "line": 198,
           "column": 21
         }
       ]
@@ -8174,7 +8389,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 277,
+          "line": 265,
           "column": 21
         }
       ]
@@ -8227,12 +8442,12 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 674,
+          "line": 694,
           "column": 126
         },
         {
           "file": "src/services/clientApi.js",
-          "line": 591,
+          "line": 593,
           "column": 128
         }
       ]
@@ -8297,12 +8512,12 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 164,
+          "line": 191,
           "column": 60
         },
         {
           "file": "src/views/Home.vue",
-          "line": 300,
+          "line": 327,
           "column": 63
         }
       ]
@@ -8380,12 +8595,12 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1268,
+          "line": 1288,
           "column": 37
         },
         {
           "file": "src/services/browserBindings.js",
-          "line": 1282,
+          "line": 1302,
           "column": 37
         }
       ]
@@ -8421,7 +8636,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 568,
+          "line": 597,
           "column": 85
         }
       ]
@@ -8563,6 +8778,18 @@
         }
       ]
     },
+    "55810fa996d40429": {
+      "source": "原账号",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildProfileSwitch.vue",
+          "line": 20,
+          "column": 27
+        }
+      ]
+    },
     "5595c1d616e11585": {
       "source": "重启完成",
       "kind": "text",
@@ -8570,7 +8797,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 164,
+          "line": 191,
           "column": 30
         }
       ]
@@ -8606,7 +8833,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 99,
+          "line": 115,
           "column": 34
         }
       ]
@@ -8642,7 +8869,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 148,
+          "line": 174,
           "column": 20
         }
       ]
@@ -8700,7 +8927,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 314,
+          "line": 341,
           "column": 16
         }
       ]
@@ -8746,6 +8973,18 @@
         }
       ]
     },
+    "573b56a1341a62d1": {
+      "source": "重启 Grok Build",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/views/Home.vue",
+          "line": 26,
+          "column": 66
+        }
+      ]
+    },
     "57526346b584bd9e": {
       "source": "评分权重",
       "kind": "text",
@@ -8765,7 +9004,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 586,
+          "line": 584,
           "column": 52
         }
       ]
@@ -8789,13 +9028,25 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 323,
+          "line": 311,
           "column": 105
         },
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 371,
-          "column": 87
+          "line": 364,
+          "column": 36
+        }
+      ]
+    },
+    "579f01df671dc772": {
+      "source": "将清除当前时间范围内所有站点的消耗，包含全部模型。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/composables/useStationSpend.js",
+          "line": 17,
+          "column": 7
         }
       ]
     },
@@ -9068,7 +9319,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 420,
+          "line": 449,
           "column": 21
         }
       ]
@@ -9139,8 +9390,13 @@
       "placeholders": 0,
       "refs": [
         {
+          "file": "src/components/GrokBuildProfileSwitch.vue",
+          "line": 44,
+          "column": 19
+        },
+        {
           "file": "src/views/Home.vue",
-          "line": 122,
+          "line": 142,
           "column": 166
         }
       ]
@@ -9242,7 +9498,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 121,
+          "line": 99,
           "column": 24
         }
       ]
@@ -9271,7 +9527,7 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 116,
+          "line": 132,
           "column": 208
         }
       ]
@@ -9310,7 +9566,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 309,
+          "line": 336,
           "column": 66
         }
       ]
@@ -9375,6 +9631,18 @@
         }
       ]
     },
+    "5e0a51ae713579d7": {
+      "source": "Grok Build 操作",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/views/Home.vue",
+          "line": 412,
+          "column": 36
+        }
+      ]
+    },
     "5e2cd7801dff29b7": {
       "source": "自然语言时间范围，如：近3小时",
       "kind": "text",
@@ -9382,7 +9650,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 536,
+          "line": 534,
           "column": 15
         }
       ]
@@ -9396,6 +9664,18 @@
           "file": "src/layouts/MainLayout.vue",
           "line": 68,
           "column": 9
+        }
+      ]
+    },
+    "5e7c850924744439": {
+      "source": "仍然关闭",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/views/Home.vue",
+          "line": 92,
+          "column": 20
         }
       ]
     },
@@ -9466,7 +9746,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 175,
+          "line": 202,
           "column": 12
         }
       ]
@@ -9478,17 +9758,17 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 414,
+          "line": 412,
           "column": 49
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 439,
+          "line": 437,
           "column": 15
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 457,
+          "line": 455,
           "column": 15
         }
       ]
@@ -9548,8 +9828,8 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 4949
+          "line": 468,
+          "column": 106
         }
       ]
     },
@@ -9611,8 +9891,8 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 1119
+          "line": 380,
+          "column": 23
         }
       ]
     },
@@ -9652,17 +9932,17 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 414,
+          "line": 412,
           "column": 34
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 455,
+          "line": 453,
           "column": 15
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 567,
+          "line": 565,
           "column": 75
         }
       ]
@@ -9674,7 +9954,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 119,
+          "line": 97,
           "column": 23
         }
       ]
@@ -9686,7 +9966,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 154,
+          "line": 167,
           "column": 42
         }
       ]
@@ -9708,7 +9988,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 508,
+          "line": 506,
           "column": 127
         }
       ]
@@ -9720,7 +10000,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 811,
+          "line": 831,
           "column": 159
         }
       ]
@@ -9840,8 +10120,8 @@
       "refs": [
         {
           "file": "src/components/model-editor/ModelCapabilitiesSection.vue",
-          "line": 135,
-          "column": 1
+          "line": 134,
+          "column": 71
         }
       ]
     },
@@ -9876,7 +10156,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 702,
+          "line": 764,
           "column": 22
         }
       ]
@@ -9888,7 +10168,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 534,
+          "line": 563,
           "column": 53
         }
       ]
@@ -9989,7 +10269,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 50,
+          "line": 54,
           "column": 69
         }
       ]
@@ -10090,17 +10370,17 @@
         },
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 241,
+          "line": 270,
           "column": 39
         },
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 263,
+          "line": 292,
           "column": 43
         },
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 398,
+          "line": 427,
           "column": 42
         },
         {
@@ -10222,7 +10502,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 540,
+          "line": 538,
           "column": 66
         }
       ]
@@ -10239,7 +10519,7 @@
         },
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 752,
+          "line": 814,
           "column": 70
         },
         {
@@ -10380,7 +10660,7 @@
         },
         {
           "file": "src/utils/configNormalize.js",
-          "line": 81,
+          "line": 86,
           "column": 44
         }
       ]
@@ -10404,7 +10684,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 250,
+          "line": 277,
           "column": 50
         }
       ]
@@ -10452,7 +10732,7 @@
       "refs": [
         {
           "file": "src/state/appState.js",
-          "line": 1226,
+          "line": 1271,
           "column": 32
         }
       ]
@@ -10512,12 +10792,12 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 675,
+          "line": 737,
           "column": 9
         },
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 688,
+          "line": 750,
           "column": 13
         }
       ]
@@ -10590,7 +10870,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 225,
+          "line": 252,
           "column": 30
         }
       ]
@@ -10718,7 +10998,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 516,
+          "line": 545,
           "column": 9
         }
       ]
@@ -10790,8 +11070,8 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 162,
-          "column": 34
+          "line": 188,
+          "column": 72
         }
       ]
     },
@@ -10855,12 +11135,12 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 65,
+          "line": 69,
           "column": 29
         },
         {
           "file": "src/views/Home.vue",
-          "line": 72,
+          "line": 76,
           "column": 27
         }
       ]
@@ -10899,12 +11179,12 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 82,
+          "line": 86,
           "column": 98
         },
         {
           "file": "src/views/Home.vue",
-          "line": 82,
+          "line": 86,
           "column": 116
         },
         {
@@ -10931,7 +11211,7 @@
       "refs": [
         {
           "file": "src/layouts/MainLayout.vue",
-          "line": 284,
+          "line": 288,
           "column": 13
         }
       ]
@@ -10943,12 +11223,12 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 688,
+          "line": 708,
           "column": 79
         },
         {
           "file": "src/services/browserBindings.js",
-          "line": 701,
+          "line": 721,
           "column": 16
         }
       ]
@@ -11008,7 +11288,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 463,
+          "line": 492,
           "column": 87
         }
       ]
@@ -11140,8 +11420,8 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 5305
+          "line": 475,
+          "column": 96
         }
       ]
     },
@@ -11213,7 +11493,7 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 92,
+          "line": 108,
           "column": 29
         }
       ]
@@ -11225,7 +11505,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 716,
+          "line": 778,
           "column": 11
         }
       ]
@@ -11273,17 +11553,17 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 264,
+          "line": 252,
           "column": 54
         },
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 370,
-          "column": 77
+          "line": 359,
+          "column": 21
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 603,
+          "line": 601,
           "column": 57
         }
       ]
@@ -11379,8 +11659,8 @@
       "refs": [
         {
           "file": "src/components/model-editor/ModelCapabilitiesSection.vue",
-          "line": 76,
-          "column": 1
+          "line": 75,
+          "column": 144
         }
       ]
     },
@@ -11402,8 +11682,13 @@
       "placeholders": 0,
       "refs": [
         {
+          "file": "src/components/GrokBuildProfileSwitch.vue",
+          "line": 43,
+          "column": 20
+        },
+        {
           "file": "src/views/Home.vue",
-          "line": 122,
+          "line": 142,
           "column": 146
         }
       ]
@@ -11468,8 +11753,8 @@
       "refs": [
         {
           "file": "src/components/model-editor/ModelCapabilitiesSection.vue",
-          "line": 94,
-          "column": 1
+          "line": 93,
+          "column": 175
         }
       ]
     },
@@ -11550,7 +11835,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1019,
+          "line": 1039,
           "column": 58
         }
       ]
@@ -11598,7 +11883,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 702,
+          "line": 764,
           "column": 46
         }
       ]
@@ -11646,7 +11931,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 542,
+          "line": 571,
           "column": 9
         }
       ]
@@ -11684,6 +11969,18 @@
           "file": "src/components/settings/categories/DelegationSettings.vue",
           "line": 1173,
           "column": 7
+        }
+      ]
+    },
+    "74755d872e64fdeb": {
+      "source": "设置新对话使用的本地模型和推理强度。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildPicker.vue",
+          "line": 21,
+          "column": 51
         }
       ]
     },
@@ -11730,7 +12027,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 315,
+          "line": 303,
           "column": 25
         }
       ]
@@ -11843,7 +12140,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 717,
+          "line": 737,
           "column": 16
         }
       ]
@@ -11855,7 +12152,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 447,
+          "line": 476,
           "column": 21
         }
       ]
@@ -11901,6 +12198,18 @@
         }
       ]
     },
+    "773363354040173b": {
+      "source": "将首个可用的本地模型用于新对话。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildPicker.vue",
+          "line": 19,
+          "column": 50
+        }
+      ]
+    },
     "774d6e1b7cb89751": {
       "source": "默认口径",
       "kind": "text",
@@ -11932,7 +12241,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 303,
+          "line": 330,
           "column": 69
         }
       ]
@@ -12162,8 +12471,20 @@
       "refs": [
         {
           "file": "src/components/model-editor/ModelCapabilitiesSection.vue",
-          "line": 85,
-          "column": 1
+          "line": 84,
+          "column": 139
+        }
+      ]
+    },
+    "79b1c9c25d1c16f1": {
+      "source": "在此对话中使用助手的默认模型。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildPicker.vue",
+          "line": 19,
+          "column": 30
         }
       ]
     },
@@ -12196,8 +12517,20 @@
         },
         {
           "file": "src/services/browserBindings.js",
-          "line": 804,
+          "line": 824,
           "column": 71
+        }
+      ]
+    },
+    "79f64107942cd8f8": {
+      "source": "关闭服务后，当前窗口可能无法登录或对话。要改用直连，请先退出 Grok Build，再关闭服务并从原快捷方式打开。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/views/Home.vue",
+          "line": 91,
+          "column": 16
         }
       ]
     },
@@ -12418,7 +12751,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 833,
+          "line": 853,
           "column": 12
         }
       ]
@@ -12543,7 +12876,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 99,
+          "line": 115,
           "column": 89
         }
       ]
@@ -12675,8 +13008,8 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 83,
-          "column": 116
+          "line": 98,
+          "column": 41
         }
       ]
     },
@@ -12779,7 +13112,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 261,
+          "line": 288,
           "column": 32
         }
       ]
@@ -12791,7 +13124,7 @@
       "refs": [
         {
           "file": "src/layouts/MainLayout.vue",
-          "line": 418,
+          "line": 422,
           "column": 17
         },
         {
@@ -12909,7 +13242,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 735,
+          "line": 797,
           "column": 13
         }
       ]
@@ -12948,7 +13281,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 419,
+          "line": 448,
           "column": 57
         }
       ]
@@ -13047,7 +13380,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 308,
+          "line": 335,
           "column": 18
         }
       ]
@@ -13059,13 +13392,13 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 4515
+          "line": 460,
+          "column": 94
         },
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 6067
+          "line": 526,
+          "column": 18
         }
       ]
     },
@@ -13136,7 +13469,7 @@
       "refs": [
         {
           "file": "src/layouts/MainLayout.vue",
-          "line": 306,
+          "line": 310,
           "column": 21
         }
       ]
@@ -13227,11 +13560,6 @@
           "file": "src/components/DelegationTaskStrip.vue",
           "line": 252,
           "column": 105
-        },
-        {
-          "file": "src/components/StationSpendCard.vue",
-          "line": 404,
-          "column": 92
         }
       ]
     },
@@ -13252,6 +13580,11 @@
       "kind": "text",
       "placeholders": 0,
       "refs": [
+        {
+          "file": "src/components/GrokBuildModelSelect.vue",
+          "line": 77,
+          "column": 8
+        },
         {
           "file": "src/components/ModelAdapterTestCard.vue",
           "line": 177,
@@ -13338,7 +13671,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 613,
+          "line": 630,
           "column": 62
         }
       ]
@@ -13541,6 +13874,18 @@
         }
       ]
     },
+    "872f08be9df32124": {
+      "source": "重新选模",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildPicker.vue",
+          "line": 175,
+          "column": 13
+        }
+      ]
+    },
     "873a9e9b8468312b": {
       "source": "请求超时，正在准备恢复",
       "kind": "text",
@@ -13606,12 +13951,12 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 608,
+          "line": 637,
           "column": 9
         },
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 619,
+          "line": 648,
           "column": 13
         }
       ]
@@ -13683,7 +14028,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 572,
+          "line": 601,
           "column": 52
         }
       ]
@@ -13748,7 +14093,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1361,
+          "line": 1381,
           "column": 35
         }
       ]
@@ -13948,18 +14293,6 @@
         }
       ]
     },
-    "8b4753f91171eb35": {
-      "source": "按中转站汇总全量历史用量与花费 · 仅计入已配置价格的请求",
-      "kind": "text",
-      "placeholders": 0,
-      "refs": [
-        {
-          "file": "src/components/StationSpendCard.vue",
-          "line": 265,
-          "column": 52
-        }
-      ]
-    },
     "8b84338de394a654": {
       "source": "模型 ID",
       "kind": "text",
@@ -13984,7 +14317,7 @@
       "refs": [
         {
           "file": "src/layouts/MainLayout.vue",
-          "line": 468,
+          "line": 472,
           "column": 21
         }
       ]
@@ -14115,7 +14448,7 @@
         },
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 659,
+          "line": 721,
           "column": 9
         },
         {
@@ -14142,7 +14475,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 295,
+          "line": 322,
           "column": 11
         }
       ]
@@ -14368,8 +14701,20 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 669,
+          "line": 731,
           "column": 11
+        }
+      ]
+    },
+    "8fb7246b61433c19": {
+      "source": "按站点汇总用量与预估花费，清除后重新累计",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/StationSpendCard.vue",
+          "line": 253,
+          "column": 52
         }
       ]
     },
@@ -14508,7 +14853,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 795,
+          "line": 815,
           "column": 14
         }
       ]
@@ -14607,7 +14952,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 311,
+          "line": 299,
           "column": 79
         }
       ]
@@ -14619,7 +14964,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 514,
+          "line": 543,
           "column": 22
         }
       ]
@@ -14667,7 +15012,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 96,
+          "line": 112,
           "column": 29
         }
       ]
@@ -14703,7 +15048,7 @@
       "refs": [
         {
           "file": "src/state/appState.js",
-          "line": 1188,
+          "line": 1233,
           "column": 34
         }
       ]
@@ -14715,7 +15060,7 @@
       "refs": [
         {
           "file": "src/services/clientApi.js",
-          "line": 189,
+          "line": 191,
           "column": 37
         }
       ]
@@ -14744,8 +15089,25 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 815,
+          "line": 835,
           "column": 35
+        }
+      ]
+    },
+    "93a8734cce300531": {
+      "source": "搜索模型",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildPicker.vue",
+          "line": 233,
+          "column": 13
+        },
+        {
+          "file": "src/components/GrokBuildPicker.vue",
+          "line": 234,
+          "column": 13
         }
       ]
     },
@@ -14781,8 +15143,8 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 7681
+          "line": 565,
+          "column": 18
         },
         {
           "file": "src/views/RequestMetrics.vue",
@@ -14858,6 +15220,18 @@
           "file": "src/layouts/MainLayout.vue",
           "line": 120,
           "column": 44
+        }
+      ]
+    },
+    "9434d9750357a427": {
+      "source": "将清除该站点在当前时间范围内的消耗，包含所有渠道和模型。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/composables/useStationSpend.js",
+          "line": 18,
+          "column": 7
         }
       ]
     },
@@ -14952,7 +15326,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 911,
+          "line": 931,
           "column": 12
         }
       ]
@@ -14988,7 +15362,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 300,
+          "line": 327,
           "column": 32
         }
       ]
@@ -15195,7 +15569,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 116,
+          "line": 94,
           "column": 26
         }
       ]
@@ -15300,6 +15674,18 @@
           "file": "src/components/settings/delegation/DelegationGroupEditor.vue",
           "line": 166,
           "column": 19
+        }
+      ]
+    },
+    "97aba68b24fffda4": {
+      "source": "本地模型 + 官方服务",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/settings/categories/CursorServiceSettings.vue",
+          "line": 45,
+          "column": 32
         }
       ]
     },
@@ -15411,7 +15797,7 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 116,
+          "line": 132,
           "column": 92
         }
       ]
@@ -15423,13 +15809,25 @@
       "refs": [
         {
           "file": "src/state/appState.js",
-          "line": 1394,
+          "line": 1439,
           "column": 32
         },
         {
           "file": "src/state/appState.js",
-          "line": 1415,
+          "line": 1460,
           "column": 32
+        }
+      ]
+    },
+    "9873b3d28caafc82": {
+      "source": "资料已保存。请从助手启动 Grok Build。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildProfileSwitch.vue",
+          "line": 37,
+          "column": 23
         }
       ]
     },
@@ -15440,7 +15838,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 176,
+          "line": 203,
           "column": 14
         }
       ]
@@ -15493,7 +15891,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 559,
+          "line": 588,
           "column": 9
         }
       ]
@@ -15577,7 +15975,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 660,
+          "line": 722,
           "column": 23
         }
       ]
@@ -15601,7 +15999,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1339,
+          "line": 1359,
           "column": 49
         }
       ]
@@ -15613,8 +16011,8 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 147,
-          "column": 16
+          "line": 173,
+          "column": 11
         }
       ]
     },
@@ -15661,7 +16059,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1156,
+          "line": 1176,
           "column": 79
         }
       ]
@@ -15721,8 +16119,8 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 6401
+          "line": 532,
+          "column": 107
         }
       ]
     },
@@ -15781,7 +16179,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1417,
+          "line": 1437,
           "column": 61
         }
       ]
@@ -15810,7 +16208,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 118,
+          "line": 96,
           "column": 23
         }
       ]
@@ -15834,20 +16232,20 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 733,
+          "line": 753,
           "column": 16
         }
       ]
     },
-    "9be539e2a26cd73e": {
-      "source": "个站点，详见「会话分析」",
-      "kind": "text",
-      "placeholders": 0,
+    "9bb6d3f27c79d673": {
+      "source": "清除站点消耗失败：{0}",
+      "kind": "template",
+      "placeholders": 1,
       "refs": [
         {
-          "file": "src/components/StationSpendCard.vue",
-          "line": 405,
-          "column": 38
+          "file": "src/composables/useStationSpend.js",
+          "line": 80,
+          "column": 21
         }
       ]
     },
@@ -15875,8 +16273,8 @@
         },
         {
           "file": "src/components/model-editor/ModelCapabilitiesSection.vue",
-          "line": 67,
-          "column": 1
+          "line": 66,
+          "column": 9
         }
       ]
     },
@@ -15964,8 +16362,8 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 604,
-          "column": 69
+          "line": 606,
+          "column": 17
         },
         {
           "file": "src/views/ModelCatalog.vue",
@@ -15986,7 +16384,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 989,
+          "line": 1009,
           "column": 25
         }
       ]
@@ -16046,7 +16444,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 463,
+          "line": 492,
           "column": 62
         }
       ]
@@ -16213,7 +16611,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 740,
+          "line": 802,
           "column": 105
         }
       ]
@@ -16261,7 +16659,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 600,
+          "line": 629,
           "column": 115
         }
       ]
@@ -16345,6 +16743,30 @@
           "file": "src/components/model-config/SupplierPanel.vue",
           "line": 259,
           "column": 16
+        }
+      ]
+    },
+    "a253430ce7a81186": {
+      "source": "使用已登录的账号。切换本地资料不会改动登录和订阅。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildProfileSwitch.vue",
+          "line": 77,
+          "column": 1
+        }
+      ]
+    },
+    "a29c3378afcd888d": {
+      "source": "兼容模式",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/settings/categories/CursorServiceSettings.vue",
+          "line": 46,
+          "column": 29
         }
       ]
     },
@@ -16487,7 +16909,7 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 250,
+          "line": 277,
           "column": 34
         }
       ]
@@ -16499,7 +16921,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1321,
+          "line": 1341,
           "column": 79
         }
       ]
@@ -16576,7 +16998,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 924,
+          "line": 944,
           "column": 12
         }
       ]
@@ -16605,6 +17027,18 @@
         }
       ]
     },
+    "a4e1df86f052bd01": {
+      "source": "清空站点消耗？",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/composables/useStationSpend.js",
+          "line": 69,
+          "column": 30
+        }
+      ]
+    },
     "a508b639c4a6433c": {
       "source": "证据包已导出：",
       "kind": "text",
@@ -16624,12 +17058,12 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 791,
+          "line": 811,
           "column": 47
         },
         {
           "file": "src/services/browserBindings.js",
-          "line": 803,
+          "line": 823,
           "column": 49
         }
       ]
@@ -16690,7 +17124,7 @@
         },
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 320,
+          "line": 308,
           "column": 20
         }
       ]
@@ -16748,8 +17182,32 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 611,
+          "line": 628,
           "column": 51
+        }
+      ]
+    },
+    "a5bb8284ea697feb": {
+      "source": "资料已保存",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildProfileSwitch.vue",
+          "line": 41,
+          "column": 14
+        }
+      ]
+    },
+    "a5da1dd8fd92c55f": {
+      "source": "确认清除",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/composables/useStationSpend.js",
+          "line": 71,
+          "column": 22
         }
       ]
     },
@@ -16811,8 +17269,8 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 5454
+          "line": 481,
+          "column": 73
         }
       ]
     },
@@ -16845,6 +17303,23 @@
         }
       ]
     },
+    "a65705da5ff3c171": {
+      "source": "Grok Build 接入方式",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/settings/categories/CursorServiceSettings.vue",
+          "line": 662,
+          "column": 9
+        },
+        {
+          "file": "src/components/settings/categories/CursorServiceSettings.vue",
+          "line": 672,
+          "column": 13
+        }
+      ]
+    },
     "a6664df1efc880c7": {
       "source": "玫瑰",
       "kind": "text",
@@ -16866,6 +17341,18 @@
           "file": "src/components/model-config/SupplierPanel.vue",
           "line": 1107,
           "column": 126
+        }
+      ]
+    },
+    "a676c786135dfda3": {
+      "source": "清除{0}的消耗",
+      "kind": "template",
+      "placeholders": 1,
+      "refs": [
+        {
+          "file": "src/components/StationSpendClearButton.vue",
+          "line": 12,
+          "column": 34
         }
       ]
     },
@@ -16912,7 +17399,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 277,
+          "line": 265,
           "column": 21
         }
       ]
@@ -17200,7 +17687,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 723,
+          "line": 785,
           "column": 9
         }
       ]
@@ -17224,12 +17711,12 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 689,
+          "line": 709,
           "column": 82
         },
         {
           "file": "src/services/browserBindings.js",
-          "line": 709,
+          "line": 729,
           "column": 16
         }
       ]
@@ -17253,7 +17740,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 596,
+          "line": 625,
           "column": 58
         }
       ]
@@ -17265,8 +17752,8 @@
       "refs": [
         {
           "file": "src/components/ui/ModelTreeMultiSelect.vue",
-          "line": 537,
-          "column": 1
+          "line": 536,
+          "column": 13
         }
       ]
     },
@@ -17366,7 +17853,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 50,
+          "line": 54,
           "column": 33
         }
       ]
@@ -17431,7 +17918,7 @@
       "refs": [
         {
           "file": "src/layouts/MainLayout.vue",
-          "line": 285,
+          "line": 289,
           "column": 13
         }
       ]
@@ -17467,7 +17954,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 704,
+          "line": 766,
           "column": 9
         }
       ]
@@ -17503,7 +17990,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 192,
+          "line": 219,
           "column": 17
         }
       ]
@@ -17515,7 +18002,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 543,
+          "line": 541,
           "column": 42
         }
       ]
@@ -17720,17 +18207,17 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1200,
+          "line": 1220,
           "column": 49
         },
         {
           "file": "src/services/browserBindings.js",
-          "line": 1207,
+          "line": 1227,
           "column": 49
         },
         {
           "file": "src/services/browserBindings.js",
-          "line": 1225,
+          "line": 1245,
           "column": 49
         }
       ]
@@ -17783,7 +18270,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 120,
+          "line": 98,
           "column": 24
         }
       ]
@@ -17846,13 +18333,25 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1375,
+          "line": 1395,
           "column": 35
         },
         {
           "file": "src/services/browserBindings.js",
-          "line": 1402,
+          "line": 1422,
           "column": 48
+        }
+      ]
+    },
+    "b043586b92ec0409": {
+      "source": "资料保存失败，已保留原设置。请重试。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildProfileSwitch.vue",
+          "line": 107,
+          "column": 1
         }
       ]
     },
@@ -17863,7 +18362,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 736,
+          "line": 756,
           "column": 114
         }
       ]
@@ -17904,8 +18403,20 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1018,
+          "line": 1038,
           "column": 49
+        }
+      ]
+    },
+    "b1b1898d39c00d8e": {
+      "source": "Grok Build 正在运行",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/views/Home.vue",
+          "line": 90,
+          "column": 14
         }
       ]
     },
@@ -17993,7 +18504,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 872,
+          "line": 892,
           "column": 12
         }
       ]
@@ -18010,7 +18521,7 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 116,
+          "line": 132,
           "column": 113
         }
       ]
@@ -18157,7 +18668,7 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 126,
+          "line": 146,
           "column": 44
         }
       ]
@@ -18213,8 +18724,8 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 4515
+          "line": 460,
+          "column": 94
         }
       ]
     },
@@ -18225,7 +18736,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 531,
+          "line": 560,
           "column": 76
         }
       ]
@@ -18249,12 +18760,12 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 627,
+          "line": 689,
           "column": 9
         },
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 639,
+          "line": 701,
           "column": 15
         }
       ]
@@ -18278,7 +18789,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 737,
+          "line": 799,
           "column": 13
         }
       ]
@@ -18302,7 +18813,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 567,
+          "line": 596,
           "column": 45
         }
       ]
@@ -18314,7 +18825,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 635,
+          "line": 662,
           "column": 35
         }
       ]
@@ -18595,8 +19106,8 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 7681
+          "line": 565,
+          "column": 18
         },
         {
           "file": "src/views/RequestMetrics.vue",
@@ -18766,7 +19277,7 @@
       "refs": [
         {
           "file": "src/layouts/MainLayout.vue",
-          "line": 254,
+          "line": 258,
           "column": 47
         }
       ]
@@ -18778,8 +19289,8 @@
       "refs": [
         {
           "file": "src/components/model-editor/ModelCapabilitiesSection.vue",
-          "line": 100,
-          "column": 1
+          "line": 99,
+          "column": 9
         }
       ]
     },
@@ -18843,7 +19354,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 99,
+          "line": 115,
           "column": 51
         }
       ]
@@ -19156,7 +19667,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 97,
+          "line": 75,
           "column": 30
         },
         {
@@ -19185,7 +19696,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 590,
+          "line": 588,
           "column": 94
         }
       ]
@@ -19238,7 +19749,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 649,
+          "line": 711,
           "column": 15
         }
       ]
@@ -19310,7 +19821,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 531,
+          "line": 529,
           "column": 21
         }
       ]
@@ -19444,9 +19955,9 @@
       "placeholders": 0,
       "refs": [
         {
-          "file": "src/components/StationSpendCard.vue",
-          "line": 206,
-          "column": 53
+          "file": "src/composables/useStationSpend.js",
+          "line": 47,
+          "column": 43
         }
       ]
     },
@@ -19569,6 +20080,18 @@
         }
       ]
     },
+    "c320ae0815aa7ecb": {
+      "source": "将清除该站点所有渠道的历史消耗。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/composables/useStationSpend.js",
+          "line": 13,
+          "column": 51
+        }
+      ]
+    },
     "c3234fdb40935dca": {
       "source": "等待本地服务",
       "kind": "text",
@@ -19612,7 +20135,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 612,
+          "line": 629,
           "column": 51
         },
         {
@@ -19653,12 +20176,12 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 618,
+          "line": 647,
           "column": 13
         },
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 638,
+          "line": 700,
           "column": 15
         }
       ]
@@ -19711,7 +20234,7 @@
       "refs": [
         {
           "file": "src/state/appState.js",
-          "line": 1245,
+          "line": 1290,
           "column": 34
         }
       ]
@@ -19807,7 +20330,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 592,
+          "line": 590,
           "column": 94
         }
       ]
@@ -19845,6 +20368,23 @@
           "file": "src/views/ModelEditor.vue",
           "line": 126,
           "column": 12
+        }
+      ]
+    },
+    "c6d6c32bb8dddfbe": {
+      "source": "新一轮对话使用所选模型。客户端可能仍显示官方名称。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/settings/categories/CursorServiceSettings.vue",
+          "line": 682,
+          "column": 23
+        },
+        {
+          "file": "src/views/Home.vue",
+          "line": 506,
+          "column": 17
         }
       ]
     },
@@ -20002,7 +20542,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 97,
+          "line": 75,
           "column": 46
         },
         {
@@ -20019,17 +20559,17 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1186,
+          "line": 1206,
           "column": 37
         },
         {
           "file": "src/services/browserBindings.js",
-          "line": 1247,
+          "line": 1267,
           "column": 37
         },
         {
           "file": "src/services/browserBindings.js",
-          "line": 1407,
+          "line": 1427,
           "column": 78
         }
       ]
@@ -20063,6 +20603,23 @@
         }
       ]
     },
+    "c8c14507b2d37395": {
+      "source": "推理强度",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildPicker.vue",
+          "line": 191,
+          "column": 15
+        },
+        {
+          "file": "src/components/GrokBuildPicker.vue",
+          "line": 205,
+          "column": 20
+        }
+      ]
+    },
     "c8c96ee9d1f5bd03": {
       "source": "无法识别，试试：近3小时 / 昨天到今天 / 8月23日 9点 至现在",
       "kind": "text",
@@ -20070,7 +20627,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 233,
+          "line": 210,
           "column": 26
         }
       ]
@@ -20130,8 +20687,8 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 502
+          "line": 369,
+          "column": 109
         }
       ]
     },
@@ -20154,6 +20711,16 @@
           "file": "src/components/DelegationTaskStrip.vue",
           "line": 111,
           "column": 46
+        },
+        {
+          "file": "src/components/GrokBuildPicker.vue",
+          "line": 171,
+          "column": 15
+        },
+        {
+          "file": "src/components/GrokBuildPicker.vue",
+          "line": 205,
+          "column": 20
         },
         {
           "file": "src/components/layout/AppSidebar.vue",
@@ -20220,7 +20787,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 299,
+          "line": 326,
           "column": 18
         }
       ]
@@ -20285,8 +20852,8 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 2377
+          "line": 408,
+          "column": 89
         }
       ]
     },
@@ -20307,7 +20874,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 97,
+          "line": 75,
           "column": 85
         },
         {
@@ -20384,7 +20951,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 588,
+          "line": 586,
           "column": 94
         }
       ]
@@ -20396,7 +20963,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 218,
+          "line": 206,
           "column": 61
         }
       ]
@@ -20432,7 +20999,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1078,
+          "line": 1098,
           "column": 69
         }
       ]
@@ -20497,8 +21064,20 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 741,
+          "line": 761,
           "column": 16
+        }
+      ]
+    },
+    "cd25e385ceb07dc7": {
+      "source": "清空当前范围",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/StationSpendClearButton.vue",
+          "line": 31,
+          "column": 33
         }
       ]
     },
@@ -20608,7 +21187,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 296,
+          "line": 323,
           "column": 11
         }
       ]
@@ -20650,7 +21229,7 @@
         {
           "file": "src/components/StationSpendCard.vue",
           "line": 374,
-          "column": 91
+          "column": 95
         }
       ]
     },
@@ -20673,7 +21252,7 @@
       "refs": [
         {
           "file": "src/utils/configNormalize.js",
-          "line": 38,
+          "line": 43,
           "column": 12
         }
       ]
@@ -20685,7 +21264,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 614,
+          "line": 631,
           "column": 62
         },
         {
@@ -20802,18 +21381,33 @@
           "column": 66
         },
         {
+          "file": "src/components/GrokBuildModelSelect.vue",
+          "line": 40,
+          "column": 55
+        },
+        {
+          "file": "src/components/GrokBuildProfileSwitch.vue",
+          "line": 32,
+          "column": 37
+        },
+        {
           "file": "src/components/settings/categories/AdvancedSettings.vue",
           "line": 245,
           "column": 42
         },
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 202,
+          "line": 215,
           "column": 42
         },
         {
+          "file": "src/components/settings/categories/CursorServiceSettings.vue",
+          "line": 233,
+          "column": 57
+        },
+        {
           "file": "src/views/Home.vue",
-          "line": 116,
+          "line": 132,
           "column": 358
         }
       ]
@@ -20851,6 +21445,18 @@
           "file": "src/components/control-center/RoutingPanel.vue",
           "line": 104,
           "column": 11
+        }
+      ]
+    },
+    "d1528319c826bf67": {
+      "source": "更多模型",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildPicker.vue",
+          "line": 307,
+          "column": 1
         }
       ]
     },
@@ -20902,8 +21508,8 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 5914
+          "line": 521,
+          "column": 105
         }
       ]
     },
@@ -20919,13 +21525,8 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 57,
+          "line": 59,
           "column": 45
-        },
-        {
-          "file": "src/views/MetricsDetail.vue",
-          "line": 80,
-          "column": 50
         }
       ]
     },
@@ -21083,7 +21684,7 @@
       "refs": [
         {
           "file": "src/state/appState.js",
-          "line": 1271,
+          "line": 1316,
           "column": 16
         }
       ]
@@ -21153,6 +21754,18 @@
         }
       ]
     },
+    "d3b62a6014087458": {
+      "source": "清除「{0}」的消耗？",
+      "kind": "template",
+      "placeholders": 1,
+      "refs": [
+        {
+          "file": "src/composables/useStationSpend.js",
+          "line": 69,
+          "column": 42
+        }
+      ]
+    },
     "d3c42b41b822fd27": {
       "source": "这是本地代理监听地址，Cursor 已被自动配置指向它，模型请求将从这里转发到你的 API。",
       "kind": "text",
@@ -21196,7 +21809,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 810,
+          "line": 830,
           "column": 50
         }
       ]
@@ -21218,7 +21831,7 @@
         },
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 320,
+          "line": 308,
           "column": 20
         }
       ]
@@ -21230,7 +21843,7 @@
       "refs": [
         {
           "file": "src/layouts/MainLayout.vue",
-          "line": 254,
+          "line": 258,
           "column": 32
         }
       ]
@@ -21425,8 +22038,8 @@
       "refs": [
         {
           "file": "src/components/model-editor/ModelCapabilitiesSection.vue",
-          "line": 79,
-          "column": 1
+          "line": 78,
+          "column": 144
         }
       ]
     },
@@ -21461,7 +22074,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 353,
+          "line": 341,
           "column": 66
         }
       ]
@@ -21598,12 +22211,12 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 309,
+          "line": 336,
           "column": 36
         },
         {
           "file": "src/views/Home.vue",
-          "line": 315,
+          "line": 342,
           "column": 34
         }
       ]
@@ -21627,7 +22240,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 303,
+          "line": 330,
           "column": 31
         }
       ]
@@ -21663,8 +22276,20 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 193,
+          "line": 220,
           "column": 36
+        }
+      ]
+    },
+    "d884d6afdd4ffe1a": {
+      "source": "{0} 至 {1}",
+      "kind": "template",
+      "placeholders": 2,
+      "refs": [
+        {
+          "file": "src/composables/useStationSpend.js",
+          "line": 21,
+          "column": 18
         }
       ]
     },
@@ -21677,6 +22302,18 @@
           "file": "src/views/RequestMetrics.vue",
           "line": 197,
           "column": 19
+        }
+      ]
+    },
+    "d8c9b3b569b24244": {
+      "source": "自选模型由助手调用，账号和订阅状态由官方提供。启用官方服务后，补全、审查、语音、云端任务和协作等功能可能发送工作区数据并使用官方额度。切换后请重启 Grok Build。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/settings/categories/CursorServiceSettings.vue",
+          "line": 50,
+          "column": 10
         }
       ]
     },
@@ -21701,6 +22338,18 @@
           "file": "src/components/settings/categories/HistorySettings.vue",
           "line": 698,
           "column": 187
+        }
+      ]
+    },
+    "d8e9dd415916a92e": {
+      "source": "保留新版窗口，改用兼容对话协议。切换后请重启 Grok Build。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/settings/categories/CursorServiceSettings.vue",
+          "line": 49,
+          "column": 51
         }
       ]
     },
@@ -21922,7 +22571,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 635,
+          "line": 662,
           "column": 68
         }
       ]
@@ -21973,7 +22622,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 269,
+          "line": 296,
           "column": 16
         }
       ]
@@ -21997,7 +22646,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 298,
+          "line": 325,
           "column": 38
         }
       ]
@@ -22014,8 +22663,8 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 4949
+          "line": 468,
+          "column": 106
         }
       ]
     },
@@ -22205,7 +22854,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 751,
+          "line": 813,
           "column": 62
         }
       ]
@@ -22217,7 +22866,7 @@
       "refs": [
         {
           "file": "src/layouts/MainLayout.vue",
-          "line": 306,
+          "line": 310,
           "column": 21
         }
       ]
@@ -22258,22 +22907,22 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 205,
+          "line": 232,
           "column": 60
         },
         {
           "file": "src/views/Home.vue",
-          "line": 250,
+          "line": 277,
           "column": 93
         },
         {
           "file": "src/views/Home.vue",
-          "line": 261,
+          "line": 288,
           "column": 63
         },
         {
           "file": "src/views/Home.vue",
-          "line": 270,
+          "line": 297,
           "column": 20
         }
       ]
@@ -22356,11 +23005,11 @@
         {
           "file": "src/components/StationSpendCard.vue",
           "line": 377,
-          "column": 85
+          "column": 89
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 607,
+          "line": 624,
           "column": 99
         }
       ]
@@ -22635,6 +23284,18 @@
         }
       ]
     },
+    "e132d1d430088fe7": {
+      "source": "已清除站点消耗",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/composables/useStationSpend.js",
+          "line": 76,
+          "column": 23
+        }
+      ]
+    },
     "e14c41ef2b7253c9": {
       "source": "总请求：{0}",
       "kind": "template",
@@ -22654,8 +23315,8 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 4124
+          "line": 453,
+          "column": 100
         },
         {
           "file": "src/views/RequestMetrics.vue",
@@ -22724,7 +23385,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1431,
+          "line": 1451,
           "column": 26
         }
       ]
@@ -22808,7 +23469,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 606,
+          "line": 635,
           "column": 22
         }
       ]
@@ -22927,8 +23588,8 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 1084
+          "line": 378,
+          "column": 70
         }
       ]
     },
@@ -22995,6 +23656,30 @@
         }
       ]
     },
+    "e636081a8b002658": {
+      "source": "清除前请选择有效的起止日期",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/views/MetricsDetail.vue",
+          "line": 612,
+          "column": 17
+        }
+      ]
+    },
+    "e63f1ae06a129206": {
+      "source": "会话统计、请求明细和站点余额不受影响。清除后无法撤销。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/composables/useStationSpend.js",
+          "line": 11,
+          "column": 18
+        }
+      ]
+    },
     "e645404787be7478": {
       "source": "浏览器预览模式不支持导出证据包 ZIP，请在桌面客户端中使用",
       "kind": "text",
@@ -23002,8 +23687,25 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1020,
+          "line": 1040,
           "column": 35
+        }
+      ]
+    },
+    "e64f1936bb66a95e": {
+      "source": "Grok Build 资料",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildProfileSwitch.vue",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "file": "src/components/GrokBuildProfileSwitch.vue",
+          "line": 82,
+          "column": 7
         }
       ]
     },
@@ -23026,8 +23728,20 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 590,
+          "line": 619,
           "column": 17
+        }
+      ]
+    },
+    "e6ed4d856f8204b0": {
+      "source": "清除搜索内容",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildPicker.vue",
+          "line": 239,
+          "column": 13
         }
       ]
     },
@@ -23086,6 +23800,18 @@
           "file": "src/views/ModelEditor.vue",
           "line": 122,
           "column": 12
+        }
+      ]
+    },
+    "e7745759918caed6": {
+      "source": "启动 Grok Build",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/views/Home.vue",
+          "line": 25,
+          "column": 65
         }
       ]
     },
@@ -23180,7 +23906,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 811,
+          "line": 831,
           "column": 170
         }
       ]
@@ -23279,6 +24005,18 @@
         }
       ]
     },
+    "e9027c857e07814e": {
+      "source": "将清空所有站点的历史消耗。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/composables/useStationSpend.js",
+          "line": 13,
+          "column": 33
+        }
+      ]
+    },
     "e912c26e9b347b45": {
       "source": "决策历史",
       "kind": "text",
@@ -23298,7 +24036,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 601,
+          "line": 630,
           "column": 154
         }
       ]
@@ -23351,7 +24089,7 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 89,
+          "line": 67,
           "column": 62
         }
       ]
@@ -23452,7 +24190,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 676,
+          "line": 738,
           "column": 9
         }
       ]
@@ -23481,18 +24219,40 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 414,
+          "line": 412,
           "column": 42
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 456,
+          "line": 454,
           "column": 15
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 571,
+          "line": 569,
           "column": 75
+        }
+      ]
+    },
+    "ebd4f7a5afdb494a": {
+      "source": "Grok Build 本地模型",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildModelSelect.vue",
+          "line": 80,
+          "column": 11
+        },
+        {
+          "file": "src/components/settings/categories/CursorServiceSettings.vue",
+          "line": 681,
+          "column": 9
+        },
+        {
+          "file": "src/views/Home.vue",
+          "line": 494,
+          "column": 60
         }
       ]
     },
@@ -23544,7 +24304,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 705,
+          "line": 767,
           "column": 9
         }
       ]
@@ -23558,6 +24318,18 @@
           "file": "src/components/settings/delegation/SubagentProfilesPanel.vue",
           "line": 52,
           "column": 64
+        }
+      ]
+    },
+    "ed31fbb483ee1b0a": {
+      "source": "操作",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/views/MetricsDetail.vue",
+          "line": 633,
+          "column": 63
         }
       ]
     },
@@ -23631,6 +24403,18 @@
         }
       ]
     },
+    "ee196a06324b7c8f": {
+      "source": "选模方式",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildModelSelect.vue",
+          "line": 54,
+          "column": 7
+        }
+      ]
+    },
     "ee1e7a6ea8643221": {
       "source": "启用前请填写本机 API Key",
       "kind": "text",
@@ -23638,7 +24422,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 168,
+          "line": 181,
           "column": 30
         }
       ]
@@ -23744,13 +24528,25 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1432,
+          "line": 1452,
           "column": 26
         },
         {
           "file": "src/utils/providerUsageWindows.js",
           "line": 28,
           "column": 27
+        }
+      ]
+    },
+    "ef10ca181a2336b5": {
+      "source": "清空当前范围的站点消耗",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/StationSpendClearButton.vue",
+          "line": 13,
+          "column": 31
         }
       ]
     },
@@ -23812,6 +24608,18 @@
         }
       ]
     },
+    "ef8736db8e2fe708": {
+      "source": "对话选模",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildModelSelect.vue",
+          "line": 17,
+          "column": 22
+        }
+      ]
+    },
     "ef89dd88c8020951": {
       "source": "跟随主模型",
       "kind": "text",
@@ -23865,7 +24673,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 309,
+          "line": 336,
           "column": 93
         }
       ]
@@ -23877,7 +24685,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 804,
+          "line": 824,
           "column": 21
         }
       ]
@@ -23889,13 +24697,13 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 3252
+          "line": 426,
+          "column": 93
         },
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 6590
+          "line": 538,
+          "column": 20
         }
       ]
     },
@@ -23906,8 +24714,20 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 547,
+          "line": 548,
           "column": 164
+        }
+      ]
+    },
+    "f13979a5283a6aac": {
+      "source": "本地资料",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildProfileSwitch.vue",
+          "line": 21,
+          "column": 25
         }
       ]
     },
@@ -23930,7 +24750,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 68,
+          "line": 72,
           "column": 21
         }
       ]
@@ -24063,7 +24883,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 846,
+          "line": 866,
           "column": 12
         }
       ]
@@ -24116,7 +24936,7 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 126,
+          "line": 146,
           "column": 29
         }
       ]
@@ -24210,6 +25030,18 @@
         }
       ]
     },
+    "f40b1d88af3a8ec1": {
+      "source": "Grok Build 启动成功",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/views/Home.vue",
+          "line": 156,
+          "column": 50
+        }
+      ]
+    },
     "f4237988a744f3a9": {
       "source": "暂时无法连接服务，正在准备恢复",
       "kind": "text",
@@ -24229,7 +25061,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 728,
+          "line": 748,
           "column": 139
         }
       ]
@@ -24464,8 +25296,8 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 7208
+          "line": 554,
+          "column": 18
         }
       ]
     },
@@ -24512,7 +25344,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 589,
+          "line": 590,
           "column": 58
         }
       ]
@@ -24730,6 +25562,18 @@
         }
       ]
     },
+    "f8838bb4b0d55c94": {
+      "source": "首个可用模型",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildModelSelect.vue",
+          "line": 31,
+          "column": 53
+        }
+      ]
+    },
     "f8efafccb1525142": {
       "source": "刷新提示词",
       "kind": "text",
@@ -24785,6 +25629,18 @@
           "file": "src/components/settings/categories/PromptSettings.vue",
           "line": 584,
           "column": 19
+        }
+      ]
+    },
+    "fa0cab6f3d70916f": {
+      "source": "助手选模",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildModelSelect.vue",
+          "line": 16,
+          "column": 23
         }
       ]
     },
@@ -24855,7 +25711,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1160,
+          "line": 1180,
           "column": 85
         }
       ]
@@ -24902,6 +25758,18 @@
         }
       ]
     },
+    "fad925f2948ee86d": {
+      "source": "模型设置已更新。重启 Grok Build 后会重新读取账号资料。重启会中断当前任务，请先保存工作。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/components/GrokBuildProfileSwitch.vue",
+          "line": 42,
+          "column": 16
+        }
+      ]
+    },
     "fb04addb4c2654f5": {
       "source": "输出",
       "kind": "text",
@@ -24914,17 +25782,17 @@
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 414,
+          "line": 412,
           "column": 20
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 453,
+          "line": 451,
           "column": 15
         },
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 559,
+          "line": 557,
           "column": 75
         },
         {
@@ -24941,7 +25809,7 @@
       "refs": [
         {
           "file": "src/views/MetricsDetail.vue",
-          "line": 589,
+          "line": 587,
           "column": 94
         }
       ]
@@ -24965,7 +25833,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 748,
+          "line": 810,
           "column": 9
         }
       ]
@@ -25049,7 +25917,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 233,
+          "line": 260,
           "column": 19
         }
       ]
@@ -25061,7 +25929,7 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 122,
+          "line": 142,
           "column": 57
         }
       ]
@@ -25073,7 +25941,7 @@
       "refs": [
         {
           "file": "src/services/browserBindings.js",
-          "line": 1012,
+          "line": 1032,
           "column": 46
         }
       ]
@@ -25157,18 +26025,13 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 146,
-          "column": 14
+          "line": 26,
+          "column": 84
         },
         {
           "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 3252
-        },
-        {
-          "file": "src/views/Home.vue",
-          "line": 333,
-          "column": 6590
+          "line": 538,
+          "column": 20
         }
       ]
     },
@@ -25203,7 +26066,7 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 722,
+          "line": 784,
           "column": 9
         }
       ]
@@ -25215,12 +26078,12 @@
       "refs": [
         {
           "file": "src/views/Home.vue",
-          "line": 185,
+          "line": 212,
           "column": 29
         },
         {
           "file": "src/views/Home.vue",
-          "line": 284,
+          "line": 311,
           "column": 29
         }
       ]
@@ -25328,7 +26191,7 @@
       "refs": [
         {
           "file": "src/layouts/MainLayout.vue",
-          "line": 426,
+          "line": 430,
           "column": 17
         }
       ]

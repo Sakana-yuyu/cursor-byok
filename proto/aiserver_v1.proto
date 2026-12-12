@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package aiserver.v1;
 
+import "agent_v1.proto";
+
 import "google/protobuf/duration.proto";
 import "google/protobuf/empty.proto";
 import "google/protobuf/struct.proto";
@@ -41019,7 +41021,7 @@ message RunInferenceRunReady {
   optional string routed_model_display_name = 3;
   RunInferencePromptModelMetadata prompt_model_metadata = 4;
   RunInferenceSummarizationConfig summarization = 5;
-  repeated CursorRule non_file_rules = 6;
+  repeated .agent.v1.CursorRule non_file_rules = 6;
   bool accepts_client_heartbeat = 7;
   bool accepts_agent_events = 8;
   bool agent_run_request_log_requested = 10;

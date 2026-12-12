@@ -605,8 +605,36 @@ func diffPayload(current serverconfig.Config, incoming profilePayload, domains [
 	}
 	changes := make([]Change, 0)
 	if incoming.Routing != nil {
-		if _, ok := wanted["routing"]; ok && incoming.Routing.Mode != current.Routing.Mode {
-			changes = append(changes, Change{Path: "/routing/mode", ChangeKind: "update", Sensitive: false})
+		if _, ok := wanted["routing"]; ok {
+			if incoming.Routing.Mode != current.Routing.Mode {
+				changes = append(changes, Change{Path: "/routing/mode", ChangeKind: "update", Sensitive: false})
+			}
+			if incoming.Routing.GrokBuildMode != "" && incoming.Routing.GrokBuildMode != current.Routing.GrokBuildMode {
+				changes = append(changes, Change{Path: "/routing/grokBuildMode", ChangeKind: "update"})
+			}
+			if incoming.Routing.GrokBuildMode != "" && incoming.Routing.GrokBuildModelID != current.Routing.GrokBuildModelID {
+				changes = append(changes, Change{Path: "/routing/grokBuildModelID", ChangeKind: "update"})
+			}
+			if incoming.Routing.GrokBuildMode != "" && incoming.Routing.GrokBuildEffort != current.Routing.GrokBuildEffort {
+				changes = append(changes, Change{Path: "/routing/grokBuildEffort", ChangeKind: "update"})
+			}
+			if incoming.Routing.GrokBuildMode != "" && incoming.Routing.GrokBuildChatPicker != current.Routing.GrokBuildChatPicker {
+				changes = append(changes, Change{Path: "/routing/grokBuildChatPicker", ChangeKind: "update"})
+			}
+			if incoming.Routing.GrokBuildProfile != "" {
+				if incoming.Routing.GrokBuildProfile != current.Routing.GrokBuildProfile {
+					changes = append(changes, Change{Path: "/routing/grokBuildProfile", ChangeKind: "update"})
+				}
+				if incoming.Routing.GrokBuildLocalModelID != current.Routing.GrokBuildLocalModelID {
+					changes = append(changes, Change{Path: "/routing/grokBuildLocalModelID", ChangeKind: "update"})
+				}
+				if incoming.Routing.GrokBuildLocalEffort != current.Routing.GrokBuildLocalEffort {
+					changes = append(changes, Change{Path: "/routing/grokBuildLocalEffort", ChangeKind: "update"})
+				}
+				if incoming.Routing.GrokBuildLocalAuto != current.Routing.GrokBuildLocalAuto {
+					changes = append(changes, Change{Path: "/routing/grokBuildLocalAuto", ChangeKind: "update"})
+				}
+			}
 		}
 	}
 	if incoming.Delegation != nil {
@@ -736,6 +764,18 @@ func mergeConfig(current serverconfig.Config, incoming profilePayload, domains [
 	if incoming.Routing != nil {
 		if _, ok := wanted["routing"]; ok {
 			current.Routing.Mode = incoming.Routing.Mode
+			if incoming.Routing.GrokBuildMode != "" {
+				current.Routing.GrokBuildMode = incoming.Routing.GrokBuildMode
+				current.Routing.GrokBuildModelID = incoming.Routing.GrokBuildModelID
+				current.Routing.GrokBuildEffort = incoming.Routing.GrokBuildEffort
+				current.Routing.GrokBuildChatPicker = incoming.Routing.GrokBuildChatPicker
+			}
+			if incoming.Routing.GrokBuildProfile != "" {
+				current.Routing.GrokBuildProfile = incoming.Routing.GrokBuildProfile
+				current.Routing.GrokBuildLocalModelID = incoming.Routing.GrokBuildLocalModelID
+				current.Routing.GrokBuildLocalEffort = incoming.Routing.GrokBuildLocalEffort
+				current.Routing.GrokBuildLocalAuto = incoming.Routing.GrokBuildLocalAuto
+			}
 			current.Routing.Policy = incoming.Routing.Policy
 		}
 	}

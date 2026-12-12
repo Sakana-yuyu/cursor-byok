@@ -5,7 +5,6 @@ import (
 	"context"
 	"net/http"
 
-	"cursor/gen/agentv1"
 	"cursor/gen/aiserverv1"
 
 	"connectrpc.com/connect"
@@ -14,9 +13,9 @@ import (
 const legacyRunSSEContentType = "text/event-stream"
 
 // NewLegacyRunSSEHandler 构造一个对外表现为 text/event-stream 的 Connect ServerStream 处理器。
-func NewLegacyRunSSEHandler(
+func NewLegacyRunSSEHandler[T any](
 	procedure string,
-	implementation func(context.Context, *connect.Request[aiserverv1.BidiRequestId], *connect.ServerStream[agentv1.AgentServerMessage]) error,
+	implementation func(context.Context, *connect.Request[aiserverv1.BidiRequestId], *connect.ServerStream[T]) error,
 	options ...connect.HandlerOption,
 ) http.Handler {
 	inner := connect.NewServerStreamHandler(procedure, implementation, options...)

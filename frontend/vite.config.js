@@ -34,6 +34,10 @@ export default defineConfig(({ mode }) => {
     target: ["es2019", "safari13"],
     cssTarget: "safari13",
     rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, "index.html"),
+        grokPicker: path.resolve(__dirname, "grok-picker.html"),
+      },
       output: {
         // 按供应商分包：把 echarts / vue 等共享依赖拆出入口 chunk。
         // Markdown 编辑器必须保留在动态导入子图中，否则 Rollup 会把手工 vendor

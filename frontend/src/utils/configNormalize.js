@@ -13,6 +13,11 @@ export function normalizeRouteMode(value) {
   return SUPPORTED_ROUTE_MODES.has(normalized) ? normalized : "local";
 }
 
+export function normalizeGrokBuildMode(value) {
+  const mode = asString(value).trim().toLowerCase();
+  return mode === "connected" || mode === "compat" ? mode : "native";
+}
+
 const SUPPORTED_COMPUTER_USE_MODES = new Set(["desktop", "browser"]);
 export function normalizeComputerUseMode(value) {
   const normalized = asString(value).toLowerCase();
@@ -194,6 +199,15 @@ export function normalizeConfig(source) {
       : asBoolean(raw.autoDisableFailedModels),
     routing: {
       mode: normalizeRouteMode(routing.mode ?? raw.routingMode),
+      grokBuildMode: normalizeGrokBuildMode(routing.grokBuildMode ?? raw.grokBuildMode),
+      grokBuildProfile: asString(routing.grokBuildProfile).trim().toLowerCase() === "local" ? "local" : "account",
+      grokBuildLocalModelID: asString(routing.grokBuildLocalModelID).trim(),
+      grokBuildEffort: asString(routing.grokBuildEffort).trim(),
+      grokBuildLocalEffort: asString(routing.grokBuildLocalEffort).trim(),
+      grokBuildLocalAuto: asBoolean(routing.grokBuildLocalAuto),
+      grokBuildModelID: asString(routing.grokBuildModelID).trim(),
+      grokBuildChatPicker: asBoolean(routing.grokBuildChatPicker),
+      ...(routing.policy ? { policy: routing.policy } : {}),
     },
     homeMetrics: {
       includeCacheWriteInHitRate: asBoolean(homeMetrics.includeCacheWriteInHitRate),

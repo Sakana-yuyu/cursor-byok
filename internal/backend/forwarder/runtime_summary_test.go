@@ -2,10 +2,13 @@ package forwarder
 
 import (
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
 	"cursor/gen/agentv1"
+	"cursor/internal/logger"
 )
 
 func TestBuildTurnSummaryText(t *testing.T) {
@@ -66,6 +69,9 @@ func TestBuildTurnSummaryText(t *testing.T) {
 }
 
 func TestEmitTurnSummary(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	t.Setenv("USERPROFILE", home)
 	service := NewService(t.TempDir(), nilResolver{})
 	reqID := "req-summary-1"
 	convID := "conv-summary-1"
@@ -131,6 +137,43 @@ func TestEmitTurnSummary(t *testing.T) {
 	}
 	if len(stream.Backlog) != 6 {
 		t.Fatalf("expected 3 new events for next turn, got %d total", len(stream.Backlog))
+	}
+}
+
+func TestGrokBuildKeepsCompactionNotifications(t *testing.T) {
+	// 日志文件由进程持有，避免在 Windows 上占用测试的临时用户目录。
+	logger.Init()
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	t.Setenv("USERPROFILE", home)
+	if err := os.MkdirAll(filepath.Join(home, ".grok", "build-desktop"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	service := NewService(t.TempDir(), nilResolver{})
+	conversation := testConversation(nil)
+	stream, err := service.broker.OpenStream("req-compact", conversation.ConversationID, 1, "test", "test", agentv1.AgentMode_AGENT_MODE_AGENT, "压缩对话")
+	if err != nil {
+		t.Fatal(err)
+	}
+	stream.CheckpointConversation = conversation
+	if err := service.beginPendingCompaction(stream, &compactionPlan{Trigger: "manual"}); err != nil {
+		t.Fatal(err)
+	}
+	if err := service.publishSummaryCompleted(stream, ""); err != nil {
+		t.Fatal(err)
+	}
+	var notifications []string
+	for _, event := range stream.Backlog {
+		update := event.Message.GetInteractionUpdate()
+		if update.GetSummaryStarted() != nil {
+			notifications = append(notifications, "开始")
+		}
+		if update.GetSummaryCompleted() != nil {
+			notifications = append(notifications, "完成")
+		}
+	}
+	if strings.Join(notifications, ",") != "开始,完成" {
+		t.Fatalf("上下文压缩通知顺序异常 %v", notifications)
 	}
 }
 

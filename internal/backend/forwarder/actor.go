@@ -1058,10 +1058,13 @@ func (service *Service) handleProviderDoneEvent(stream *ActiveStream, payload *s
 		if errors.As(payload.Err, &invalidBudget) {
 			return service.failStreamIfNonTerminal(stream, "context_budget_invalid", payload.Err)
 		}
-		if recovered, err := service.recoverFromContextBudgetExceeded(stream, payload.Err); err != nil {
-			return service.failStreamIfNonTerminal(stream, compactionOverflowTerminalCode, err)
-		} else if recovered {
-			return nil
+		// 工具计数在收口时已清零，必须用本次调用的快照阻止重复执行。
+		if !hadToolInvocation {
+			if recovered, err := service.recoverFromContextBudgetExceeded(stream, payload.Err); err != nil {
+				return service.failStreamIfNonTerminal(stream, compactionOverflowTerminalCode, err)
+			} else if recovered {
+				return nil
+			}
 		}
 		// 优先处理「上下文超限」：尝试强制压缩上下文并重试，而不是直接判失败。
 		// 这能挽救因 contextWindowTokens 配置偏大（或模型真实窗口小于配置）导致的 context_length_exceeded。

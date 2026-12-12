@@ -58,18 +58,18 @@ func DecodeAgentClientMessageBytes(payload []byte) (*agentv1.AgentClientMessage,
 	if err := proto.Unmarshal(payload, clientMessage); err != nil {
 		return nil, "", fmt.Errorf("decode agent client message failed: %w", err)
 	}
-	return clientMessage, detectClientMessageKind(clientMessage), nil
+	return clientMessage, DetectClientMessageKind(clientMessage), nil
 }
 
-// DecodeBidiAppendAgentClientMessage 同时兼容旧版 hex data 与新版 data_binary。
+// BidiAppendPayload 同时兼容旧版 hex data 与新版 data_binary。
 // 两个字段同时存在时必须表示同一份 protobuf payload，避免按字段优先级静默吞掉冲突。
-func DecodeBidiAppendAgentClientMessage(dataHex string, dataBinary []byte) (*agentv1.AgentClientMessage, string, string, error) {
+func BidiAppendPayload(dataHex string, dataBinary []byte) ([]byte, error) {
 	trimmedHex := strings.TrimSpace(dataHex)
 	var hexPayload []byte
 	if trimmedHex != "" {
 		decoded, err := hex.DecodeString(trimmedHex)
 		if err != nil {
-			return nil, "", "", fmt.Errorf("bidi append data is not valid hex: %w", err)
+			return nil, fmt.Errorf("bidi append data is not valid hex: %w", err)
 		}
 		hexPayload = decoded
 	}
@@ -77,13 +77,21 @@ func DecodeBidiAppendAgentClientMessage(dataHex string, dataBinary []byte) (*age
 	switch {
 	case len(dataBinary) > 0 && len(hexPayload) > 0:
 		if !bytes.Equal(hexPayload, dataBinary) {
-			return nil, "", "", fmt.Errorf("bidi append data and data_binary conflict")
+			return nil, fmt.Errorf("bidi append data and data_binary conflict")
 		}
 		payload = dataBinary
 	case len(dataBinary) > 0:
 		payload = dataBinary
 	default:
 		payload = hexPayload
+	}
+	return payload, nil
+}
+
+func DecodeBidiAppendAgentClientMessage(dataHex string, dataBinary []byte) (*agentv1.AgentClientMessage, string, string, error) {
+	payload, err := BidiAppendPayload(dataHex, dataBinary)
+	if err != nil {
+		return nil, "", "", err
 	}
 	canonicalHex := hex.EncodeToString(payload)
 	message, kind, err := DecodeAgentClientMessageBytes(payload)
@@ -179,8 +187,8 @@ func BuildClientHistoryEntry(kind string, message *agentv1.AgentClientMessage) s
 	return fmt.Sprintf("%s:%s", normalizedKind, summary)
 }
 
-// detectClientMessageKind 判断 oneof message 当前承载的消息分支类型。
-func detectClientMessageKind(message *agentv1.AgentClientMessage) string {
+// DetectClientMessageKind 判断 oneof message 当前承载的消息分支类型。
+func DetectClientMessageKind(message *agentv1.AgentClientMessage) string {
 	if message == nil || message.GetMessage() == nil {
 		return ""
 	}

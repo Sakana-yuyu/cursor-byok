@@ -26,6 +26,7 @@ func (service *Service) importConversationState(item *ConversationFile, state *a
 	// 请求本身不再携带内联 JSON；先从客户端本地磁盘 KV 批量水合再解码。
 	blobs = enrichImportedBlobsFromDisk(blobs, state.GetRootPromptMessagesJson())
 	blobs = enrichImportedBlobsFromDisk(blobs, state.GetTurns())
+	blobs = enrichImportedBlobsFromDisk(blobs, append([][]byte{state.GetSummary(), state.GetPlan()}, state.GetTodos()...))
 	importedIDs, err := importedTurnIDs(state.GetTurns(), blobs)
 	if err != nil {
 		return nil, err
@@ -50,7 +51,7 @@ func (service *Service) importConversationState(item *ConversationFile, state *a
 		}
 	}
 	if len(entries) == 0 {
-		summary, ok, err := importedConversationStateSummary(state)
+		summary, ok, err := importedConversationStateSummary(state, blobs)
 		if err != nil {
 			return nil, err
 		}
@@ -70,7 +71,7 @@ func (service *Service) importConversationState(item *ConversationFile, state *a
 			})
 		}
 	}
-	runtimeState, ok, err := runtimeStatePayloadFromConversationState(state)
+	runtimeState, ok, err := runtimeStatePayloadFromConversationState(state, blobs)
 	if err != nil {
 		return nil, err
 	}
@@ -182,12 +183,20 @@ func importedTurnsNestedRefs(turns [][]byte, blobs importedBlobStore) [][]byte {
 	return refs
 }
 
-func importedConversationStateSummary(state *agentv1.ConversationStateStructure) (string, bool, error) {
+// 旧客户端的内联消息也可能恰好是 32 字节，只有找到对应内容时才替换。
+func (blobs importedBlobStore) resolveOrInline(raw []byte) []byte {
+	if data, ok := blobs.resolve(raw); ok {
+		return data
+	}
+	return raw
+}
+
+func importedConversationStateSummary(state *agentv1.ConversationStateStructure, blobs importedBlobStore) (string, bool, error) {
 	if state == nil || len(state.GetSummary()) == 0 {
 		return "", false, nil
 	}
 	item := &agentv1.ConversationSummary{}
-	if err := proto.Unmarshal(state.GetSummary(), item); err != nil {
+	if err := proto.Unmarshal(blobs.resolveOrInline(state.GetSummary()), item); err != nil {
 		return "", false, fmt.Errorf("decode imported summary: %w", err)
 	}
 	text := strings.TrimSpace(item.GetSummary())
@@ -220,7 +229,7 @@ func newModelMessageEntry(turnSeq int64, requestID string, message modeladapter.
 	}, true, nil
 }
 
-func runtimeStatePayloadFromConversationState(state *agentv1.ConversationStateStructure) (runtimeStateEntryPayload, bool, error) {
+func runtimeStatePayloadFromConversationState(state *agentv1.ConversationStateStructure, blobs importedBlobStore) (runtimeStateEntryPayload, bool, error) {
 	if state == nil {
 		return runtimeStateEntryPayload{}, false, nil
 	}
@@ -229,7 +238,7 @@ func runtimeStatePayloadFromConversationState(state *agentv1.ConversationStateSt
 	}
 	if len(state.GetPlan()) > 0 {
 		plan := &agentv1.ConversationPlan{}
-		if err := proto.Unmarshal(state.GetPlan(), plan); err != nil {
+		if err := proto.Unmarshal(blobs.resolveOrInline(state.GetPlan()), plan); err != nil {
 			return runtimeStateEntryPayload{}, false, fmt.Errorf("decode imported plan: %w", err)
 		}
 		payload.PlanText = strings.TrimSpace(plan.GetPlan())
@@ -241,7 +250,7 @@ func runtimeStatePayloadFromConversationState(state *agentv1.ConversationStateSt
 				continue
 			}
 			item := &agentv1.TodoItem{}
-			if err := proto.Unmarshal(raw, item); err != nil {
+			if err := proto.Unmarshal(blobs.resolveOrInline(raw), item); err != nil {
 				return runtimeStateEntryPayload{}, false, fmt.Errorf("decode imported todo: %w", err)
 			}
 			todos = append(todos, cloneTodoItem(item))

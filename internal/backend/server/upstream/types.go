@@ -16,7 +16,7 @@ const (
 )
 
 type SystemSettingService interface {
-	ResolveModelAdapters(context.Context) ([]legacyruntime.ModelAdapterConfig, error)
+	ResolveModelAdapters(ctx context.Context, grokBuild bool) ([]legacyruntime.ModelAdapterConfig, error)
 }
 
 // AuthorizationProvider supplies the independent Cursor account used only by

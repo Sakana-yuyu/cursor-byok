@@ -1,7 +1,9 @@
 <script setup>
 import ProviderUsageWindows from "@/components/provider/ProviderUsageWindows.vue";
 import Card from "@/components/ui/Card.vue";
-import { fetchProviderSpendSummary, queryAllProviderBalances } from "@/services/clientApi";
+import StationSpendClearButton from "@/components/StationSpendClearButton.vue";
+import { useStationSpend } from "@/composables/useStationSpend";
+import { queryAllProviderBalances } from "@/services/clientApi";
 import {
   SUPPLIER_GROUP_MODE_CONNECTION,
   SUPPLIER_GROUP_MODE_NAME,
@@ -13,10 +15,8 @@ import { usePolling } from "@/composables/usePolling";
 import { appState } from "@/state/appState";
 import { onAccountSync } from "@/utils/accountSync";
 
-// 全量历史按中转站聚合花费，给首页一眼可见「哪个中转站用了多少额度」。
-const rows = ref([]);
-const loading = ref(false);
-const error = ref("");
+const { rows, loading, error, canClear, load, clear } = useStationSpend();
+const stationCount = computed(() => new Set(rows.value.map((row) => row.station)).size);
 
 // 已配置余额查询的模型通道余额，供首页查看余额消耗。
 const balances = ref([]);
@@ -197,18 +197,6 @@ function balanceSubText(item) {
   return parts.join(" · ");
 }
 
-async function load() {
-  loading.value = true;
-  error.value = "";
-  try {
-    rows.value = await fetchProviderSpendSummary(0, 0);
-  } catch (cause) {
-    error.value = String(cause?.message || cause || "读取站点消耗失败");
-  } finally {
-    loading.value = false;
-  }
-}
-
 async function loadBalances() {
   balancesLoading.value = true;
   balancesError.value = "";
@@ -263,7 +251,7 @@ onBeforeUnmount(() => {
         <div class="min-w-0">
           <h2 class="text-sm font-medium text-white">站点消耗</h2>
           <div class="text-[11px] text-[#8f8f8f]">
-            按中转站汇总全量历史用量与花费 · 仅计入已配置价格的请求
+            按站点汇总用量与预估花费，清除后重新累计
           </div>
         </div>
         <div class="flex shrink-0 items-start gap-3">
@@ -366,45 +354,63 @@ onBeforeUnmount(() => {
         </section>
 
         <section class="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-[6px] bg-[#252525]/20 p-2">
-          <div class="mb-2 flex shrink-0 items-center justify-between gap-2">
-            <div class="text-[10px] uppercase tracking-wide text-[#8d8d8d]">站点消耗</div>
-            <div v-if="rows.length" class="text-[10px] text-[#666]">{{ rows.length }} 个站点</div>
+          <div class="mb-1.5 flex shrink-0 items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-[11px] text-[#a3a3a3]">
+              <span>站点消耗</span>
+              <span
+                v-if="rows.length"
+                class="text-[#858585]"
+              >
+                {{ stationCount }} 个站点
+              </span>
+            </div>
+            <StationSpendClearButton
+              all-stations
+              :disabled="!canClear"
+              @clear="clear"
+            />
           </div>
           <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain pr-1">
-        <div v-if="loading && !rows.length" class="py-4 text-center text-xs text-[#777]">
-          正在读取站点消耗…
-        </div>
-        <div v-else-if="!rows.length" class="py-4 text-center text-xs text-[#777]">
-          暂无站点消耗数据
-        </div>
-        <div v-else class="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-          <div
-            v-for="(row, index) in rows.slice(0, 8)"
-            :key="`${row.station || ''}-${row.provider || ''}-${index}`"
-            class="flex min-h-[50px] min-w-0 items-center gap-2 rounded-[5px] border border-[#2d2d2d] bg-[#202020]/40 px-2 py-1.5 transition-colors hover:border-[#10AD5D]/20 hover:bg-[#202020]/65"
-          >
-            <span class="size-2 shrink-0 rounded-full bg-[#525252]" />
-            <div class="min-w-0 flex-1">
-              <div class="truncate text-xs font-medium text-[#e5e5e5]" :title="row.station || '未知站点'">
-                {{ row.station || "未知站点" }}
-              </div>
-              <div class="mt-0.5 truncate text-[11px] text-[#858585]" :title="`${row.provider || '—'} · ${formatNumber(row.providerCalls)} 次 · ${formatNumber(row.totalTokens)} tokens`">
-                {{ row.provider || "—" }} · {{ formatNumber(row.providerCalls) }} 次 · {{ formatNumber(row.totalTokens) }} tokens
+            <div v-if="loading && !rows.length" class="py-4 text-center text-xs text-[#777]">
+              正在读取站点消耗…
+            </div>
+            <div v-else-if="!rows.length" class="py-4 text-center text-xs text-[#777]">
+              暂无站点消耗数据
+            </div>
+            <div
+              v-else
+              class="grid grid-cols-1 gap-1.5"
+              :class="{ 'sm:grid-cols-2': !showBalancePanel }"
+            >
+              <div
+                v-for="(row, index) in rows"
+                :key="`${row.station || ''}-${row.provider || ''}-${index}`"
+                class="flex min-h-[50px] min-w-0 items-center gap-2 rounded-[5px] border border-[#2d2d2d] bg-[#202020]/40 px-2 py-1.5 transition-colors hover:border-[#10AD5D]/20 hover:bg-[#202020]/65"
+              >
+                <span class="size-2 shrink-0 rounded-full bg-[#525252]" />
+                <div class="min-w-0 flex-1">
+                  <div class="truncate text-xs font-medium text-[#e5e5e5]" :title="row.station || '未知站点'">
+                    {{ row.station || "未知站点" }}
+                  </div>
+                  <div class="mt-0.5 truncate text-[11px] text-[#858585]" :title="`${row.provider || '—'} · ${formatNumber(row.providerCalls)} 次 · ${formatNumber(row.totalTokens)} tokens`">
+                    {{ row.provider || "—" }} · {{ formatNumber(row.providerCalls) }} 次 · {{ formatNumber(row.totalTokens) }} tokens
+                  </div>
+                </div>
+                <div class="shrink-0 text-right" style="font-family: var(--font-num)">
+                  <div :class="Number.isFinite(Number(row.estimatedCostUsd)) ? 'text-sm font-semibold text-[#6ee7a5]' : 'text-xs text-[#666]'">
+                    {{ row.currency ? `${row.currency} ${formatCost(row.estimatedCostUsd)}` : formatCost(row.estimatedCostUsd) }}
+                  </div>
+                  <div v-if="row.pricingSource" class="mt-0.5 text-[10px] text-[#737373]">
+                    {{ pricingSourceLabel(row.pricingSource) }}
+                  </div>
+                </div>
+                <StationSpendClearButton
+                  :station="row.station"
+                  :disabled="!canClear"
+                  @clear="clear"
+                />
               </div>
             </div>
-            <div class="shrink-0 text-right" style="font-family: var(--font-num)">
-              <div :class="Number.isFinite(Number(row.estimatedCostUsd)) ? 'text-sm font-semibold text-[#6ee7a5]' : 'text-xs text-[#666]'">
-                {{ row.currency ? `${row.currency} ${formatCost(row.estimatedCostUsd)}` : formatCost(row.estimatedCostUsd) }}
-              </div>
-              <div v-if="row.pricingSource" class="mt-0.5 text-[10px] text-[#737373]">
-                {{ pricingSourceLabel(row.pricingSource) }}
-              </div>
-            </div>
-          </div>
-          <div v-if="rows.length > 8" class="pt-1 text-center text-[11px] text-[#737373]">
-            还有 {{ rows.length - 8 }} 个站点，详见「会话分析」
-          </div>
-        </div>
           </div>
         </section>
       </div>

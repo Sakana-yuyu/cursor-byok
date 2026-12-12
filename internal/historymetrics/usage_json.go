@@ -24,6 +24,7 @@ type usageFileDocument struct {
 }
 
 type usageFileEvent struct {
+	SpendCleared     bool      `json:"spend_cleared,omitempty"`
 	EventID          string    `json:"event_id"`
 	Kind             string    `json:"kind"`
 	Status           string    `json:"status"`
@@ -97,6 +98,7 @@ func LoadRecentRequestMetrics(path string, limit int, offset int, includeCacheWr
 		baseURL := strings.TrimSpace(event.BaseURL)
 		cost, known, currency, pricingSource := lookup.Cost(model, provider, baseURL, event.InputTokens, event.OutputTokens, event.CacheReadTokens, event.CacheWriteTokens)
 		result = append(result, RequestMetric{
+			spendCleared:     event.SpendCleared,
 			EventID:          strings.TrimSpace(event.EventID),
 			Kind:             strings.TrimSpace(event.Kind),
 			Status:           strings.TrimSpace(event.Status),

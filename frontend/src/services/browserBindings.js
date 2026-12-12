@@ -519,7 +519,7 @@ export const DiagnoseModelAdapters = () => Promise.resolve({ total: previewConfi
 export const ApplyDiagnosticFixes = () => Promise.resolve({ total: previewConfig.modelAdapters.length, issues: [] });
 // previewProxyRunning 让预览模式的启停真的改变状态。此前 StartProxy/StopProxy
 // 都返回同一份「未运行」快照，界面点了启动却始终显示未运行，看起来像启动失败。
-let previewProxyRunning = false;
+let previewProxyRunning = Boolean(previewTestPlan?.grokBuildRunning);
 let previewCursorSettingsApplied = false;
 
 function previewProxyState() {
@@ -529,6 +529,7 @@ function previewProxyState() {
     serviceRunning: previewProxyRunning,
     backendRunning: previewProxyRunning,
     proxyRunning: previewProxyRunning,
+    grokBuildDetected: Boolean(previewTestPlan?.grokBuildDetected),
     cursorSettingsApplied: previewCursorSettingsApplied,
   };
 }
@@ -599,7 +600,7 @@ export const CloseApplication = () => Promise.resolve();
 export const DetectCursorPath = (manualPath = "") => Promise.resolve(manualPath || "C:\\Program Files\\Cursor\\Cursor.exe");
 export const LaunchCursor = () => Promise.resolve();
 export const RestartCursor = () => Promise.resolve({ wasRunning: false, killed: false, relaunched: true, cursorPath: "C:\\Program Files\\Cursor\\Cursor.exe", details: ["浏览器预览模式：模拟重启"] });
-export const IsCursorRunning = () => Promise.resolve(false);
+export const IsCursorRunning = () => Promise.resolve(Boolean(previewTestPlan?.grokBuildRunning));
 export const OpenModelEditorWindow = (index, adapterJSON) => {
   editorContext = { index: Number.isInteger(index) ? index : -1, adapterJSON: String(adapterJSON || "{}") };
   return Promise.resolve();
@@ -646,7 +647,10 @@ export const GetProviderEvents = () => Promise.resolve([]);
 export const GetRecentRequestMetricsCount = () => Promise.resolve(0);
 export const GetRecentRequestMetricsAbnormalCount = () => Promise.resolve(0);
 export const GetRecentRequestMetricsDegradedCount = () => Promise.resolve(0);
-export const ResetUsageMetrics = () => Promise.resolve();
+export async function ResetUsageMetrics() {
+  recordPreviewCall("ResetUsageMetrics");
+  previewSpendRows = [];
+}
 export const GetMetricsRangeSummary = () => Promise.resolve({
   requestCount: 0,
   inputTokens: 0,
@@ -657,7 +661,7 @@ export const GetMetricsRangeSummary = () => Promise.resolve({
   cacheRate: null,
 });
 export const GetMetricsTokenBuckets = () => Promise.resolve([]);
-export const GetProviderSpendSummary = () => Promise.resolve([
+let previewSpendRows = clone(previewTestPlan?.providerSpend ?? [
   { station: "https://api.openai.com", provider: "gpt-4.1-mini", providerCalls: 128, inputTokens: 8421300, outputTokens: 512300, cacheReadTokens: 3210000, cacheWriteTokens: 890000, totalTokens: 13033400, estimatedCostUsd: 12.8412, currency: "USD", pricingSource: "official" },
   { station: "https://generativelanguage.googleapis.com", provider: "gemini-2.5-pro", providerCalls: 64, inputTokens: 3510000, outputTokens: 288400, cacheReadTokens: 1200000, cacheWriteTokens: 420000, totalTokens: 5418400, estimatedCostUsd: 6.23, currency: "USD", pricingSource: "catalog" },
   { station: "https://api.deepseek.com", provider: "deepseek-chat", providerCalls: 210, inputTokens: 15320000, outputTokens: 2100000, cacheReadTokens: 8900000, cacheWriteTokens: 1500000, totalTokens: 27820000, estimatedCostUsd: 5.871, currency: "USD", pricingSource: "official" },
@@ -667,6 +671,22 @@ export const GetProviderSpendSummary = () => Promise.resolve([
   { station: "https://api.zhipuai.cn", provider: "glm-4.6", providerCalls: 150, inputTokens: 9800000, outputTokens: 1240000, cacheReadTokens: 4300000, cacheWriteTokens: 900000, totalTokens: 16240000, estimatedCostUsd: null, currency: "", pricingSource: "" },
   { station: "https://api.volces.com", provider: "doubao-seed-1.6", providerCalls: 38, inputTokens: 1450000, outputTokens: 218000, cacheReadTokens: 420000, cacheWriteTokens: 110000, totalTokens: 2198000, estimatedCostUsd: 0.74, currency: "USD", pricingSource: "catalog" },
 ]);
+function inSpendRange(row, startUnixMs, endUnixMs) {
+  return row.atUnixMs == null || ((!startUnixMs || row.atUnixMs >= startUnixMs) && (!endUnixMs || row.atUnixMs < endUnixMs));
+}
+
+export async function GetProviderSpendSummary(startUnixMs, endUnixMs) {
+  return clone(previewSpendRows.filter((row) => inSpendRange(row, startUnixMs, endUnixMs)));
+}
+
+export async function ClearProviderSpend(scope) {
+  recordPreviewCall("ClearProviderSpend", [scope]);
+  if (previewTestPlan?.clearProviderSpendError) throw new Error(previewTestPlan.clearProviderSpendError);
+  previewSpendRows = previewSpendRows.filter((row) =>
+    (!scope.allStations && row.station !== scope.station) || !inSpendRange(row, scope.startUnixMs, scope.endUnixMs),
+  );
+}
+
 export const GetLocalCacheStats = () => Promise.resolve({ hits: 0, misses: 0, savedInputTokens: 0, savedOutputTokens: 0 });
 export const QueryProviderBalance = (adapter) => {
   const override = previewTestBalance(adapter);

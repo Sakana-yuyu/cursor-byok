@@ -97,7 +97,10 @@ func (service *Service) WriteGitCommitMessage(ctx context.Context, req *connect.
 		return nil, commitMessageConnectError(recorder, connect.CodeInternal, err)
 	}
 	modelCallID := requestID + "-model"
-	modelID, modelSource, lastAgentModelHash := service.resolveCommitMessageModelID(ctx)
+	modelID, modelSource, lastAgentModelHash, err := service.resolveAuxiliaryModel(ctx)
+	if err != nil {
+		return nil, err
+	}
 	logger.Infof("WriteGitCommitMessage model resolved model_id=%q model_source=%s last_agent_model_hash=%s", modelID, modelSource, lastAgentModelHash)
 	accumulated := ""
 	artifactPaths := &modeladapter.LLMArtifactPaths{}
@@ -206,22 +209,29 @@ func (service *Service) commitMessageHistoryRoot() string {
 	return strings.TrimSpace(service.store.HistoryDir())
 }
 
-func (service *Service) resolveCommitMessageModelID(ctx context.Context) (string, string, string) {
+func (service *Service) resolveAuxiliaryModel(ctx context.Context) (string, string, string, error) {
+	if id := service.grokBuildSelection(); id != "" {
+		model, err := service.resolveInferenceModel(ctx, &aiserverv1.InferenceRequestedModel{ModelId: id}, true)
+		if err != nil {
+			return "", "", "", err
+		}
+		return model.requested.ModelId, "grok_build", "", nil
+	}
 	if service == nil || service.modelMemory == nil || service.resolver == nil {
-		return "", "default_fallback", ""
+		return "", "default_fallback", "", nil
 	}
 	hash := strings.TrimSpace(service.modelMemory.LastAgentModelHash())
 	if hash == "" {
-		return "", "default_fallback", ""
+		return "", "default_fallback", "", nil
 	}
 	channel, err := service.resolver.SelectChannelForModel(ctx, hash)
 	if err != nil || channel == nil || strings.TrimSpace(channel.ID) != hash {
 		if err != nil {
 			logger.Errorf("forwarder commit message ignored invalid last agent model hash=%s error=%v", hash, err)
 		}
-		return "", "default_fallback", hash
+		return "", "default_fallback", hash, nil
 	}
-	return hash, "last_agent_model_hash", hash
+	return hash, "last_agent_model_hash", hash, nil
 }
 
 func recordCommitMessageIncomingRequest(recorder *commitMessageLogRecorder, requestID string, request *aiserverv1.WriteGitCommitMessageRequest) error {

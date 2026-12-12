@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"net"
+	"net/http"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -17,6 +18,25 @@ import (
 	"cursor/internal/logger"
 	"cursor/internal/terminalenv"
 )
+
+// 同一台机器上可能同时运行编辑器和独立窗口，优先使用明确的应用标识。
+func IsGrokBuildClient(header http.Header) bool {
+	app := header.Get("X-Cursor-Client-App")
+	if app == "" {
+		app = header.Get("X-Cursor-Client-Type")
+	}
+	return strings.EqualFold(app, "glass")
+}
+
+// HasGrokBuildProfile 让登录保护和界面配置转发使用同一份独立窗口标识。
+func HasGrokBuildProfile() bool {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return false
+	}
+	info, err := os.Stat(filepath.Join(home, ".grok", "build-desktop"))
+	return err == nil && info.IsDir()
+}
 
 // injectedCursorSettingsKeys 表示当前模块中的 injectedCursorSettingsKeys 状态值。
 var injectedCursorSettingsKeys = []string{

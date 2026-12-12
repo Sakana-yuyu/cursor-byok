@@ -7,6 +7,7 @@ import (
 	"cursor/internal/appdata"
 	serverconfig "cursor/internal/backend/server/config"
 	"cursor/internal/cursor"
+	localruntime "cursor/internal/runtime"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
@@ -44,6 +45,13 @@ func (s *ProxyService) SaveUserConfig(cfg UserConfig) error {
 		ctx = app.Context()
 	}
 	oldConfig, _ := s.LoadUserConfig()
+	// 新版只切换显示资料。升级前若仍留有本助手的占位登录，仅从有效备份恢复。
+	// 恢复失败时保留本地资料开关，以便用户在关闭占用中的客户端后重试。
+	if oldConfig.Routing.GrokBuildProfile == "local" && cfg.Routing.GrokBuildProfile == "account" && cursor.HasGrokBuildProfile() {
+		if err := cursor.RestoreSavedGrokBuildAccount(localruntime.InjectAuthToken); err != nil {
+			return fmt.Errorf("无法恢复旧助手保存的账号，请关闭 Grok Build 后重试: %w", err)
+		}
+	}
 	var (
 		normalized UserConfig
 		err        error
@@ -65,7 +73,13 @@ func (s *ProxyService) SaveUserConfig(cfg UserConfig) error {
 	// 旧配置读取失败（oldErr != nil）时 oldConfig 为零值，Mode 非 upstream，
 	// 同样走恢复兜底：状态未知时恢复官方态是更安全的选择。
 	if normalized.Routing.Mode == "upstream" && oldConfig.Routing.Mode != "upstream" {
-		if err := cursor.RestoreCursorUserInfo(); err != nil {
+		if cursor.HasGrokBuildProfile() {
+			// 独立窗口保留原生登录，仅允许还原旧助手实际写入的账号。
+			err = cursor.RestoreInjectedCursorUserInfo(localruntime.InjectAuthToken)
+		} else {
+			err = cursor.RestoreCursorUserInfo()
+		}
+		if err != nil {
 			return fmt.Errorf("restore cursor user info: %w", err)
 		}
 	}

@@ -19,9 +19,16 @@ func (runtime cursorProcessRuntime) Running() bool {
 }
 
 func (runtime cursorProcessRuntime) Stop(context.Context) error {
-	return killCursorProcesses()
+	var path string
+	if runtime.windows != nil {
+		path = runtime.windows.DetectCursorPath("")
+	}
+	return closeCursorProcesses(path)
 }
 
 func (runtime cursorProcessRuntime) Start(context.Context) error {
+	if runtime.windows != nil {
+		return runtime.windows.LaunchCursor("", "")
+	}
 	return launchCursorProcess("", "")
 }

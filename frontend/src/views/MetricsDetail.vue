@@ -1,7 +1,9 @@
 <script setup>
 import Button from "@/components/ui/Button.vue";
 import UsageHeatmapCalendar from "@/components/charts/UsageHeatmapCalendar.vue";
-import { fetchProviderEvents, fetchProviderSpendSummary } from "@/services/clientApi";
+import StationSpendClearButton from "@/components/StationSpendClearButton.vue";
+import { useStationSpend } from "@/composables/useStationSpend";
+import { fetchProviderEvents } from "@/services/clientApi";
 import { formatCompactInteger } from "@/utils/numberFormat";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
@@ -57,30 +59,6 @@ async function loadEvents() {
     error.value = String(e?.message || e || "加载失败");
   } finally {
     if (seq === loadEventsSeq) loading.value = false;
-  }
-}
-
-// --- 站点消耗（按中转站聚合的用量与花费） ---
-const spendRows = ref([]);
-const spendLoading = ref(false);
-const spendError = ref("");
-let loadSpendSeq = 0;
-
-async function loadSpend() {
-  const seq = ++loadSpendSeq;
-  rangeNow.value = Date.now();
-  spendLoading.value = true;
-  spendError.value = "";
-  try {
-    const data = await fetchProviderSpendSummary(rangeStart.value, rangeEnd.value);
-    if (seq !== loadSpendSeq) return;
-    spendRows.value = Array.isArray(data) ? data : [];
-  } catch (e) {
-    if (seq !== loadSpendSeq) return;
-    spendError.value = String(e?.message || e || "加载失败");
-    spendRows.value = [];
-  } finally {
-    if (seq === loadSpendSeq) spendLoading.value = false;
   }
 }
 
@@ -215,8 +193,7 @@ function parseNaturalTimeRange(input) {
     const a = parseNaturalPoint(m[1]);
     const b = parseNaturalPoint(m[2]);
     if (a && b && b.ms > a.ms) {
-      const end = b.endExclusive != null ? b.endExclusive - 1 : b.ms;
-      return { start: a.ms, end };
+      return { start: a.ms, end: b.endExclusive ?? b.ms };
     }
     return null;
   }
@@ -288,7 +265,7 @@ const rangeStart = computed(() => {
       return 0;
     case "custom":
       if (customStartExact.value != null) return customStartExact.value;
-      return customStart.value ? new Date(customStart.value).getTime() : 0;
+      return customStart.value ? new Date(`${customStart.value}T00:00:00`).getTime() : 0;
     default:
       return 0;
   }
@@ -298,11 +275,32 @@ const rangeEnd = computed(() => {
     // 自然语言精确区间优先（毫秒级，不追加整天余量）。
     if (customEndExact.value != null) return customEndExact.value;
     if (customEnd.value) {
-      return new Date(customEnd.value).getTime() + 86400_000; // 含当天
+      const day = new Date(`${customEnd.value}T00:00:00`);
+      return day.setDate(day.getDate() + 1);
     }
   }
   return rangeNow.value;
 });
+
+// 自定义日期可以只填一端查看，清除时必须明确两端，避免把空日期当作全部历史。
+const invalidSpendRange = computed(() => selectedRange.value === "custom" && (
+  (!customStart.value && customStartExact.value == null) ||
+  (!customEnd.value && customEndExact.value == null) ||
+  !(rangeStart.value >= 0 && rangeEnd.value > rangeStart.value)
+));
+const {
+  rows: spendRows,
+  loading: spendLoading,
+  error: spendError,
+  canClear: canClearSpend,
+  clear: clearSpend,
+  load: loadSpend,
+} = useStationSpend(() => {
+  rangeNow.value = Date.now();
+  return { startUnixMs: rangeStart.value, endUnixMs: rangeEnd.value };
+});
+
+const spendClearDisabled = computed(() => !canClearSpend.value || invalidSpendRange.value);
 
 // --- 模型筛选 ---
 const selectedModel = ref(""); // "" = 全部
@@ -601,7 +599,26 @@ function formatRate(v) {
         <div class="rounded-[8px] border border-[#343434] bg-[#1a1a1a] px-4 py-3">
           <div class="mb-3 flex items-center justify-between">
             <div class="text-sm font-medium text-white">站点消耗</div>
-            <div v-if="spendLoading" class="text-xs text-[#8f8f8f]">加载中...</div>
+            <div class="flex items-center gap-2">
+              <span
+                v-if="spendLoading"
+                class="text-xs text-[#8f8f8f]"
+              >
+                加载中...
+              </span>
+              <span
+                v-if="invalidSpendRange"
+                class="text-xs text-[#a3a3a3]"
+              >
+                清除前请选择有效的起止日期
+              </span>
+              <StationSpendClearButton
+                all-stations
+                current-range
+                :disabled="spendClearDisabled"
+                @clear="clearSpend"
+              />
+            </div>
           </div>
           <div v-if="spendError" class="rounded-[8px] border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]">{{ spendError }}</div>
           <div v-else-if="spendRows.length === 0" class="py-6 text-center text-xs text-[#8f8f8f]">暂无站点消耗数据</div>
@@ -613,6 +630,9 @@ function formatRate(v) {
                 <th class="py-2 pr-3 text-right font-normal">请求数</th>
                 <th class="py-2 pr-3 text-right font-normal">总 tokens</th>
                 <th class="py-2 text-right font-normal">花费</th>
+                <th class="w-12 py-2 text-right font-normal">
+                  操作
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -624,6 +644,13 @@ function formatRate(v) {
                 <td class="py-2 text-right" :class="row.estimatedCostUsd == null ? 'text-[#8f8f8f]' : 'text-[#6ee7a5]'" style="font-family: var(--font-num)">
                   <div>{{ formatSpend(row) }}</div>
                   <div v-if="row.pricingSource" class="mt-0.5 text-[10px] text-[#8f8f8f]">{{ pricingSourceLabel(row.pricingSource) }}</div>
+                </td>
+                <td class="py-2 text-right">
+                  <StationSpendClearButton
+                    :station="row.station"
+                    :disabled="spendClearDisabled"
+                    @clear="clearSpend"
+                  />
                 </td>
               </tr>
             </tbody>

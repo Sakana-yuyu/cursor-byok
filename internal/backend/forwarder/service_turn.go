@@ -8,6 +8,7 @@ import (
 	"cursor/internal/apperror"
 	runtimecore "cursor/internal/backend/agent/core"
 	modeladapter "cursor/internal/backend/agent/model"
+	"cursor/internal/cursor"
 	"cursor/internal/logger"
 	"encoding/json"
 	"errors"
@@ -329,7 +330,7 @@ func (service *Service) publishCheckpointWithOptionsAndAction(requestID string, 
 	if err != nil {
 		return err
 	}
-	projection, err := service.projector.ProjectCheckpointProjection(conversation)
+	projection, err := service.projector.projectCheckpointProjection(conversation, cursor.HasGrokBuildProfile())
 	if err != nil {
 		return err
 	}

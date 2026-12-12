@@ -1,18 +1,10 @@
 package modeladapter
 
 import (
-	"cursor/internal/modelcontext"
 	"strings"
-)
 
-var thinkingEffortRank = map[string]int{
-	"disabled": 0,
-	"low":      1,
-	"medium":   2,
-	"high":     3,
-	"xhigh":    4,
-	"max":      5,
-}
+	"cursor/internal/modelcontext"
+)
 
 // resolveEffectiveThinkingEffort 计算标准档位下本轮生效的思考强度：
 // 渠道配置值作为上限，运行时值超限被压回上限，运行时缺省时回落渠道值。
@@ -28,10 +20,7 @@ func resolveEffectiveThinkingEffort(runtimeValue string, configuredMaximum strin
 	if maximum == "" {
 		return runtimeEffort
 	}
-	if thinkingEffortRank[runtimeEffort] <= thinkingEffortRank[maximum] {
-		return runtimeEffort
-	}
-	return maximum
+	return modelcontext.CapThinkingEffort(runtimeEffort, maximum)
 }
 
 // resolveEffectiveThinkingEffortWithCustom 在标准逻辑上扩展渠道自定义思考档位：
@@ -61,8 +50,5 @@ func resolveEffectiveThinkingEffortWithCustom(runtimeValue string, configuredMax
 	if maximum == "" || runtimeIsCustom {
 		return runtimeEffort
 	}
-	if thinkingEffortRank[runtimeEffort] <= thinkingEffortRank[maximum] {
-		return runtimeEffort
-	}
-	return maximum
+	return modelcontext.CapThinkingEffort(runtimeEffort, maximum)
 }

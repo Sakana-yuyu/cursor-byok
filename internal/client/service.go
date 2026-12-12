@@ -379,6 +379,10 @@ func (s *ProxyService) GetRecentWorkspaceRoot() string {
 	return host.GetRecentWorkspaceRoot()
 }
 
+func (s *ProxyService) ClearProviderSpend(scope historymetrics.ProviderSpendScope) error {
+	return s.currentBackendHost().ClearProviderSpend(scope)
+}
+
 // ResetUsageMetrics 清空当前 backend writer 管理的用量统计。
 func (s *ProxyService) ResetUsageMetrics() error {
 	host := s.currentBackendHost()

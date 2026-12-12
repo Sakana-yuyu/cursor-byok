@@ -7,14 +7,15 @@ import (
 	"os/exec"
 	"strings"
 
+	"cursor/internal/cursor"
 	"cursor/internal/processutil"
 )
 
-// killCursorProcesses 结束所有 Cursor 编辑器进程（含其子进程）。
-// Windows 用 taskkill /F /IM Cursor.exe /T：/F 强制结束、/T 连带子进程树。
-// 即使部分进程不在（无匹配），taskkill 仍可能返回非零退出码，这里只关心
-// 是否真的「无法结束」，因此按输出内容判断而非仅凭退出码。
-func killCursorProcesses() error {
+// 新版独立客户端由窗口自行处理退出。仅旧版 Cursor 沿用原有的进程树退出逻辑。
+func closeCursorProcesses(executable string) error {
+	if cursor.HasGrokBuildProfile() || hasGrokBuildEngine(executable) {
+		return requestGrokBuildClose(executable)
+	}
 	cmd := exec.Command("taskkill", "/F", "/IM", "Cursor.exe", "/T")
 	processutil.HideWindow(cmd)
 	out, err := cmd.CombinedOutput()

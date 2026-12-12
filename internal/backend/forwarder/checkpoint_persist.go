@@ -72,10 +72,7 @@ func (service *Service) persistCheckpointDelta(stream *ActiveStream, conversatio
 		return nil
 	}
 
-	// 全程持有持久化互斥（锁序 persistMu → stream.mu）：定时器回调与同步 flush
-	// 并发进入时，后进入方会在前者完成后重新快照 CheckpointLastPersistedEntrySeq，
-	// pending 为空直接跳过落盘；否则两侧会各写一遍同一批条目（磁盘重复 + 内存
-	// checkpoint 被含重复条目的版本覆盖）。
+	// 与手动压缩、终态写入串行，始终先获取持久化锁再读取流快照。
 	stream.CheckpointPersistMu.Lock()
 	defer stream.CheckpointPersistMu.Unlock()
 
@@ -84,53 +81,45 @@ func (service *Service) persistCheckpointDelta(stream *ActiveStream, conversatio
 		stream.mu.Unlock()
 		return nil
 	}
+	// 只取消当前快照的计时器。磁盘写入期间新增的消息有自己的计时器。
+	if stream.CheckpointPersistTimer != nil {
+		stream.CheckpointPersistTimer.Stop()
+		stream.CheckpointPersistTimer = nil
+	}
 	conversation := cloneConversationFile(stream.CheckpointConversation)
 	lastPersisted := stream.CheckpointLastPersistedEntrySeq
+	stream.mu.Unlock()
+
 	var pending []HistoryEntry
 	for _, entry := range conversation.Entries {
 		if entry.Seq > lastPersisted {
 			pending = append(pending, entry)
 		}
 	}
-	stream.mu.Unlock()
-
-	if len(pending) > 0 {
-		persisted, assigned, err := service.store.AppendEntries(conversationID, resetEntrySequences(pending))
-		if err != nil {
-			return err
-		}
-		stream.mu.Lock()
-		if stream.CheckpointConversation != nil && persisted != nil {
-			if len(stream.CheckpointConversation.Entries) >= len(persisted.Entries) {
-				mergeConversationMetadata(stream.CheckpointConversation, persisted)
-			} else {
-				stream.CheckpointConversation = cloneConversationFile(persisted)
-			}
-		}
-		stream.CheckpointLastPersistedEntrySeq = maxEntrySeq(assigned)
-		if stream.CheckpointPersistTimer != nil {
-			stream.CheckpointPersistTimer.Stop()
-			stream.CheckpointPersistTimer = nil
-		}
-		stream.mu.Unlock()
-		conversation = cloneConversationFile(stream.CheckpointConversation)
+	if len(pending) == 0 {
+		return service.syncConversationRecord(conversationID, conversation)
 	}
 
-	if conversation == nil {
-		return nil
-	}
-	if err := service.syncConversationRecord(conversationID, conversation); err != nil {
+	// 在同一把文件锁下提交本轮用量和新增消息。存储层会重新分配新增序号。
+	conversation.NextEntrySeq = pending[0].Seq
+	persisted, err := service.store.SaveConversationWithEntries(conversationID, conversation, pending)
+	if err != nil {
 		return err
 	}
-
 	stream.mu.Lock()
 	defer stream.mu.Unlock()
-	if stream.CheckpointPersistTimer != nil {
-		stream.CheckpointPersistTimer.Stop()
-		stream.CheckpointPersistTimer = nil
-	}
-	if len(pending) == 0 {
-		stream.CheckpointLastPersistedEntrySeq = maxEntrySeq(conversationEntries(stream.CheckpointConversation))
+	stream.CheckpointLastPersistedEntrySeq = maxEntrySeq(persisted.Entries)
+	// 后台工具也能直接追加历史。保留磁盘上的结果，并给快照之后的消息重新编号。
+	current := stream.CheckpointConversation
+	if current != nil && len(persisted.Entries) > len(conversation.Entries) && len(current.Entries) >= len(conversation.Entries) {
+		late := current.Entries[len(conversation.Entries):]
+		current.Entries = persisted.Entries
+		current.ContextVersion = persisted.ContextVersion
+		current.NextEntrySeq = persisted.NextEntrySeq
+		current.NextTurnSeq = max(current.NextTurnSeq, persisted.NextTurnSeq)
+		if len(late) > 0 {
+			appendEntriesInPlace(current, resetEntrySequences(late))
+		}
 	}
 	return nil
 }

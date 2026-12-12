@@ -33,6 +33,8 @@ type Manager struct {
 	reloadError      string
 	selectionMu      sync.Mutex
 	selectionOffsets map[string]int
+	grokMu           sync.RWMutex
+	grokChats        map[legacyruntime.GrokBuildScope]legacyruntime.GrokBuildChoice
 	routingHistory   *routing.History
 	routingMetrics   *routing.MetricsSnapshot
 }
@@ -493,6 +495,27 @@ func (manager *Manager) RoutingMode(ctx context.Context) string {
 	return manager.currentConfig().Routing.Mode
 }
 
+// GrokBuildMode 使用 RoutingMode 刚刷新的同一份路由配置。
+func (manager *Manager) GrokBuildMode() string {
+	if manager == nil {
+		return "native"
+	}
+	route := manager.currentConfig().Routing
+	// 本地资料暂停官方配套服务，保留原账号接入方式，切回时无需恢复备份。
+	if route.localGrokProfile() {
+		return "profile"
+	}
+	return route.GrokBuildMode
+}
+
+func (manager *Manager) GrokBuildModelID() string {
+	route := manager.Current().Routing
+	if route.Mode != "local" {
+		return ""
+	}
+	return route.grokDefaultID()
+}
+
 func (manager *Manager) Subscribe(listener func(Config)) func() {
 	if manager == nil || listener == nil {
 		return func() {}
@@ -512,7 +535,10 @@ func (manager *Manager) Subscribe(listener func(Config)) func() {
 }
 
 func (manager *Manager) LegacyRuntimeSnapshot(_ context.Context) (legacyruntime.RuntimeConfigSnapshot, error) {
-	cfg := manager.Current()
+	return manager.Current().runtimeSnapshot(), nil
+}
+
+func (cfg Config) runtimeSnapshot() legacyruntime.RuntimeConfigSnapshot {
 	adapters := make([]legacyruntime.ModelAdapterConfig, 0, len(cfg.ModelAdapters))
 	for _, item := range cfg.ModelAdapters {
 		adapters = append(adapters, legacyruntime.ModelAdapterConfig{
@@ -531,6 +557,7 @@ func (manager *Manager) LegacyRuntimeSnapshot(_ context.Context) (legacyruntime.
 			TooltipData:                 item.TooltipData,
 			ModelID:                     item.ModelID,
 			ReasoningEffort:             item.ReasoningEffort,
+			CustomThinkingEfforts:       item.CustomThinkingEfforts,
 			OpenAIEndpoint:              item.OpenAIEndpoint,
 			OpenAIRequestGroup:          item.OpenAIRequestGroup,
 			OpenAIExtraParamsEnabled:    item.OpenAIExtraParamsEnabled,
@@ -555,7 +582,7 @@ func (manager *Manager) LegacyRuntimeSnapshot(_ context.Context) (legacyruntime.
 		ObservabilityLogEnabled:   cfg.Log,
 		ProviderStreamIdleTimeout: cfg.ProviderStreamIdleTimeout,
 		ModelAdapters:             adapters,
-	}, nil
+	}
 }
 
 func (manager *Manager) setCurrent(cfg Config) {
