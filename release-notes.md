@@ -1,30 +1,29 @@
-## v1.0.28
+## v1.0.29
 
-> 本版包含未能发布的 v1.0.27 的全部改动；原标签保留，不替换已推送的版本。
+### Grok Build
 
-### 兼容
+- 适配 Grok Build 3.34.14 的原生对话、流式响应、工具回传和取消重试。支持本地模型与官方配套服务协同使用。
+- Windows x64 和 ARM64 优先使用客户端原生模型菜单。遇到锁定入口时，可在输入框旁使用支持搜索的双层本地菜单。
+- 支持原账号与本地资料切换，分别保存默认模型。两种资料沿用客户端官方登录，实际订阅和服务权限由原账号决定。
 
-- **适配 Cursor 3.32.24 协议**：用最新版 Cursor 安装包重新提取协议（24976 个字段全部解析成功，两次提取字节一致），核心 RPC 路径零变动，旧版本客户端继续兼容。
-- **协议提取器更准确**：放行 Cursor 真实定义的嵌套消息字段（如 `PluginMcpServerLink.Unknown`），占位字段检测仍拦截真正的解析失败。
-- **MCP 策略拦截原因模型可见**：Cursor 3.32 起 MCP 错误附带策略拦截原因（服务器被关闭/不在允许列表/命中拒绝列表等），现在会转成模型可读文本，模型不再盲目重试被禁工具。
-- **MCP 应用文档重放保护**：新增的 `McpAppDocument`（text/meta_json）纳入重放截断，超大文档不再撑爆会话上下文。
-- **工具能力清单同步 3.32**：移除已删除的 14 条 Pi* 工具族条目，补登 ComputerUseEndTurn、Start/StopProjectUpdates、ManageAccess、Execute 展示类型。
+### 自动配置
 
-### 修复
+- 补充 GPT-6.3 Astra、GPT-6.2 Sol / Astra、GPT-6.1 Terra、Claude Fable / Mythos 5.2、Gemini 4、Qwen3.8 Max 等型号，识别 DeepSeek Flash 新旧名称和 Grok Build 的模型前缀。
+- 校正上下文、最大输出、视觉能力、推理档位和参考价格。已设置的较小上下文窗口会保留。[查看模型参数与来源](https://github.com/Sakana-yuyu/cursor-byok/blob/v1.0.29/docs/model-catalog-2026-12.md)
 
-- **修复 macOS DMG 打包空间不足失败**：显式指定 `-fs HFS+` 与按源目录动态加余量的 `-size`（含重试扩容），避免 macOS runner 上 `hdiutil create -srcfolder` 默认 APFS 卷估算偏紧导致 `No space left on device`。
+### 统计与站点消耗
 
-### 工程验证
+- 修复 Grok Build 原生对话漏计。工具回传和重试共用一轮，预热、总结和子代理调用不单独计数。
+- 首页「全部」使用累计轮次，自定义日期按本地自然日统计。可识别的旧版记录只读估算，历史文件保持原样。
+- 支持按站点、时间范围或全部清除站点消耗，保留站点余额、轮次和请求明细。清除后无法撤销。
 
-- 两次协议提取字节级一致性校验；MCP 策略拦截文本与文档截断保护新增回归测试；proto、backend、forwarder 全量测试通过。
-
-> **Windows 用户注意**：安装时若被 SmartScreen 拦截，请先确认下载来源和文件可信；可信时可点击「更多信息」->「仍要运行」。
+升级前请保存工作，等任务结束后正常退出 Grok Build 和旧助手，避免两个版本同时占用本地代理端口。
 
 ### 下载哪个文件？（按系统选择）
 
-- **Windows 64 位**：`cursor-byok-1.0.28-windows-x64-installer.exe`（安装版）或 `cursor-byok-1.0.28-windows-x64.zip`（绿色版）
-- **Windows ARM64**：`cursor-byok-1.0.28-windows-arm64-installer.exe` 或 `cursor-byok-1.0.28-windows-arm64.zip`
-- **Windows 32 位**：`cursor-byok-1.0.28-windows-x32-installer.exe` 或 `cursor-byok-1.0.28-windows-x32.zip`
-- **macOS Apple Silicon**：`cursor-byok-1.0.28-macos-arm64.dmg` 或 `cursor-byok-1.0.28-macos-arm64.tar.gz`
-- **macOS Intel**：`cursor-byok-1.0.28-macos-x64.dmg` 或 `cursor-byok-1.0.28-macos-x64.tar.gz`
-- **Linux 64 位**：`cursor-byok-1.0.28-linux-x64.tar.gz`
+- **Windows 64 位**　`cursor-byok-1.0.29-windows-x64-installer.exe`（安装版）或 `cursor-byok-1.0.29-windows-x64.zip`（绿色版）
+- **Windows ARM64**　`cursor-byok-1.0.29-windows-arm64-installer.exe` 或 `cursor-byok-1.0.29-windows-arm64.zip`
+- **Windows 32 位**　`cursor-byok-1.0.29-windows-x32-installer.exe` 或 `cursor-byok-1.0.29-windows-x32.zip`
+- **macOS Apple Silicon**　`cursor-byok-1.0.29-macos-arm64.dmg` 或 `cursor-byok-1.0.29-macos-arm64.tar.gz`
+- **macOS Intel**　`cursor-byok-1.0.29-macos-x64.dmg` 或 `cursor-byok-1.0.29-macos-x64.tar.gz`
+- **Linux 64 位**　`cursor-byok-1.0.29-linux-x64.tar.gz`
