@@ -651,15 +651,19 @@ export async function ResetUsageMetrics() {
   recordPreviewCall("ResetUsageMetrics");
   previewSpendRows = [];
 }
-export const GetMetricsRangeSummary = () => Promise.resolve({
-  requestCount: 0,
-  inputTokens: 0,
-  outputTokens: 0,
-  cacheReadTokens: 0,
-  cacheWriteTokens: 0,
-  totalTokens: 0,
-  cacheRate: null,
-});
+export async function GetMetricsRangeSummary(start, end, model) {
+  if (previewTestPlan?.turnSummary) recordPreviewCall("GetMetricsRangeSummary", [start, end, model]);
+  return {
+    requestCount: 0,
+    inputTokens: 0,
+    outputTokens: 0,
+    cacheReadTokens: 0,
+    cacheWriteTokens: 0,
+    totalTokens: 0,
+    cacheRate: null,
+    ...previewTestPlan?.turnSummary,
+  };
+}
 export const GetMetricsTokenBuckets = () => Promise.resolve([]);
 let previewSpendRows = clone(previewTestPlan?.providerSpend ?? [
   { station: "https://api.openai.com", provider: "gpt-4.1-mini", providerCalls: 128, inputTokens: 8421300, outputTokens: 512300, cacheReadTokens: 3210000, cacheWriteTokens: 890000, totalTokens: 13033400, estimatedCostUsd: 12.8412, currency: "USD", pricingSource: "official" },

@@ -534,15 +534,7 @@ export function fetchRecentRequestMetricsDegradedCount() {
 
 export function fetchMetricsRangeSummary(startUnixMs = 0, endUnixMs = 0, model = "") {
   return desktopOrMock(
-    {
-      requestCount: 0,
-      inputTokens: 0,
-      outputTokens: 0,
-      cacheReadTokens: 0,
-      cacheWriteTokens: 0,
-      totalTokens: 0,
-      cacheRate: null,
-    },
+    () => GetMetricsRangeSummary(startUnixMs, endUnixMs, model),
     "@bindings/cursor/internal/bridge/metricsservice.js",
     "GetMetricsRangeSummary",
     [startUnixMs, endUnixMs, model],
