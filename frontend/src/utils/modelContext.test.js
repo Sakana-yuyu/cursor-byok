@@ -41,11 +41,11 @@ test("前端与 Go 嵌入同一份目录，顺序与能力字段不漂移", () =
 test("特定型号优先于 GPT6 家族估算，且保留输出及思考能力", () => {
   for (const id of ["gpt-6.1-sol", " models/GPT_6.1_SOL ", "provider/gpt-6.1-sol-latest"]) {
     const cap = resolveModelCapabilities(id);
-    assert.equal(cap.contextWindowTokens, 272000);
+    assert.equal(cap.contextWindowTokens, 1050000);
     assert.equal(cap.maxOutputTokens, 128000);
     assert.equal(cap.source, "builtin_catalog");
-    assert.ok(cap.reasoningEfforts.includes("none"));
-    assert.equal(resolveModelContextWindow(id).tokens, 272000);
+    assert.ok(!cap.reasoningEfforts.includes("none"));
+    assert.equal(resolveModelContextWindow(id).tokens, 1050000);
   }
   assert.equal(resolveModelCapabilities("Qwen/Qwen3.8-Max-Preview").contextWindowTokens, 1000000);
   assert.equal(resolveModelCapabilities("MiniMax/M3.1-Flash").displayName, "MiniMax-M3.1-Flash");
@@ -82,6 +82,24 @@ test("明确的小窗口与来源未知旧值不因识别而放大", () => {
   assert.equal(contextWindowTokensForModel("gpt-6.1-sol", 32000), 32000);
   assert.equal(contextWindowTokensForModel("gpt-6.1-sol", "64000"), 64000);
   assert.equal(contextWindowTokensForModel("unknown-model", 16000), 16000);
-  assert.equal(contextWindowTokensForModel("gpt-6.1-sol", 0), 272000);
+  assert.equal(contextWindowTokensForModel("gpt-6.1-sol", 0), 1050000);
   assert.equal(contextWindowTokensForModel("unknown-model", 0), 0);
+});
+test("新型号命中专用规则，保留带命名空间和日期的写法", () => {
+  for (const [id, name, context, output] of [
+    ["openai/GPT_6.2_SOL", "GPT-6.2 Sol", 1050000, 128000],
+    ["gpt-6.3-astra", "GPT-6.3 Astra", 1050000, 128000],
+    ["claude-fable-5-2", "Claude Fable 5.2", 1000000, 128000],
+    ["models/gemini-4-carbon", "Gemini 4 Carbon", 1048576, 65536],
+    ["deepseek-flash", "DeepSeek V4.1 Flash", 1048576, 393216],
+    ["deepseek-v4.1-flash-1017", "DeepSeek V4.1 Flash", 1048576, 393216],
+    ["qwen3.8-max-2026-09-02", "Qwen3.8-Max", 1000000, 131072],
+    ["cursor-grok-4.6-medium", "Grok 4.6", 500000, 32768],
+  ]) {
+    const cap = resolveModelCapabilities(id);
+    assert.equal(cap.displayName, name);
+    assert.equal(cap.contextWindowTokens, context);
+    assert.equal(cap.maxOutputTokens, output);
+    assert.equal(cap.source, "builtin_catalog");
+  }
 });

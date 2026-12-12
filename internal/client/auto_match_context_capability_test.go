@@ -181,7 +181,7 @@ func TestAutoMatchCatalogSmallWindowRoundTripReportsCapability(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if result.Changed || result.Details[0].After != 32000 || result.Details[0].CapabilityTokens != 272000 || result.Details[0].MaxOutputTokens != 128000 {
+		if result.Changed || result.Details[0].After != 32000 || result.Details[0].CapabilityTokens != 1050000 || result.Details[0].MaxOutputTokens != 128000 {
 			t.Fatalf("round %d: %+v", round, result)
 		}
 	}
@@ -202,6 +202,54 @@ func TestAutoMatchBucketSeparatesMetadataCredentials(t *testing.T) {
 		change(&other)
 		if probeBucketKey(base) == probeBucketKey(other) {
 			t.Fatal("different catalog identities must not share a bucket")
+		}
+	}
+}
+
+func TestAutoMatchCurrentCatalog(t *testing.T) {
+	service := newAutoMatchTestService(t)
+	cfg := serverconfig.DefaultConfig()
+	cfg.AutoMatchContextWindow = true
+	cases := []struct {
+		id             string
+		window, output int
+	}{
+		{"openai/gpt-6.3-astra", 1050000, 128000},
+		{"gpt-6.2-sol", 1050000, 128000},
+		{"gpt-6.2-astra", 1050000, 128000},
+		{"gpt-6.1-terra", 1050000, 128000},
+		{"gpt-6-sol", 1050000, 128000},
+		{"claude-fable-5-2", 1000000, 128000},
+		{"claude-mythos-5.2", 1000000, 128000},
+		{"models/gemini-4-carbon", 1048576, 65536},
+		{"gemini-4-neon", 1048576, 65536},
+		{"gemini-4-hydrogen", 1048576, 65536},
+		{"deepseek-flash", 1048576, 393216},
+		{"deepseek-v4.1-flash-1017", 1048576, 393216},
+		{"deepseek-v4-pro-0813", 1048576, 393216},
+		{"qwen3.8-max", 1000000, 131072},
+		{"cursor-grok-4.7-fast", 500000, 32768},
+	}
+	cfg.ModelAdapters = nil
+	for _, tc := range cases {
+		a := autoMatchTestAdapter(tc.id, 0)
+		a.DisplayName = tc.id
+		cfg.ModelAdapters = append(cfg.ModelAdapters, a)
+	}
+	if err := service.SaveUserConfig(cfg); err != nil {
+		t.Fatal(err)
+	}
+	result, err := service.AutoMatchContextWindows(context.Background(), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(result.Details) != len(cases) {
+		t.Fatalf("自动匹配条目数 %d，期望 %d", len(result.Details), len(cases))
+	}
+	for i, tc := range cases {
+		got := result.Details[i]
+		if got.After != tc.window || got.MaxOutputTokens != tc.output {
+			t.Errorf("%s 上下文和输出 = %d/%d，期望 %d/%d", tc.id, got.After, got.MaxOutputTokens, tc.window, tc.output)
 		}
 	}
 }

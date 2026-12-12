@@ -86,7 +86,7 @@ func TestAutoMatchDowngradesOverfilledWindow(t *testing.T) {
 	if err != nil {
 		t.Fatalf("load config: %v", err)
 	}
-	if got := loaded.ModelAdapters[0].ContextWindowTokens; got != 1_000_000 {
-		t.Fatalf("context window = %d, want 1000000 (catalog value)", got)
+	if got := loaded.ModelAdapters[0].ContextWindowTokens; got != 1_048_576 {
+		t.Fatalf("context window = %d, want 1048576 (catalog value)", got)
 	}
 }

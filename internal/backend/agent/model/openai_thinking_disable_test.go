@@ -30,6 +30,9 @@ func TestOpenAIThinkingDisableKindMiMo(t *testing.T) {
 		// 回归：reasoning_none 分支（gpt-5.1+/gpt-6）
 		{name: "gpt-5.1", baseURL: "https://api.openai.com/v1", modelID: "gpt-5.1", endpoint: "/chat/completions", want: "reasoning_none"},
 		{name: "gpt-6", baseURL: "https://api.openai.com/v1", modelID: "gpt-6", endpoint: "/chat/completions", want: "reasoning_none"},
+		{name: "Sol 拒绝 none", baseURL: "https://api.openai.com/v1", modelID: "gpt-6.2-sol", endpoint: "/responses", want: ""},
+		{name: "Astra 拒绝 none", baseURL: "https://api.openai.com/v1", modelID: "gpt-6.3-astra", endpoint: "/responses", want: ""},
+		{name: "Terra 支持 none", baseURL: "https://api.openai.com/v1", modelID: "gpt-6.1-terra", endpoint: "/responses", want: "reasoning_none"},
 		// 回归：未知 provider 不做 disable
 		{name: "unknown provider", baseURL: "https://api.unknown-llm.com/v1", modelID: "some-model", endpoint: "/chat/completions", want: ""},
 	}

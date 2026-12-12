@@ -26,7 +26,7 @@ func TestCatalogLoadsSharedRulesInOrder(t *testing.T) {
 func TestSpecificCapabilityAndEstimateSources(t *testing.T) {
 	for _, id := range []string{"gpt-6.1-sol", "models/GPT_6.1_SOL", "provider/gpt-6.1-sol-latest"} {
 		cap := Capabilities(id)
-		if cap == nil || cap.ContextWindowTokens != 272000 || cap.MaxOutputTokens != 128000 || cap.Source != "builtin_catalog" {
+		if cap == nil || cap.ContextWindowTokens != 1050000 || cap.MaxOutputTokens != 128000 || cap.Source != "builtin_catalog" {
 			t.Fatalf("%s: %+v", id, cap)
 		}
 	}
@@ -89,7 +89,7 @@ func TestWindowTokensFromSpreadsheetRules(t *testing.T) {
 		"grok-4.5":                 500_000,
 		"grok-4.20-fast":           1_000_000,
 		"Qwen/Qwen3.8-Max-Preview": 1_000_000,
-		"deepseek-v4-pro":          1_000_000,
+		"deepseek-v4-pro":          1_048_576,
 		"kimi-k2.6":                256_000,
 		"glm-5.2":                  1_000_000,
 		"glm-5.3":                  1_000_000,
@@ -97,7 +97,7 @@ func TestWindowTokensFromSpreadsheetRules(t *testing.T) {
 		"glm-4-long":               1_000_000,
 		"claude-fable-5-1":         1_000_000,
 		"claude-opus-5":            1_000_000,
-		"gpt-6-astra":              1_048_576,
+		"gpt-6-astra":              1_050_000,
 		"gemini-3.8-flash":         1_048_576,
 	}
 	for modelID, want := range tests {
@@ -153,9 +153,9 @@ func TestCapabilitiesKnownModels(t *testing.T) {
 		{"gpt-5", true, true, true, 1_000_000},
 		// Gemini 2.5 — 支持视觉和音频（官方 2M 上下文）
 		{"gemini-2.5-pro", true, true, true, 2_000_000},
-		// DeepSeek V4 — 不支持视觉
-		{"deepseek-v4-flash", false, false, true, 1_000_000},
-		{"deepseek-v4-pro", false, false, true, 1_000_000},
+		// 官网旧版 Flash 别名已转到支持图片的新版，Pro 仍为纯文本。
+		{"deepseek-v4-flash", true, true, true, 1_048_576},
+		{"deepseek-v4-pro", false, true, true, 1_048_576},
 		// Kimi K2.6 — 不支持视觉
 		{"kimi-k2.6", false, false, true, 256_000},
 		// Kimi 3.0 / K3 — 多模态，支持视觉（回归：曾误判为纯文本导致图片被剥离）
@@ -260,7 +260,7 @@ func TestNormalizeModelID(t *testing.T) {
 }
 
 func TestSupportsVisionKnownModels(t *testing.T) {
-	mustTrue := []string{"claude-sonnet-4.6", "gpt-4o", "gemini-2.5-pro", "grok-4.5"}
+	mustTrue := []string{"deepseek-v4-flash", "claude-sonnet-4.6", "gpt-4o", "gemini-2.5-pro", "grok-4.5"}
 	for _, id := range mustTrue {
 		got := SupportsVision(id)
 		if got == nil || !*got {
@@ -268,7 +268,7 @@ func TestSupportsVisionKnownModels(t *testing.T) {
 		}
 	}
 
-	mustFalse := []string{"deepseek-v4-flash", "kimi-k2.6", "deepseek-v4-pro", "moonshot-v1"}
+	mustFalse := []string{"kimi-k2.6", "deepseek-v4-pro", "moonshot-v1"}
 	for _, id := range mustFalse {
 		got := SupportsVision(id)
 		if got == nil || *got {
@@ -422,7 +422,7 @@ func TestCapabilitiesOctober2026Models(t *testing.T) {
 		{"claude-opus-5-5-thinking", "Claude Opus 5.5", 1_000_000, true, 4, 20, 0.4, []string{"low", "medium", "high", "xhigh", "max"}, false},
 		{"claude-sonnet-5.5", "Claude Sonnet 5.5", 1_000_000, true, 2, 10, 0.1, []string{"low", "medium", "high", "xhigh", "max"}, false},
 		{"claude-sonnet-5-5", "Claude Sonnet 5.5", 1_000_000, true, 2, 10, 0.1, []string{"low", "medium", "high", "xhigh", "max"}, false},
-		{"gpt-6-luna", "GPT-6 Luna", 1_048_576, true, 0.1, 0.5, 0.01, []string{"none", "low", "medium", "high", "xhigh"}, false},
+		{"gpt-6-luna", "GPT-6 Luna", 1_050_000, true, 0.1, 0.5, 0.01, []string{"none", "low", "medium", "high", "xhigh", "max"}, false},
 		{"composer-2.5", "Composer 2.5", 200_000, false, 0.5, 2.5, 0, nil, true},
 		// MiniMax-M3.1-Flash：思考为 enabled/adaptive 开关式（无枚举档位，efforts=nil）
 		{"minimax-m3.1-flash", "MiniMax-M3.1-Flash", 1_000_000, true, 0.15, 0.6, 0.015, nil, false},
@@ -431,8 +431,8 @@ func TestCapabilitiesOctober2026Models(t *testing.T) {
 		{"m3.1-flash", "MiniMax-M3.1-Flash", 1_000_000, true, 0.15, 0.6, 0.015, nil, false},
 		// 2026-10 第二批：国内外新模型
 		{"claude-haiku-5.5", "Claude Haiku 5.5", 1_000_000, true, 0.1, 0.5, 0.01, nil, false},
-		{"gpt-6.1-sol", "GPT-6.1 Sol", 272_000, true, 2, 10, 0.1, []string{"none", "low", "medium", "high", "xhigh", "max"}, false},
-		{"deepseek-v4.1-flash", "DeepSeek V4.1 Flash", 1_048_576, true, 0.3, 1.2, 0.006, nil, false},
+		{"gpt-6.1-sol", "GPT-6.1 Sol", 1_050_000, true, 2, 10, 0.1, []string{"low", "medium", "high", "xhigh", "max"}, false},
+		{"deepseek-v4.1-flash", "DeepSeek V4.1 Flash", 1_048_576, true, 0.3, 1.2, 0.006, []string{"none", "low", "high", "max"}, false},
 		{"qwen3.8-flash", "Qwen3.8-Flash", 1_000_000, true, 0.15, 0.47, 0.015, nil, false},
 		{"doubao-seed-2-1-pro", "Doubao Seed 2.1 Pro", 1_000_000, true, 6, 30, 1.2, nil, false},
 		{"doubao-seed-2.1-pro-0915", "Doubao Seed 2.1 Pro", 1_000_000, true, 6, 30, 1.2, nil, false},

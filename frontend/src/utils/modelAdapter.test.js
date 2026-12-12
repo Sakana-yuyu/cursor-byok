@@ -143,7 +143,7 @@ test("保存与重新归一化往返保留小窗口，能力识别不覆盖渠�
       const saved = JSON.parse(JSON.stringify(normalizeModelAdapter(original)));
       const reloaded = normalizeModelAdapter(saved);
       assert.equal(reloaded.contextWindowTokens, 32000, `${source}/${field}`);
-      assert.equal(resolveModelCapabilities(reloaded.modelID).contextWindowTokens, 272000);
+      assert.equal(resolveModelCapabilities(reloaded.modelID).contextWindowTokens, 1050000);
       assert.equal(reloaded.maxCompletionTokens, 0);
     }
   }
