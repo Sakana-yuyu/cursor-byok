@@ -12,6 +12,9 @@ async function openSpend(page, path, providerSpend, overrides = {}) {
   await page.goto(path);
 }
 
+// 会话分析页的站点消耗默认收起，断言明细前先展开。
+const expandSpend = (page) => page.getByRole("button", { name: /^站点消耗/ }).click();
+
 function mutations(page) {
   return page.evaluate(() => JSON.parse(localStorage.getItem("cursor-byok.browser-preview.calls") || "[]")
     .filter(({ name }) => ["ClearProviderSpend", "ResetUsageMetrics"].includes(name)));
@@ -53,6 +56,7 @@ test("会话分析清除近24小时后，范围外的消耗仍可查看", async 
     spend("星河", "旧渠道", 7, 48 * 60), spend("星河", "新渠道", 2), spend("蓝海", "其他渠道", 1),
   ]);
   const all = button(page, "清空当前范围的站点消耗");
+  await expandSpend(page);
   await expect(button(page, "清除星河的消耗")).toHaveCount(1);
   await expect(page.getByText("旧渠道")).toHaveCount(0);
   await all.scrollIntoViewIfNeeded();
@@ -98,6 +102,7 @@ test("自定义清除按本地自然日取值，起止日期没选全时不能�
     { ...spend("第二天", "d", 4), atUnixMs: end },
   ]);
   const all = button(page, "清空当前范围的站点消耗");
+  await expandSpend(page);
   await button(page, "自定义").click();
   await expect(page.getByText("前一天", { exact: true })).toBeVisible();
   await expect(all).toBeDisabled();
