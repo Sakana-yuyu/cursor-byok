@@ -2,12 +2,18 @@
 // 年度使用热力日历（GitHub 风格）：最近 53 周 × 7 天，按天聚合 provider_call 的
 // token 消耗总量分档着色。数据由父组件传入（不受页面时间范围 chips 影响），
 // 组件自身无状态、不拉数据，浏览器预览下同样可用。
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import { formatCompactInteger } from "@/utils/numberFormat";
 
 const props = defineProps({
   events: { type: Array, default: () => [] },
+  // collapsible：标题行变为折叠开关，收起时只保留标题与汇总数字，
+  // 供信息密度高的页面（如指标详情）压缩首屏高度。
+  collapsible: { type: Boolean, default: false },
+  defaultExpanded: { type: Boolean, default: true },
 });
+
+const expanded = ref(props.defaultExpanded);
 
 const WEEK_COUNT = 53;
 
@@ -134,8 +140,31 @@ const summary = computed(() => {
 </script>
 
 <template>
-  <div class="border border-[var(--border-1)] bg-[var(--bg-card)] px-4 py-3">
-    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+  <div class=" border border-[var(--border-1)] bg-[var(--bg-card)] px-4 py-3">
+    <button
+      v-if="collapsible"
+      type="button"
+      class="mb-3 flex w-full flex-wrap items-center justify-between gap-2 text-left"
+      :aria-expanded="expanded"
+      @click="expanded = !expanded"
+    >
+      <div class="text-sm font-medium text-[var(--text-primary)]">年度使用热力图</div>
+      <div class="center-row gap-2">
+        <div class="text-xs text-[var(--text-secondary)]">
+          {{ summary.activeDays }} 个活跃日 · {{ formatCompactInteger(summary.totalCount) }} 次调用 ·
+          {{ formatCompactInteger(summary.totalTokens) }} tokens
+        </div>
+        <span
+          class="icon-[mdi--chevron-down] text-[16px] text-[var(--text-secondary)] transition-transform"
+          :class="expanded ? 'rotate-180' : ''"
+          aria-hidden="true"
+        />
+      </div>
+    </button>
+    <div
+      v-else
+      class="mb-3 flex flex-wrap items-center justify-between gap-2"
+    >
       <div class="text-sm font-medium text-white">年度使用热力图</div>
       <div class="text-xs text-[var(--text-secondary)]">
         {{ summary.activeDays }} 个活跃日 · {{ formatCompactInteger(summary.totalCount) }} 次调用 ·
@@ -143,7 +172,7 @@ const summary = computed(() => {
       </div>
     </div>
 
-    <div class="overflow-x-auto">
+    <div v-show="!collapsible || expanded" class="overflow-x-auto">
       <div class="min-w-max">
         <div class="flex gap-[3px] pl-[22px]">
           <div
@@ -179,7 +208,7 @@ const summary = computed(() => {
       </div>
     </div>
 
-    <div class="mt-2 flex items-center justify-end gap-1 text-[10px] text-[var(--text-secondary)]">
+    <div v-show="!collapsible || expanded" class="mt-2 flex items-center justify-end gap-1 text-[10px] text-[var(--text-secondary)]">
       <span>少</span>
       <div
         v-for="(color, i) in LEVEL_COLORS"

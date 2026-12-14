@@ -301,6 +301,11 @@ const {
   rangeNow.value = Date.now();
   return { startUnixMs: rangeStart.value, endUnixMs: rangeEnd.value };
 });
+// 站点消耗默认收起以压缩首屏信息量；加载失败时自动展开，避免错误被折叠隐藏。
+const spendExpanded = ref(false);
+watch(spendError, (val) => {
+  if (val) spendExpanded.value = true;
+});
 
 const spendClearDisabled = computed(() => !canClearSpend.value || invalidSpendRange.value);
 
@@ -577,37 +582,42 @@ function formatRate(v) {
           </div>
         </div>
 
-        <!-- ECharts 折线图 -->
-        <div class="border border-[var(--border-1)] bg-[var(--bg-card)] p-3">
-          <div ref="chartContainer" class="h-[380px] w-full"></div>
-        </div>
-
-        <div class="border border-[var(--border-1)] bg-[var(--bg-card)] px-4 py-3">
-          <div class="mb-2 text-xs text-[var(--text-secondary)]">图例说明</div>
-          <div class="grid grid-cols-2 gap-2 text-xs text-[var(--text-secondary)] md:grid-cols-3">
-            <span class="center-row gap-1.5"><i class="size-2.5 rounded-full bg-[#60a5fa]" />输入 Token（用户发送的内容）</span>
-            <span class="center-row gap-1.5"><i class="size-2.5 rounded-full bg-[#34d399]" />输出 Token（模型生成的内容）</span>
-            <span class="center-row gap-1.5"><i class="size-2.5 rounded-full bg-[#fbbf24]" />缓存读取（从缓存复用的内容）</span>
-            <span class="center-row gap-1.5"><i class="size-2.5 rounded-full bg-[#f87171]" />缓存写入（写入缓存的内容）</span>
-            <span class="center-row gap-1.5"><i class="size-2.5 rounded-full bg-[#a78bfa]" />总消耗（以上四项之和）</span>
-            <span class="center-row gap-1.5"><i class="size-2.5 rounded-full bg-[#22d3ee]" />缓存率（缓存读取占输入比例）</span>
+        <!-- ECharts 折线图：图例说明并入卡片底部，减少一张独立卡片 -->
+        <div class=" border border-[var(--border-1)] bg-[var(--bg-card)] p-3">
+          <div ref="chartContainer" class="h-[340px] w-full"></div>
+          <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-[var(--border-1)] px-1 pt-2 text-[11px] text-[var(--text-primary)]">
+            <span class="center-row gap-1.5" title="用户发送的内容"><i class="size-2 rounded-full bg-[#60a5fa]" />输入</span>
+            <span class="center-row gap-1.5" title="模型生成的内容"><i class="size-2 rounded-full bg-[#34d399]" />输出</span>
+            <span class="center-row gap-1.5" title="从缓存复用的内容"><i class="size-2 rounded-full bg-[#fbbf24]" />缓存读取</span>
+            <span class="center-row gap-1.5" title="写入缓存的内容"><i class="size-2 rounded-full bg-[#f87171]" />缓存写入</span>
+            <span class="center-row gap-1.5" title="以上四项之和"><i class="size-2 rounded-full bg-[#a78bfa]" />总消耗</span>
+            <span class="center-row gap-1.5" title="缓存读取占输入比例"><i class="size-2 rounded-full bg-[#22d3ee]" />缓存率</span>
           </div>
         </div>
 
-        <!-- 年度使用热力图（固定最近一年，不随时间范围筛选） -->
-        <UsageHeatmapCalendar :events="heatmapEvents" />
+        <!-- 年度使用热力图（固定最近一年，不随时间范围筛选）：默认收起压缩首屏，
+             汇总数字仍展示在标题行 -->
+        <UsageHeatmapCalendar :events="heatmapEvents" collapsible :default-expanded="false" />
 
-        <!-- 站点消耗（按中转站聚合） -->
-        <div class="border border-[var(--border-1)] bg-[var(--bg-card)] px-4 py-3">
-          <div class="mb-3 flex items-center justify-between">
-            <div class="text-sm font-medium text-[var(--text-primary)]">站点消耗</div>
-            <div class="flex items-center gap-2">
-              <span
-                v-if="spendLoading"
-                class="text-xs text-[var(--text-secondary)]"
-              >
-                加载中...
-              </span>
+        <!-- 站点消耗（按中转站聚合）：默认收起，出错时自动展开提示 -->
+        <div class=" border border-[var(--border-1)] bg-[var(--bg-card)] px-4 py-3">
+          <div class="flex items-center gap-2">
+          <button
+            type="button"
+            class="flex min-w-0 flex-1 items-center justify-between gap-2 text-left"
+            :aria-expanded="spendExpanded"
+            @click="spendExpanded = !spendExpanded"
+          >
+            <div class="center-row gap-3">
+              <div class="text-sm font-medium text-[var(--text-primary)]">站点消耗</div>
+              <div class="text-xs text-[var(--text-secondary)]">{{ spendLoading ? "加载中..." : `${spendRows.length} 个站点` }}</div>
+            </div>
+            <span
+              class="icon-[mdi--chevron-down] shrink-0 text-[16px] text-[var(--text-secondary)] transition-transform"
+              :class="spendExpanded ? 'rotate-180' : ''"
+              aria-hidden="true"
+            />
+          </button>
               <span
                 v-if="invalidSpendRange"
                 class="text-xs text-[var(--text-secondary)]"
@@ -620,43 +630,44 @@ function formatRate(v) {
                 :disabled="spendClearDisabled"
                 @clear="clearSpend"
               />
-            </div>
           </div>
-          <div v-if="spendError" class="border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]">{{ spendError }}</div>
-          <div v-else-if="spendRows.length === 0" class="py-6 text-center text-xs text-[var(--text-secondary)]">暂无站点消耗数据</div>
-          <table v-else class="w-full text-xs">
-            <thead>
-              <tr class="border-b border-[var(--border-1)] text-left text-[11px] uppercase tracking-wider text-[var(--text-faint)]">
-                <th class="py-2 pr-3 font-normal">站点</th>
-                <th class="py-2 pr-3 font-normal">渠道</th>
-                <th class="py-2 pr-3 text-right font-normal">请求数</th>
-                <th class="py-2 pr-3 text-right font-normal">总 tokens</th>
-                <th class="py-2 text-right font-normal">花费</th>
-                <th class="w-12 py-2 text-right font-normal">
-                  操作
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="(row, i) in spendRows" :key="i" class="border-b border-[var(--border-1)] text-[var(--text-secondary)] last:border-0">
-                <td class="py-2 pr-3 text-[var(--text-primary)]">{{ row.station || "-" }}</td>
-                <td class="py-2 pr-3 text-[var(--text-secondary)]">{{ row.provider || "-" }}</td>
-                <td class="py-2 pr-3 text-right" style="font-family: var(--font-num)">{{ formatCompactInteger(row.providerCalls || 0) }}</td>
-                <td class="py-2 pr-3 text-right" style="font-family: var(--font-num)">{{ formatCompactInteger(row.totalTokens || 0) }}</td>
-                <td class="py-2 text-right" :class="row.estimatedCostUsd == null ? 'text-[var(--text-secondary)]' : 'text-[#6ee7a5]'" style="font-family: var(--font-num)">
-                  <div>{{ formatSpend(row) }}</div>
-                  <div v-if="row.pricingSource" class="mt-0.5 text-[10px] text-[var(--text-secondary)]">{{ pricingSourceLabel(row.pricingSource) }}</div>
-                </td>
-                <td class="py-2 text-right">
-                  <StationSpendClearButton
-                    :station="row.station"
-                    :disabled="spendClearDisabled"
-                    @clear="clearSpend"
-                  />
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <div v-show="spendExpanded" class="mt-3">
+            <div v-if="spendError" class="border border-[#4b1d1d] bg-[#2a1313] px-3 py-2 text-sm text-[#fca5a5]">{{ spendError }}</div>
+            <div v-else-if="spendRows.length === 0" class="py-6 text-center text-xs text-[var(--text-secondary)]">暂无站点消耗数据</div>
+            <table v-else class="w-full text-xs">
+              <thead>
+                <tr class="border-b border-[var(--border-1)] text-left text-[11px] uppercase tracking-wider text-[var(--text-faint)]">
+                  <th class="py-2 pr-3 font-normal">站点</th>
+                  <th class="py-2 pr-3 font-normal">渠道</th>
+                  <th class="py-2 pr-3 text-right font-normal">请求数</th>
+                  <th class="py-2 pr-3 text-right font-normal">总 tokens</th>
+                  <th class="py-2 text-right font-normal">花费</th>
+                  <th class="w-12 py-2 text-right font-normal">
+                    操作
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(row, i) in spendRows" :key="i" class="border-b border-[var(--border-1)] text-[var(--text-secondary)] last:border-0">
+                  <td class="py-2 pr-3 text-[var(--text-primary)]">{{ row.station || "-" }}</td>
+                  <td class="py-2 pr-3 text-[var(--text-secondary)]">{{ row.provider || "-" }}</td>
+                  <td class="py-2 pr-3 text-right" style="font-family: var(--font-num)">{{ formatCompactInteger(row.providerCalls || 0) }}</td>
+                  <td class="py-2 pr-3 text-right" style="font-family: var(--font-num)">{{ formatCompactInteger(row.totalTokens || 0) }}</td>
+                  <td class="py-2 text-right" :class="row.estimatedCostUsd == null ? 'text-[var(--text-secondary)]' : 'text-[#6ee7a5]'" style="font-family: var(--font-num)">
+                    <div>{{ formatSpend(row) }}</div>
+                    <div v-if="row.pricingSource" class="mt-0.5 text-[10px] text-[var(--text-secondary)]">{{ pricingSourceLabel(row.pricingSource) }}</div>
+                  </td>
+                  <td class="py-2 text-right">
+                    <StationSpendClearButton
+                      :station="row.station"
+                      :disabled="spendClearDisabled"
+                      @clear="clearSpend"
+                    />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <!-- 请求明细数 -->
