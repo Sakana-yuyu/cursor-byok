@@ -94,11 +94,10 @@ func applyOpenAIResponsesCompatibility(body map[string]any, baseURL string, mode
 	delete(body, "safety_identifier")
 	delete(body, "reasoning_effort") // Grok/xAI Responses 端点同样不支持
 	deleteOpenAIRequestKeyRecursive(body, "external_web_access")
-	if policy.DropGrok45Sampling {
-		delete(body, "presence_penalty")
-		delete(body, "frequency_penalty")
-		delete(body, "stop")
+	if policy.DropGrokSampling {
+		deleteGrokSamplingParams(body)
 	}
+	applyGrokResponsesEffort(body, modelID)
 	filterOpenAIResponsesTools(body)
 }
 
@@ -108,9 +107,57 @@ func isXAIResponsesRequest(baseURL string, modelID string) bool {
 	return strings.Contains(base, "api.x.ai") || strings.Contains(model, "grok")
 }
 
-func isGrok45Model(modelID string) bool {
-	model := strings.ToLower(strings.TrimSpace(modelID))
-	return strings.Contains(model, "grok-4.5")
+// Grok 推理模型不接受这三个参数：Chat Completions 返回 400，Responses 直接忽略。
+func deleteGrokSamplingParams(body map[string]any) {
+	delete(body, "presence_penalty")
+	delete(body, "frequency_penalty")
+	delete(body, "stop")
+}
+
+// grokReasoningEffort 按内置目录把档位压到 Grok 型号接受的范围内。
+// known=false 表示目录没有收录该型号，调用方保持原有处理；
+// 返回空串表示该型号不接受档位参数。自定义档位原样保留。
+func grokReasoningEffort(modelID, effort string) (value string, known bool) {
+	capability := modelcontext.Capabilities(modelID)
+	if capability == nil || capability.Source != "builtin_catalog" {
+		return "", false
+	}
+	efforts := capability.ReasoningEfforts
+	if len(efforts) == 0 {
+		return "", true
+	}
+	effort = strings.ToLower(strings.TrimSpace(effort))
+	if slices.Contains(efforts, effort) {
+		return effort, true
+	}
+	switch effort {
+	case "none", "minimal":
+		return "low", true
+	case "high", "xhigh", "max":
+		// 目录档位按从低到高排列。
+		return efforts[len(efforts)-1], true
+	default:
+		return effort, true
+	}
+}
+
+func applyGrokResponsesEffort(body map[string]any, modelID string) {
+	reasoning, ok := body["reasoning"].(map[string]any)
+	if !ok {
+		return
+	}
+	effort, ok := reasoning["effort"].(string)
+	if !ok {
+		return
+	}
+	value, known := grokReasoningEffort(modelID, effort)
+	switch {
+	case !known:
+	case value == "":
+		delete(body, "reasoning")
+	default:
+		reasoning["effort"] = value
+	}
 }
 
 func deleteOpenAIRequestKeyRecursive(value any, key string) {
@@ -214,6 +261,9 @@ func applyOpenAIChatCompletionsCompatibility(body map[string]any, baseURL string
 	if kind == "" {
 		return
 	}
+	if policy.DropGrokSampling {
+		deleteGrokSamplingParams(body)
+	}
 	if isKimiK27CodeModel(modelID) {
 		body["thinking"] = map[string]any{"type": "enabled"}
 	}
@@ -223,9 +273,18 @@ func applyOpenAIChatCompletionsCompatibility(body map[string]any, baseURL string
 	}
 	switch kind {
 	case "xai":
-		// Grok/xAI 不使用 reasoning_effort 参数，直接删除避免 400
-		// "Model xxx does not support parameter reasoningEffort"
-		delete(body, "reasoning_effort")
+		// 只有官方命名且目录声明了档位的型号才发送 reasoning_effort。其他型号
+		// （含中转站的 cursor-grok-* 命名）会返回 400
+		// "Model xxx does not support parameter reasoningEffort"，继续删除。
+		value := ""
+		if strings.HasPrefix(modelcontext.NormalizeModelID(modelID), "grok") {
+			value, _ = grokReasoningEffort(modelID, fmt.Sprint(effort))
+		}
+		if value == "" {
+			delete(body, "reasoning_effort")
+		} else {
+			body["reasoning_effort"] = value
+		}
 	case "kimi":
 		if isKimiK3Model(modelID) {
 			body["reasoning_effort"] = kimiK3ReasoningEffort(effort)
@@ -575,6 +634,10 @@ func openAIModelSupportsReasoningNone(model string) bool {
 			return slices.Contains(cap.ReasoningEfforts, "none")
 		}
 		return true
+	}
+	if strings.HasPrefix(modelcontext.NormalizeModelID(model), "grok") {
+		cap := modelcontext.Capabilities(model)
+		return cap != nil && slices.Contains(cap.ReasoningEfforts, "none")
 	}
 	if strings.Contains(model, "gpt-5.1") {
 		return true

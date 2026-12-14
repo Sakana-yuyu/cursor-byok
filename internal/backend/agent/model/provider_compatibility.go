@@ -19,7 +19,7 @@ type ProviderCompatibility struct {
 	StripPrivateFields        bool
 	FilterResponsesTools      bool
 	DropResponsesFields       bool
-	DropGrok45Sampling        bool
+	DropGrokSampling          bool
 	AllowResponsesEOFFallback bool
 	// MaxTokensField 表示 Chat Completions 输出 token 上限使用的字段名：
 	// maxTokensFieldLegacy（默认）或 maxTokensFieldCompletion。官方 OpenAI
@@ -181,7 +181,7 @@ func applyCompatibilityKindPolicy(policy *ProviderCompatibility, kind, base, mod
 		policy.StripPrivateFields = true
 		policy.FilterResponsesTools = true
 		policy.DropResponsesFields = true
-		policy.DropGrok45Sampling = strings.Contains(model, "grok-4.5")
+		policy.DropGrokSampling = strings.Contains(model, "grok-4")
 	default:
 		// kimi 继承默认 PromptCacheKey=true（api.kimi.com/coding 端点原生支持）；
 		// openrouter/siliconflow/zhipu/qwen/mimo/minimax/stepfun 仅需标记 Kind；

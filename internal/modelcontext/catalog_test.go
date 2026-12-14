@@ -413,11 +413,14 @@ func TestCapabilitiesOctober2026Models(t *testing.T) {
 		wantEfforts   []string
 		noCacheRead   bool
 	}{
-		{"grok-4.6", "Grok 4.6", 500_000, true, 2, 6, 0.5, nil, false},
-		{"grok-4.7", "Grok 4.7", 500_000, true, 2, 6, 0.5, nil, false},
-		{"grok-4.7-fast", "Grok 4.7 Fast", 500_000, true, 4, 12, 1, nil, false},
-		{"cursor-grok-4.5-high", "Grok 4.5", 500_000, true, 2, 6, 0.5, nil, false},
-		{"cursor-grok-4.5-low-fast", "Grok 4.5", 500_000, true, 2, 6, 0.5, nil, false},
+		{"grok-4.6", "Grok 4.6", 500_000, true, 2, 6, 0.5, []string{"low", "medium", "high", "xhigh"}, false},
+		{"grok-4.7", "Grok 4.7", 500_000, true, 2, 6, 0.5, []string{"low", "medium", "high", "xhigh"}, false},
+		{"grok-4.7-fast", "Grok 4.7 Fast", 500_000, true, 4, 12, 1, []string{"low", "medium", "high", "xhigh"}, false},
+		{"cursor-grok-4.5-high", "Grok 4.5", 500_000, true, 2, 6, 0.3, []string{"low", "medium", "high"}, false},
+		{"cursor-grok-4.5-low-fast", "Grok 4.5", 500_000, true, 2, 6, 0.3, []string{"low", "medium", "high"}, false},
+		{"grok-4.3", "Grok 4.3", 1_000_000, true, 1.25, 2.5, 0.2, []string{"none", "low", "medium"}, false},
+		{"grok-4.20-0309-reasoning", "Grok 4.20", 1_000_000, true, 1.25, 2.5, 0.2, nil, false},
+		{"grok-4.20-multi-agent-0309", "Grok 4.20 Multi-Agent", 1_000_000, true, 1.25, 2.5, 0.2, []string{"low", "medium", "high", "xhigh"}, false},
 		{"claude-opus-5.5", "Claude Opus 5.5", 1_000_000, true, 4, 20, 0.4, []string{"low", "medium", "high", "xhigh", "max"}, false},
 		{"claude-opus-5-5-thinking", "Claude Opus 5.5", 1_000_000, true, 4, 20, 0.4, []string{"low", "medium", "high", "xhigh", "max"}, false},
 		{"claude-sonnet-5.5", "Claude Sonnet 5.5", 1_000_000, true, 2, 10, 0.1, []string{"low", "medium", "high", "xhigh", "max"}, false},
