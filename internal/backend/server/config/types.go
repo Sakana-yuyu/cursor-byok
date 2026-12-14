@@ -157,6 +157,13 @@ type ComputerUseConfig struct {
 	BrowserStartURL string `json:"browserStartUrl" yaml:"browserStartUrl"` // 浏览器模式初始 URL，默认 about:blank
 }
 
+// TabServerConfig 控制内置 tab 补全转发服务的目标地址（上游 issue #254）。
+// 留空使用内置官方地址 tab.leokun.cn；自建/镜像用户可覆盖为本地或自托管地址。
+type TabServerConfig struct {
+	// BaseURL 是 tab 补全转发的目标地址；空值回退内置默认。
+	BaseURL string `json:"baseURL,omitempty" yaml:"baseURL,omitempty"`
+}
+
 type HomeMetricsConfig struct {
 	IncludeCacheWriteInHitRate bool `json:"includeCacheWriteInHitRate" yaml:"includeCacheWriteInHitRate"`
 }
@@ -292,6 +299,7 @@ type Config struct {
 	MCPTrustGrants         []runtimeconfig.MCPTrustRecord `json:"mcpTrustGrants,omitempty" yaml:"mcpTrustGrants,omitempty"`
 	Delegation             DelegationConfig               `json:"delegation" yaml:"delegation"`
 	ComputerUse            ComputerUseConfig              `json:"computerUse" yaml:"computerUse"`
+	TabServer              TabServerConfig                `json:"tabServer,omitempty" yaml:"tabServer,omitempty"`
 	LastAgentModelHash     string                         `json:"lastAgentModelHash" yaml:"lastAgentModelHash"`
 }
 
@@ -363,6 +371,7 @@ func NormalizeConfig(input Config) (Config, error) {
 	output.HomeMetrics.IncludeCacheWriteInHitRate = input.HomeMetrics.IncludeCacheWriteInHitRate
 	output.BillingQuery = input.BillingQuery
 	output.ExternalAPI = normalizeExternalAPIConfig(input.ExternalAPI)
+	output.TabServer = normalizeTabServerConfig(input.TabServer)
 	if output.ExternalAPI.Enabled && output.ExternalAPI.APIKey == "" {
 		return Config{}, fmt.Errorf("外部 API 启用时 apiKey 不能为空")
 	}
@@ -423,6 +432,14 @@ func normalizeExternalAPIConfig(input ExternalAPIConfig) ExternalAPIConfig {
 	return ExternalAPIConfig{
 		Enabled: input.Enabled,
 		APIKey:  strings.TrimSpace(input.APIKey),
+	}
+}
+
+// normalizeTabServerConfig 规范化 tab 服务转发配置：仅修剪空白，空值保留
+//（运行时回退内置默认地址，避免把默认值持久化进用户配置）。
+func normalizeTabServerConfig(input TabServerConfig) TabServerConfig {
+	return TabServerConfig{
+		BaseURL: strings.TrimSpace(input.BaseURL),
 	}
 }
 

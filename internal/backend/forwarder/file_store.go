@@ -17,6 +17,7 @@ import (
 
 	"cursor/gen/agentv1"
 	"cursor/internal/logger"
+	"cursor/internal/safego"
 )
 
 const (
@@ -1082,9 +1083,9 @@ func acquireConversationFileLock(lockPath string) (func(), error) {
 		staleRemoveDeadline = time.Time{}
 
 		lockResult := make(chan error, 1)
-		go func() {
+		safego.Go("forwarder:conversation-file-lock", func() {
 			lockResult <- lockConversationFileExclusiveBlocking(file)
-		}()
+		})
 
 		select {
 		case lockErr := <-lockResult:

@@ -23,6 +23,7 @@ import (
 	"cursor/internal/backend/server/upstream"
 	"cursor/internal/cursor"
 	"cursor/internal/logger"
+	"cursor/internal/safego"
 
 	"github.com/google/uuid"
 	"github.com/pkg/browser"
@@ -390,7 +391,7 @@ func (manager *Manager) StartLogin() (Status, error) {
 		return manager.Status(), err
 	}
 
-	go manager.pollLogin(ctx, generation, loginID, verifier)
+	safego.Go("cursoraccount:poll-login", func() { manager.pollLogin(ctx, generation, loginID, verifier) })
 	return manager.Status(), nil
 }
 

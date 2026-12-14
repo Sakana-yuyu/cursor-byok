@@ -36,6 +36,9 @@ type ReadyPayload struct {
 	ReleaseNotes string `json:"releaseNotes,omitempty"`
 	Prompt       bool   `json:"prompt,omitempty"`
 	PromptKind   string `json:"promptKind,omitempty"`
+	// Manual 标记本次提示由用户主动「检查更新」触发：自动触发的提示可被
+	// 前端的「跳过此版本」记忆抑制，手动检查永远展示（上游 issue #119）。
+	Manual bool `json:"manual,omitempty"`
 }
 
 type ErrorPayload struct {

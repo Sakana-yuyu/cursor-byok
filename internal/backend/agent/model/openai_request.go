@@ -299,7 +299,15 @@ func applyOpenAIChatCompletionsCompatibility(body map[string]any, baseURL string
 		delete(body, "reasoning_effort")
 		body["enable_thinking"] = true
 	case "deepseek":
-		ensureOpenAIThinkingEnabled(body)
+		// deepseek-reasoner / deepseek-r1 系不接受 reasoning_effort 档位，
+		// 严格后端直接 400 "think value ... is not supported"（上游 issue #310）；
+		// 其余 DeepSeek 模型保持开关式 thinking + 档位透传不变。
+		if deepseekModelRejectsReasoningEffort(modelID) {
+			delete(body, "reasoning_effort")
+			ensureOpenAIThinkingEnabled(body)
+		} else {
+			ensureOpenAIThinkingEnabled(body)
+		}
 	case "zhipu":
 		// GLM-5.2 起官方支持 reasoning_effort（思考强度）；旧模型仍删除该参数，
 		// 仅发 thinking:{type:enabled}。
@@ -425,6 +433,15 @@ func isKimiK27CodeModel(modelID string) bool {
 func isKimiK3Model(modelID string) bool {
 	model := strings.ToLower(strings.TrimSpace(modelID))
 	return strings.Contains(model, "kimi-k3")
+}
+
+// deepseekModelRejectsReasoningEffort 报告该 DeepSeek 模型是否拒绝 reasoning_effort
+// 档位参数。deepseek-reasoner 与 deepseek-r1 系（含公益站常见的 r1 变体命名）只接受
+// 开关式 thinking，收到档位即 400 "think value ... is not supported"（上游 issue #310）；
+// deepseek-chat 与 V3.x 系支持档位，行为不变。
+func deepseekModelRejectsReasoningEffort(modelID string) bool {
+	model := strings.ToLower(strings.TrimSpace(modelID))
+	return strings.Contains(model, "reasoner") || strings.Contains(model, "r1")
 }
 
 func openAIReasoningEffortString(value any) string {
@@ -876,6 +893,10 @@ func openAIResponsesMessageContent(message Message, assistant bool) ([]map[strin
 			parts = append(parts, map[string]any{
 				"type":      "input_image",
 				"image_url": dataURL,
+				// 严格校验后端（如 vLLM）要求 input_image 必填 detail 字段，
+				// 缺失即 400 且该会话报废（上游 issue #318）。auto 保持官方
+				// 默认行为不变。
+				"detail": "auto",
 			})
 		default:
 			return nil, fmt.Errorf("unsupported openai responses content part type: %s", strings.TrimSpace(part.Type))

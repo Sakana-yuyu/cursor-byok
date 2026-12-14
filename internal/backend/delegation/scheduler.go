@@ -271,7 +271,7 @@ func (s *Scheduler) Submit(request TaskRequest) (string, error) {
 	s.pruneTerminalTasksLocked()
 	s.publishLocked(&state.snapshot)
 	s.mu.Unlock()
-	go s.run(state)
+	safego.Go("delegation:scheduler-run", func() { s.run(state) })
 	return request.ID, nil
 }
 
@@ -345,7 +345,7 @@ func (s *Scheduler) run(state *taskState) {
 	})
 	resultChannel := make(chan TaskResult, 1)
 	executorStarted = true
-	go s.watchEffectiveProgress(state)
+	safego.Go("delegation:watch-progress", func() { s.watchEffectiveProgress(state) })
 	executorTaskID := state.snapshot.ID
 	safego.GoWithPanicHandler("delegation:executor", func() {
 		// 即使 executor panic，或 runner 已因取消退出，执行所有权仍会回收。
