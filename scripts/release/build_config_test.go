@@ -224,14 +224,16 @@ func TestRustWindowsReleaseAssets(t *testing.T) {
 	}
 }
 
-func TestMacOSReleaseUsesHostProtocAndAvailableIntelRunner(t *testing.T) {
+func TestMacOSReleaseChecksArchitectureOnEachHost(t *testing.T) {
 	data, err := os.ReadFile(filepath.Join("..", "..", ".github", "workflows", "build.yml"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	var workflow struct {
 		Jobs map[string]struct {
-			Steps []struct{ Run string } `yaml:"steps"`
+			Needs  yaml.Node                  `yaml:"needs"`
+			RunsOn string                     `yaml:"runs-on"`
+			Steps  []struct{ Run, If string } `yaml:"steps"`
 		} `yaml:"jobs"`
 	}
 	if err := yaml.Unmarshal(data, &workflow); err != nil {
@@ -259,12 +261,77 @@ func TestMacOSReleaseUsesHostProtocAndAvailableIntelRunner(t *testing.T) {
 				continue
 			}
 			matched++
-			if entry.Runner != "macos-15-intel" || entry.ProtocAsset != "protoc-29.3-osx-x86_64.zip" {
-				t.Fatalf("%s confuses host and target: %+v", entry.Target, entry)
+			if entry.Runner != "macos-15" || entry.ProtocAsset != "protoc-29.3-osx-universal_binary.zip" {
+				t.Fatalf("%s 未使用可在两种宿主上运行的编译工具：%+v", entry.Target, entry)
 			}
 		}
 	}
 	if matched != 2 {
-		t.Fatalf("expected both macOS targets, got %d", matched)
+		t.Fatalf("应包含两个 macOS 目标，实际 %d", matched)
 	}
+	build := workflow.Jobs["build"]
+	var deps []string
+	if err := build.Needs.Decode(&deps); err != nil || strings.Join(deps, ",") != "resolve-matrix,verify" {
+		t.Fatalf("构建应依赖矩阵与验证，不能被单独的 Mac 作业阻塞，实际 %v", deps)
+	}
+	if !strings.Contains(build.RunsOn, "github.run_attempt > 1") || !strings.Contains(build.RunsOn, "macos-15-intel") {
+		t.Fatal("手动重跑 Mac 作业时应支持更换宿主")
+	}
+	checked := false
+	for _, step := range build.Steps {
+		if strings.Contains(step.Run, "TestDarwinArchitectureVerification") && step.If == "startsWith(matrix.target, 'darwin-')" {
+			checked = true
+		}
+		if strings.Contains(step.Run, "build:darwin:") && !checked {
+			t.Fatal("打包前缺失原生架构校验")
+		}
+	}
+	if !checked {
+		t.Fatal("macOS 打包作业内应直接调用原生架构校验")
+	}
+}
+
+func TestReleaseUsesOnlyVerifiedBuild(t *testing.T) {
+	data, err := os.ReadFile(filepath.Join("..", "..", ".github", "workflows", "build.yml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var workflow struct {
+		Jobs map[string]struct {
+			If    string `yaml:"if"`
+			Steps []struct {
+				Uses string            `yaml:"uses"`
+				With map[string]string `yaml:"with"`
+			} `yaml:"steps"`
+		} `yaml:"jobs"`
+	}
+	if err := yaml.Unmarshal(data, &workflow); err != nil {
+		t.Fatal(err)
+	}
+	source := "needs.resolve-matrix.outputs.source_run"
+	for _, job := range []string{"verify", "build"} {
+		if !strings.Contains(workflow.Jobs[job].If, source+" == ''") {
+			t.Fatalf("已有通过检查的同提交构建时不应重复调度 %s", job)
+		}
+	}
+	release := workflow.Jobs["release"]
+	for _, guard := range []string{
+		"!cancelled()", "refs/tags/v", "needs.resolve-matrix.result == 'success'",
+		"needs.build.result == 'success'", source + " != ''", "needs.build.result == 'skipped'",
+		"needs.resolve-matrix.outputs.source_ids != ''",
+	} {
+		if !strings.Contains(release.If, guard) {
+			t.Fatalf("发布缺少条件 %q", guard)
+		}
+	}
+	for _, step := range release.Steps {
+		if strings.HasPrefix(step.Uses, "actions/download-artifact@") {
+			if step.With["digest-mismatch"] != "error" || !strings.Contains(step.With["run-id"], source+" || github.run_id") ||
+				!strings.Contains(step.With["artifact-ids"], "needs.resolve-matrix.outputs.source_ids") {
+				t.Fatal("下载时必须限定已核对的任务和附件，摘要不匹配时中止")
+			}
+			return
+		}
+	}
+	t.Fatal("未找到发布下载步骤")
 }

@@ -9,35 +9,60 @@ on:
   pull_request:
   workflow_dispatch:
 
+# 同一提交的 main 和版本标签串行，避免刚推送标签就再申请整套构建机。
+concurrency:
+  group: desktop-${{ github.sha }}-${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'release' || github.ref }}
+  cancel-in-progress: false
+
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   resolve-matrix:
     name: Resolve build matrix
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
     outputs:
       matrix: ${{ steps.resolve.outputs.matrix }}
+      source_run: ${{ steps.source.outputs.run }}
+      source_ids: ${{ steps.source.outputs.ids }}
     steps:
       - id: resolve
         shell: bash
         run: |
-          # 两个 macOS 目标都在 Intel runner 上构建；protoc 按宿主选型，应用按 target 交叉编译。
-          # 避免 ARM runner 容量不足使整个 Release 无法生成。
+          # macOS 用通用 protoc，打包架构仍由目标参数决定，允许手动重跑时更换宿主。
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             MATRIX='{"include":[{"name":"Windows x64 (64位)","runner":"windows-latest","target":"windows","artifact":"windows-x64","protoc_asset":"protoc-29.3-win64.zip"}]}'
           else
-            MATRIX='{"include":[{"name":"Windows x64 (64位)","runner":"windows-latest","target":"windows","artifact":"windows-x64","protoc_asset":"protoc-29.3-win64.zip"},{"name":"Windows ARM64","runner":"windows-latest","target":"windows-arm64","artifact":"windows-arm64","protoc_asset":"protoc-29.3-win64.zip"},{"name":"Windows x32 (32位)","runner":"windows-latest","target":"windows-386","artifact":"windows-x32","protoc_asset":"protoc-29.3-win64.zip"},{"name":"Linux x64","runner":"ubuntu-24.04","target":"linux","artifact":"linux-x64","protoc_asset":"protoc-29.3-linux-x86_64.zip"},{"name":"macOS x64 (Intel)","runner":"macos-15-intel","target":"darwin-amd64","artifact":"macos-x64","protoc_asset":"protoc-29.3-osx-x86_64.zip"},{"name":"macOS ARM64 (Apple Silicon)","runner":"macos-15-intel","target":"darwin-arm64","artifact":"macos-arm64","protoc_asset":"protoc-29.3-osx-x86_64.zip"}]}'
+            MATRIX='{"include":[{"name":"Windows x64 (64位)","runner":"windows-latest","target":"windows","artifact":"windows-x64","protoc_asset":"protoc-29.3-win64.zip"},{"name":"Windows ARM64","runner":"windows-latest","target":"windows-arm64","artifact":"windows-arm64","protoc_asset":"protoc-29.3-win64.zip"},{"name":"Windows x32 (32位)","runner":"windows-latest","target":"windows-386","artifact":"windows-x32","protoc_asset":"protoc-29.3-win64.zip"},{"name":"Linux x64","runner":"ubuntu-24.04","target":"linux","artifact":"linux-x64","protoc_asset":"protoc-29.3-linux-x86_64.zip"},{"name":"macOS x64 (Intel)","runner":"macos-15","target":"darwin-amd64","artifact":"macos-x64","protoc_asset":"protoc-29.3-osx-universal_binary.zip"},{"name":"macOS ARM64 (Apple Silicon)","runner":"macos-15","target":"darwin-arm64","artifact":"macos-arm64","protoc_asset":"protoc-29.3-osx-universal_binary.zip"}]}'
           fi
           echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/release
+      - name: 验证发布来源选择
+        run: node --test scripts/release/select-build.test.mjs
+      - name: 查找同一提交已通过验证的主分支构建
+        id: source
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release/select-build.mjs
 
   verify:
     name: Verify (reuse test workflow)
+    needs: [resolve-matrix]
+    if: needs.resolve-matrix.outputs.source_run == ''
     uses: ./.github/workflows/test.yml
 
+  # PR 的矩阵只有 Windows，单独保留原生校验，不阻塞 Windows 冒烟测试。
   verify-macos-architecture:
     name: Verify native macOS architecture check
-    runs-on: macos-15-intel
+    if: github.event_name == 'pull_request'
+    runs-on: ${{ github.run_attempt > 1 && 'macos-15-intel' || 'macos-15' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -48,8 +73,9 @@ jobs:
 
   build:
     name: ${{ matrix.name }}
-    needs: [resolve-matrix, verify, verify-macos-architecture]
-    runs-on: ${{ matrix.runner }}
+    needs: [resolve-matrix, verify]
+    if: needs.resolve-matrix.outputs.source_run == ''
+    runs-on: ${{ startsWith(matrix.target, 'darwin-') && github.run_attempt > 1 && 'macos-15-intel' || matrix.runner }}
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.resolve-matrix.outputs.matrix) }}
@@ -63,6 +89,10 @@ jobs:
         with:
           go-version-file: go.mod
           cache: true
+
+      - name: 在打包机上验证两种 macOS 架构和错误输入
+        if: startsWith(matrix.target, 'darwin-')
+        run: go test ./scripts/release -run '^TestDarwinArchitectureVerification$' -count=1 -v
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -544,11 +574,16 @@ jobs:
 
   release:
     name: Publish GitHub Release
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: build
+    needs: [resolve-matrix, build]
+    if: >-
+      !cancelled() && startsWith(github.ref, 'refs/tags/v') &&
+      needs.resolve-matrix.result == 'success' &&
+      ((needs.resolve-matrix.outputs.source_run != '' && needs.resolve-matrix.outputs.source_ids != '' && needs.build.result == 'skipped') ||
+       (needs.resolve-matrix.outputs.source_run == '' && needs.build.result == 'success'))
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: read
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -575,10 +610,14 @@ jobs:
           echo "version=${CONFIG_VERSION}" >> "$GITHUB_OUTPUT"
 
       - name: Download build artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.resolve-matrix.outputs.source_run || github.run_id }}
+          artifact-ids: ${{ needs.resolve-matrix.outputs.source_ids }}
+          digest-mismatch: error
           path: release-assets
-          merge-multiple: true
+          merge-multiple: false
 
       - name: Prepare release assets and update manifest
         env:
@@ -659,7 +698,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+          if draft=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft'); then
+            # 已公开版本的下载内容必须稳定，重跑只允许补传未公开的草稿。
+            if [ "$draft" != "true" ]; then
+              echo "版本 $TAG 已公开，保留既有附件和更新清单。"
+              exit 0
+            fi
             gh release upload "$TAG" publish/* --repo "$GITHUB_REPOSITORY" --clobber
             gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes-file release-notes.md --draft=false
           else

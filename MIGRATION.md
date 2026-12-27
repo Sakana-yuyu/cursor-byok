@@ -25,7 +25,13 @@ pwsh -File ./scripts/release/build-rust-windows.ps1
 
 已针对当前源码重新生成绑定并构建 `frontend/dist` 时，可加 `-UseExistingFrontend`。Cargo 依赖已在本地缓存时可加 `-Offline`。脚本核对版本和前端资源，在 `bin/release/版本号` 输出 EXE 及摘要文件。原版自动升级清单不包含独立版。
 
-推送到 `main` 或发布标签时，现有 Windows x64 构建会复用前端资源，执行 Rust 桌面打包与模型、服务端回归测试，上传独立的 `rust-windows-x64` 构建产物。发布任务先核对可执行文件及 SHA-256 文件，再将它们和原版安装包放到同一发布页。
+推送到 `main` 时，Windows x64 构建会复用前端资源，执行 Rust 桌面打包与模型、服务端回归测试，上传独立的 `rust-windows-x64` 构建产物。两个 macOS 打包任务各自在打包前用原生工具验证架构，Windows 和 Linux 无需等待 Mac。Mac 首次使用 Apple Silicon，若托管机分配失败，可手动重跑失败的任务改用 Intel。两种机器均使用同一版本的通用 protoc。
+
+### 发布与重跑
+
+先推送主分支，再对同一个提交推送版本标签。同一提交的两次运行会排队。标签优先使用本仓库同一提交、同一工作流已成功的 `main` 推送构建，仅下载六个平台和 Rust 独立版的七份归档。缺包、过期或没有对应构建时重新完整验证和打包。来源不符、同名重复或摘要不符时停止发布。更新清单仍由标签下的发布工具生成，清单只包含原版。重跑可以补传未公开的草稿，已公开的版本不会覆盖。
+
+本地运行 `node --test scripts/release/select-build.test.mjs` 和 `go test ./scripts/release` 可检查来源选择和发布配置。
 
 Windows 原版的文件版本和产品版本也从 `build/config.yml` 读取。构建时按架构生成 `bin/windows-resources/<架构>/` 下的资源，再由 Wails 写入主程序。无需手动改动资源文件。发布前运行 `go test ./scripts/release`。持续集成会解压三种架构的更新包，核对主程序的中文名称、版本及与安装包所用程序的 SHA-256。文件属性中的末位零是 Windows 四段版本号的一部分。
 
