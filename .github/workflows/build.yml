@@ -268,6 +268,20 @@ jobs:
           if (-not $installer386 -or $installer386.Length -le 0) { throw 'Windows x32 NSIS installer was not produced or is empty' }
           Write-Host "Produced $($installer386.FullName)"
 
+      - name: 核对 Windows 安装包的中文产品名和版本
+        if: startsWith(matrix.target, 'windows')
+        shell: pwsh
+        run: |
+          $installers = @(Get-ChildItem -LiteralPath bin -File -Filter 'cursor-byok-windows-*-installer.exe')
+          if ($installers.Count -ne 1) { throw '未找到唯一的 Windows 安装包' }
+          $version = go run ./scripts/release version -config ./build/config.yml
+          if ($LASTEXITCODE -ne 0) { throw '读取发布版本失败' }
+          $info = $installers[0].VersionInfo
+          if ($info.ProductName -cne 'Cursor助手' -or $info.ProductVersion -cne $version) {
+            throw "安装包名称或版本有误，实际为 $($info.ProductName) $($info.ProductVersion)"
+          }
+          Write-Host "$($info.ProductName) $($info.ProductVersion)"
+
       - name: Self-sign Windows binaries
         if: matrix.target == 'windows'
         shell: pwsh

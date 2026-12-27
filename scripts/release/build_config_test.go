@@ -150,6 +150,28 @@ func TestDarwinArchitectureVerification(t *testing.T) {
 	}
 }
 
+func TestWindowsX32InstallerUsesUTF8(t *testing.T) {
+	data, err := os.ReadFile(filepath.Join("..", "..", "build", "windows", "Taskfile.yml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Unicode true 控制安装程序的输出，不能保证无 BOM 的源文件按 UTF-8 读取。
+	commands := 0
+	for _, line := range strings.Split(string(data), "\n") {
+		line = strings.TrimSpace(line)
+		if !strings.HasPrefix(line, "makensis ") || !strings.HasSuffix(line, " project-386.nsi") {
+			continue
+		}
+		commands++
+		if !strings.Contains(line, " -INPUTCHARSET UTF8 ") {
+			t.Errorf("32 位安装脚本未指定 UTF-8 输入编码，中文产品名可能乱码：%s", line)
+		}
+	}
+	if commands != 2 {
+		t.Fatalf("应当同时检查 Windows 和其他构建主机的 32 位打包命令，实际找到 %d 条", commands)
+	}
+}
+
 func TestRustWindowsReleaseAssets(t *testing.T) {
 	data, err := os.ReadFile(filepath.Join("..", "..", ".github", "workflows", "build.yml"))
 	if err != nil {

@@ -122,16 +122,16 @@ tasks:
             ref: .SCAN
     cmds:
       - wails3 generate webview2bootstrapper -dir "{{.PROJECT_ROOT}}/build/windows/nsis"
-      # 与 create:nsis:installer 相同：先复制二进制到脚本目录，File 使用本地文件名。
+      # 先复制到脚本目录。显式按 UTF-8 读入无 BOM 的脚本，避免主机代码页改变中文文件名。
       - |
         {{if eq OS "windows"}}
         powershell -NoProfile -Command "Copy-Item -Force '{{.PROJECT_ROOT}}/{{.OUTPUT}}' 'app-windows-x32.exe'; Copy-Item -Force '{{.PROJECT_ROOT}}/THIRD_PARTY_NOTICES.md' 'THIRD_PARTY_NOTICES.md'"
-        makensis -DINFO_PRODUCTVERSION="{{.APP_VERSION}}" -DARG_WAILS_386_BINARY="app-windows-x32.exe" project-386.nsi
+        makensis -INPUTCHARSET UTF8 -DINFO_PRODUCTVERSION="{{.APP_VERSION}}" -DARG_WAILS_386_BINARY="app-windows-x32.exe" project-386.nsi
         powershell -NoProfile -Command "Remove-Item -Force -ErrorAction SilentlyContinue 'THIRD_PARTY_NOTICES.md'"
         {{else}}
         cp -f '{{.PROJECT_ROOT}}/{{.OUTPUT}}' 'app-windows-x32.exe'
         cp -f '{{.PROJECT_ROOT}}/THIRD_PARTY_NOTICES.md' 'THIRD_PARTY_NOTICES.md'
-        makensis -DINFO_PRODUCTVERSION="{{.APP_VERSION}}" -DARG_WAILS_386_BINARY="app-windows-x32.exe" project-386.nsi
+        makensis -INPUTCHARSET UTF8 -DINFO_PRODUCTVERSION="{{.APP_VERSION}}" -DARG_WAILS_386_BINARY="app-windows-x32.exe" project-386.nsi
         rm -f 'THIRD_PARTY_NOTICES.md'
         {{end}}
     vars:

@@ -3,8 +3,8 @@ Unicode true
 # x32 (32位/x86) NSIS installer - does not depend on wails_tools.nsh
 # wails_tools.nsh only supports AMD64/ARM64; this script handles 32-bit directly.
 #
-# Usage:
-#   makensis -DARG_WAILS_386_BINARY=..\..\bin\cursor-byok-windows-x32.exe project-386.nsi
+# 在脚本目录中使用本地文件名，按 UTF-8 读取中文产品名。
+#   makensis -INPUTCHARSET UTF8 -DARG_WAILS_386_BINARY=app-windows-x32.exe project-386.nsi
 
 !define INFO_PROJECTNAME "Cursor助手"
 !define INFO_COMPANYNAME "Sakana"
