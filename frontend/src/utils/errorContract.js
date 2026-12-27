@@ -59,6 +59,24 @@ function technicalMessage(error) {
     .slice(0, 1000);
 }
 
+// 两个桌面端的启动错误仍以文本返回。只匹配已知原因，路径和系统报错不进入弹窗。
+function clientLaunchError(operation, text) {
+  if (operation !== "LaunchCursor" && operation !== "RestartCursor") return;
+  const blocked = { kind: "configuration", disposition: "blocked" };
+  if (/^请先启动本地服务，再从助手启动客户端$/.test(text)) {
+    return { ...blocked, code: "local_service_required", message: "请先启动本地服务，再从助手启动客户端。" };
+  }
+  if (/^指定的 Cursor 路径无效[，：]|^未检测到(?: Cursor )?安装路径，请在设置中/.test(text)) {
+    return { ...blocked, code: "client_path_invalid", message: "请在设置中检查客户端的安装路径，然后重试。" };
+  }
+  if (/^客户端仍在运行，请保存工作|^请先保存工作并正常退出客户端|^(?:Cursor|Grok Build) 未能在 \d+s 内退出/.test(text)) {
+    return { ...blocked, code: "client_still_running", message: "请保存工作并完全退出客户端，再从助手启动。" };
+  }
+  if (/^启动客户端需要可用的本地代理端口和证书$/.test(text)) {
+    return { ...blocked, code: "local_proxy_invalid", message: "本地代理或证书不可用，请重启本地服务后再试。" };
+  }
+}
+
 function safeTraceId(value) {
   const text = String(value || "").trim();
   return SAFE_TRACE_ID.test(text) ? text : makeTraceId();
@@ -67,12 +85,12 @@ function safeTraceId(value) {
 export function normalizeClientError(error, { operation = "ui.operation", traceId = "" } = {}) {
   const text = asText(error);
   const lower = text.toLowerCase();
-  const status = extractStatusCode(error);
+  const launchError = clientLaunchError(operation, text);
+  const status = launchError ? 0 : extractStatusCode(error);
   const structuredCode = typeof error?.code === "string" ? error.code.trim() : "";
   const messageCode = lower.match(/\bmcp_workspace_trust_required\b/)?.[0] || "";
   const diagnosticCode = DIAGNOSTIC_CODES.has(structuredCode) ? structuredCode : messageCode;
-  const mapped = DIAGNOSTIC_CODES.get(diagnosticCode) || STATUS_CODES.get(status);
-  let result = mapped;
+  let result = DIAGNOSTIC_CODES.get(diagnosticCode) || launchError || STATUS_CODES.get(status);
 
   if (!result && (lower.includes("cancel") || lower.includes("aborted") || lower.includes("已取消"))) {
     result = { code: "canceled", kind: "canceled", disposition: "canceled", message: "操作已取消" };
@@ -110,7 +128,8 @@ export function normalizeClientError(error, { operation = "ui.operation", traceI
     kind: structuredKind || result.kind,
     disposition: structuredDisposition || result.disposition,
     retryAfterMs: Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : 0,
-    userMessage: structuredUserMessage || result.message,
+    // 构建时静态文案会变成 LocalizedText。此处按当前语言取值，以免弹窗再次归一化时丢失提示。
+    userMessage: structuredUserMessage || String(result.message),
     technicalMessage: technicalMessage(structuredTechnicalMessage),
     traceId: safeTraceId(traceId || error?.traceId),
     statusCode: status,

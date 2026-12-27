@@ -5919,7 +5919,7 @@
       "refs": [
         {
           "file": "src/utils/errorContract.js",
-          "line": 99,
+          "line": 117,
           "column": 89
         }
       ]
@@ -6542,6 +6542,18 @@
         }
       ]
     },
+    "3e743bb428a226d7": {
+      "source": "请先启动本地服务，再从助手启动客户端。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/utils/errorContract.js",
+          "line": 67,
+          "column": 67
+        }
+      ]
+    },
     "3e77192c62a1874b": {
       "source": "无返回结果",
       "kind": "text",
@@ -7130,6 +7142,18 @@
           "file": "src/components/settings/categories/SkillsMcpSettings.vue",
           "line": 1029,
           "column": 24
+        }
+      ]
+    },
+    "456a7a313647587a": {
+      "source": "请在设置中检查客户端的安装路径，然后重试。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/utils/errorContract.js",
+          "line": 70,
+          "column": 64
         }
       ]
     },
@@ -9701,7 +9725,7 @@
       "refs": [
         {
           "file": "src/utils/errorContract.js",
-          "line": 93,
+          "line": 111,
           "column": 23
         }
       ]
@@ -13968,7 +13992,7 @@
         },
         {
           "file": "src/utils/errorContract.js",
-          "line": 80,
+          "line": 98,
           "column": 85
         }
       ]
@@ -15504,7 +15528,7 @@
       "refs": [
         {
           "file": "src/utils/errorContract.js",
-          "line": 78,
+          "line": 96,
           "column": 86
         }
       ]
@@ -15778,7 +15802,7 @@
       "refs": [
         {
           "file": "src/utils/errorContract.js",
-          "line": 92,
+          "line": 110,
           "column": 23
         }
       ]
@@ -16560,6 +16584,18 @@
         }
       ]
     },
+    "9ecbaffcedc4a8ce": {
+      "source": "本地代理或证书不可用，请重启本地服务后再试。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/utils/errorContract.js",
+          "line": 76,
+          "column": 64
+        }
+      ]
+    },
     "9ef2a98c4ec14ec3": {
       "source": "批量添加失败",
       "kind": "text",
@@ -17003,7 +17039,7 @@
         },
         {
           "file": "src/utils/errorContract.js",
-          "line": 77,
+          "line": 95,
           "column": 91
         },
         {
@@ -23665,7 +23701,7 @@
         },
         {
           "file": "src/utils/errorContract.js",
-          "line": 79,
+          "line": 97,
           "column": 100
         },
         {
@@ -25173,7 +25209,7 @@
       "refs": [
         {
           "file": "src/utils/errorContract.js",
-          "line": 96,
+          "line": 114,
           "column": 91
         }
       ]
@@ -26019,6 +26055,18 @@
           "file": "src/components/DelegationRuntimePanel.vue",
           "line": 66,
           "column": 15
+        }
+      ]
+    },
+    "fc48994184da1441": {
+      "source": "请保存工作并完全退出客户端，再从助手启动。",
+      "kind": "text",
+      "placeholders": 0,
+      "refs": [
+        {
+          "file": "src/utils/errorContract.js",
+          "line": 73,
+          "column": 65
         }
       ]
     },

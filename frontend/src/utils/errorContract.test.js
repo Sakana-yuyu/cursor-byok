@@ -7,6 +7,45 @@ import {
   summarizePayload,
 } from "./errorContract.js";
 
+test("启动和重启客户端时，保留可操作的本地服务提示", () => {
+  for (const operation of ["LaunchCursor", "RestartCursor"]) {
+    const error = normalizeClientError("请先启动本地服务，再从助手启动客户端", { operation });
+    assert.equal(error.code, "local_service_required");
+    assert.equal(error.disposition, "blocked");
+    assert.equal(error.userMessage, "请先启动本地服务，再从助手启动客户端。");
+    assert.equal(normalizeClientError(error).userMessage, error.userMessage);
+  }
+});
+
+test("启动错误区分无效路径、退出未完成和代理配置，且不回显系统详情", () => {
+  const cases = [
+    ["指定的 Cursor 路径无效，请检查安装位置", "client_path_invalid", /安装路径/],
+    ["未检测到 Cursor 安装路径，请在设置中选择客户端", "client_path_invalid", /安装路径/],
+    ["未检测到安装路径，请在设置中指定 Cursor.exe", "client_path_invalid", /安装路径/],
+    ["指定的 Cursor 路径无效：C:\\private\\401\\Cursor.exe", "client_path_invalid", /安装路径/],
+    ["客户端仍在运行，请保存工作并完全退出后再启动。", "client_still_running", /保存工作/],
+    ["Grok Build 未能在 15s 内退出，请检查未保存的工作并手动退出后重试", "client_still_running", /保存工作/],
+    ["启动客户端需要可用的本地代理端口和证书", "local_proxy_invalid", /证书/],
+  ];
+  for (const [cause, code, hint] of cases) {
+    const error = normalizeClientError(new Error(cause), { operation: "RestartCursor" });
+    assert.equal(error.code, code);
+    assert.equal(error.statusCode, 0);
+    assert.equal(error.disposition, "blocked");
+    assert.match(error.userMessage, hint);
+    assert.doesNotMatch(error.userMessage, /private|401/);
+  }
+});
+
+test("客户端启动提示不匹配其他操作，也不透传未知的底层错误", () => {
+  const other = normalizeClientError("请先启动本地服务，再从助手启动客户端", { operation: "TestModel" });
+  const unknown = normalizeClientError(new Error("启动客户端失败：C:\\private\\app token=local-secret"), { operation: "LaunchCursor" });
+  assert.equal(other.code, "internal_error");
+  assert.equal(unknown.code, "internal_error");
+  assert.doesNotMatch(unknown.userMessage, /private|local-secret/);
+  assert.doesNotMatch(unknown.technicalMessage, /local-secret/);
+});
+
 test("classifies timeout as retryable", () => {
   const error = normalizeClientError(new Error("request timeout"), { operation: "LoadState" });
 

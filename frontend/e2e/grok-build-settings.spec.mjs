@@ -1,6 +1,30 @@
 import { expect, test } from "@playwright/test";
 import { seedPreviewTestPlan } from "./helpers.mjs";
 
+test("客户端启动错误经过桌面接口和弹窗两次处理后保留当前语言的操作提示", async ({ page }) => {
+  await seedPreviewTestPlan(page, { grokBuildDetected: true });
+  await page.goto("/");
+  const messages = await page.evaluate(async () => {
+    const { invokeOperation } = await import("/src/services/clientApi.js");
+    const { toUserError } = await import("/src/utils/errorHumanizer.js");
+    const { setLocale } = await import("/src/i18n/runtime.js");
+    const present = async (operation, cause) => {
+      const error = await invokeOperation(operation, [], () => Promise.reject(cause)).catch((reason) => reason);
+      return [typeof error.userMessage, toUserError(error)];
+    };
+    const stopped = "请先启动本地服务，再从助手启动客户端";
+    await setLocale("zh-CN");
+    const zh = await present("LaunchCursor", stopped);
+    await setLocale("en-US");
+    const en = await present("RestartCursor", stopped);
+    const auth = await present("TestModelAdapter", "HTTP 401");
+    return { zh, en, auth };
+  });
+  expect(messages.zh).toEqual(["string", "请先启动本地服务，再从助手启动客户端。"]);
+  expect(messages.en).toEqual(["string", "Start the local service, then launch the client from the assistant."]);
+  expect(messages.auth).toEqual(["string", "The API key is invalid or has no remaining quota. Check the provider configuration."]);
+});
+
 test("检测到 Grok Build 时首页使用新版名称和原生模型选择器", async ({ page }) => {
   await seedPreviewTestPlan(page, { grokBuildDetected: true });
   await page.goto("/");
