@@ -268,6 +268,15 @@ jobs:
           if (-not $installer386 -or $installer386.Length -le 0) { throw 'Windows x32 NSIS installer was not produced or is empty' }
           Write-Host "Produced $($installer386.FullName)"
 
+      # 构建阶段生成应用依赖的 protobuf 代码，随后用 32 位进程验证窗口初始化路径。
+      - name: 实际执行 Windows 32 位拖放回调和应用初始化测试
+        if: matrix.target == 'windows-386'
+        shell: pwsh
+        env:
+          GOARCH: '386'
+          CGO_ENABLED: '0'
+        run: go test -tags production -count=1 github.com/wailsapp/go-webview2/pkg/combridge ./internal/app
+
       - name: 核对 Windows 安装包的中文产品名和版本
         if: startsWith(matrix.target, 'windows')
         shell: pwsh

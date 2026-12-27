@@ -5,6 +5,7 @@ package combridge
 import (
 	"fmt"
 	"reflect"
+	"runtime"
 	"sync"
 
 	"golang.org/x/sys/windows"
@@ -89,10 +90,39 @@ func registerVTableInternal[TParent, T IUnknown](guid string, isInternal bool, f
 	}
 
 	for i, fn := range fns {
+		if runtime.GOARCH == "386" && vTable.ComGUID == "{00000122-0000-0000-C000-000000000046}" {
+			fn = dropTargetCallback386(fn)
+		}
 		vTable.ComProcs[parentProcsCount+i] = windows.NewCallback(fn)
 	}
 
 	vTables[tName] = vTable
+}
+
+// Win32 按值传递 POINTL 的两个有符号坐标，但 Go 的回调参数不能宽于 uintptr。
+// 只拆分旧版 Wails 的 IDropTarget 坐标，保留数据对象和输出参数原有的指针类型。
+func dropTargetCallback386(fn any) any {
+	target := reflect.ValueOf(fn)
+	t := target.Type()
+	index := t.NumIn() - 2
+	type point struct{ X, Y int32 }
+	if (index != 2 && index != 3) || !reflect.TypeOf(point{}).ConvertibleTo(t.In(index)) {
+		return fn // DragLeave 或已拆分坐标的新版签名
+	}
+
+	in := make([]reflect.Type, 0, t.NumIn()+1)
+	for i := 0; i < index; i++ {
+		in = append(in, t.In(i))
+	}
+	coord := reflect.TypeOf(int32(0))
+	in = append(in, coord, coord, t.In(index+1))
+	signature := reflect.FuncOf(in, []reflect.Type{t.Out(0)}, false)
+	return reflect.MakeFunc(signature, func(args []reflect.Value) []reflect.Value {
+		p := point{X: int32(args[index].Int()), Y: int32(args[index+1].Int())}
+		args[index] = reflect.ValueOf(p).Convert(t.In(index))
+		args[index+1] = args[index+2]
+		return target.Call(args[:t.NumIn()])
+	}).Interface()
 }
 
 func typeInterfaceToString[T any]() (reflect.Type, string) {

@@ -93,6 +93,7 @@ pub struct ClientService {
     ca_error: RwLock<Option<String>>,
     proxy: Mutex<Option<ProxyHandle>>,
     proxy_listen_addr: RwLock<String>,
+    service_last_error: RwLock<String>,
     lifecycle: tokio::sync::Mutex<()>,
     installation: cursorcapabilities::CursorCapabilities,
     net_proxy: Arc<NetProxyResolver>,
@@ -157,6 +158,7 @@ impl ClientService {
             ads: Arc::new(AdService::new(app_home.join("ads"))),
             defender: Arc::new(DefenderTracker::default()),
             proxy_listen_addr: RwLock::new(cfg.proxy_listen_addr),
+            service_last_error: RwLock::default(),
             app_home,
             configs,
             backend,
@@ -219,7 +221,11 @@ impl ClientService {
             service_running: backend_running && proxy_running,
             backend_running,
             proxy_running,
-            service_last_error: self.backend.last_error().unwrap_or_default(),
+            service_last_error: self
+                .service_last_error
+                .read()
+                .unwrap_or_else(|e| e.into_inner())
+                .clone(),
             service_listen_addr: proxy_addr.clone(),
             backend_listen_addr: backend_addr,
             proxy_listen_addr: proxy_addr,
@@ -243,9 +249,20 @@ impl ClientService {
 
     pub async fn start_proxy(&self) -> Result<ProxyState, String> {
         let _guard = self.lifecycle.lock().await;
+        // 代理端口失败时后端已经回滚。保留整次启动的结果，供首页刷新或切换语言后显示。
+        let result = self.ensure_started().await;
+        *self
+            .service_last_error
+            .write()
+            .unwrap_or_else(|e| e.into_inner()) =
+            result.as_ref().err().cloned().unwrap_or_default();
+        result.map(|()| self.get_state())
+    }
+
+    async fn ensure_started(&self) -> Result<(), String> {
         let state = self.get_state();
         if state.service_running {
-            return Ok(state);
+            return Ok(());
         }
         let authority = self
             .ca
@@ -264,7 +281,7 @@ impl ClientService {
             }
             return Err(error);
         }
-        Ok(self.get_state())
+        Ok(())
     }
 
     async fn start_listener(
@@ -286,7 +303,12 @@ impl ClientService {
             Some(Arc::clone(&self.mirror)),
         )
         .await
-        .map_err(|e| e.to_string())?;
+        .map_err(|e| match e {
+            cursor_proxy::ProxyError::Io(err) if err.kind() == std::io::ErrorKind::AddrInUse => {
+                format!("本地监听地址 {listen} 已被占用。")
+            }
+            other => other.to_string(),
+        })?;
         *self
             .proxy_listen_addr
             .write()
@@ -304,6 +326,10 @@ impl ClientService {
         if self.backend.is_running() {
             self.backend.stop().await;
         }
+        self.service_last_error
+            .write()
+            .unwrap_or_else(|e| e.into_inner())
+            .clear();
         Ok(self.get_state())
     }
 

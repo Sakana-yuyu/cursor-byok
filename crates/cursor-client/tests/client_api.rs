@@ -214,17 +214,30 @@ async fn occupied_proxy_port_rolls_back_and_restarting_is_idempotent() {
         .local_addr()
         .unwrap();
     let mut cfg = client.load_user_config();
-    cfg.backend_listen_addr = backend_port.to_string();
-    cfg.proxy_listen_addr = busy.local_addr().unwrap().to_string();
-    client.save_user_config(cfg).unwrap();
-    assert!(client.start_proxy().await.is_err());
-    assert!(!client.get_state().backend_running);
-    assert!(!client.get_state().proxy_running);
+    let occupied = busy.local_addr().unwrap().to_string();
+    for (backend, proxy) in [
+        (occupied.clone(), backend_port.to_string()),
+        (backend_port.to_string(), occupied.clone()),
+    ] {
+        cfg.backend_listen_addr = backend;
+        cfg.proxy_listen_addr = proxy;
+        client.save_user_config(cfg.clone()).unwrap();
+        let error = client.invoke("StartProxy", vec![]).await.unwrap_err();
+        assert!(
+            error.starts_with(&format!("本地监听地址 {occupied} 已被占用。")),
+            "{error}"
+        );
+        let state = client.invoke("GetState", vec![]).await.unwrap();
+        assert_eq!(state["serviceLastError"], error);
+        assert_eq!(state["backendRunning"], false);
+        assert_eq!(state["proxyRunning"], false);
+    }
     drop(TcpListener::bind(backend_port).unwrap());
     drop(busy);
     for _ in 0..2 {
         let (a, b) = tokio::join!(client.start_proxy(), client.start_proxy());
         assert!(a.unwrap().service_running && b.unwrap().service_running);
+        assert!(client.get_state().service_last_error.is_empty());
         client.backend().health_check().await.unwrap();
         let (a, b) = tokio::join!(client.stop_proxy(), client.stop_proxy());
         assert!(!a.unwrap().service_running && !b.unwrap().service_running);

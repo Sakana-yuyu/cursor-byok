@@ -339,7 +339,7 @@ function applyProxyState(raw) {
   // 表达，界面据此给出黄灯而不是假的绿灯。
   appState.serviceRunning = appState.backendRunning && appState.proxyRunning;
   appState.servicePartiallyRunning = appState.backendRunning !== appState.proxyRunning;
-  appState.serviceLastError = asString(state.lastError);
+  appState.serviceLastError = asString(state.lastError ?? state.serviceLastError);
   appState.backendListenAddr = asString(state.backendListenAddr);
   appState.proxyListenAddr = asString(state.proxyListenAddr || state.listenAddr);
   appState.serviceListenAddr = appState.proxyListenAddr;

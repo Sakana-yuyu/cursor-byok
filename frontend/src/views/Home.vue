@@ -14,6 +14,7 @@ import { appState, appViewState, DEBUG_LOG_WARNING_BYTES, getCursorManualPath, o
 import { purgeAllHistoryDebugLogs } from "@/services/runtimeControlApi";
 import { getCARepairStatus, launchCursor, openRequestMetricsWindow } from "@/services/clientApi";
 import { isBrowserPreview, isTauriRuntime } from "@/services/runtimeAdapter";
+import { serviceErrorMessage } from "@/utils/errorContract";
 import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 
@@ -471,7 +472,7 @@ void maybePromptDefenderExclusion().catch(() => {});
           </div>
           <GrokBuildModelSelect />
         </div>
-        <div v-if="appState.serviceLastError" class="border-t border-[var(--border-1)] bg-[#2a1313] px-[14px] py-[10px] text-[13px] text-[#f0b0a8]">{{ appState.serviceLastError }}</div>
+        <div v-if="appState.serviceLastError" class="border-t border-[var(--border-1)] bg-[#2a1313] px-[14px] py-[10px] text-[13px] text-[#f0b0a8]">{{ serviceErrorMessage(appState.serviceLastError) }}</div>
         <div v-if="appState.caIncomplete" class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-1)] bg-[#2a1313] px-[14px] py-[10px] text-[13px] text-[#f0b0a8]">
           <span class="center-row gap-2"><span class="icon-[mdi--shield-alert-outline] text-[16px]" />本地 CA 异常，本地代理已停用{{ appState.caError ? `：${appState.caError}` : "。" }}</span>
           <Button variant="default" :disabled="repairingCA" @click="handleRepairCA">{{ repairingCA ? "修复中..." : "一键修复" }}</Button>

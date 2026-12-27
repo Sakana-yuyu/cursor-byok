@@ -136,7 +136,11 @@ impl BackendHost {
         }
         let configured = self.configs.current().backend_listen_addr;
         let listener = TcpListener::bind(&configured).await.map_err(|err| {
-            let msg = format!("监听内置后端 {configured} 失败: {err}");
+            let msg = if err.kind() == std::io::ErrorKind::AddrInUse {
+                format!("本地监听地址 {configured} 已被占用。")
+            } else {
+                format!("监听内置后端 {configured} 失败: {err}")
+            };
             *self.last_error.write().unwrap_or_else(|e| e.into_inner()) = Some(msg.clone());
             msg
         })?;

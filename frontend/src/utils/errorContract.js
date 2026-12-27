@@ -59,10 +59,25 @@ function technicalMessage(error) {
     .slice(0, 1000);
 }
 
+// 保留地址以便排查端口冲突，切换语言时用原始状态重新生成提示。
+function listenConflictMessage(text) {
+  const match = /^本地监听地址 ((?:localhost|(?:\d{1,3}\.){3}\d{1,3}|\[[a-fA-F0-9:.]+\]):\d{1,5}) 已被占用。/.exec(text);
+  if (match) return `本地监听地址 ${match[1]} 已被占用。请检查系统托盘，退出重复运行的助手或释放该端口后重试。`;
+}
+
+export function serviceErrorMessage(error) {
+  const text = asText(error);
+  return text ? String(listenConflictMessage(text) || technicalMessage(text)) : "";
+}
+
 // 两个桌面端的启动错误仍以文本返回。只匹配已知原因，路径和系统报错不进入弹窗。
 function clientLaunchError(operation, text) {
-  if (operation !== "LaunchCursor" && operation !== "RestartCursor") return;
   const blocked = { kind: "configuration", disposition: "blocked" };
+  if (operation === "StartProxy") {
+    const message = listenConflictMessage(text);
+    if (message) return { ...blocked, code: "local_address_in_use", message };
+  }
+  if (operation !== "LaunchCursor" && operation !== "RestartCursor") return;
   if (/^请先启动本地服务，再从助手启动客户端$/.test(text)) {
     return { ...blocked, code: "local_service_required", message: "请先启动本地服务，再从助手启动客户端。" };
   }

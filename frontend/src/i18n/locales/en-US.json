@@ -200,6 +200,7 @@
   "193c123c89e651a4": "No model list? For providers without a /models endpoint",
   "1940119f05716460": "More",
   "194641c86737556a": "Failed to sync vendor balances",
+  "194ffd92997fd0d9": "Local address {0} is already in use. Quit any other copy of the assistant from the system tray or free the port, then try again.",
   "195a6689428e6120": "Official Request Mirror Capture (Debug)",
   "19673b331b64107a": "Expand all",
   "196dfccd33fded7d": "Group by URL",

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import {
   normalizeClientError,
+  serviceErrorMessage,
   safeErrorLogAttributes,
   summarizePayload,
 } from "./errorContract.js";
@@ -44,6 +45,28 @@ test("客户端启动提示不匹配其他操作，也不透传未知的底层�
   assert.equal(unknown.code, "internal_error");
   assert.doesNotMatch(unknown.userMessage, /private|local-secret/);
   assert.doesNotMatch(unknown.technicalMessage, /local-secret/);
+});
+
+test("启动本地服务时识别两端的端口冲突，不把地址或端口当作 HTTP 状态", () => {
+  for (const addr of ["127.0.0.1:401", "[::1]:8899", "localhost:9123"]) {
+    const message = `本地监听地址 ${addr} 已被占用。`;
+    for (const raw of [message, `${message}请检查系统托盘，退出重复运行的助手或释放该端口后重试。`]) {
+      const err = normalizeClientError(new Error(raw), { operation: "StartProxy" });
+      assert.equal(err.code, "local_address_in_use");
+      assert.equal(err.statusCode, 0);
+      assert.equal(err.disposition, "blocked");
+      assert.ok(err.userMessage.includes(addr));
+      assert.match(err.userMessage, /释放.*端口/);
+      assert.equal(serviceErrorMessage(raw), err.userMessage);
+      assert.notEqual(normalizeClientError(raw, { operation: "TestModel" }).code, err.code);
+    }
+  }
+});
+
+test("首页保留其他服务错误的排查信息并隐藏凭证", () => {
+  assert.equal(serviceErrorMessage(""), "");
+  assert.equal(serviceErrorMessage("证书文件损坏"), "证书文件损坏");
+  assert.doesNotMatch(serviceErrorMessage("本地监听地址 token=demo-secret 已被占用。"), /demo-secret/);
 });
 
 test("classifies timeout as retryable", () => {
