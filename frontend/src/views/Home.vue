@@ -13,7 +13,7 @@ import { useGuidedTour } from "@/composables/useGuidedTour";
 import { appState, appViewState, DEBUG_LOG_WARNING_BYTES, getCursorManualPath, openLocalLogsDirectory, exportLogsAction, repairProxyAction, restartCursorAction, isCursorRunningAction, repairCACorruptionAction, offerDefenderExclusionAction, getDefenderExclusionStateAction, dismissDefenderExclusionAction, saveRoutingMode, syncServiceState, refreshDebugLogUsage, toUserError, toggleService } from "@/state/appState";
 import { purgeAllHistoryDebugLogs } from "@/services/runtimeControlApi";
 import { getCARepairStatus, launchCursor, openRequestMetricsWindow } from "@/services/clientApi";
-import { isBrowserPreview } from "@/services/runtimeAdapter";
+import { isBrowserPreview, isTauriRuntime } from "@/services/runtimeAdapter";
 import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 
@@ -241,7 +241,7 @@ async function handleRepairCA() {
 //   - 非 Defender（第三方杀软 / 非 Windows）：弹窗展示应用数据目录路径，引导用户手动添加。
 // 用户点「跳过」或操作完成后标记已提示（持久化），不再重复弹窗。
 async function maybePromptDefenderExclusion() {
-  if (isBrowserPreview) return; // 浏览器预览模式无后端，跳过。
+  if (isBrowserPreview || isTauriRuntime) return;
   const stateResult = await getDefenderExclusionStateAction();
   if (!stateResult.ok) return; // 查询失败不阻塞首页，静默跳过。
   const st = stateResult.result || {};
@@ -314,6 +314,15 @@ async function handleRepairProxy() {
     const detailLines = Array.isArray(r.details) && r.details.length ? r.details.join("\n") : "";
     const proxyText = r.proxyURL || appState.proxyListenAddr || "";
     await syncServiceState().catch(() => {});
+    if (r.processScoped) {
+      await showModal({
+        title: "本地服务已启动",
+        content: "请先保存工作并退出客户端，再从助手启动。代理仅对本次启动生效，编辑器设置保持不变。",
+        confirmText: "好的",
+        showCancel: false,
+      });
+      return;
+    }
     // settingsApplied 是后端读回 settings.json 的校验结果。校验没过就不能说「修复成功」，
     // 否则用户带着「已经修好了」的预期回去，遇到的还是同一个连不上的问题。
     if (!r.settingsApplied) {
@@ -448,7 +457,7 @@ void maybePromptDefenderExclusion().catch(() => {});
               Grok Build 本地模型
             </div>
             <div
-              v-if="appState.grokBuildProfile === 'local' || appState.grokBuildChatPicker"
+              v-if="!isTauriRuntime && (appState.grokBuildProfile === 'local' || appState.grokBuildChatPicker)"
               class="mt-1 text-xs leading-5 text-[#b5b5b5]"
             >
               从助手启动 Grok Build，点击输入框右下角的模型名。原生菜单锁定时，Windows 版会在原位置提供可搜索的本地菜单。

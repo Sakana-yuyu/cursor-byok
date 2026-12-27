@@ -1,0 +1,212 @@
+{"args":[],"fn":"DefaultConfig","ok":{"mode":"replace","repo":"yynxxxxx/Codex-X","ref":"main","selectedTemplate":"gpt5.5-unrestricted.md","sourceLicense":"MIT (Codex-X, copyright 2026 yynxxxxx)"}}
+{"args":["ns:key.path"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["tab\tseparated"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":[""],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["trailing."],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["ünïcödéemoji 👍🏽 mix"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["trailing.src/a/b.ts"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["ab"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["日本語のテキスト"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["straße"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["./x/**/*.json"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["{name} has {count} items"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["İstanbul"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["hello world"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a.b.c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["😀HELLO"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["hello worldns:key.path"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["line1\nline2hello"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["emoji 👍🏽 mix"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["  padded  "],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["trailing.{name} has {count} items"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["ΣΊΣΥΦΟΣ"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["😀"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["ünïcödé"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["key_name-1"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":[".leading"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["Hello World😀"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["HELLO"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["é"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["HELLO日本語のテキスト"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["abc"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["line1\nline2"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["ns:key.pathtrailing."],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["src/a/b.ts"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a..b"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["İstanbulns:key.path"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":[".leadingns:key.path"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":[":"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["hello worldé"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":[":tab\tseparated"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["{name} has {count} itemsline1\nline2"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a😀b😀c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":[":a"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["Hello World"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["ns:key.path./x/**/*.json"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a..bkey_name-1"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["hello"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["emoji 👍🏽 mixHELLO"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a..bİstanbul"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["﻿bom"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["日本語のテキストİstanbul"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["😀abc"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["ünïcödéünïcödé"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["src/a/b.tsİstanbul"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["hello worlda"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["ab.leading"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["HELLOtab\tseparated"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a:b:c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":[".leading:"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a😀b😀c{name} has {count} items"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["./x/**/*.jsona"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["tab\tseparatedHELLO"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["line1\nline2abc"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["Hello Worldstraße"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["key_name-1İstanbul"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["hello world日本語のテキスト"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":[":trailing."],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["aa😀b😀c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["src/a/b.tsa..b"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["key_name-1a.b.c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a{name} has {count} items"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["key_name-1  padded  "],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["straßetab\tseparated"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["Hello Worldab"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["HELLO./x/**/*.json"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["./x/**/*.jsonünïcödé"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a:b:ca😀b😀c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a😀b😀cline1\nline2"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["abctrailing."],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["éhello"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["tab\tseparatedhello"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["tab\tseparated  padded  "],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["src/a/b.tstab\tseparated"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["emoji 👍🏽 mix{name} has {count} items"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["😀😀"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["./x/**/*.json😀"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["helloabc"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["﻿bomemoji 👍🏽 mix"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a😀b😀cHELLO"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["日本語のテキストab"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a.b.csrc/a/b.ts"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["ΣΊΣΥΦΟΣünïcödé"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["trailing.ab"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["./x/**/*.jsonΣΊΣΥΦΟΣ"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["ababc"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["HELLOa😀b😀c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["line1\nline2line1\nline2"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["﻿bom:"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["😀trailing."],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["tab\tseparateda😀b😀c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["abc  padded  "],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["absrc/a/b.ts"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["ns:key.pathİstanbul"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":[".leadinga.b.c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["straßea.b.c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["﻿bomé"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["abcHELLO"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["éHello World"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["trailing../x/**/*.json"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["emoji 👍🏽 mixa😀b😀c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a:b:c./x/**/*.json"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["./x/**/*.jsonHello World"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["hello worldabc"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a😀b😀ckey_name-1"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["emoji 👍🏽 mixabc"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["Hello World.leading"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["😀a😀b😀c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["emoji 👍🏽 mixünïcödé"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["Hello World日本語のテキスト"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["é./x/**/*.json"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["hello world:"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a😀b😀c日本語のテキスト"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["straßehello"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a.b.chello"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["tab\tseparatedΣΊΣΥΦΟΣ"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":[":日本語のテキスト"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["helloemoji 👍🏽 mix"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["./x/**/*.json:"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["HELLO﻿bom"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["﻿bomΣΊΣΥΦΟΣ"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["日本語のテキストünïcödé"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["HELLOhello world"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["日本語のテキストabc"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a日本語のテキスト"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["aa..b"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["😀hello"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["./x/**/*.json﻿bom"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["key_name-1Hello World"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a:b:cHELLO"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["line1\nline2😀"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["src/a/b.tsemoji 👍🏽 mix"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a😀b😀ctrailing."],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["HELLO😀"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["é日本語のテキスト"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["HELLO  padded  "],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":[".leadinga:b:c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["﻿bomstraße"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["atrailing."],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["日本語のテキストa😀b😀c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["abchello"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["😀  padded  "],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["emoji 👍🏽 mixa..b"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["İstanbulİstanbul"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["trailing..leading"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["{name} has {count} itemsstraße"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a:b:c日本語のテキスト"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["HELLOabc"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["hellokey_name-1"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["éİstanbul"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":[".leading日本語のテキスト"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["{name} has {count} itemsHello World"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":[":İstanbul"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a:b:ca.b.c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["ΣΊΣΥΦΟΣhello"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["HELLOHELLO"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["{name} has {count} itemsİstanbul"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["trailing.trailing."],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["İstanbultrailing."],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["ΣΊΣΥΦΟΣ﻿bom"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["src/a/b.tsabc"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["trailing.😀"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["abca"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["ns:key.path  padded  "],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["helloΣΊΣΥΦΟΣ"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["éHELLO"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["emoji 👍🏽 mixhello world"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["İstanbulkey_name-1"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["hello worldtab\tseparated"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["{name} has {count} items./x/**/*.json"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["line1\nline2İstanbul"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["Hello Worldhello world"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a..bemoji 👍🏽 mix"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["ns:key.patha😀b😀c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["hellotab\tseparated"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["line1\nline2emoji 👍🏽 mix"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["./x/**/*.jsonns:key.path"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["aba.b.c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["{name} has {count} itemsa😀b😀c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a..bhello world"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["ΣΊΣΥΦΟΣline1\nline2"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["tab\tseparatedab"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["trailing.line1\nline2"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":[":hello"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["hello world  padded  "],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["é  padded  "],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["straßeabc"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["aa.b.c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["﻿boma.b.c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["  padded  İstanbul"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["hello worlda:b:c"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["héllo wörld"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["👍🏽 thumbs"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["日本語"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["ılık ırmak"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["👨‍👩‍👧 family"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a b"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a😀b"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a²b x½ y①"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["aⅠb Ⅻ"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["a𐐀b 𝐀bc"],"fn":"NormalizeCommitMessageSource","ok":"local"}
+{"args":["कि ٣٤"],"fn":"NormalizeCommitMessageSource","ok":"local"}

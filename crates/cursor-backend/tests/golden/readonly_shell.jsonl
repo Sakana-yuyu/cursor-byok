@@ -1,0 +1,287 @@
+{"args":"{\"command\":\"git status\"}","out":"{\"command\":\"git --no-pager --no-optional-locks status\"}"}
+{"args":"{\"command\":\"git status\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks status\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git --no-pager log -5\"}","out":"{\"command\":\"git --no-pager --no-optional-locks log -5\"}"}
+{"args":"{\"command\":\"git --no-pager log -5\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks log -5\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"GIT.EXE diff HEAD\"}","out":"{\"command\":\"GIT.EXE --no-pager --no-optional-locks diff HEAD\"}"}
+{"args":"{\"command\":\"GIT.EXE diff HEAD\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"GIT.EXE --no-pager --no-optional-locks diff HEAD\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git --no-optional-locks --no-pager status\"}","out":"{\"command\":\"git --no-pager --no-optional-locks status\"}"}
+{"args":"{\"command\":\"git --no-optional-locks --no-pager status\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks status\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git\"}","err":"inspect Shell git requires a read-only subcommand"}
+{"args":"{\"command\":\"git\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell git requires a read-only subcommand"}
+{"args":"{\"command\":\"git --no-pager\"}","err":"inspect Shell git requires a read-only subcommand"}
+{"args":"{\"command\":\"git --no-pager\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell git requires a read-only subcommand"}
+{"args":"{\"command\":\"git push\"}","err":"inspect Shell git subcommand \"push\" is not read-only"}
+{"args":"{\"command\":\"git push\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell git subcommand \"push\" is not read-only"}
+{"args":"{\"command\":\"git config user.name\"}","err":"inspect Shell git subcommand \"config\" is not read-only"}
+{"args":"{\"command\":\"git config user.name\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell git subcommand \"config\" is not read-only"}
+{"args":"{\"command\":\"git tag\"}","out":"{\"command\":\"git --no-pager --no-optional-locks tag\"}"}
+{"args":"{\"command\":\"git tag\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks tag\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git tag v1\"}","err":"inspect Shell git tag only allows list-style flags, positional arguments would mutate refs"}
+{"args":"{\"command\":\"git tag v1\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell git tag only allows list-style flags, positional arguments would mutate refs"}
+{"args":"{\"command\":\"git tag -l\"}","out":"{\"command\":\"git --no-pager --no-optional-locks tag -l\"}"}
+{"args":"{\"command\":\"git tag -l\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks tag -l\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git tag --sort=-v:refname\"}","out":"{\"command\":\"git --no-pager --no-optional-locks tag --sort=-v:refname\"}"}
+{"args":"{\"command\":\"git tag --sort=-v:refname\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks tag --sort=-v:refname\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git tag -d x\"}","err":"inspect Shell git tag flag \"-d\" is not allowed"}
+{"args":"{\"command\":\"git tag -d x\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell git tag flag \"-d\" is not allowed"}
+{"args":"{\"command\":\"git branch -a\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch -a\"}"}
+{"args":"{\"command\":\"git branch -a\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch -a\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git branch newb\"}","err":"inspect Shell git branch only allows list-style flags, positional arguments would mutate refs"}
+{"args":"{\"command\":\"git branch newb\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell git branch only allows list-style flags, positional arguments would mutate refs"}
+{"args":"{\"command\":\"git branch --delete\"}","err":"inspect Shell git branch flag \"--delete\" is not allowed"}
+{"args":"{\"command\":\"git branch --delete\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell git branch flag \"--delete\" is not allowed"}
+{"args":"{\"command\":\"git remote -v\"}","out":"{\"command\":\"git --no-pager --no-optional-locks remote -v\"}"}
+{"args":"{\"command\":\"git remote -v\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks remote -v\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git remote add x y\"}","err":"inspect Shell git remote only allows list-style flags, positional arguments would mutate refs"}
+{"args":"{\"command\":\"git remote add x y\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell git remote only allows list-style flags, positional arguments would mutate refs"}
+{"args":"{\"command\":\"git stash\"}","err":"inspect Shell git stash only allows \"git stash list\""}
+{"args":"{\"command\":\"git stash\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell git stash only allows \"git stash list\""}
+{"args":"{\"command\":\"git stash list\"}","out":"{\"command\":\"git --no-pager --no-optional-locks stash list\"}"}
+{"args":"{\"command\":\"git stash list\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks stash list\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git stash LIST\"}","out":"{\"command\":\"git --no-pager --no-optional-locks stash LIST\"}"}
+{"args":"{\"command\":\"git stash LIST\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks stash LIST\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git stash pop\"}","err":"inspect Shell git stash only allows \"git stash list\""}
+{"args":"{\"command\":\"git stash pop\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell git stash only allows \"git stash list\""}
+{"args":"{\"command\":\"git reflog\"}","out":"{\"command\":\"git --no-pager --no-optional-locks reflog\"}"}
+{"args":"{\"command\":\"git reflog\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks reflog\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git reflog show\"}","out":"{\"command\":\"git --no-pager --no-optional-locks reflog show\"}"}
+{"args":"{\"command\":\"git reflog show\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks reflog show\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git reflog expire\"}","err":"inspect Shell git reflog only allows \"git reflog\" or \"git reflog show\""}
+{"args":"{\"command\":\"git reflog expire\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell git reflog only allows \"git reflog\" or \"git reflog show\""}
+{"args":"{\"command\":\"git reflog -n 5\"}","out":"{\"command\":\"git --no-pager --no-optional-locks reflog -n 5\"}"}
+{"args":"{\"command\":\"git reflog -n 5\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks reflog -n 5\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git reflog --all\"}","out":"{\"command\":\"git --no-pager --no-optional-locks reflog --all\"}"}
+{"args":"{\"command\":\"git reflog --all\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks reflog --all\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git log --output=x\"}","err":"inspect Shell git flag \"--output=x\" is not allowed"}
+{"args":"{\"command\":\"git log --output=x\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell git flag \"--output=x\" is not allowed"}
+{"args":"{\"command\":\"git log --OUTPUT x\"}","err":"inspect Shell git flag \"--OUTPUT\" is not allowed"}
+{"args":"{\"command\":\"git log --OUTPUT x\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell git flag \"--OUTPUT\" is not allowed"}
+{"args":"{\"command\":\"git diff --ext-diff\"}","err":"inspect Shell git flag \"--ext-diff\" is not allowed"}
+{"args":"{\"command\":\"git diff --ext-diff\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell git flag \"--ext-diff\" is not allowed"}
+{"args":"{\"command\":\"git grep -O foo\"}","err":"inspect Shell git grep flag \"-O\" is not allowed"}
+{"args":"{\"command\":\"git grep -O foo\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell git grep flag \"-O\" is not allowed"}
+{"args":"{\"command\":\"git grep -Ofoo x\"}","err":"inspect Shell git grep flag \"-Ofoo\" is not allowed"}
+{"args":"{\"command\":\"git grep -Ofoo x\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell git grep flag \"-Ofoo\" is not allowed"}
+{"args":"{\"command\":\"git grep --open-files-in-pager=x y\"}","err":"inspect Shell git grep flag \"--open-files-in-pager=x\" is not allowed"}
+{"args":"{\"command\":\"git grep --open-files-in-pager=x y\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell git grep flag \"--open-files-in-pager=x\" is not allowed"}
+{"args":"{\"command\":\"git grep foo\"}","out":"{\"command\":\"git --no-pager --no-optional-locks grep foo\"}"}
+{"args":"{\"command\":\"git grep foo\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks grep foo\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git log -O\"}","out":"{\"command\":\"git --no-pager --no-optional-locks log -O\"}"}
+{"args":"{\"command\":\"git log -O\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks log -O\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git show \\\"a b\\\"\"}","out":"{\"command\":\"git --no-pager --no-optional-locks show \\\"a b\\\"\"}"}
+{"args":"{\"command\":\"git show \\\"a b\\\"\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks show \\\"a b\\\"\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git log --format=\\\"%h %s\\\"\"}","out":"{\"command\":\"git --no-pager --no-optional-locks log \\\"--format=%h %s\\\"\"}"}
+{"args":"{\"command\":\"git log --format=\\\"%h %s\\\"\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks log \\\"--format=%h %s\\\"\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git show 'it''s'\"}","out":"{\"command\":\"git --no-pager --no-optional-locks show its\"}"}
+{"args":"{\"command\":\"git show 'it''s'\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks show its\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git \\\"log\\\" -1\"}","out":"{\"command\":\"git --no-pager --no-optional-locks log -1\"}"}
+{"args":"{\"command\":\"git \\\"log\\\" -1\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks log -1\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git log \\\"unterminated\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"git log \\\"unterminated\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ls\"}","err":"inspect Shell command \"ls\" is not in the read-only whitelist"}
+{"args":"{\"command\":\"ls\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell command \"ls\" is not in the read-only whitelist"}
+{"args":"{\"command\":\"cat file\"}","err":"inspect Shell command \"cat\" is not in the read-only whitelist"}
+{"args":"{\"command\":\"cat file\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell command \"cat\" is not in the read-only whitelist"}
+{"args":"{\"command\":\"ps aux\"}","out":"{\"command\":\"ps aux\"}"}
+{"args":"{\"command\":\"ps aux\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"ps aux\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"PS.exe\"}","out":"{\"command\":\"PS.exe\"}"}
+{"args":"{\"command\":\"PS.exe\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"PS.exe\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"netstat -an\"}","out":"{\"command\":\"netstat -an\"}"}
+{"args":"{\"command\":\"netstat -an\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"netstat -an\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"certutil -hashfile a.txt SHA256\"}","out":"{\"command\":\"certutil -hashfile a.txt SHA256\"}"}
+{"args":"{\"command\":\"certutil -hashfile a.txt SHA256\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"certutil -hashfile a.txt SHA256\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"certutil -urlcache\"}","err":"inspect Shell \"certutil\" is only allowed as \"certutil -hashfile\""}
+{"args":"{\"command\":\"certutil -urlcache\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell \"certutil\" is only allowed as \"certutil -hashfile\""}
+{"args":"{\"command\":\"certutil\"}","err":"inspect Shell \"certutil\" is only allowed as \"certutil -hashfile\""}
+{"args":"{\"command\":\"certutil\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell \"certutil\" is only allowed as \"certutil -hashfile\""}
+{"args":"{\"command\":\"certutil -HASHFILE x\"}","out":"{\"command\":\"certutil -HASHFILE x\"}"}
+{"args":"{\"command\":\"certutil -HASHFILE x\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"certutil -HASHFILE x\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"sha256sum a b\"}","out":"{\"command\":\"sha256sum a b\"}"}
+{"args":"{\"command\":\"sha256sum a b\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"sha256sum a b\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"/usr/bin/ps\"}","err":"inspect Shell requires a bare executable name: /usr/bin/ps"}
+{"args":"{\"command\":\"/usr/bin/ps\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell requires a bare executable name: /usr/bin/ps"}
+{"args":"{\"command\":\"C:\\\\x\\\\ps.exe\"}","err":"inspect Shell requires a bare executable name: C:\\x\\ps.exe"}
+{"args":"{\"command\":\"C:\\\\x\\\\ps.exe\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell requires a bare executable name: C:\\x\\ps.exe"}
+{"args":"{\"command\":\"FOO=1 ps\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"FOO=1 ps\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ps | grep x\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ps | grep x\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ps \\u003e out\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ps \\u003e out\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"echo $HOME\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"echo $HOME\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ls; ls\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ls; ls\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ps \\u0026\\u0026 ps\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ps \\u0026\\u0026 ps\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ps `x`\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ps `x`\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ps (x)\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ps (x)\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ps {x}\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ps {x}\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ps [x]\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ps [x]\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ps ^x\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ps ^x\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ps \\r\\n\"}","out":"{\"command\":\"ps \\r\\n\"}"}
+{"args":"{\"command\":\"ps \\r\\n\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"ps \\r\\n\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"ps\\nps\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ps\\nps\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"   \"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"   \",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"  ps   -ef  \"}","out":"{\"command\":\"  ps   -ef  \"}"}
+{"args":"{\"command\":\"  ps   -ef  \",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"  ps   -ef  \",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"ps\\t-ef\"}","out":"{\"command\":\"ps\\t-ef\"}"}
+{"args":"{\"command\":\"ps\\t-ef\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"ps\\t-ef\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"\\\"ps\\\" -ef\"}","out":"{\"command\":\"\\\"ps\\\" -ef\"}"}
+{"args":"{\"command\":\"\\\"ps\\\" -ef\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"\\\"ps\\\" -ef\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"'ps'\"}","out":"{\"command\":\"'ps'\"}"}
+{"args":"{\"command\":\"'ps'\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"'ps'\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"日本 ps\"}","err":"inspect Shell command \"日本\" is not in the read-only whitelist"}
+{"args":"{\"command\":\"日本 ps\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell command \"日本\" is not in the read-only whitelist"}
+{"args":"{\"command\":\"git log 日本\"}","out":"{\"command\":\"git --no-pager --no-optional-locks log 日本\"}"}
+{"args":"{\"command\":\"git log 日本\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks log 日本\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git log \\\"日本 語\\\"\"}","out":"{\"command\":\"git --no-pager --no-optional-locks log \\\"日本 語\\\"\"}"}
+{"args":"{\"command\":\"git log \\\"日本 語\\\"\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks log \\\"日本 語\\\"\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git\\u0001 x\"}","err":"inspect Shell command \"git\\x01\" is not in the read-only whitelist"}
+{"args":"{\"command\":\"git\\u0001 x\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell command \"git\\x01\" is not in the read-only whitelist"}
+{"args":"{\"command\":\"x\\u0001y\"}","err":"inspect Shell command \"x\\x01y\" is not in the read-only whitelist"}
+{"args":"{\"command\":\"x\\u0001y\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell command \"x\\x01y\" is not in the read-only whitelist"}
+{"args":"{\"command\":\"tasklist /v\"}","out":"{\"command\":\"tasklist /v\"}"}
+{"args":"{\"command\":\"tasklist /v\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"tasklist /v\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"lsof -i :80\"}","out":"{\"command\":\"lsof -i :80\"}"}
+{"args":"{\"command\":\"lsof -i :80\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"lsof -i :80\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"shasum -a 256 f\"}","out":"{\"command\":\"shasum -a 256 f\"}"}
+{"args":"{\"command\":\"shasum -a 256 f\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"shasum -a 256 f\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git \\\"commit\\\"\"}","err":"inspect Shell git subcommand \"commit\" is not read-only"}
+{"args":"{\"command\":\"git \\\"commit\\\"\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell git subcommand \"commit\" is not read-only"}
+{"args":"{\"command\":\"git commit\\u0001\"}","err":"inspect Shell git subcommand \"commit\\x01\" is not read-only"}
+{"args":"{\"command\":\"git commit\\u0001\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell git subcommand \"commit\\x01\" is not read-only"}
+{"args":"{\"command\":\"git blame f\"}","out":"{\"command\":\"git --no-pager --no-optional-locks blame f\"}"}
+{"args":"{\"command\":\"git blame f\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks blame f\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git rev-parse HEAD\"}","out":"{\"command\":\"git --no-pager --no-optional-locks rev-parse HEAD\"}"}
+{"args":"{\"command\":\"git rev-parse HEAD\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks rev-parse HEAD\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git merge-base a b\"}","out":"{\"command\":\"git --no-pager --no-optional-locks merge-base a b\"}"}
+{"args":"{\"command\":\"git merge-base a b\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks merge-base a b\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git ls-tree HEAD\"}","out":"{\"command\":\"git --no-pager --no-optional-locks ls-tree HEAD\"}"}
+{"args":"{\"command\":\"git ls-tree HEAD\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks ls-tree HEAD\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git ls-files\"}","out":"{\"command\":\"git --no-pager --no-optional-locks ls-files\"}"}
+{"args":"{\"command\":\"git ls-files\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks ls-files\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git describe\"}","out":"{\"command\":\"git --no-pager --no-optional-locks describe\"}"}
+{"args":"{\"command\":\"git describe\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks describe\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git shortlog\"}","out":"{\"command\":\"git --no-pager --no-optional-locks shortlog\"}"}
+{"args":"{\"command\":\"git shortlog\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks shortlog\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git cherry\"}","out":"{\"command\":\"git --no-pager --no-optional-locks cherry\"}"}
+{"args":"{\"command\":\"git cherry\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks cherry\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git count-objects\"}","out":"{\"command\":\"git --no-pager --no-optional-locks count-objects\"}"}
+{"args":"{\"command\":\"git count-objects\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks count-objects\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git show\"}","out":"{\"command\":\"git --no-pager --no-optional-locks show\"}"}
+{"args":"{\"command\":\"git show\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks show\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git tag -v\"}","out":"{\"command\":\"git --no-pager --no-optional-locks tag -v\"}"}
+{"args":"{\"command\":\"git tag -v\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks tag -v\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git tag -vv\"}","out":"{\"command\":\"git --no-pager --no-optional-locks tag -vv\"}"}
+{"args":"{\"command\":\"git tag -vv\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks tag -vv\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git tag -l\"}","out":"{\"command\":\"git --no-pager --no-optional-locks tag -l\"}"}
+{"args":"{\"command\":\"git tag -l\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks tag -l\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git branch -v\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch -v\"}"}
+{"args":"{\"command\":\"git branch -v\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch -v\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git branch -vv\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch -vv\"}"}
+{"args":"{\"command\":\"git branch -vv\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch -vv\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git branch -l\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch -l\"}"}
+{"args":"{\"command\":\"git branch -l\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch -l\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git branch -a\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch -a\"}"}
+{"args":"{\"command\":\"git branch -a\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch -a\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git branch --merged\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch --merged\"}"}
+{"args":"{\"command\":\"git branch --merged\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch --merged\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git branch --no-merged\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch --no-merged\"}"}
+{"args":"{\"command\":\"git branch --no-merged\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch --no-merged\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git branch --column=x\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch --column=x\"}"}
+{"args":"{\"command\":\"git branch --column=x\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch --column=x\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git branch --contains=abc\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch --contains=abc\"}"}
+{"args":"{\"command\":\"git branch --contains=abc\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch --contains=abc\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git branch --points-at=x\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch --points-at=x\"}"}
+{"args":"{\"command\":\"git branch --points-at=x\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch --points-at=x\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git branch --sort=x\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch --sort=x\"}"}
+{"args":"{\"command\":\"git branch --sort=x\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch --sort=x\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git remote -v\"}","out":"{\"command\":\"git --no-pager --no-optional-locks remote -v\"}"}
+{"args":"{\"command\":\"git remote -v\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks remote -v\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git stash list\"}","out":"{\"command\":\"git --no-pager --no-optional-locks stash list\"}"}
+{"args":"{\"command\":\"git stash list\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks stash list\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git status\"}","out":"{\"command\":\"git --no-pager --no-optional-locks status\"}"}
+{"args":"{\"command\":\"git status\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks status\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git branch --format=%h\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch --format=%h\"}"}
+{"args":"{\"command\":\"git branch --format=%h\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch --format=%h\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git branch -vv -l --show-current --list --all --verbose\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch -vv -l --show-current --list --all --verbose\"}"}
+{"args":"{\"command\":\"git branch -vv -l --show-current --list --all --verbose\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks branch -vv -l --show-current --list --all --verbose\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git log 'a\\\\\\\"b'\"}","out":"{\"command\":\"git --no-pager --no-optional-locks log a\\\\\\\"b\"}"}
+{"args":"{\"command\":\"git log 'a\\\\\\\"b'\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks log a\\\\\\\"b\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"ps\\rps\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ps\\rps\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"git log \\\"a\\tb\\\"\"}","out":"{\"command\":\"git --no-pager --no-optional-locks log \\\"a\\tb\\\"\"}"}
+{"args":"{\"command\":\"git log \\\"a\\tb\\\"\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks log \\\"a\\tb\\\"\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"{\"command\":\"git log \\\"a \\\\\\\"b\\\"\"}","out":"{\"command\":\"git --no-pager --no-optional-locks log \\\"a \\\\\\\"b\\\"\"}"}
+{"args":"{\"command\":\"git log \\\"a \\\\\\\"b\\\"\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}","out":"{\"command\":\"git --no-pager --no-optional-locks log \\\"a \\\\\\\"b\\\"\",\"working_directory\":\"C:\\\\work\\\\proj\\\\sub\"}"}
+{"args":"","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"  ","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"null","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"[]","err":"decode Shell args: invalid tool arguments JSON: json: cannot unmarshal array into Go value of type map[string]interface {}"}
+{"args":"\"x\"","err":"decode Shell args: invalid tool arguments JSON: json: cannot unmarshal string into Go value of type map[string]interface {}"}
+{"args":"{\"command\":\"ps\"","err":"decode Shell args: invalid tool arguments JSON: unexpected EOF"}
+{"args":"{\"command\":\"ps\"} {}","err":"decode Shell args: invalid JSON arguments: multiple top-level values"}
+{"args":"{\"command\":5}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":null}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":[\"ps\"]}","err":"inspect Shell only accepts a single simple command without pipes, redirection, variables, or command substitution"}
+{"args":"{\"command\":\"ps\",\"required_permissions\":[\"all\"]}","out":"{\"command\":\"ps\"}"}
+{"args":"{\"command\":\"ps\",\"notify_on_output\":true}","out":"{\"command\":\"ps\"}"}
+{"args":"{\"command\":\"ps\",\"notifyOnOutput\":false,\"notify_on_output\":true}","out":"{\"command\":\"ps\"}"}
+{"args":"{\"command\":\"ps\",\"profile\":\"bash\"}","out":"{\"command\":\"ps\",\"profile\":\"auto\"}"}
+{"args":"{\"command\":\"ps\",\"profile\":\"auto\"}","out":"{\"command\":\"ps\",\"profile\":\"auto\"}"}
+{"args":"{\"command\":\"ps\",\"profile\":\" auto \"}","out":"{\"command\":\"ps\",\"profile\":\" auto \"}"}
+{"args":"{\"command\":\"ps\",\"profile\":\"\"}","out":"{\"command\":\"ps\",\"profile\":\"\"}"}
+{"args":"{\"command\":\"ps\",\"profile\":5}","out":"{\"command\":\"ps\",\"profile\":5}"}
+{"args":"{\"command\":\"ps\",\"profile\":\"  \"}","out":"{\"command\":\"ps\",\"profile\":\"  \"}"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":0}","err":"inspect Shell block_until_ms must stay within a short foreground window (1-120000 ms)"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":1}","out":"{\"command\":\"ps\",\"block_until_ms\":1}"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":120000}","out":"{\"command\":\"ps\",\"block_until_ms\":120000}"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":120001}","err":"inspect Shell block_until_ms must stay within a short foreground window (1-120000 ms)"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":-5}","err":"inspect Shell block_until_ms must stay within a short foreground window (1-120000 ms)"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":\"500\"}","out":"{\"command\":\"ps\",\"block_until_ms\":\"500\"}"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":\" 500 \"}","out":"{\"command\":\"ps\",\"block_until_ms\":\" 500 \"}"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":\"x\"}","err":"inspect Shell block_until_ms must be an integer"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":500.0}","out":"{\"command\":\"ps\",\"block_until_ms\":500.0}"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":500.5}","err":"inspect Shell block_until_ms must be an integer"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":\"5e2\"}","out":"{\"command\":\"ps\",\"block_until_ms\":\"5e2\"}"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":true}","err":"inspect Shell block_until_ms must be an integer"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":null}","out":"{\"command\":\"ps\",\"block_until_ms\":null}"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":[1]}","err":"inspect Shell block_until_ms must be an integer"}
+{"args":"{\"command\":\"ps\",\"blockUntilMS\":0}","err":"inspect Shell block_until_ms must stay within a short foreground window (1-120000 ms)"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":null,\"blockUntilMS\":0}","err":"inspect Shell block_until_ms must stay within a short foreground window (1-120000 ms)"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":9223372036854775807}","err":"inspect Shell block_until_ms must stay within a short foreground window (1-120000 ms)"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":9223372036854775808}","err":"inspect Shell block_until_ms must stay within a short foreground window (1-120000 ms)"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":1e30}","err":"inspect Shell block_until_ms must be an integer"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":\"inf\"}","err":"inspect Shell block_until_ms must be an integer"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":\"+7\"}","out":"{\"command\":\"ps\",\"block_until_ms\":\"+7\"}"}
+{"args":"{\"command\":\"ps\",\"block_until_ms\":\"1e3\"}","out":"{\"command\":\"ps\",\"block_until_ms\":\"1e3\"}"}
+{"args":"{\"command\":\"ps\",\"working_directory\":\"D:\\\\other\\\\\"}","out":"{\"command\":\"ps\",\"working_directory\":\"D:\\\\other\\\\\"}"}
+{"args":"{\"command\":\"ps\",\"workingDirectory\":\"/HOME/U/PROJ/x\"}","out":"{\"command\":\"ps\",\"workingDirectory\":\"/HOME/U/PROJ/x\"}"}
+{"args":"{\"command\":\"ps\",\"working_directory\":\"/etc\"}","err":"inspect Shell working_directory must stay inside the workspace: /etc"}
+{"args":"{\"command\":\"ps\",\"working_directory\":\"C:\\\\Work\\\\Project\"}","err":"inspect Shell working_directory must stay inside the workspace: C:\\Work\\Project"}
+{"args":"{\"command\":\"ps\",\"working_directory\":\"  \"}","out":"{\"command\":\"ps\",\"working_directory\":\"  \"}"}
+{"args":"{\"command\":\"ps\",\"working_directory\":5,\"workingDirectory\":\"/etc\"}","err":"inspect Shell working_directory must stay inside the workspace: /etc"}
+{"args":"{\"command\":\"ps\",\"working_directory\":\"/home/u/proj\"}","out":"{\"command\":\"ps\",\"working_directory\":\"/home/u/proj\"}"}
+{"args":"{\"command\":\"git log\",\"required_permissions\":[],\"profile\":\"zsh\",\"notify_on_output\":1}","out":"{\"command\":\"git --no-pager --no-optional-locks log\",\"profile\":\"auto\"}"}
+{"args":"{\"command\":\"git status\",\"extra\":{\"b\":1,\"a\":[1,2,{\"z\":null}]},\"n\":1.5,\"m\":100,\"s\":\"\u003c\u0026\u003e\\u2028\"}","out":"{\"command\":\"git --no-pager --no-optional-locks status\",\"extra\":{\"a\":[1,2,{\"z\":null}],\"b\":1},\"m\":100,\"n\":1.5,\"s\":\"\\u003c\\u0026\\u003e\\u2028\"}"}
+{"args":"{ \"command\" : \"git   status\" , \"z\":1 }","out":"{\"command\":\"git --no-pager --no-optional-locks status\",\"z\":1}"}
+{"args":"{\"command\":\"git log \\\"a b\\\"\",\"profile\":\"x\"}","out":"{\"command\":\"git --no-pager --no-optional-locks log \\\"a b\\\"\",\"profile\":\"auto\"}"}
+{"args":"{\"command\":\"ps\",\"extra\":\"\u003ctag\u003e\",\"profile\":\"x\"}","out":"{\"command\":\"ps\",\"extra\":\"\\u003ctag\\u003e\",\"profile\":\"auto\"}"}
+{"args":"{\"command\":\"ps\",\"n\":12345678901234567890,\"profile\":\"x\"}","out":"{\"command\":\"ps\",\"n\":12345678901234567890,\"profile\":\"auto\"}"}
+{"args":"{\"command\":\"ps\",\"extra\":[ 1.0 , \"\u003c\" ],\"profile\":\"x\"}","out":"{\"command\":\"ps\",\"extra\":[1.0,\"\\u003c\"],\"profile\":\"auto\"}"}
+{"args":"{\"command\":\"ps\",\"extra\":{ \"b\" : 1e3 , \"a\":[ ] },\"profile\":\"x\"}","out":"{\"command\":\"ps\",\"extra\":{\"a\":[],\"b\":1e3},\"profile\":\"auto\"}"}
+{"args":"{\"command\":\"ps\",\"n\":1.0,\"profile\":\"x\"}","out":"{\"command\":\"ps\",\"n\":1.0,\"profile\":\"auto\"}"}
+{"args":"{\"command\":\"ps\",\"n\":1e3,\"profile\":\"x\"}","out":"{\"command\":\"ps\",\"n\":1e3,\"profile\":\"auto\"}"}
+{"args":"{\"command\":\"ps\",\"n\":0.1,\"profile\":\"x\"}","out":"{\"command\":\"ps\",\"n\":0.1,\"profile\":\"auto\"}"}
+{"args":"nows","err":"inspect Shell working_directory must stay inside the workspace: /x","out":""}

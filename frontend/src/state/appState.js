@@ -332,6 +332,7 @@ function applyProxyState(raw) {
   appState.backendRunning = asBoolean(state.backendRunning);
   appState.proxyRunning = asBoolean(state.proxyRunning ?? state.running);
   appState.grokBuildDetected = asBoolean(state.grokBuildDetected);
+  appState.cursorVersion = asString(state.cursorVersion);
   // serviceRunning 表示「服务完整可用」＝ backend 与代理同时在跑。此前它只等于
   // proxyRunning，于是 backend 挂掉、代理还在时首页仍显示绿灯「服务运行中」，
   // 而用户的请求其实已经失败了。两者状态不一致时用 servicePartiallyRunning
@@ -575,6 +576,7 @@ export const appState = reactive({
   backendRunning: asBoolean(cachedState.backendRunning),
   proxyRunning: asBoolean(cachedState.proxyRunning),
   grokBuildDetected: false,
+  cursorVersion: "",
   // servicePartiallyRunning 表示 backend 与代理只起来了一个，属于不可用的中间态。
   servicePartiallyRunning: false,
   serviceBusy: false,
@@ -1605,7 +1607,7 @@ export async function openModelEditorWindow(index, adapter) {
 }
 
 export async function checkForAppUpdates() {
-  await checkForUpdates();
+  return checkForUpdates();
 }
 
 export function dismissUpdatePrompt() {

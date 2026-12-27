@@ -29,7 +29,7 @@ var cursorLauncherExePattern = regexp.MustCompile(`(?i)%~dp0([^"\r\n]*\.exe)`)
 func findCursorExecutableOnPath() string {
 	for _, dir := range filepath.SplitList(os.Getenv("PATH")) {
 		dir = strings.TrimSpace(dir)
-		if dir == "" {
+		if !filepath.IsAbs(dir) {
 			continue
 		}
 		for _, name := range []string{"Cursor.exe", "cursor.exe"} {
@@ -38,7 +38,7 @@ func findCursorExecutableOnPath() string {
 				return candidate
 			}
 		}
-		for _, name := range []string{"cursor.cmd", "cursor.bat"} {
+		for _, name := range []string{"grok-build.cmd", "cursor.cmd", "cursor.bat"} {
 			candidate := filepath.Join(dir, name)
 			if info, err := os.Stat(candidate); err == nil && !info.IsDir() {
 				if exe := resolveCursorLauncherScript(candidate); exe != "" {
@@ -62,6 +62,9 @@ func resolveCursorLauncherScript(script string) string {
 		return ""
 	}
 	abs := filepath.Join(filepath.Dir(script), filepath.Clean(string(match[1])))
+	if !strings.EqualFold(filepath.Base(abs), "Cursor.exe") {
+		return ""
+	}
 	if info, err := os.Stat(abs); err == nil && !info.IsDir() {
 		return abs
 	}

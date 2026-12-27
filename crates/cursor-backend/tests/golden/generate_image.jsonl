@@ -1,0 +1,75 @@
+{"args":"","history":"{}","kind":"error","payload":"GenerateImage image_data is required"}
+{"args":"null","history":"{}","kind":"error","payload":"GenerateImage image_data is required"}
+{"args":"{}","history":"{}","kind":"error","payload":"GenerateImage image_data is required"}
+{"args":"[]","history":"{}","kind":"error","payload":"decode GenerateImage args failed: json: cannot unmarshal array into Go value of type forwarder.generateImageToolCarrier"}
+{"args":"\"x\"","history":"{}","kind":"error","payload":"decode GenerateImage args failed: json: cannot unmarshal string into Go value of type forwarder.generateImageToolCarrier"}
+{"args":"5","history":"{}","kind":"error","payload":"decode GenerateImage args failed: json: cannot unmarshal number into Go value of type forwarder.generateImageToolCarrier"}
+{"args":"{","history":"{}","kind":"error","payload":"decode GenerateImage args failed: unexpected end of JSON input"}
+{"args":"{\"a\":1} x","history":"{}","kind":"error","payload":"decode GenerateImage args failed: invalid character 'x' after top-level value"}
+{"args":"{\"image_data\":\"aGVsbG8=\"}","file_path":"","history":"{}","image_data":"aGVsbG8=","kind":"success","payload":"generate image success image_data_bytes=8"}
+{"args":"{\"image_data\":\"aGVsbG8\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be valid base64: illegal base64 data at input byte 4"}
+{"args":"{\"image_data\":\"aGVsbG8==\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be valid base64: illegal base64 data at input byte 8"}
+{"args":"{\"image_data\":\"aGVs bG8=\"}","file_path":"","history":"{}","image_data":"aGVsbG8=","kind":"success","payload":"generate image success image_data_bytes=8"}
+{"args":"{\"image_data\":\"aGVs\\nbG8=\"}","file_path":"","history":"{}","image_data":"aGVsbG8=","kind":"success","payload":"generate image success image_data_bytes=8"}
+{"args":"{\"image_data\":\"  aGVsbG8=  \",\"file_path\":\" a.png \",\"description\":\" d \",\"reference_image_paths\":[\" x \",\"\",\"  \",\"y\"]}","file_path":"a.png","history":"{\"description\":\"d\",\"file_path\":\"a.png\",\"reference_image_paths\":[\"x\",\"y\"]}","image_data":"aGVsbG8=","kind":"success","payload":"generate image success file_path=a.png image_data_bytes=8"}
+{"args":"{\"image_data\":\"data:image/png;base64,aGVsbG8=\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be raw base64 without a data URL prefix"}
+{"args":"{\"image_data\":\"DATA:IMAGE/png;base64,x\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be raw base64 without a data URL prefix"}
+{"args":"{\"image_data\":\"\"}","history":"{}","kind":"error","payload":"GenerateImage image_data is required"}
+{"args":"{\"image_data\":\"   \"}","history":"{}","kind":"error","payload":"GenerateImage image_data is required"}
+{"args":"{\"image_data\":null}","history":"{}","kind":"error","payload":"GenerateImage image_data is required"}
+{"args":"{\"image_data\":\"a\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be valid base64: illegal base64 data at input byte 0"}
+{"args":"{\"image_data\":\"ab\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be valid base64: illegal base64 data at input byte 0"}
+{"args":"{\"image_data\":\"abc\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be valid base64: illegal base64 data at input byte 0"}
+{"args":"{\"image_data\":\"abcd\"}","file_path":"","history":"{}","image_data":"abcd","kind":"success","payload":"generate image success image_data_bytes=4"}
+{"args":"{\"image_data\":\"abc=\"}","file_path":"","history":"{}","image_data":"abc=","kind":"success","payload":"generate image success image_data_bytes=4"}
+{"args":"{\"image_data\":\"ab==\"}","file_path":"","history":"{}","image_data":"ab==","kind":"success","payload":"generate image success image_data_bytes=4"}
+{"args":"{\"image_data\":\"a===\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be valid base64: illegal base64 data at input byte 1"}
+{"args":"{\"image_data\":\"ab=c\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be valid base64: illegal base64 data at input byte 2"}
+{"args":"{\"image_data\":\"====\" }","history":"{}","kind":"error","payload":"GenerateImage image_data must be valid base64: illegal base64 data at input byte 0"}
+{"args":"{\"image_data\":\"=abc\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be valid base64: illegal base64 data at input byte 0"}
+{"args":"{\"image_data\":\"ab==\"  ,\"file_path\":\"p\"}","file_path":"p","history":"{\"file_path\":\"p\"}","image_data":"ab==","kind":"success","payload":"generate image success file_path=p image_data_bytes=4"}
+{"args":"{\"image_data\":\"abcd=bcd\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be valid base64: illegal base64 data at input byte 4"}
+{"args":"{\"image_data\":\"ab!d\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be valid base64: illegal base64 data at input byte 2"}
+{"args":"{\"image_data\":\"abcdefgh!\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be valid base64: illegal base64 data at input byte 8"}
+{"args":"{\"image_data\":\"abcdefghij\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be valid base64: illegal base64 data at input byte 8"}
+{"args":"{\"image_data\":\"abcdefghijk=\"}","file_path":"","history":"{}","image_data":"abcdefghijk=","kind":"success","payload":"generate image success image_data_bytes=12"}
+{"args":"{\"image_data\":\"日本語\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be valid base64: illegal base64 data at input byte 0"}
+{"args":"{\"image_data\":\"ab-_\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be valid base64: illegal base64 data at input byte 2"}
+{"args":"{\"image_data\":\"aGVsbG8=aGVsbG8=\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be valid base64: illegal base64 data at input byte 8"}
+{"args":"{\"image_data\":\"YQ==YQ==\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be valid base64: illegal base64 data at input byte 4"}
+{"args":"{\"image_data\":\"YQ==\"}","file_path":"","history":"{}","image_data":"YQ==","kind":"success","payload":"generate image success image_data_bytes=4"}
+{"args":"{\"image_data\":\"YQ=\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be valid base64: illegal base64 data at input byte 3"}
+{"args":"{\"image_data\":\"YR==\"}","file_path":"","history":"{}","image_data":"YR==","kind":"success","payload":"generate image success image_data_bytes=4"}
+{"args":"{\"IMAGE_DATA\":\"YQ==\",\"File_Path\":\"p\"}","file_path":"p","history":"{\"file_path\":\"p\"}","image_data":"YQ==","kind":"success","payload":"generate image success file_path=p image_data_bytes=4"}
+{"args":"{\"image_data\":\"YQ==\",\"image_data\":\"Yg==\"}","file_path":"","history":"{}","image_data":"Yg==","kind":"success","payload":"generate image success image_data_bytes=4"}
+{"args":"{\"image_data\":\"YQ==\",\"IMAGE_DATA\":\"Yg==\"}","file_path":"","history":"{}","image_data":"Yg==","kind":"success","payload":"generate image success image_data_bytes=4"}
+{"args":"{\"image_data\":\"YQ==\",\"image_data\":null}","file_path":"","history":"{}","image_data":"YQ==","kind":"success","payload":"generate image success image_data_bytes=4"}
+{"args":"{\"description\":5,\"image_data\":\"YQ==\"}","history":"{}","kind":"error","payload":"decode GenerateImage args failed: json: cannot unmarshal number into Go struct field generateImageToolCarrier.description of type string"}
+{"args":"{\"description\":true}","history":"{}","kind":"error","payload":"decode GenerateImage args failed: json: cannot unmarshal bool into Go struct field generateImageToolCarrier.description of type string"}
+{"args":"{\"description\":{\"a\":1}}","history":"{}","kind":"error","payload":"decode GenerateImage args failed: json: cannot unmarshal object into Go struct field generateImageToolCarrier.description of type string"}
+{"args":"{\"description\":[1]}","history":"{}","kind":"error","payload":"decode GenerateImage args failed: json: cannot unmarshal array into Go struct field generateImageToolCarrier.description of type string"}
+{"args":"{\"file_path\":1.5,\"description\":\" d \"}","history":"{\"description\":\"d\"}","kind":"error","payload":"decode GenerateImage args failed: json: cannot unmarshal number into Go struct field generateImageToolCarrier.file_path of type string"}
+{"args":"{\"description\":5,\"file_path\":7}","history":"{}","kind":"error","payload":"decode GenerateImage args failed: json: cannot unmarshal number into Go struct field generateImageToolCarrier.description of type string"}
+{"args":"{\"reference_image_paths\":\"x\"}","history":"{}","kind":"error","payload":"decode GenerateImage args failed: json: cannot unmarshal string into Go struct field generateImageToolCarrier.reference_image_paths of type []string"}
+{"args":"{\"reference_image_paths\":5,\"image_data\":\"YQ==\"}","history":"{}","kind":"error","payload":"decode GenerateImage args failed: json: cannot unmarshal number into Go struct field generateImageToolCarrier.reference_image_paths of type []string"}
+{"args":"{\"reference_image_paths\":[1,\" a \"]}","history":"{\"reference_image_paths\":[\"a\"]}","kind":"error","payload":"decode GenerateImage args failed: json: cannot unmarshal number into Go struct field generateImageToolCarrier.reference_image_paths of type string"}
+{"args":"{\"reference_image_paths\":null,\"image_data\":\"YQ==\"}","file_path":"","history":"{}","image_data":"YQ==","kind":"success","payload":"generate image success image_data_bytes=4"}
+{"args":"{\"reference_image_paths\":[\"a\",null,\"b\"]}","history":"{\"reference_image_paths\":[\"a\",\"b\"]}","kind":"error","payload":"GenerateImage image_data is required"}
+{"args":"{\"reference_image_paths\":[\"a\"],\"reference_image_paths\":[\"b\",\"c\"]}","history":"{\"reference_image_paths\":[\"b\",\"c\"]}","kind":"error","payload":"GenerateImage image_data is required"}
+{"args":"{\"reference_image_paths\":[\"a\",{\"x\":1}]}","history":"{\"reference_image_paths\":[\"a\"]}","kind":"error","payload":"decode GenerateImage args failed: json: cannot unmarshal object into Go struct field generateImageToolCarrier.reference_image_paths of type string"}
+{"args":"{\"reference_image_paths\":[[1]]}","history":"{}","kind":"error","payload":"decode GenerateImage args failed: json: cannot unmarshal array into Go struct field generateImageToolCarrier.reference_image_paths of type string"}
+{"args":"{\"description\":\"\u003cb\u003e\u0026\",\"image_data\":\"YQ==\",\"file_path\":\"p\u003cq\u003e\"}","file_path":"p\u003cq\u003e","history":"{\"description\":\"\\u003cb\\u003e\\u0026\",\"file_path\":\"p\\u003cq\\u003e\"}","image_data":"YQ==","kind":"success","payload":"generate image success file_path=p\u003cq\u003e image_data_bytes=4"}
+{"args":"{\"unknown\":1,\"image_data\":\"YQ==\"}","file_path":"","history":"{}","image_data":"YQ==","kind":"success","payload":"generate image success image_data_bytes=4"}
+{"args":"{\"description\":\"xé\u2028\"}","history":"{\"description\":\"xé\"}","kind":"error","payload":"GenerateImage image_data is required"}
+{"args":"{\"image_data\":\"YQ==\",\"file_path\":\"   \"}","file_path":"","history":"{}","image_data":"YQ==","kind":"success","payload":"generate image success image_data_bytes=4"}
+{"args":"{\"reference_image_paths\":[\"a\"],\"reference_image_paths\":null}","history":"{}","kind":"error","payload":"GenerateImage image_data is required"}
+{"args":"{\"image_data\":\"+/+/\"}","file_path":"","history":"{}","image_data":"+/+/","kind":"success","payload":"generate image success image_data_bytes=4"}
+{"args":"{\"image_data\":\"ab+/YQ==\"}","file_path":"","history":"{}","image_data":"ab+/YQ==","kind":"success","payload":"generate image success image_data_bytes=8"}
+{"args":"{\"image_data\":\"ab+*\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be valid base64: illegal base64 data at input byte 3"}
+{"args":"{\"image_data\":\"YQ==\",\"description\":\"  d  \",\"file_path\":\"\\tp\\t\"}","file_path":"p","history":"{\"description\":\"d\",\"file_path\":\"p\"}","image_data":"YQ==","kind":"success","payload":"generate image success file_path=p image_data_bytes=4"}
+{"args":"{\"description\":\" d \",\"file_path\":5}","history":"{\"description\":\"d\"}","kind":"error","payload":"decode GenerateImage args failed: json: cannot unmarshal number into Go struct field generateImageToolCarrier.file_path of type string"}
+{"args":"{\"image_data\":\"ab/*\"}","history":"{}","kind":"error","payload":"GenerateImage image_data must be valid base64: illegal base64 data at input byte 3"}
+{"args":"{\"image_data\":\"YQ==\",\"description\":\"  \"}","file_path":"","history":"{}","image_data":"YQ==","kind":"success","payload":"generate image success image_data_bytes=4"}
+{"msg":"","payload":"image generation failed"}
+{"msg":" ","payload":"image generation failed"}
+{"msg":"x","payload":"x"}

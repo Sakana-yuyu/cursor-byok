@@ -1,0 +1,18 @@
+[package]
+name = "cursor-tools"
+description = "Standalone binaries: cursor-proxy-debugger, cursor-tab-server, and cursor-byok-cli."
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "http2", "tokio"] }
+cursor-backend = { path = "../cursor-backend" }
+cursor-core = { path = "../cursor-core" }
+cursor-integrations = { path = "../cursor-integrations" }
+cursor-platform = { path = "../cursor-platform" }
+cursor-proxy = { path = "../cursor-proxy" }
+serde.workspace = true
+serde_json.workspace = true
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal"] }

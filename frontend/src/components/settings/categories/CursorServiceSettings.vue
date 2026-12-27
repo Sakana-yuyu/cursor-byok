@@ -22,7 +22,7 @@ import {
   toUserError,
 } from "@/state/appState";
 import { autoMatchContextWindows, applyTerminalEnvironment, detectCursorPath, getTerminalEnvironmentStatus, installTerminalDependency, TERMINAL_INSTALL_PROGRESS_EVENT } from "@/services/clientApi";
-import { isBrowserPreview, runtimeEvents } from "@/services/runtimeAdapter";
+import { isBrowserPreview, isTauriRuntime, runtimeEvents } from "@/services/runtimeAdapter";
 import { computed, onMounted, onUnmounted, reactive, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 
@@ -43,10 +43,10 @@ const grokBuildState = reactive({ busy: false, error: "", retry: null });
 const grokBuildOptions = [
   { value: "native", label: "本地模型" },
   { value: "connected", label: "本地模型 + 官方服务" },
-  { value: "compat", label: "兼容模式" },
+  ...(!isTauriRuntime ? [{ value: "compat", label: "兼容模式" }] : []),
 ];
 const grokBuildDescription = computed(() => {
-  if (appState.grokBuildMode === "compat") return "保留新版窗口，改用兼容对话协议。切换后请重启 Grok Build。";
+  if (!isTauriRuntime && appState.grokBuildMode === "compat") return "保留新版窗口，改用兼容对话协议。切换后请重启 Grok Build。";
   return "自选模型由助手调用，账号和订阅状态由官方提供。启用官方服务后，补全、审查、语音、云端任务和协作等功能可能发送工作区数据并使用官方额度。切换后请重启 Grok Build。";
 });
 const manualPath = ref("");
@@ -654,6 +654,7 @@ onUnmounted(() => {
 
       <GrokBuildProfileSwitch
         v-if="routeModeDraft === 'local'"
+        :installed-path="detectedPath || getCursorManualPath()"
         :disabled="routeModeBusy || grokBuildState.busy"
         class="border-b border-[#343434] py-4"
       />
@@ -667,7 +668,7 @@ onUnmounted(() => {
       >
         <div class="w-[220px] max-w-full">
           <Select
-            :model-value="appState.grokBuildMode"
+            :model-value="isTauriRuntime && appState.grokBuildMode === 'compat' ? 'native' : appState.grokBuildMode"
             :options="grokBuildOptions"
             aria-label="Grok Build 接入方式"
             :disabled="routeModeBusy || grokBuildState.busy"
@@ -679,7 +680,7 @@ onUnmounted(() => {
       <SettingsRow
         v-if="routeModeDraft === 'local'"
         label="Grok Build 本地模型"
-        :description="appState.grokBuildProfile === 'local' || appState.grokBuildChatPicker
+        :description="!isTauriRuntime && (appState.grokBuildProfile === 'local' || appState.grokBuildChatPicker)
           ? '从助手启动 Grok Build，点击输入框右下角的模型名。原生菜单锁定时，Windows 版会在原位置提供可搜索的本地菜单。'
           : '新一轮对话使用所选模型。客户端可能仍显示官方名称。'"
       >

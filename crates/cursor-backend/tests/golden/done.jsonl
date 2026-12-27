@@ -1,0 +1,29 @@
+{"blocked":false,"op":"reason","text":"","truncated":false}
+{"blocked":false,"op":"reason","text":"stop","truncated":false}
+{"blocked":false,"op":"reason","text":"max_output_tokens","truncated":true}
+{"blocked":false,"op":"reason","text":" max_tokens ","truncated":true}
+{"blocked":false,"op":"reason","text":"length","truncated":true}
+{"blocked":false,"op":"reason","text":"incomplete","truncated":true}
+{"blocked":false,"op":"reason","text":"tool_use","truncated":false}
+{"blocked":true,"op":"reason","text":"content_filter","truncated":false}
+{"blocked":true,"op":"reason","text":" Refusal ","truncated":false}
+{"blocked":true,"op":"reason","text":"REFUSAL","truncated":false}
+{"blocked":true,"op":"reason","text":"Content_Filter","truncated":false}
+{"blocked":false,"op":"reason","text":"end_turn","truncated":false}
+{"blocked":false,"op":"reason","text":"LENGTH","truncated":false}
+{"blocked":false,"op":"reason","text":"max_output_tokens\n","truncated":true}
+{"op":"overflow","out":false,"text":""}
+{"op":"overflow","out":true,"text":"context_length_exceeded"}
+{"op":"overflow","out":true,"text":"CONTEXT_LENGTH_EXCEEDED"}
+{"op":"overflow","out":true,"text":"This model's maximum context length is 8192"}
+{"op":"overflow","out":true,"text":"Maximum Context Length"}
+{"op":"overflow","out":true,"text":"request exceeds the context window"}
+{"op":"overflow","out":true,"text":"exceeds context window"}
+{"op":"overflow","out":true,"text":"prompt is too long: 300000 tokens"}
+{"op":"overflow","out":true,"text":"model_context_window_exceeded"}
+{"op":"overflow","out":false,"text":"context length"}
+{"op":"overflow","out":false,"text":"too long"}
+{"op":"overflow","out":false,"text":"exceeds the  context window"}
+{"op":"overflow","out":true,"text":"status=400 context_length_exceeded"}
+{"op":"overflow","out":true,"text":"error: Prompt Is Too Long"}
+{"nil":true,"op":"overflow","out":false,"text":""}

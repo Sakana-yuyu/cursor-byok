@@ -1,5 +1,5 @@
 <script setup>
-import { isBrowserPreview, runtimeBrowser, runtimeWindow } from "@/services/runtimeAdapter";
+import { isBrowserPreview, isTauriRuntime, runtimeBrowser, runtimeWindow } from "@/services/runtimeAdapter";
 import LocaleSelect from "@/components/LocaleSelect.vue";
 import { useMessage } from "@/composables/useMessage";
 import { showModal } from "@/composables/useModal";
@@ -27,7 +27,7 @@ import AppSidebar from "@/components/layout/AppSidebar.vue";
 
 const route = useRoute();
 const message = useMessage();
-const directlyClose = computed(() => route.meta.directlyClose === true);
+const directlyClose = computed(() => isTauriRuntime ? runtimeWindow.label !== "main" : route.meta.directlyClose === true);
 const mainCloseAction = computed(() => appState.statsOverlayPreferences.closeAction === "quit" ? "quit" : "tray");
 const showFooter = computed(() => route.path === "/");
 const footerAuthorInfo = ref(null);
@@ -96,6 +96,12 @@ async function minimizeWindow() {
   await runtimeWindow.Minimise();
 }
 
+async function startWindowDragging() {
+  if (typeof runtimeWindow.StartDragging === "function") {
+    await runtimeWindow.StartDragging();
+  }
+}
+
 async function toggleMaximiseWindow() {
   await runtimeWindow.ToggleMaximise();
   await syncMaximiseState();
@@ -119,7 +125,24 @@ async function handleCheckForUpdates() {
   }
   const loadingMessageID = message.loading("检查更新中...");
   try {
-    await checkForAppUpdates();
+    const result = await checkForAppUpdates();
+    if (isTauriRuntime) {
+      if (result.status === "available") {
+        const open = await showModal({
+          title: "发现新版本",
+          content: `${result.latestVersion}\n\n${result.releaseNotes}`,
+          confirmText: "打开下载页",
+          cancelText: "稍后",
+        });
+        if (open) await runtimeBrowser.OpenURL("https://github.com/Sakana-yuyu/cursor-byok/releases/latest");
+      } else if (result.status === "up_to_date") {
+        message.success(`当前已是最新版本（v${result.currentVersion}）。`);
+      } else {
+        await showActionError("更新失败", result.error);
+      }
+    }
+  } catch (error) {
+    await showActionError("更新失败", error);
   } finally {
     if (loadingMessageID) {
       message.remove(loadingMessageID);
@@ -271,6 +294,7 @@ const cursorStatusText = computed(() => {
   <div class="flex h-screen w-screen overflow-hidden">
     <div
       class="fixed top-0 h-[40px] z-9999"
+      @mousedown.left.self="startWindowDragging"
       :class="sidebarWidthClass"
       style="--wails-draggable: drag"
     />
@@ -283,6 +307,7 @@ const cursorStatusText = computed(() => {
     <div class="flex h-full min-w-0 flex-1 flex-col overflow-hidden">
       <header
         class="relative flex h-[40px] min-h-0 w-full shrink-0 items-center justify-between px-[16px]"
+        @mousedown.left.self="startWindowDragging"
         style="--wails-draggable: drag"
         :class="{ '!justify-center': !isWindows, 'px-[76px] pr-[52px]': isMacOS }"
       >
@@ -409,7 +434,7 @@ const cursorStatusText = computed(() => {
         </div>
         <div
           class="flex shrink-0 items-center gap-[8px] border-r border-[var(--border-1)] px-[14px]"
-          :title="cursorStatusText"
+          :title="[cursorStatusText, appState.cursorVersion].filter(Boolean).join(' · ')"
           aria-live="polite"
         >
           <i

@@ -1,12 +1,15 @@
 package bridge
 
 import (
+	"encoding/json"
 	"errors"
+	"io"
 	"net"
 	"net/url"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"strconv"
 	"strings"
@@ -15,6 +18,36 @@ import (
 	"cursor/internal/appdata"
 	"cursor/internal/grokpicker"
 )
+
+var bundleVersion = regexp.MustCompile(`^[0-9]+\.[0-9]+\.[0-9]+([+-][a-zA-Z0-9.-]+)?$`)
+
+// DetectCursorVersion 仅从选定客户端的固定安装目录读取版本，不执行程序或启动脚本。
+func (s *WindowService) DetectCursorVersion(manualPath string) string {
+	exe := s.DetectCursorPath(manualPath)
+	if exe == "" {
+		return ""
+	}
+	dir := filepath.Dir(exe)
+	resources := filepath.Join(dir, "resources")
+	if filepath.Base(dir) == "MacOS" {
+		resources = filepath.Join(filepath.Dir(dir), "Resources")
+	}
+	for _, name := range []string{"product.json", "package.json"} {
+		file, err := os.Open(filepath.Join(resources, "app", name))
+		if err != nil {
+			continue
+		}
+		var meta struct {
+			Version string `json:"version"`
+		}
+		err = json.NewDecoder(io.LimitReader(file, 4<<20)).Decode(&meta)
+		file.Close()
+		if err == nil && bundleVersion.MatchString(meta.Version) {
+			return meta.Version
+		}
+	}
+	return ""
+}
 
 // 独立 Agent 守护进程还会读取启动环境。仅给安装了 Molten 的子进程传递本地代理，
 // 不写入系统代理，不替换用户的 NODE_OPTIONS 或修改客户端目录。

@@ -2,6 +2,8 @@ claude-server.tar
 dist
 .task
 bin
+!crates/cursor-tools/src/bin/
+!crates/cursor-tools/src/bin/*.rs
 logs/
 gen/
 logs.zip
@@ -121,3 +123,6 @@ output/
 frontend/.playwright-cli/
 .tmp-skill-scan/
 frontend/package-lock.json
+
+# Cargo
+/target/

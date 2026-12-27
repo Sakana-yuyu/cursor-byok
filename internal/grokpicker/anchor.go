@@ -24,7 +24,7 @@ type anchor struct {
 	chat string
 }
 
-var fixedLabels = []string{"Cursor Grok 4.6 Medium", "Composer 2.5 Fast", "Composer 2.5"}
+var fixedLabels = []string{"Grok 4.7", "Cursor Grok 4.6 Medium", "Composer 2.5 Fast", "Composer 2.5"}
 var localNames = []string{
 	"这台电脑 环境", "这台电脑，选择环境", "This PC environment", "This PC, select environment",
 	"This Computer environment", "This Computer, select environment", "環境：このPC", "このPC、環境を選択",

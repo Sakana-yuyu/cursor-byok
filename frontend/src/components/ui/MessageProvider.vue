@@ -32,7 +32,7 @@ function resolveTheme(type) {
 </script>
 
 <template>
-  <div class="pointer-events-none fixed inset-x-0 top-4 z-[1000] flex justify-center px-4">
+  <div class="pointer-events-none fixed inset-x-0 top-[48px] z-[1000] flex justify-center px-4">
     <Transition name="message-slide" mode="out-in">
       <div
         v-if="messageState.current"

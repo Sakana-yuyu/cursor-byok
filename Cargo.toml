@@ -1,0 +1,29 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "1.0.30"
+edition = "2024"
+license-file = "LICENSE"
+publish = false
+
+[workspace.dependencies]
+base64 = "0.22"
+hex = "0.4"
+include_dir = "0.7"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip", "raw_value"] }
+sha2 = "0.10"
+url = "2"
+urlencoding = "2"
+
+# Keep dev/test links light: full debuginfo (`debug = 2`) makes the linker
+# (MSVC link.exe) allocate ~11 GB and ~550 MB/s disk per test binary.
+# Line tables still give file:line in panic backtraces.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.test]
+debug = "line-tables-only"

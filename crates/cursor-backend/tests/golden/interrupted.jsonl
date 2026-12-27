@@ -1,0 +1,122 @@
+{"kind":"stale","out":true,"status":"running"}
+{"kind":"stale","out":true,"status":"waiting_tool"}
+{"kind":"stale","out":true,"status":" Running "}
+{"kind":"stale","out":true,"status":"WAITING_TOOL"}
+{"kind":"stale","out":false,"status":"idle"}
+{"kind":"stale","out":false,"status":""}
+{"kind":"stale","out":false,"status":"interrupted"}
+{"kind":"stale","out":false,"status":"completed"}
+{"kind":"stale","out":false,"status":"waiting"}
+{"kind":"stale","out":true,"status":"runninG\n"}
+{"entry":{"kind":"metadata","payload":"{\"type\":\"control\",\"value\":{\"reason\":\"why\",\"status\":\"interrupted\"}}","req":"req1","role":"system","turn":3},"kind":"new","reason":"why","req":"req1","turn":3}
+{"entry":{"kind":"metadata","payload":"{\"type\":\"control\",\"value\":{\"reason\":\"\",\"status\":\"interrupted\"}}","req":"r","role":"system","turn":0},"kind":"new","reason":"","req":" r ","turn":0}
+{"entry":{"kind":"metadata","payload":"{\"type\":\"control\",\"value\":{\"reason\":\"a\\u003cb\\u003e\\u0026\\\"c\\u2028\",\"status\":\"interrupted\"}}","req":"","role":"system","turn":7},"kind":"new","reason":"a\u003cb\u003e\u0026\"c\u2028","req":"","turn":7}
+{"entry":{"kind":"metadata","payload":"{\"type\":\"control\",\"value\":{\"reason\":\"中文 reason\",\"status\":\"interrupted\"}}","req":"x","role":"system","turn":1},"kind":"new","reason":"中文 reason","req":"x","turn":1}
+{"ekind":"metadata","kind":"reason","ok":true,"payload":"{\"type\":\"control\",\"value\":{\"status\":\"interrupted\",\"reason\":\"r\"}}","reason":"r"}
+{"ekind":"metadata","kind":"reason","ok":true,"payload":"{\"type\":\" control \",\"value\":{\"status\":\" interrupted \",\"reason\":\"  r2 \"}}","reason":"r2"}
+{"ekind":"metadata","kind":"reason","ok":true,"payload":"{\"Type\":\"control\",\"Value\":{\"status\":\"interrupted\"}}","reason":""}
+{"ekind":"metadata","kind":"reason","ok":true,"payload":"{\"TYPE\":\"control\",\"VALUE\":{\"status\":\"interrupted\",\"reason\":\"u\"}}","reason":"u"}
+{"ekind":"metadata","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":{\"STATUS\":\"interrupted\"}}","reason":""}
+{"ekind":"metadata","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":{\"status\":\"canceled\",\"reason\":\"r\"}}","reason":""}
+{"ekind":"metadata","kind":"reason","ok":false,"payload":"{\"type\":\"mode\",\"value\":{\"status\":\"interrupted\"}}","reason":""}
+{"ekind":"metadata","kind":"reason","ok":true,"payload":"{\"type\":\"control\",\"value\":{\"status\":\"interrupted\",\"reason\":5}}","reason":""}
+{"ekind":"metadata","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":{\"status\":[\"interrupted\"]}}","reason":""}
+{"ekind":"metadata","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":null}","reason":""}
+{"ekind":"metadata","kind":"reason","ok":false,"payload":"{\"type\":\"control\"}","reason":""}
+{"ekind":"metadata","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":\"x\"}","reason":""}
+{"ekind":"metadata","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":[1]}","reason":""}
+{"ekind":"metadata","kind":"reason","ok":false,"payload":"{\"type\":5,\"value\":{\"status\":\"interrupted\"}}","reason":""}
+{"ekind":"metadata","kind":"reason","ok":false,"payload":"{\"type\":null,\"value\":{\"status\":\"interrupted\"}}","reason":""}
+{"ekind":"metadata","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"type\":\"mode\",\"value\":{\"status\":\"interrupted\"}}","reason":""}
+{"ekind":"metadata","kind":"reason","ok":false,"payload":"{\"type\":\"mode\",\"type\":\"control\",\"value\":{\"status\":\"interrupted\",\"status\":\"x\"}}","reason":""}
+{"ekind":"metadata","kind":"reason","ok":true,"payload":"{\"type\":\"control\",\"value\":{\"status\":\"x\",\"status\":\"interrupted\",\"reason\":\"last\"}}","reason":"last"}
+{"ekind":"metadata","kind":"reason","ok":false,"payload":"null","reason":""}
+{"ekind":"metadata","kind":"reason","ok":false,"payload":"[]","reason":""}
+{"ekind":"metadata","kind":"reason","ok":false,"payload":"\"s\"","reason":""}
+{"ekind":"metadata","kind":"reason","ok":false,"payload":"5","reason":""}
+{"ekind":"metadata","kind":"reason","ok":false,"payload":"{}","reason":""}
+{"ekind":"metadata","kind":"reason","ok":false,"payload":"bad","reason":""}
+{"ekind":"metadata","kind":"reason","ok":false,"payload":"","reason":""}
+{"ekind":"metadata","kind":"reason","ok":true,"payload":"{\"type\":\"control\",\"value\":{\"status\":\"interrupted\",\"reason\":null}}","reason":""}
+{"ekind":"metadata","kind":"reason","ok":true,"payload":"{\"type\":\"control\",\"extra\":1,\"value\":{\"status\":\"interrupted\",\"reason\":\"é\"}}","reason":"é"}
+{"ekind":" metadata ","kind":"reason","ok":true,"payload":"{\"type\":\"control\",\"value\":{\"status\":\"interrupted\",\"reason\":\"r\"}}","reason":"r"}
+{"ekind":" metadata ","kind":"reason","ok":true,"payload":"{\"type\":\" control \",\"value\":{\"status\":\" interrupted \",\"reason\":\"  r2 \"}}","reason":"r2"}
+{"ekind":" metadata ","kind":"reason","ok":true,"payload":"{\"Type\":\"control\",\"Value\":{\"status\":\"interrupted\"}}","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":true,"payload":"{\"TYPE\":\"control\",\"VALUE\":{\"status\":\"interrupted\",\"reason\":\"u\"}}","reason":"u"}
+{"ekind":" metadata ","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":{\"STATUS\":\"interrupted\"}}","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":{\"status\":\"canceled\",\"reason\":\"r\"}}","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":false,"payload":"{\"type\":\"mode\",\"value\":{\"status\":\"interrupted\"}}","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":true,"payload":"{\"type\":\"control\",\"value\":{\"status\":\"interrupted\",\"reason\":5}}","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":{\"status\":[\"interrupted\"]}}","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":null}","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":false,"payload":"{\"type\":\"control\"}","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":\"x\"}","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":[1]}","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":false,"payload":"{\"type\":5,\"value\":{\"status\":\"interrupted\"}}","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":false,"payload":"{\"type\":null,\"value\":{\"status\":\"interrupted\"}}","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"type\":\"mode\",\"value\":{\"status\":\"interrupted\"}}","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":false,"payload":"{\"type\":\"mode\",\"type\":\"control\",\"value\":{\"status\":\"interrupted\",\"status\":\"x\"}}","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":true,"payload":"{\"type\":\"control\",\"value\":{\"status\":\"x\",\"status\":\"interrupted\",\"reason\":\"last\"}}","reason":"last"}
+{"ekind":" metadata ","kind":"reason","ok":false,"payload":"null","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":false,"payload":"[]","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":false,"payload":"\"s\"","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":false,"payload":"5","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":false,"payload":"{}","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":false,"payload":"bad","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":false,"payload":"","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":true,"payload":"{\"type\":\"control\",\"value\":{\"status\":\"interrupted\",\"reason\":null}}","reason":""}
+{"ekind":" metadata ","kind":"reason","ok":true,"payload":"{\"type\":\"control\",\"extra\":1,\"value\":{\"status\":\"interrupted\",\"reason\":\"é\"}}","reason":"é"}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":{\"status\":\"interrupted\",\"reason\":\"r\"}}","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{\"type\":\" control \",\"value\":{\"status\":\" interrupted \",\"reason\":\"  r2 \"}}","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{\"Type\":\"control\",\"Value\":{\"status\":\"interrupted\"}}","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{\"TYPE\":\"control\",\"VALUE\":{\"status\":\"interrupted\",\"reason\":\"u\"}}","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":{\"STATUS\":\"interrupted\"}}","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":{\"status\":\"canceled\",\"reason\":\"r\"}}","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{\"type\":\"mode\",\"value\":{\"status\":\"interrupted\"}}","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":{\"status\":\"interrupted\",\"reason\":5}}","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":{\"status\":[\"interrupted\"]}}","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":null}","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{\"type\":\"control\"}","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":\"x\"}","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":[1]}","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{\"type\":5,\"value\":{\"status\":\"interrupted\"}}","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{\"type\":null,\"value\":{\"status\":\"interrupted\"}}","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"type\":\"mode\",\"value\":{\"status\":\"interrupted\"}}","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{\"type\":\"mode\",\"type\":\"control\",\"value\":{\"status\":\"interrupted\",\"status\":\"x\"}}","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":{\"status\":\"x\",\"status\":\"interrupted\",\"reason\":\"last\"}}","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"null","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"[]","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"\"s\"","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"5","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{}","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"bad","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":{\"status\":\"interrupted\",\"reason\":null}}","reason":""}
+{"ekind":"control","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"extra\":1,\"value\":{\"status\":\"interrupted\",\"reason\":\"é\"}}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":{\"status\":\"interrupted\",\"reason\":\"r\"}}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{\"type\":\" control \",\"value\":{\"status\":\" interrupted \",\"reason\":\"  r2 \"}}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{\"Type\":\"control\",\"Value\":{\"status\":\"interrupted\"}}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{\"TYPE\":\"control\",\"VALUE\":{\"status\":\"interrupted\",\"reason\":\"u\"}}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":{\"STATUS\":\"interrupted\"}}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":{\"status\":\"canceled\",\"reason\":\"r\"}}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{\"type\":\"mode\",\"value\":{\"status\":\"interrupted\"}}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":{\"status\":\"interrupted\",\"reason\":5}}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":{\"status\":[\"interrupted\"]}}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":null}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{\"type\":\"control\"}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":\"x\"}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":[1]}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{\"type\":5,\"value\":{\"status\":\"interrupted\"}}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{\"type\":null,\"value\":{\"status\":\"interrupted\"}}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"type\":\"mode\",\"value\":{\"status\":\"interrupted\"}}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{\"type\":\"mode\",\"type\":\"control\",\"value\":{\"status\":\"interrupted\",\"status\":\"x\"}}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":{\"status\":\"x\",\"status\":\"interrupted\",\"reason\":\"last\"}}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"null","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"[]","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"\"s\"","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"5","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"bad","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"value\":{\"status\":\"interrupted\",\"reason\":null}}","reason":""}
+{"ekind":"","kind":"reason","ok":false,"payload":"{\"type\":\"control\",\"extra\":1,\"value\":{\"status\":\"interrupted\",\"reason\":\"é\"}}","reason":""}

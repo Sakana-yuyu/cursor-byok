@@ -7,6 +7,35 @@ import (
 	"testing"
 )
 
+func TestGrokBuildVersionFromSelectedInstall(t *testing.T) {
+	root := t.TempDir()
+	s := &WindowService{}
+	write := func(path, data string) {
+		t.Helper()
+		if err := os.MkdirAll(filepath.Dir(path), 0700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(data), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	exe := filepath.Join(root, "Cursor.exe")
+	app := filepath.Join(root, "resources", "app")
+	write(exe, "")
+	write(filepath.Join(app, "package.json"), `{"version":"3.36.3"}`)
+	write(filepath.Join(app, "product.json"), `{"version":"3.36.4"}`)
+	if v := s.DetectCursorVersion(root); v != "3.36.4" {
+		t.Fatalf("安装目录的版本不正确 %q", v)
+	}
+	write(filepath.Join(app, "product.json"), `{"version":"invalid"}`)
+	if v := s.DetectCursorVersion(exe); v != "3.36.3" {
+		t.Fatalf("回退版本不正确 %q", v)
+	}
+	if s.DetectCursorVersion(filepath.Join(root, "missing.exe")) != "" {
+		t.Fatal("路径无效时不应回退到默认安装")
+	}
+}
+
 func TestGrokBuildLaunchEnvironment(t *testing.T) {
 	root := t.TempDir()
 	exe := filepath.Join(root, "Cursor.exe")

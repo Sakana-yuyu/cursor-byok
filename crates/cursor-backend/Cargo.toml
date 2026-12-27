@@ -1,0 +1,46 @@
+[package]
+name = "cursor-backend"
+description = "The local backend Cursor talks to through the proxy."
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "http2", "tokio"] }
+base64.workspace = true
+bytes = "1"
+cursor-core = { path = "../cursor-core" }
+cursor-platform = { path = "../cursor-platform" }
+cursor-proto = { path = "../cursor-proto" }
+regex.workspace = true
+dom_query = "0.30"
+dom_smoothie = "0.20"
+encoding_rs = "0.8"
+htmd = "0.7"
+scraper = "0.29"
+flate2 = "1"
+futures-util = "0.3"
+hex.workspace = true
+http = "1"
+httpdate = "1"
+prost = "0.14"
+prost-reflect = { version = "0.16", features = ["serde"] }
+prost-types = "0.14"
+reqwest = { version = "0.13", default-features = false, features = ["http2", "rustls-no-provider", "socks", "stream", "gzip"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde.workspace = true
+serde_yaml_ng = "0.10"
+time = { version = "0.3", features = ["formatting", "parsing"] }
+sha2.workspace = true
+thiserror = "2"
+url.workspace = true
+serde_json.workspace = true
+tokio = { version = "1", features = ["io-util", "macros", "net", "process", "rt-multi-thread", "sync", "time"] }
+unicode-general-category = "1.1.0"
+rand = "0.8.8"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+http-body-util = "0.1"
+tower = { version = "0.5", features = ["util"] }

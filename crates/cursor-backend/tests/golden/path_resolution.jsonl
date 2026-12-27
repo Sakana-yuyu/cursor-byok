@@ -1,0 +1,510 @@
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"src/a.go","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"src/a.go","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"src/b","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/b","path":"src/b","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/b/c.txt","path":"src/b/c.txt","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/b/c.txt","path":"src/b/c.txt","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/README.md","path":"README.md","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/README.md","path":"README.md","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"docs/guide.md","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"docs/guide.md","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/new.go","path":"src/new.go","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"src/new.go","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"new/dir/x.go","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"new/dir/x.go","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"nothing/x/y","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"nothing/x/y","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj/src/a.go","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj/src/a.go","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/PROJ/src/b/c.txt","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/PROJ/src/b/c.txt","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/b/c.txt","path":"C:\\Users\\x\\proj\\src\\b\\c.txt","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/b/c.txt","path":"C:\\Users\\x\\proj\\src\\b\\c.txt","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/guide.md","path":"C:\\Users\\x\\other\\docs\\guide.md","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"C:\\Users\\x\\other\\docs\\guide.md","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/src/a.go","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/src/a.go","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/docs/guide.md","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/docs/guide.md","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/src/new.go","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/src/new.go","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"/","path":"/","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"  ","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"  ","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":".","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":".","path":".","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"..","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"..","path":"..","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"./src/../src/a.go","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"./src/../src/a.go","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"@T/ws/proj/src/a.go","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"@T/ws/proj/src/a.go","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/missing.go","path":"@T/ws/proj/src/missing.go","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"@T/ws/proj/src/missing.go","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/docs","path":"@T/ws2/other/docs","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/docs","path":"@T/ws2/other/docs","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/README.md","path":"@T/ws/PROJ/README.md","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/README.md","path":"@T/ws/PROJ/README.md","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/README.md","path":"@T/nope/proj/README.md","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/README.md","path":"@T/nope/proj/README.md","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"@T/ws/proj","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj","path":"@T/ws/proj","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"/proj","path":"/proj/","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/OTHER/src","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/OTHER/src","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/Proj/src/A.GO","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/Proj/src/A.GO","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/proj/b/proj/src/a.go","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/proj/b/proj/src/a.go","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/x/proj/README.md","req":false,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/x/proj/README.md","req":true,"roots":["ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/src/a.go","path":"src/a.go","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"src/a.go","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/src/b","path":"src/b","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"src/b","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"src/b/c.txt","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"src/b/c.txt","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/README.md","path":"README.md","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/README.md","path":"README.md","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/docs/guide.md","path":"docs/guide.md","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/docs/guide.md","path":"docs/guide.md","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/src/new.go","path":"src/new.go","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"src/new.go","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"new/dir/x.go","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"new/dir/x.go","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"nothing/x/y","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"nothing/x/y","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj/src/a.go","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj/src/a.go","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/PROJ/src/b/c.txt","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/PROJ/src/b/c.txt","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/c.txt","path":"C:\\Users\\x\\proj\\src\\b\\c.txt","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"C:\\Users\\x\\proj\\src\\b\\c.txt","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/docs/guide.md","path":"C:\\Users\\x\\other\\docs\\guide.md","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/docs/guide.md","path":"C:\\Users\\x\\other\\docs\\guide.md","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/src/a.go","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/src/a.go","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/docs/guide.md","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/docs/guide.md","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/src/new.go","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/src/new.go","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"/","path":"/","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"  ","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"  ","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":".","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":".","path":".","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"..","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"..","path":"..","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/src/a.go","path":"./src/../src/a.go","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"./src/../src/a.go","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"@T/ws/proj/src/a.go","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"@T/ws/proj/src/a.go","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/missing.go","path":"@T/ws/proj/src/missing.go","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"@T/ws/proj/src/missing.go","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"@T/ws2/other/docs","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/docs","path":"@T/ws2/other/docs","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/README.md","path":"@T/ws/PROJ/README.md","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/README.md","path":"@T/ws/PROJ/README.md","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/README.md","path":"@T/nope/proj/README.md","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/README.md","path":"@T/nope/proj/README.md","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/proj","path":"@T/ws/proj","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj","path":"@T/ws/proj","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"/proj","path":"/proj/","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/OTHER/src","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/OTHER/src","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/Proj/src/A.GO","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/Proj/src/A.GO","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/proj/b/proj/src/a.go","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/proj/b/proj/src/a.go","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/x/proj/README.md","req":false,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/x/proj/README.md","req":true,"roots":["ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"src/a.go","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"src/a.go","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/src/b","path":"src/b","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/b","path":"src/b","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/b/c.txt","path":"src/b/c.txt","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/b/c.txt","path":"src/b/c.txt","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/README.md","path":"README.md","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/README.md","path":"README.md","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/docs/guide.md","path":"docs/guide.md","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/docs/guide.md","path":"docs/guide.md","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/new.go","path":"src/new.go","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"src/new.go","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"new/dir/x.go","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"new/dir/x.go","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"nothing/x/y","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"nothing/x/y","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj/src/a.go","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj/src/a.go","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/PROJ/src/b/c.txt","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/PROJ/src/b/c.txt","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/b/c.txt","path":"C:\\Users\\x\\proj\\src\\b\\c.txt","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/b/c.txt","path":"C:\\Users\\x\\proj\\src\\b\\c.txt","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/docs/guide.md","path":"C:\\Users\\x\\other\\docs\\guide.md","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/docs/guide.md","path":"C:\\Users\\x\\other\\docs\\guide.md","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/src/a.go","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/src/a.go","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/docs/guide.md","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/docs/guide.md","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/src/new.go","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/src/new.go","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"/","path":"/","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"  ","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"  ","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":".","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":".","path":".","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"..","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"..","path":"..","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"./src/../src/a.go","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"./src/../src/a.go","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"@T/ws/proj/src/a.go","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"@T/ws/proj/src/a.go","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/missing.go","path":"@T/ws/proj/src/missing.go","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"@T/ws/proj/src/missing.go","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/docs","path":"@T/ws2/other/docs","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/docs","path":"@T/ws2/other/docs","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/README.md","path":"@T/ws/PROJ/README.md","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/README.md","path":"@T/ws/PROJ/README.md","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/README.md","path":"@T/nope/proj/README.md","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/README.md","path":"@T/nope/proj/README.md","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/proj","path":"@T/ws/proj","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj","path":"@T/ws/proj","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"/proj","path":"/proj/","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/OTHER/src","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/OTHER/src","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/Proj/src/A.GO","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/Proj/src/A.GO","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/proj/b/proj/src/a.go","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/proj/b/proj/src/a.go","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/x/proj/README.md","req":false,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/x/proj/README.md","req":true,"roots":["ROOT/ws/proj","ROOT/ws2/other"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/src/a.go","path":"src/a.go","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"src/a.go","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/src/b","path":"src/b","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/b","path":"src/b","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/b/c.txt","path":"src/b/c.txt","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/b/c.txt","path":"src/b/c.txt","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/README.md","path":"README.md","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/README.md","path":"README.md","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/docs/guide.md","path":"docs/guide.md","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/docs/guide.md","path":"docs/guide.md","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/src/new.go","path":"src/new.go","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"src/new.go","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"new/dir/x.go","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"new/dir/x.go","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"nothing/x/y","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"nothing/x/y","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj/src/a.go","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj/src/a.go","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/PROJ/src/b/c.txt","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/PROJ/src/b/c.txt","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/b/c.txt","path":"C:\\Users\\x\\proj\\src\\b\\c.txt","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/b/c.txt","path":"C:\\Users\\x\\proj\\src\\b\\c.txt","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/docs/guide.md","path":"C:\\Users\\x\\other\\docs\\guide.md","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/docs/guide.md","path":"C:\\Users\\x\\other\\docs\\guide.md","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/src/a.go","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/src/a.go","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/docs/guide.md","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/docs/guide.md","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/src/new.go","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/src/new.go","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"/","path":"/","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"  ","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"  ","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":".","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":".","path":".","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"..","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"..","path":"..","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/src/a.go","path":"./src/../src/a.go","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"./src/../src/a.go","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"@T/ws/proj/src/a.go","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"@T/ws/proj/src/a.go","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/missing.go","path":"@T/ws/proj/src/missing.go","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"@T/ws/proj/src/missing.go","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/docs","path":"@T/ws2/other/docs","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/docs","path":"@T/ws2/other/docs","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/README.md","path":"@T/ws/PROJ/README.md","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/README.md","path":"@T/ws/PROJ/README.md","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/README.md","path":"@T/nope/proj/README.md","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/README.md","path":"@T/nope/proj/README.md","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/proj","path":"@T/ws/proj","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj","path":"@T/ws/proj","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":true,"out":"/proj","path":"/proj/","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/OTHER/src","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/OTHER/src","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/Proj/src/A.GO","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/Proj/src/A.GO","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/proj/b/proj/src/a.go","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/proj/b/proj/src/a.go","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/x/proj/README.md","req":false,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/x/proj/README.md","req":true,"roots":["ROOT/ws2/other","ROOT/ws/proj"]}
+{"kind":"resolve","ok":false,"out":"","path":"src/a.go","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"src/a.go","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"src/b","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"src/b","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"src/b/c.txt","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"src/b/c.txt","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"README.md","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"README.md","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"docs/guide.md","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"docs/guide.md","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"src/new.go","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"src/new.go","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"new/dir/x.go","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"new/dir/x.go","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"nothing/x/y","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"nothing/x/y","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj/src/a.go","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj/src/a.go","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/PROJ/src/b/c.txt","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/PROJ/src/b/c.txt","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"C:\\Users\\x\\proj\\src\\b\\c.txt","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"C:\\Users\\x\\proj\\src\\b\\c.txt","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"C:\\Users\\x\\other\\docs\\guide.md","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"C:\\Users\\x\\other\\docs\\guide.md","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/src/a.go","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/src/a.go","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/docs/guide.md","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/docs/guide.md","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/x/src/new.go","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/x/src/new.go","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/","req":false,"roots":null}
+{"kind":"resolve","ok":true,"out":"/","path":"/","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"  ","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"  ","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":".","req":false,"roots":null}
+{"kind":"resolve","ok":true,"out":".","path":".","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"..","req":false,"roots":null}
+{"kind":"resolve","ok":true,"out":"..","path":"..","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"./src/../src/a.go","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"./src/../src/a.go","req":true,"roots":null}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"@T/ws/proj/src/a.go","req":false,"roots":null}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"@T/ws/proj/src/a.go","req":true,"roots":null}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/missing.go","path":"@T/ws/proj/src/missing.go","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"@T/ws/proj/src/missing.go","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"@T/ws2/other/docs","req":false,"roots":null}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/docs","path":"@T/ws2/other/docs","req":true,"roots":null}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/README.md","path":"@T/ws/PROJ/README.md","req":false,"roots":null}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/README.md","path":"@T/ws/PROJ/README.md","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"@T/nope/proj/README.md","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"@T/nope/proj/README.md","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"@T/ws/proj","req":false,"roots":null}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj","path":"@T/ws/proj","req":true,"roots":null}
+{"kind":"resolve","ok":true,"out":"/proj","path":"/proj/","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/OTHER/src","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/OTHER/src","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/x/Proj/src/A.GO","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/x/Proj/src/A.GO","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/home/proj/b/proj/src/a.go","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/home/proj/b/proj/src/a.go","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/x/proj/README.md","req":false,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/x/proj/README.md","req":true,"roots":null}
+{"kind":"resolve","ok":false,"out":"","path":"src/a.go","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"src/a.go","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"src/b","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"src/b","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"src/b/c.txt","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"src/b/c.txt","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":true,"out":" ROOT/ws/proj /README.md","path":"README.md","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"README.md","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"docs/guide.md","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"docs/guide.md","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"src/new.go","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"src/new.go","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"new/dir/x.go","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"new/dir/x.go","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"nothing/x/y","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"nothing/x/y","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj/src/a.go","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj/src/a.go","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/PROJ/src/b/c.txt","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/PROJ/src/b/c.txt","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/b/c.txt","path":"C:\\Users\\x\\proj\\src\\b\\c.txt","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/b/c.txt","path":"C:\\Users\\x\\proj\\src\\b\\c.txt","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/guide.md","path":"C:\\Users\\x\\other\\docs\\guide.md","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"C:\\Users\\x\\other\\docs\\guide.md","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/src/a.go","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/src/a.go","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/docs/guide.md","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/docs/guide.md","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/src/new.go","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/src/new.go","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":true,"out":"/","path":"/","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"  ","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"  ","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":".","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":true,"out":".","path":".","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"..","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":true,"out":"..","path":"..","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"./src/../src/a.go","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"./src/../src/a.go","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"@T/ws/proj/src/a.go","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"@T/ws/proj/src/a.go","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/missing.go","path":"@T/ws/proj/src/missing.go","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"@T/ws/proj/src/missing.go","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/docs","path":"@T/ws2/other/docs","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/docs","path":"@T/ws2/other/docs","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/README.md","path":"@T/ws/PROJ/README.md","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/README.md","path":"@T/ws/PROJ/README.md","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":true,"out":" ROOT/ws/proj /README.md","path":"@T/nope/proj/README.md","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/README.md","path":"@T/nope/proj/README.md","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"@T/ws/proj","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj","path":"@T/ws/proj","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":true,"out":"/proj","path":"/proj/","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/OTHER/src","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/OTHER/src","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/Proj/src/A.GO","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/Proj/src/A.GO","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/proj/b/proj/src/a.go","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/proj/b/proj/src/a.go","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/x/proj/README.md","req":false,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/x/proj/README.md","req":true,"roots":[" ROOT/ws/proj "]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/src/a.go","path":"src/a.go","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/src/a.go","path":"src/a.go","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"src/b","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/src/b","path":"src/b","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/src/b/c.txt","path":"src/b/c.txt","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/src/b/c.txt","path":"src/b/c.txt","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/README.md","path":"README.md","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/README.md","path":"README.md","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"docs/guide.md","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"docs/guide.md","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/src/new.go","path":"src/new.go","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"src/new.go","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"new/dir/x.go","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"new/dir/x.go","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"nothing/x/y","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"nothing/x/y","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj/src/a.go","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj/src/a.go","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/proj","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/PROJ/src/b/c.txt","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/u/PROJ/src/b/c.txt","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/src/b/c.txt","path":"C:\\Users\\x\\proj\\src\\b\\c.txt","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/src/b/c.txt","path":"C:\\Users\\x\\proj\\src\\b\\c.txt","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/guide.md","path":"C:\\Users\\x\\other\\docs\\guide.md","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"C:\\Users\\x\\other\\docs\\guide.md","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/src/a.go","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/src/a.go","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/docs/guide.md","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/abs/nonexist/docs/guide.md","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/src/new.go","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/src/new.go","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"/","path":"/","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"  ","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"  ","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":".","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":".","path":".","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"..","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"..","path":"..","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/src/a.go","path":"./src/../src/a.go","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/src/a.go","path":"./src/../src/a.go","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"@T/ws/proj/src/a.go","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/a.go","path":"@T/ws/proj/src/a.go","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj/src/missing.go","path":"@T/ws/proj/src/missing.go","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"@T/ws/proj/src/missing.go","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/docs","path":"@T/ws2/other/docs","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws2/other/docs","path":"@T/ws2/other/docs","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/README.md","path":"@T/ws/PROJ/README.md","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/README.md","path":"@T/ws/PROJ/README.md","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/README.md","path":"@T/nope/proj/README.md","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/PROJ/README.md","path":"@T/nope/proj/README.md","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"@T/ws/proj","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"ROOT/ws/proj","path":"@T/ws/proj","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":true,"out":"/proj","path":"/proj/","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/OTHER/src","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/OTHER/src","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/Proj/src/A.GO","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/x/Proj/src/A.GO","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/proj/b/proj/src/a.go","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/home/proj/b/proj/src/a.go","req":true,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/x/proj/README.md","req":false,"roots":["ROOT/ws/PROJ"]}
+{"kind":"resolve","ok":false,"out":"","path":"/proj/x/proj/README.md","req":true,"roots":["ROOT/ws/PROJ"]}
+{"abs":false,"kind":"abs","parts":["src","a.go"],"path":"src/a.go"}
+{"abs":false,"kind":"abs","parts":["src","b"],"path":"src/b"}
+{"abs":false,"kind":"abs","parts":["src","b","c.txt"],"path":"src/b/c.txt"}
+{"abs":false,"kind":"abs","parts":["README.md"],"path":"README.md"}
+{"abs":false,"kind":"abs","parts":["docs","guide.md"],"path":"docs/guide.md"}
+{"abs":false,"kind":"abs","parts":["src","new.go"],"path":"src/new.go"}
+{"abs":false,"kind":"abs","parts":["new","dir","x.go"],"path":"new/dir/x.go"}
+{"abs":false,"kind":"abs","parts":["nothing","x","y"],"path":"nothing/x/y"}
+{"abs":true,"kind":"abs","parts":["home","u","proj","src","a.go"],"path":"/home/u/proj/src/a.go"}
+{"abs":true,"kind":"abs","parts":["home","u","proj"],"path":"/home/u/proj"}
+{"abs":true,"kind":"abs","parts":["home","u","PROJ","src","b","c.txt"],"path":"/home/u/PROJ/src/b/c.txt"}
+{"abs":true,"kind":"abs","parts":["Users","x","proj","src","b","c.txt"],"path":"C:\\Users\\x\\proj\\src\\b\\c.txt"}
+{"abs":true,"kind":"abs","parts":["Users","x","other","docs","guide.md"],"path":"C:\\Users\\x\\other\\docs\\guide.md"}
+{"abs":true,"kind":"abs","parts":["abs","nonexist","src","a.go"],"path":"/abs/nonexist/src/a.go"}
+{"abs":true,"kind":"abs","parts":["abs","nonexist","docs","guide.md"],"path":"/abs/nonexist/docs/guide.md"}
+{"abs":true,"kind":"abs","parts":["x","src","new.go"],"path":"/x/src/new.go"}
+{"abs":true,"kind":"abs","parts":null,"path":"/"}
+{"abs":false,"kind":"abs","parts":["."],"path":""}
+{"abs":false,"kind":"abs","parts":["."],"path":"  "}
+{"abs":false,"kind":"abs","parts":["."],"path":"."}
+{"abs":false,"kind":"abs","parts":[".."],"path":".."}
+{"abs":false,"kind":"abs","parts":["src","a.go"],"path":"./src/../src/a.go"}
+{"abs":false,"kind":"abs","parts":["Users","Administrator","AppData","Local","Temp","TestRecordPathResolution199794270","001","ws","proj","src","a.go"],"path":"@T/ws/proj/src/a.go"}
+{"abs":false,"kind":"abs","parts":["Users","Administrator","AppData","Local","Temp","TestRecordPathResolution199794270","001","ws","proj","src","missing.go"],"path":"@T/ws/proj/src/missing.go"}
+{"abs":false,"kind":"abs","parts":["Users","Administrator","AppData","Local","Temp","TestRecordPathResolution199794270","001","ws2","other","docs"],"path":"@T/ws2/other/docs"}
+{"abs":false,"kind":"abs","parts":["Users","Administrator","AppData","Local","Temp","TestRecordPathResolution199794270","001","ws","PROJ","README.md"],"path":"@T/ws/PROJ/README.md"}
+{"abs":false,"kind":"abs","parts":["Users","Administrator","AppData","Local","Temp","TestRecordPathResolution199794270","001","nope","proj","README.md"],"path":"@T/nope/proj/README.md"}
+{"abs":false,"kind":"abs","parts":["Users","Administrator","AppData","Local","Temp","TestRecordPathResolution199794270","001","ws","proj"],"path":"@T/ws/proj"}
+{"abs":true,"kind":"abs","parts":["proj"],"path":"/proj/"}
+{"abs":true,"kind":"abs","parts":["OTHER","src"],"path":"/OTHER/src"}
+{"abs":true,"kind":"abs","parts":["x","Proj","src","A.GO"],"path":"/x/Proj/src/A.GO"}
+{"abs":true,"kind":"abs","parts":["home","proj","b","proj","src","a.go"],"path":"/home/proj/b/proj/src/a.go"}
+{"abs":true,"kind":"abs","parts":["proj","x","proj","README.md"],"path":"/proj/x/proj/README.md"}
+{"abs":true,"kind":"abs","parts":["x"],"path":"\\\\srv\\share\\x"}
+{"abs":true,"kind":"abs","parts":["a","b"],"path":"c:/a/b"}
+{"abs":false,"kind":"abs","parts":["."],"path":"c:"}
+{"in":[" /a/b ","/a/b/","","/a/../c"," "],"kind":"compact","out":["\\a\\b","\\c"],"proj":" /c "}
+{"in":[],"kind":"compact","out":[],"proj":""}
+{"kind":"aliases","orig":"src/a.go","out":["src/a.go","src\\a.go","C:\\ws\\proj\\src\\a.go","C:/ws/proj/src/a.go"],"res":"C:\\ws\\proj\\src\\a.go","roots":["C:\\ws\\proj","/x","/ws"]}
+{"kind":"aliases","orig":" /x/y.go ","out":["/x/y.go","\\x\\y.go","y.go"],"res":"/x/y.go","roots":["C:\\ws\\proj","/x","/ws"]}
+{"kind":"aliases","orig":"","out":[],"res":"","roots":["C:\\ws\\proj","/x","/ws"]}
+{"kind":"aliases","orig":"a\\b.go","out":["a\\b.go","a/b.go"],"res":"","roots":["C:\\ws\\proj","/x","/ws"]}
+{"kind":"aliases","orig":"C:\\ws\\proj","out":["C:\\ws\\proj","C:/ws/proj"],"res":"","roots":["C:\\ws\\proj","/x","/ws"]}
+{"kind":"aliases","orig":"C:\\ws","out":["C:\\ws","C:/ws"],"res":"","roots":["C:\\ws\\proj","/x","/ws"]}
+{"kind":"aliases","orig":"C:\\ws\\proj\\deep\\x.go","out":["C:\\ws\\proj\\deep\\x.go","C:/ws/proj/deep/x.go","deep\\x.go","deep/x.go"],"res":"","roots":["C:\\ws\\proj","/x","/ws"]}
+{"kind":"aliases","orig":"","out":["/x/y/z.go","\\x\\y\\z.go","y\\z.go","y/z.go"],"res":"/x/y/z.go","roots":["C:\\ws\\proj","/x","/ws"]}
+{"kind":"aliases","orig":"/ws","out":["/ws","\\ws","/ws/q","\\ws\\q","q"],"res":"/ws/q","roots":["C:\\ws\\proj","/x","/ws"]}
+{"cases":[["",".","."],["/","\\","\\"],["a","a","."],["a/","a","a"],["/a/b","b","\\a"],["C:\\","\\","C:\\"],["C:\\a\\b\\","b","C:\\a\\b"],["C:","\\","C:."],["\\\\h\\s","\\","\\\\h\\s"],["\\\\h\\s\\x","x","\\\\h\\s\\"],["a/b/c.txt","c.txt","a\\b"],["/a/b/","b","\\a\\b"],["x\\y","y","x"]],"kind":"base"}

@@ -1,0 +1,35 @@
+{"args":"","error":"UpdateCurrentStep requires a non-empty current_step","kind":"error","payload":"progress update rejected: UpdateCurrentStep requires a non-empty current_step"}
+{"args":"  ","error":"UpdateCurrentStep requires a non-empty current_step","kind":"error","payload":"progress update rejected: UpdateCurrentStep requires a non-empty current_step"}
+{"args":"null","error":"UpdateCurrentStep requires a non-empty current_step","kind":"error","payload":"progress update rejected: UpdateCurrentStep requires a non-empty current_step"}
+{"args":"{}","error":"UpdateCurrentStep requires a non-empty current_step","kind":"error","payload":"progress update rejected: UpdateCurrentStep requires a non-empty current_step"}
+{"args":"[]","error":"invalid tool arguments JSON: json: cannot unmarshal array into Go value of type map[string]interface {}","kind":"error","payload":"progress update rejected: invalid tool arguments JSON: json: cannot unmarshal array into Go value of type map[string]interface {}"}
+{"args":"\"x\"","error":"invalid tool arguments JSON: json: cannot unmarshal string into Go value of type map[string]interface {}","kind":"error","payload":"progress update rejected: invalid tool arguments JSON: json: cannot unmarshal string into Go value of type map[string]interface {}"}
+{"args":"{","error":"invalid tool arguments JSON: unexpected EOF","kind":"error","payload":"progress update rejected: invalid tool arguments JSON: unexpected EOF"}
+{"args":"{\"current_step\":\"a\"} {}","error":"invalid JSON arguments: multiple top-level values","kind":"error","payload":"progress update rejected: invalid JSON arguments: multiple top-level values"}
+{"args":"{\"current_step\":\"a\"} x","error":"invalid character 'x' looking for beginning of value","kind":"error","payload":"progress update rejected: invalid character 'x' looking for beginning of value"}
+{"args":"{\"current_step\":\"Reading\"}","has_subtitle":false,"has_summary":false,"kind":"success","payload":"progress recorded: Reading","step":"Reading","subtitle":"","summary":""}
+{"args":"{\"current_step\":\"  Reading  \"}","has_subtitle":false,"has_summary":false,"kind":"success","payload":"progress recorded: Reading","step":"Reading","subtitle":"","summary":""}
+{"args":"{\"currentStep\":\"Camel\"}","has_subtitle":false,"has_summary":false,"kind":"success","payload":"progress recorded: Camel","step":"Camel","subtitle":"","summary":""}
+{"args":"{\"current_step\":\"\",\"currentStep\":\"Camel\"}","error":"UpdateCurrentStep requires a non-empty current_step","kind":"error","payload":"progress update rejected: UpdateCurrentStep requires a non-empty current_step"}
+{"args":"{\"current_step\":5,\"currentStep\":\"x\"}","has_subtitle":false,"has_summary":false,"kind":"success","payload":"progress recorded: x","step":"x","subtitle":"","summary":""}
+{"args":"{\"current_step\":null,\"currentStep\":\"y\"}","has_subtitle":false,"has_summary":false,"kind":"success","payload":"progress recorded: y","step":"y","subtitle":"","summary":""}
+{"args":"{\"current_step\":\"   \"}","error":"UpdateCurrentStep requires a non-empty current_step","kind":"error","payload":"progress update rejected: UpdateCurrentStep requires a non-empty current_step"}
+{"args":"{\"current_step\":5}","error":"UpdateCurrentStep requires a non-empty current_step","kind":"error","payload":"progress update rejected: UpdateCurrentStep requires a non-empty current_step"}
+{"args":"{\"CURRENT_STEP\":\"x\"}","error":"UpdateCurrentStep requires a non-empty current_step","kind":"error","payload":"progress update rejected: UpdateCurrentStep requires a non-empty current_step"}
+{"args":"{\"current_step\":\"a\",\"final_summary\":\" done \"}","has_subtitle":false,"has_summary":true,"kind":"success","payload":"progress recorded: a","step":"a","subtitle":"","summary":"done"}
+{"args":"{\"current_step\":\"a\",\"finalSummary\":\"camel\"}","has_subtitle":false,"has_summary":true,"kind":"success","payload":"progress recorded: a","step":"a","subtitle":"","summary":"camel"}
+{"args":"{\"current_step\":\"a\",\"final_summary\":\"  \"}","has_subtitle":false,"has_summary":false,"kind":"success","payload":"progress recorded: a","step":"a","subtitle":"","summary":""}
+{"args":"{\"current_step\":\"a\",\"final_summary\":\"s\",\"finalSummary\":\"t\"}","has_subtitle":false,"has_summary":true,"kind":"success","payload":"progress recorded: a","step":"a","subtitle":"","summary":"s"}
+{"args":"{\"current_step\":\"a\",\"completed_subtitle\":\" sub \"}","has_subtitle":true,"has_summary":false,"kind":"success","payload":"progress recorded: a","step":"a","subtitle":"sub","summary":""}
+{"args":"{\"current_step\":\"a\",\"completedSubtitle\":\"cs\"}","has_subtitle":true,"has_summary":false,"kind":"success","payload":"progress recorded: a","step":"a","subtitle":"cs","summary":""}
+{"args":"{\"current_step\":\"a\",\"completed_subtitle\":5,\"completedSubtitle\":\"z\"}","has_subtitle":true,"has_summary":false,"kind":"success","payload":"progress recorded: a","step":"a","subtitle":"z","summary":""}
+{"args":"{\"current_step\":\"\u003cb\u003e\u0026é\"}","has_subtitle":false,"has_summary":false,"kind":"success","payload":"progress recorded: \u003cb\u003e\u0026é","step":"\u003cb\u003e\u0026é","subtitle":"","summary":""}
+{"msg":"","payload":"progress update rejected: progress update failed"}
+{"msg":"  ","payload":"progress update rejected: progress update failed"}
+{"msg":"x","payload":"progress update rejected: x"}
+{"msg":" y ","payload":"progress update rejected: y"}
+{"key":"","key_in":""}
+{"key":"call-1fc_2","key_in":" call-1\nfc_2 "}
+{"key":"abc","key_in":"a\nb\nc"}
+{"key":"","key_in":"\n"}
+{"payload":"progress recorded: s","step_in":"  s  "}

@@ -10,6 +10,18 @@ function detectBrowserPreview() {
 }
 
 export const isBrowserPreview = detectBrowserPreview();
+export const isTauriRuntime =
+  !isBrowserPreview && typeof window !== "undefined" && Boolean(window.__TAURI_INTERNALS__);
+
+export function invokeTauriDesktop(method, args = []) {
+  if (!isTauriRuntime) {
+    return Promise.reject(new Error("Tauri runtime is not available"));
+  }
+  return window.__TAURI_INTERNALS__.invoke("invoke_desktop_method", {
+    method,
+    args,
+  });
+}
 
 const noopUnsubscribe = () => {};
 const noopEvent = {
@@ -18,7 +30,67 @@ const noopEvent = {
   Emit: () => {},
 };
 
-export const runtimeEvents = isBrowserPreview ? noopEvent : WailsEvents;
+const tauriEvents = {
+  On: (eventName, callback) => {
+    let unlistenId = null;
+    let active = true;
+    const cbId = window.__TAURI_INTERNALS__?.transformCallback?.((ev) => {
+      if (active && typeof callback === "function") {
+        callback({ name: eventName, data: ev?.payload ?? ev });
+      }
+    });
+    if (cbId != null) {
+      window.__TAURI_INTERNALS__
+        .invoke("plugin:event|listen", {
+          event: eventName,
+          target: { kind: "Any" },
+          handler: cbId,
+        })
+        .then((id) => {
+          unlistenId = id;
+        })
+        .catch(() => {});
+    }
+    return () => {
+      active = false;
+      if (unlistenId != null) {
+        window.__TAURI_INTERNALS__
+          ?.invoke("plugin:event|unlisten", { event: eventName, eventId: unlistenId })
+          .catch(() => {});
+      }
+    };
+  },
+  Off: () => {},
+  Emit: (eventName, payload) => {
+    window.__TAURI_INTERNALS__
+      ?.invoke("plugin:event|emit", { event: eventName, payload })
+      .catch(() => {});
+  },
+};
+
+const tauriLabel = isTauriRuntime ? window.__TAURI_INTERNALS__.metadata?.currentWindow?.label || "main" : "";
+const tauriWindow = {
+  label: tauriLabel,
+  Minimise: () => invokeTauriDesktop("WindowMinimise"),
+  Maximise: () => invokeTauriDesktop("WindowMaximise"),
+  UnMaximise: () => invokeTauriDesktop("WindowUnMaximise"),
+  ToggleMaximise: () => invokeTauriDesktop("WindowToggleMaximise"),
+  IsMaximised: () => invokeTauriDesktop("WindowIsMaximised").then(Boolean),
+  Close: () => invokeTauriDesktop("WindowClose"),
+  Hide: () => invokeTauriDesktop("WindowHide"),
+  StartDragging: () => invokeTauriDesktop("StartWindowDragging"),
+  Name: () => Promise.resolve(tauriLabel),
+};
+
+const tauriBrowser = {
+  OpenURL: (url) => invokeTauriDesktop("OpenExternalURL", [String(url || "")]),
+};
+
+export const runtimeEvents = isBrowserPreview
+  ? noopEvent
+  : isTauriRuntime
+    ? tauriEvents
+    : WailsEvents;
 
 const noopWindow = {
   Minimise: () => Promise.resolve(),
@@ -28,6 +100,7 @@ const noopWindow = {
   IsMaximised: () => Promise.resolve(false),
   Close: () => Promise.resolve(),
   Hide: () => Promise.resolve(),
+  StartDragging: () => Promise.resolve(),
   Name: () => Promise.resolve("browser-preview"),
 };
 
@@ -40,8 +113,16 @@ const noopBrowser = {
   },
 };
 
-export const runtimeWindow = isBrowserPreview ? noopWindow : WailsWindow;
-export const runtimeBrowser = isBrowserPreview ? noopBrowser : WailsBrowser;
+export const runtimeWindow = isBrowserPreview
+  ? noopWindow
+  : isTauriRuntime
+    ? tauriWindow
+    : WailsWindow;
+export const runtimeBrowser = isBrowserPreview
+  ? noopBrowser
+  : isTauriRuntime
+    ? tauriBrowser
+    : WailsBrowser;
 export const runtimeIsWindows = isBrowserPreview
   ? false
   : typeof navigator !== "undefined" && /Windows/i.test(navigator.userAgent);

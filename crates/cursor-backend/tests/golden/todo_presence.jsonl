@@ -1,0 +1,12 @@
+{"merge":false,"merge_set":false,"ok":true,"raw":"","todos":0}
+{"merge":false,"merge_set":false,"ok":true,"raw":"null","todos":0}
+{"ok":false,"raw":" "}
+{"ok":false,"raw":"[]"}
+{"merge":false,"merge_set":false,"ok":true,"raw":"{}","todos":0}
+{"merge":false,"merge_set":true,"ok":true,"raw":"{\"merge\":null}","todos":0}
+{"merge":false,"merge_set":true,"ok":true,"raw":"{\"merge\":false}","todos":0}
+{"merge":false,"merge_set":true,"ok":true,"raw":"{\"merge\":\"yes\"}","todos":0}
+{"merge":false,"merge_set":false,"ok":true,"raw":"{\"Merge\":true}","todos":0}
+{"merge":true,"merge_set":true,"ok":true,"raw":"{\"todos\":[],\"merge\":true}","todos":0}
+{"merge":true,"merge_set":true,"ok":true,"raw":"{\"todos\":[{\"id\":\"a\"}],\"merge\":\"T\"}","todos":1}
+{"ok":false,"raw":"{\"todos\":[1]}"}

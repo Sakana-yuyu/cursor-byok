@@ -47,9 +47,14 @@ import {
   GetModelEditorContext, OpenConfigWindow, OpenFooterAuthorHome, OpenHistoryWindow,
   OpenMetricsDetailWindow, OpenRequestMetricsWindow, OpenStatsOverlayWindow, UpdateStatsOverlayWindow, SetStatsOverlayAlwaysOnTop,
   CloseStatsOverlayWindow, OpenModelConfigWindow, OpenModelEditorWindow, ExportLogs,
-  SetMainWindowCloseAction, CloseApplication, DetectCursorPath, LaunchCursor, RestartCursor, IsCursorRunning, OpenMirrorCaptureDirectory,
+  SetMainWindowCloseAction, CloseApplication, DetectCursorPath, DetectCursorVersion, LaunchCursor, RestartCursor, IsCursorRunning, OpenMirrorCaptureDirectory,
 } from "@bindings/cursor/internal/bridge/windowservice.js";
-import { isBrowserPreview, browserPreviewMockMetrics } from "@/services/runtimeAdapter";
+import {
+  isBrowserPreview,
+  isTauriRuntime,
+  invokeTauriDesktop,
+  browserPreviewMockMetrics,
+} from "@/services/runtimeAdapter";
 import router from "@/router";
 import {
   reportRuntimeOperationFailure,
@@ -70,7 +75,7 @@ const desktopMethods = {
   FetchModelCatalog, ProbeModelAdapter, QueryProviderBalance, GetProviderDiagnostics, GetPromptInjectionSettings,
   SavePromptInjectionSettings, RefreshPromptInjection,
   RefreshPromptInjectionCatalog, ExportLogs, AutoMatchContextWindows, DiagnoseModelAdapters, ApplyDiagnosticFixes,
-  DetectCursorPath, LaunchCursor, RestartCursor, IsCursorRunning, GetSkillsMCPScanSnapshot, RefreshSkillsMCPScan, SaveSkillsMCPScanConfig,
+  DetectCursorPath, DetectCursorVersion, LaunchCursor, RestartCursor, IsCursorRunning, GetSkillsMCPScanSnapshot, RefreshSkillsMCPScan, SaveSkillsMCPScanConfig,
   ReadSkillFile, SaveSkillFile, GenerateSkillSummary,
   GetRecentWorkspaceRoot,
   QueryAllProviderBalances,
@@ -186,6 +191,9 @@ function withApiLogging(name, payload, runner, options) {
 }
 
 function invoke(_modulePath, method, args = []) {
+  if (isTauriRuntime) {
+    return invokeTauriDesktop(method, args);
+  }
   const fn = desktopMethods[method];
   if (typeof fn !== "function") {
     return Promise.reject(new Error(`${API_LOG_PREFIX} 未注册的绑定方法: ${method}`));
@@ -635,6 +643,7 @@ export function refreshPromptInjection() { return desktopOrMock(undefined, "@bin
 export function refreshPromptInjectionCatalog() { return desktopOrMock(undefined, "@bindings/cursor/internal/bridge/proxyservice.js", "RefreshPromptInjectionCatalog"); }
 
 export function detectCursorPath(manualPath = "") { return desktopOrMock("", "@bindings/cursor/internal/bridge/windowservice.js", "DetectCursorPath", [manualPath || ""]); }
+export function detectCursorVersion(manualPath = "") { return desktopOrMock("", "@bindings/cursor/internal/bridge/windowservice.js", "DetectCursorVersion", [manualPath || ""]); }
 export function launchCursor(workspaceDir, manualPath = "") { return desktopOrMock(undefined, "@bindings/cursor/internal/bridge/windowservice.js", "LaunchCursor", [workspaceDir || "", manualPath || ""]); }
 export function restartCursor(workspaceDir, manualPath = "") { return desktopOrMock(() => RestartCursor(workspaceDir || "", manualPath || ""), "@bindings/cursor/internal/bridge/windowservice.js", "RestartCursor", [workspaceDir || "", manualPath || ""]); }
 export function isCursorRunning() { return desktopOrMock(() => IsCursorRunning(), "@bindings/cursor/internal/bridge/windowservice.js", "IsCursorRunning"); }

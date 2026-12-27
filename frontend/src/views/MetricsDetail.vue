@@ -407,6 +407,8 @@ let chartInstance = null;
 function buildChartOption() {
   const cd = chartData.value;
   const xLabels = cd.timestamps.map(formatBucketLabel);
+  // 图表图例与曲线用同一组字符串，避免图表库将响应式翻译对象识别为配置对象。
+  const labels = ["输入", "输出", "缓存读取", "缓存写入", "总消耗", "缓存率(%)"].map(String);
   return {
     backgroundColor: "transparent",
     tooltip: {
@@ -416,21 +418,22 @@ function buildChartOption() {
       textStyle: { color: "#e0e0e0", fontSize: 12 },
     },
     legend: {
-      data: ["输入", "输出", "缓存读取", "缓存写入", "总消耗", "缓存率(%)"],
+      data: labels,
       textStyle: { color: "#a0a0a0", fontSize: 11 },
       top: 0,
     },
-    grid: { left: 60, right: 60, top: 40, bottom: 50 },
+    grid: { left: 60, right: 60, top: 52, bottom: 60 },
     xAxis: {
       type: "category",
       data: xLabels,
-      axisLabel: { color: "#888", fontSize: 10, rotate: 30 },
+      axisLabel: { color: "#999", fontSize: 10, hideOverlap: true, interval: "auto" },
       axisLine: { lineStyle: { color: "#3a3a3a" } },
     },
     yAxis: [
       {
         type: "value",
         name: "Tokens",
+        minInterval: 1,
         nameTextStyle: { color: "#888", fontSize: 10 },
         axisLabel: {
           color: "#888",
@@ -441,7 +444,7 @@ function buildChartOption() {
       },
       {
         type: "value",
-        name: "缓存率(%)",
+        name: labels[5],
         nameTextStyle: { color: "#888", fontSize: 10 },
         min: 0,
         max: 100,
@@ -454,12 +457,12 @@ function buildChartOption() {
       { type: "slider", start: 0, end: 100, height: 16, bottom: 8, borderColor: "#333", fillerColor: "rgba(16,173,93,0.1)" },
     ],
     series: [
-      { name: "输入", type: "line", smooth: true, symbol: "none", itemStyle: { color: "#60a5fa" }, data: cd.input },
-      { name: "输出", type: "line", smooth: true, symbol: "none", itemStyle: { color: "#34d399" }, data: cd.output },
-      { name: "缓存读取", type: "line", smooth: true, symbol: "none", itemStyle: { color: "#fbbf24" }, data: cd.cacheRead },
-      { name: "缓存写入", type: "line", smooth: true, symbol: "none", itemStyle: { color: "#f87171" }, data: cd.cacheWrite },
-      { name: "总消耗", type: "line", smooth: true, symbol: "none", itemStyle: { color: "#a78bfa" }, data: cd.total },
-      { name: "缓存率(%)", type: "line", smooth: true, symbol: "none", yAxisIndex: 1, itemStyle: { color: "#22d3ee" }, areaStyle: { opacity: 0.08 }, data: cd.cacheRate },
+      { name: labels[0], type: "line", smooth: true, symbol: "none", itemStyle: { color: "#60a5fa" }, data: cd.input },
+      { name: labels[1], type: "line", smooth: true, symbol: "none", itemStyle: { color: "#34d399" }, data: cd.output },
+      { name: labels[2], type: "line", smooth: true, symbol: "none", itemStyle: { color: "#fbbf24" }, data: cd.cacheRead },
+      { name: labels[3], type: "line", smooth: true, symbol: "none", itemStyle: { color: "#f87171" }, data: cd.cacheWrite },
+      { name: labels[4], type: "line", smooth: true, symbol: "none", itemStyle: { color: "#a78bfa" }, data: cd.total },
+      { name: labels[5], type: "line", smooth: true, symbol: "none", yAxisIndex: 1, itemStyle: { color: "#22d3ee" }, areaStyle: { opacity: 0.08 }, data: cd.cacheRate },
     ],
   };
 }

@@ -33,6 +33,26 @@ func TestGrokBuildComposerAnchor(t *testing.T) {
 	}
 }
 
+func TestGrokBuild336Draft(t *testing.T) {
+	// 3.36.4 新建对话，150% 缩放。部分 WebView 不提供按钮的 CSS 类。
+	win := image.Rect(482, 173, 2428, 1389)
+	controls := []control{
+		{name: "这台电脑，选择环境", box: image.Rect(1587, 590, 1742, 627)},
+		{id: "base-ui-_r_7o_", name: "Grok 4.7", box: image.Rect(1861, 749, 1988, 786)},
+	}
+	for _, class := range []string{"", "ui-model-picker__trigger ui-model-picker__trigger--locked"} {
+		controls[1].class = class
+		got, ok := locate(win, controls)
+		if !ok || got.box != controls[1].box || got.chat != "" {
+			t.Fatalf("未识别 3.36 新建对话的模型入口 class=%q %+v", class, got)
+		}
+	}
+	controls[1].class = "ui-model-picker__trigger"
+	if _, ok := locate(win, controls); ok {
+		t.Fatal("原生菜单可用时不应显示本地按钮")
+	}
+}
+
 func TestGrokBuildRejectUnrelatedControl(t *testing.T) {
 	win := image.Rect(0, 0, 1282, 801)
 	for _, tc := range []struct {

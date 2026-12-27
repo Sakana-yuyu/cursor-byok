@@ -1,0 +1,119 @@
+{"op":"parse","out":0,"text":""}
+{"op":"parse","out":4096,"text":"max_tokens (8192) exceeds limit (4096)"}
+{"op":"parse","out":4096,"text":"exceeds limit (4096)"}
+{"op":"parse","out":0,"text":"exceeds limit\t( 12)"}
+{"op":"parse","out":12,"text":"exceeds limit\n(12)"}
+{"op":"parse","out":12,"text":"exceeds limit  (12)"}
+{"op":"parse","out":0,"text":"exceeds limit (0)"}
+{"op":"parse","out":0,"text":"exceeds limit (00)"}
+{"op":"parse","out":7,"text":"exceeds limit (007)"}
+{"op":"parse","out":0,"text":"exceeds limit (99999999999999999999)"}
+{"op":"parse","out":9223372036854775807,"text":"exceeds limit (9223372036854775807)"}
+{"op":"parse","out":0,"text":"exceeds limit (9223372036854775808)"}
+{"op":"parse","out":5,"text":"a exceeds limit (x) exceeds limit (5)"}
+{"op":"parse","out":0,"text":"exceeds limit\u000b(3)"}
+{"op":"parse","out":3,"text":"exceeds limit\f(3)"}
+{"op":"parse","out":0,"text":"EXCEEDS LIMIT (3)"}
+{"op":"parse","out":0,"text":"exceeds limit (٣)"}
+{"op":"parse","out":0,"text":"exceeds limit (3"}
+{"op":"parse","out":0,"text":"exceeds limit 3"}
+{"op":"parse","out":0,"text":"limit: 5"}
+{"op":"parse","out":1,"text":"exceeds limit (1)(2)"}
+{"op":"parse","out":8,"text":"x exceeds limit (8) y"}
+{"op":"parse","out":0,"text":"exceeds limit (3)"}
+{"op":"parse","out":0,"text":"exceeds limit ( 12)"}
+{"op":"parse","out":0,"text":"exceeds limit (12 )"}
+{"op":"parse","out":0,"text":"exceeds limit (-5)"}
+{"op":"parse","out":0,"text":"exceeds limit (+5)"}
+{"op":"http","out":false,"status":400,"text":"","wrapped":false}
+{"op":"http","out":false,"status":400,"text":"","wrapped":true}
+{"op":"http","out":false,"status":500,"text":"","wrapped":false}
+{"op":"http","out":false,"status":500,"text":"","wrapped":true}
+{"op":"http","out":false,"status":0,"text":"","wrapped":false}
+{"op":"http","out":false,"status":0,"text":"","wrapped":true}
+{"op":"plain","out":false,"text":""}
+{"op":"http","out":true,"status":400,"text":"max_tokens exceeds limit","wrapped":false}
+{"op":"http","out":true,"status":400,"text":"max_tokens exceeds limit","wrapped":true}
+{"op":"http","out":false,"status":500,"text":"max_tokens exceeds limit","wrapped":false}
+{"op":"http","out":false,"status":500,"text":"max_tokens exceeds limit","wrapped":true}
+{"op":"http","out":false,"status":0,"text":"max_tokens exceeds limit","wrapped":false}
+{"op":"http","out":false,"status":0,"text":"max_tokens exceeds limit","wrapped":true}
+{"op":"plain","out":false,"text":"max_tokens exceeds limit"}
+{"op":"http","out":true,"status":400,"text":"Max_Tokens EXCEEDS LIMIT","wrapped":false}
+{"op":"http","out":true,"status":400,"text":"Max_Tokens EXCEEDS LIMIT","wrapped":true}
+{"op":"http","out":false,"status":500,"text":"Max_Tokens EXCEEDS LIMIT","wrapped":false}
+{"op":"http","out":false,"status":500,"text":"Max_Tokens EXCEEDS LIMIT","wrapped":true}
+{"op":"http","out":false,"status":0,"text":"Max_Tokens EXCEEDS LIMIT","wrapped":false}
+{"op":"http","out":false,"status":0,"text":"Max_Tokens EXCEEDS LIMIT","wrapped":true}
+{"op":"plain","out":false,"text":"Max_Tokens EXCEEDS LIMIT"}
+{"op":"http","out":true,"status":400,"text":"max_tokens_too_large","wrapped":false}
+{"op":"http","out":true,"status":400,"text":"max_tokens_too_large","wrapped":true}
+{"op":"http","out":false,"status":500,"text":"max_tokens_too_large","wrapped":false}
+{"op":"http","out":false,"status":500,"text":"max_tokens_too_large","wrapped":true}
+{"op":"http","out":false,"status":0,"text":"max_tokens_too_large","wrapped":false}
+{"op":"http","out":false,"status":0,"text":"max_tokens_too_large","wrapped":true}
+{"op":"plain","out":false,"text":"max_tokens_too_large"}
+{"op":"http","out":false,"status":400,"text":"exceeds limit","wrapped":false}
+{"op":"http","out":false,"status":400,"text":"exceeds limit","wrapped":true}
+{"op":"http","out":false,"status":500,"text":"exceeds limit","wrapped":false}
+{"op":"http","out":false,"status":500,"text":"exceeds limit","wrapped":true}
+{"op":"http","out":false,"status":0,"text":"exceeds limit","wrapped":false}
+{"op":"http","out":false,"status":0,"text":"exceeds limit","wrapped":true}
+{"op":"plain","out":false,"text":"exceeds limit"}
+{"op":"http","out":false,"status":400,"text":"max_tokens only","wrapped":false}
+{"op":"http","out":false,"status":400,"text":"max_tokens only","wrapped":true}
+{"op":"http","out":false,"status":500,"text":"max_tokens only","wrapped":false}
+{"op":"http","out":false,"status":500,"text":"max_tokens only","wrapped":true}
+{"op":"http","out":false,"status":0,"text":"max_tokens only","wrapped":false}
+{"op":"http","out":false,"status":0,"text":"max_tokens only","wrapped":true}
+{"op":"plain","out":false,"text":"max_tokens only"}
+{"op":"http","out":true,"status":400,"text":"xx max_tokens yy max_tokens_too_large","wrapped":false}
+{"op":"http","out":true,"status":400,"text":"xx max_tokens yy max_tokens_too_large","wrapped":true}
+{"op":"http","out":false,"status":500,"text":"xx max_tokens yy max_tokens_too_large","wrapped":false}
+{"op":"http","out":false,"status":500,"text":"xx max_tokens yy max_tokens_too_large","wrapped":true}
+{"op":"http","out":false,"status":0,"text":"xx max_tokens yy max_tokens_too_large","wrapped":false}
+{"op":"http","out":false,"status":0,"text":"xx max_tokens yy max_tokens_too_large","wrapped":true}
+{"op":"plain","out":false,"text":"xx max_tokens yy max_tokens_too_large"}
+{"op":"http","out":true,"status":400,"text":"max_tokens exceeds limit status=400","wrapped":false}
+{"op":"http","out":true,"status":400,"text":"max_tokens exceeds limit status=400","wrapped":true}
+{"op":"http","out":false,"status":500,"text":"max_tokens exceeds limit status=400","wrapped":false}
+{"op":"http","out":false,"status":500,"text":"max_tokens exceeds limit status=400","wrapped":true}
+{"op":"http","out":false,"status":0,"text":"max_tokens exceeds limit status=400","wrapped":false}
+{"op":"http","out":false,"status":0,"text":"max_tokens exceeds limit status=400","wrapped":true}
+{"op":"plain","out":true,"text":"max_tokens exceeds limit status=400"}
+{"op":"http","out":true,"status":400,"text":"status=400 exceeds limit max_tokens","wrapped":false}
+{"op":"http","out":true,"status":400,"text":"status=400 exceeds limit max_tokens","wrapped":true}
+{"op":"http","out":false,"status":500,"text":"status=400 exceeds limit max_tokens","wrapped":false}
+{"op":"http","out":false,"status":500,"text":"status=400 exceeds limit max_tokens","wrapped":true}
+{"op":"http","out":false,"status":0,"text":"status=400 exceeds limit max_tokens","wrapped":false}
+{"op":"http","out":false,"status":0,"text":"status=400 exceeds limit max_tokens","wrapped":true}
+{"op":"plain","out":true,"text":"status=400 exceeds limit max_tokens"}
+{"op":"http","out":true,"status":400,"text":"max_tokens_too_large status=400","wrapped":false}
+{"op":"http","out":true,"status":400,"text":"max_tokens_too_large status=400","wrapped":true}
+{"op":"http","out":false,"status":500,"text":"max_tokens_too_large status=400","wrapped":false}
+{"op":"http","out":false,"status":500,"text":"max_tokens_too_large status=400","wrapped":true}
+{"op":"http","out":false,"status":0,"text":"max_tokens_too_large status=400","wrapped":false}
+{"op":"http","out":false,"status":0,"text":"max_tokens_too_large status=400","wrapped":true}
+{"op":"plain","out":false,"text":"max_tokens_too_large status=400"}
+{"op":"http","out":true,"status":400,"text":"max_tokens exceeds limit status=500","wrapped":false}
+{"op":"http","out":true,"status":400,"text":"max_tokens exceeds limit status=500","wrapped":true}
+{"op":"http","out":false,"status":500,"text":"max_tokens exceeds limit status=500","wrapped":false}
+{"op":"http","out":false,"status":500,"text":"max_tokens exceeds limit status=500","wrapped":true}
+{"op":"http","out":false,"status":0,"text":"max_tokens exceeds limit status=500","wrapped":false}
+{"op":"http","out":false,"status":0,"text":"max_tokens exceeds limit status=500","wrapped":true}
+{"op":"plain","out":false,"text":"max_tokens exceeds limit status=500"}
+{"nil":true,"op":"plain","out":false,"text":""}
+{"op":"floor","out":32768,"previous":-5}
+{"op":"floor","out":32768,"previous":0}
+{"op":"floor","out":32768,"previous":1}
+{"op":"floor","out":32768,"previous":32767}
+{"op":"floor","out":32768,"previous":32768}
+{"op":"floor","out":32769,"previous":32769}
+{"op":"floor","out":100000,"previous":100000}
+{"attempt":-1,"op":"delay","out":10000}
+{"attempt":0,"op":"delay","out":10000}
+{"attempt":1,"op":"delay","out":2000}
+{"attempt":2,"op":"delay","out":5000}
+{"attempt":3,"op":"delay","out":10000}
+{"attempt":4,"op":"delay","out":10000}
+{"attempt":5,"op":"delay","out":10000}

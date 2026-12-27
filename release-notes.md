@@ -1,29 +1,25 @@
-## v1.0.29
+## v1.0.30
 
-### Grok Build
+### Grok Build 3.36.4
 
-- 适配 Grok Build 3.34.14 的原生对话、流式响应、工具回传和取消重试。支持本地模型与官方配套服务协同使用。
-- Windows x64 和 ARM64 优先使用客户端原生模型菜单。遇到锁定入口时，可在输入框旁使用支持搜索的双层本地菜单。
-- 支持原账号与本地资料切换，分别保存默认模型。两种资料沿用客户端官方登录，实际订阅和服务权限由原账号决定。
+- 首页和设置页显示所选安装包的版本。Windows 可通过 `grok-build.cmd` 或 `cursor.cmd` 找到客户端，也可以在设置中指定安装目录或 `Cursor.exe`。
+- 适配输入框右下角的 Grok 4.7 模型入口。原版 Windows x64 和 ARM64 在原生菜单锁定时提供可搜索的本地菜单。
+- 统计页修复缓存率标题和时间标签重叠。Windows 窗口支持拖动、最小化、还原及独立关闭请求明细。
 
-### 自动配置
+### Rust 桌面版（Windows x64）
 
-- 补充 GPT-6.3 Astra、GPT-6.2 Sol / Astra、GPT-6.1 Terra、Claude Fable / Mythos 5.2、Gemini 4、Qwen3.8 Max 等型号，识别 DeepSeek Flash 新旧名称和 Grok Build 的模型前缀。
-- 校正上下文、最大输出、视觉能力、推理档位和参考价格。已设置的较小上下文窗口会保留。[查看模型参数与来源](https://github.com/Sakana-yuyu/cursor-byok/blob/v1.0.29/docs/model-catalog-2026-12.md)
-
-### 统计与站点消耗
-
-- 修复 Grok Build 原生对话漏计。工具回传和重试共用一轮，预热、总结和子代理调用不单独计数。
-- 首页「全部」使用累计轮次，自定义日期按本地自然日统计。可识别的旧版记录只读估算，历史文件保持原样。
-- 支持按站点、时间范围或全部清除站点消耗，保留站点余额、轮次和请求明细。清除后无法撤销。
-
-升级前请保存工作，等任务结束后正常退出 Grok Build 和旧助手，避免两个版本同时占用本地代理端口。
+- 新增可独立运行的 Rust + Tauri 版本。在助手首页选择本地模型，支持原账号和本地资料分别保存选择。两种资料都沿用官方登录与订阅权限。
+- 接入流式对话、轮询续读和双向通信。测试模型会向所选渠道发起一次推理，可能消耗额度。遇到 401 或空响应会明确提示失败。
+- 默认把配置保存在 `%USERPROFILE%\.cursor-byok-rust`，首次使用需单独配置模型。代理仅传给从助手启动的进程。切换版本前请保存工作，正常退出客户端和旧助手，避免端口冲突。
+- 目前 Rust 版在助手内选模，检查更新后通过发布页手动下载。原版六个平台的自动更新仍沿用现有安装包。
+- Rust 版默认关闭向外部站点转发的代码补全和文件同步。使用自建服务时，请在配置文件中指定可信的 `tabServer.baseURL`，支持 HTTPS 或本机 HTTP 地址。
 
 ### 下载哪个文件？（按系统选择）
 
-- **Windows 64 位**　`cursor-byok-1.0.29-windows-x64-installer.exe`（安装版）或 `cursor-byok-1.0.29-windows-x64.zip`（绿色版）
-- **Windows ARM64**　`cursor-byok-1.0.29-windows-arm64-installer.exe` 或 `cursor-byok-1.0.29-windows-arm64.zip`
-- **Windows 32 位**　`cursor-byok-1.0.29-windows-x32-installer.exe` 或 `cursor-byok-1.0.29-windows-x32.zip`
-- **macOS Apple Silicon**　`cursor-byok-1.0.29-macos-arm64.dmg` 或 `cursor-byok-1.0.29-macos-arm64.tar.gz`
-- **macOS Intel**　`cursor-byok-1.0.29-macos-x64.dmg` 或 `cursor-byok-1.0.29-macos-x64.tar.gz`
-- **Linux 64 位**　`cursor-byok-1.0.29-linux-x64.tar.gz`
+- **Windows 64 位**　`cursor-byok-1.0.30-windows-x64-installer.exe`（安装版）或 `cursor-byok-1.0.30-windows-x64.zip`（绿色版）
+- **Windows 64 位 Rust 独立版**　`cursor-byok-1.0.30-rust-windows-x64.exe`（需要 WebView2，另附同名 `.sha256` 校验文件）
+- **Windows ARM64**　`cursor-byok-1.0.30-windows-arm64-installer.exe` 或 `cursor-byok-1.0.30-windows-arm64.zip`
+- **Windows 32 位**　`cursor-byok-1.0.30-windows-x32-installer.exe` 或 `cursor-byok-1.0.30-windows-x32.zip`
+- **macOS Apple Silicon**　`cursor-byok-1.0.30-macos-arm64.dmg` 或 `cursor-byok-1.0.30-macos-arm64.tar.gz`
+- **macOS Intel**　`cursor-byok-1.0.30-macos-x64.dmg` 或 `cursor-byok-1.0.30-macos-x64.tar.gz`
+- **Linux 64 位**　`cursor-byok-1.0.30-linux-x64.tar.gz`

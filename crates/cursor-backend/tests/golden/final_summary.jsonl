@@ -1,0 +1,27 @@
+{"args":"","has_summary":false,"kind":"success","payload":"","summary":""}
+{"args":"   ","has_summary":false,"kind":"success","payload":"","summary":""}
+{"args":"\n\t","has_summary":false,"kind":"success","payload":"","summary":""}
+{"args":"null","has_summary":false,"kind":"success","payload":"","summary":""}
+{"args":"{}","has_summary":false,"kind":"success","payload":"","summary":""}
+{"args":"[]","kind":"error","payload":"decode send_final_summary args failed: json: cannot unmarshal array into Go value of type forwarder.sendFinalSummaryArgsJSON"}
+{"args":"\"x\"","kind":"error","payload":"decode send_final_summary args failed: json: cannot unmarshal string into Go value of type forwarder.sendFinalSummaryArgsJSON"}
+{"args":"5","kind":"error","payload":"decode send_final_summary args failed: json: cannot unmarshal number into Go value of type forwarder.sendFinalSummaryArgsJSON"}
+{"args":"true","kind":"error","payload":"decode send_final_summary args failed: json: cannot unmarshal bool into Go value of type forwarder.sendFinalSummaryArgsJSON"}
+{"args":"{","kind":"error","payload":"decode send_final_summary args failed: unexpected end of JSON input"}
+{"args":"{\"final_summary\":\"s\"} x","kind":"error","payload":"decode send_final_summary args failed: invalid character 'x' after top-level value"}
+{"args":"{\"final_summary\":\"  done  \"}","has_summary":true,"kind":"success","payload":"done","summary":"done"}
+{"args":"{\"final_summary\":\"   \"}","has_summary":false,"kind":"success","payload":"","summary":""}
+{"args":"{\"final_summary\":\"\"}","has_summary":false,"kind":"success","payload":"","summary":""}
+{"args":"{\"final_summary\":null}","has_summary":false,"kind":"success","payload":"","summary":""}
+{"args":"{\"FINAL_SUMMARY\":\"A\"}","has_summary":true,"kind":"success","payload":"A","summary":"A"}
+{"args":"{\"final_summary\":\"a\",\"final_summary\":\"b\"}","has_summary":true,"kind":"success","payload":"b","summary":"b"}
+{"args":"{\"final_summary\":\"a\",\"Final_Summary\":null}","has_summary":true,"kind":"success","payload":"a","summary":"a"}
+{"args":"{\"final_summary\":\"a\",\"final_summary\":5}","kind":"error","payload":"decode send_final_summary args failed: json: cannot unmarshal number into Go struct field sendFinalSummaryArgsJSON.final_summary of type string"}
+{"args":"{\"final_summary\":5}","kind":"error","payload":"decode send_final_summary args failed: json: cannot unmarshal number into Go struct field sendFinalSummaryArgsJSON.final_summary of type string"}
+{"args":"{\"final_summary\":true}","kind":"error","payload":"decode send_final_summary args failed: json: cannot unmarshal bool into Go struct field sendFinalSummaryArgsJSON.final_summary of type string"}
+{"args":"{\"final_summary\":[1]}","kind":"error","payload":"decode send_final_summary args failed: json: cannot unmarshal array into Go struct field sendFinalSummaryArgsJSON.final_summary of type string"}
+{"args":"{\"final_summary\":{\"a\":1}}","kind":"error","payload":"decode send_final_summary args failed: json: cannot unmarshal object into Go struct field sendFinalSummaryArgsJSON.final_summary of type string"}
+{"args":"{\"other\":1}","has_summary":false,"kind":"success","payload":"","summary":""}
+{"args":"{\"final_summary\":\"\u003cb\u003e\u0026\u2028\"}","has_summary":true,"kind":"success","payload":"\u003cb\u003e\u0026","summary":"\u003cb\u003e\u0026"}
+{"args":"{\"final_summary\":5,\"final_summary\":\"ok\"}","kind":"error","payload":"decode send_final_summary args failed: json: cannot unmarshal number into Go struct field sendFinalSummaryArgsJSON.final_summary of type string"}
+{"args":"{\"final_summary\":\"é 日本\"}","has_summary":true,"kind":"success","payload":"é 日本","summary":"é 日本"}

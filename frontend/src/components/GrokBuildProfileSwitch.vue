@@ -1,5 +1,6 @@
 <script setup>
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
+import { detectCursorVersion } from "@/services/clientApi";
 import { useMessage } from "@/composables/useMessage";
 import { showModal } from "@/composables/useModal";
 import {
@@ -11,7 +12,17 @@ import {
   toUserError,
 } from "@/state/appState";
 
-const props = defineProps({ disabled: Boolean });
+const props = defineProps({ disabled: Boolean, installedPath: { type: String, default: null } });
+const selectedVersion = ref("");
+watch(() => props.installedPath, async (path, _, onCleanup) => {
+  let current = true;
+  onCleanup(() => { current = false; });
+  const manual = path ?? getCursorManualPath();
+  selectedVersion.value = manual ? "" : appState.cursorVersion;
+  // 安装目录可能在窗口打开期间变化，过期返回值不能覆盖刚选中的版本。
+  const version = await detectCursorVersion(manual).catch(() => "");
+  if (current) selectedVersion.value = version;
+}, { immediate: true });
 const message = useMessage();
 const busy = ref(false);
 const saveFailed = ref(false);
@@ -63,6 +74,7 @@ async function selectProfile(profile) {
     <div class="min-w-0 flex-[1_1_260px]">
       <div class="text-sm font-medium text-white">
         Grok Build 资料
+        <span v-if="selectedVersion" class="ml-1 font-mono text-xs font-normal text-[var(--text-secondary)]">v{{ selectedVersion }}</span>
       </div>
       <p
         v-if="appState.grokBuildProfile === 'local'"

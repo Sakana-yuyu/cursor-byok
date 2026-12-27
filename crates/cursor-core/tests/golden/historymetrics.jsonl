@@ -1,0 +1,1569 @@
+{"args":[".leadingabc"],"fn":"IsProviderCall","ok":false}
+{"args":["ΣΊΣΥΦΟΣ日本語のテキスト"],"fn":"IsProviderCall","ok":false}
+{"args":["é"],"fn":"IsProviderCall","ok":false}
+{"args":["src/a/b.ts"],"fn":"IsProviderCall","ok":false}
+{"args":["ΣΊΣΥΦΟΣ"],"fn":"IsProviderCall","ok":false}
+{"args":["tab\tseparated"],"fn":"IsProviderCall","ok":false}
+{"args":["ΣΊΣΥΦΟΣé"],"fn":"IsProviderCall","ok":false}
+{"args":["abc"],"fn":"IsProviderCall","ok":false}
+{"args":["﻿bom"],"fn":"IsProviderCall","ok":false}
+{"args":[":"],"fn":"IsProviderCall","ok":false}
+{"args":["İstanbul"],"fn":"IsProviderCall","ok":false}
+{"args":["日本語のテキスト"],"fn":"IsProviderCall","ok":false}
+{"args":["trailing.Hello World"],"fn":"IsProviderCall","ok":false}
+{"args":["a.b.c"],"fn":"IsProviderCall","ok":false}
+{"args":["a:b:c"],"fn":"IsProviderCall","ok":false}
+{"args":["hello"],"fn":"IsProviderCall","ok":false}
+{"args":["ns:key.path"],"fn":"IsProviderCall","ok":false}
+{"args":["hello world"],"fn":"IsProviderCall","ok":false}
+{"args":["a:b:ckey_name-1"],"fn":"IsProviderCall","ok":false}
+{"args":["😀"],"fn":"IsProviderCall","ok":false}
+{"args":["a..bab"],"fn":"IsProviderCall","ok":false}
+{"args":["Hello World"],"fn":"IsProviderCall","ok":false}
+{"args":["line1\nline2hello world"],"fn":"IsProviderCall","ok":false}
+{"args":["{name} has {count} items"],"fn":"IsProviderCall","ok":false}
+{"args":["ünïcödé"],"fn":"IsProviderCall","ok":false}
+{"args":["./x/**/*.jsonsrc/a/b.ts"],"fn":"IsProviderCall","ok":false}
+{"args":["trailing."],"fn":"IsProviderCall","ok":false}
+{"args":["İstanbulemoji 👍🏽 mix"],"fn":"IsProviderCall","ok":false}
+{"args":["  padded  ab"],"fn":"IsProviderCall","ok":false}
+{"args":["a😀b😀c"],"fn":"IsProviderCall","ok":false}
+{"args":[".leading"],"fn":"IsProviderCall","ok":false}
+{"args":["line1\nline2ünïcödé"],"fn":"IsProviderCall","ok":false}
+{"args":["  padded  "],"fn":"IsProviderCall","ok":false}
+{"args":["line1\nline2:"],"fn":"IsProviderCall","ok":false}
+{"args":["ns:key.pathstraße"],"fn":"IsProviderCall","ok":false}
+{"args":["HELLO"],"fn":"IsProviderCall","ok":false}
+{"args":["ns:key.pathline1\nline2"],"fn":"IsProviderCall","ok":false}
+{"args":["key_name-1"],"fn":"IsProviderCall","ok":false}
+{"args":["trailing.{name} has {count} items"],"fn":"IsProviderCall","ok":false}
+{"args":["emoji 👍🏽 mixé"],"fn":"IsProviderCall","ok":false}
+{"args":["HELLOkey_name-1"],"fn":"IsProviderCall","ok":false}
+{"args":["line1\nline2hello"],"fn":"IsProviderCall","ok":false}
+{"args":["line1\nline2"],"fn":"IsProviderCall","ok":false}
+{"args":["a😀b😀ctab\tseparated"],"fn":"IsProviderCall","ok":false}
+{"args":["a"],"fn":"IsProviderCall","ok":false}
+{"args":["./x/**/*.jsonline1\nline2"],"fn":"IsProviderCall","ok":false}
+{"args":["ab"],"fn":"IsProviderCall","ok":false}
+{"args":[""],"fn":"IsProviderCall","ok":true}
+{"args":["é.leading"],"fn":"IsProviderCall","ok":false}
+{"args":["./x/**/*.json"],"fn":"IsProviderCall","ok":false}
+{"args":["absrc/a/b.ts"],"fn":"IsProviderCall","ok":false}
+{"args":["straße"],"fn":"IsProviderCall","ok":false}
+{"args":["emoji 👍🏽 mixhello world"],"fn":"IsProviderCall","ok":false}
+{"args":["atab\tseparated"],"fn":"IsProviderCall","ok":false}
+{"args":["emoji 👍🏽 mix"],"fn":"IsProviderCall","ok":false}
+{"args":["  padded  ΣΊΣΥΦΟΣ"],"fn":"IsProviderCall","ok":false}
+{"args":["./x/**/*.json.leading"],"fn":"IsProviderCall","ok":false}
+{"args":["a..b./x/**/*.json"],"fn":"IsProviderCall","ok":false}
+{"args":["abcİstanbul"],"fn":"IsProviderCall","ok":false}
+{"args":["abckey_name-1"],"fn":"IsProviderCall","ok":false}
+{"args":["ünïcödéemoji 👍🏽 mix"],"fn":"IsProviderCall","ok":false}
+{"args":["İstanbulHello World"],"fn":"IsProviderCall","ok":false}
+{"args":["straße﻿bom"],"fn":"IsProviderCall","ok":false}
+{"args":["line1\nline2é"],"fn":"IsProviderCall","ok":false}
+{"args":["{name} has {count} itemsa😀b😀c"],"fn":"IsProviderCall","ok":false}
+{"args":["Hello Worldkey_name-1"],"fn":"IsProviderCall","ok":false}
+{"args":["src/a/b.tshello world"],"fn":"IsProviderCall","ok":false}
+{"args":["trailing.﻿bom"],"fn":"IsProviderCall","ok":false}
+{"args":["straßeΣΊΣΥΦΟΣ"],"fn":"IsProviderCall","ok":false}
+{"args":["a.b.c  padded  "],"fn":"IsProviderCall","ok":false}
+{"args":["a.b.ca..b"],"fn":"IsProviderCall","ok":false}
+{"args":["a.b.c{name} has {count} items"],"fn":"IsProviderCall","ok":false}
+{"args":["a..b"],"fn":"IsProviderCall","ok":false}
+{"args":["ns:key.pathsrc/a/b.ts"],"fn":"IsProviderCall","ok":false}
+{"args":["hello./x/**/*.json"],"fn":"IsProviderCall","ok":false}
+{"args":["a:b:cé"],"fn":"IsProviderCall","ok":false}
+{"args":[":HELLO"],"fn":"IsProviderCall","ok":false}
+{"args":["abc😀"],"fn":"IsProviderCall","ok":false}
+{"args":["src/a/b.tsemoji 👍🏽 mix"],"fn":"IsProviderCall","ok":false}
+{"args":["﻿bomkey_name-1"],"fn":"IsProviderCall","ok":false}
+{"args":["straßens:key.path"],"fn":"IsProviderCall","ok":false}
+{"args":["日本語のテキストa..b"],"fn":"IsProviderCall","ok":false}
+{"args":["Hello Worlda:b:c"],"fn":"IsProviderCall","ok":false}
+{"args":["😀trailing."],"fn":"IsProviderCall","ok":false}
+{"args":["./x/**/*.jsoné"],"fn":"IsProviderCall","ok":false}
+{"args":["./x/**/*.jsonİstanbul"],"fn":"IsProviderCall","ok":false}
+{"args":["abΣΊΣΥΦΟΣ"],"fn":"IsProviderCall","ok":false}
+{"args":["ΣΊΣΥΦΟΣünïcödé"],"fn":"IsProviderCall","ok":false}
+{"args":["hello{name} has {count} items"],"fn":"IsProviderCall","ok":false}
+{"args":["日本語のテキストHELLO"],"fn":"IsProviderCall","ok":false}
+{"args":["日本語のテキストemoji 👍🏽 mix"],"fn":"IsProviderCall","ok":false}
+{"args":["﻿bomhello world"],"fn":"IsProviderCall","ok":false}
+{"args":["key_name-1emoji 👍🏽 mix"],"fn":"IsProviderCall","ok":false}
+{"args":["{name} has {count} itemsHello World"],"fn":"IsProviderCall","ok":false}
+{"args":["::"],"fn":"IsProviderCall","ok":false}
+{"args":["HELLOHELLO"],"fn":"IsProviderCall","ok":false}
+{"args":["straßeabc"],"fn":"IsProviderCall","ok":false}
+{"args":[".leadinga😀b😀c"],"fn":"IsProviderCall","ok":false}
+{"args":["key_name-1İstanbul"],"fn":"IsProviderCall","ok":false}
+{"args":["emoji 👍🏽 mixa:b:c"],"fn":"IsProviderCall","ok":false}
+{"args":["日本語のテキストa😀b😀c"],"fn":"IsProviderCall","ok":false}
+{"args":["emoji 👍🏽 mix日本語のテキスト"],"fn":"IsProviderCall","ok":false}
+{"args":["astraße"],"fn":"IsProviderCall","ok":false}
+{"args":["  padded  abc"],"fn":"IsProviderCall","ok":false}
+{"args":["ünïcödé  padded  "],"fn":"IsProviderCall","ok":false}
+{"args":[".leadingkey_name-1"],"fn":"IsProviderCall","ok":false}
+{"args":[":tab\tseparated"],"fn":"IsProviderCall","ok":false}
+{"args":["ΣΊΣΥΦΟΣ😀"],"fn":"IsProviderCall","ok":false}
+{"args":["﻿bom﻿bom"],"fn":"IsProviderCall","ok":false}
+{"args":["a..bΣΊΣΥΦΟΣ"],"fn":"IsProviderCall","ok":false}
+{"args":["tab\tseparateda😀b😀c"],"fn":"IsProviderCall","ok":false}
+{"args":["a..bemoji 👍🏽 mix"],"fn":"IsProviderCall","ok":false}
+{"args":["helloa:b:c"],"fn":"IsProviderCall","ok":false}
+{"args":["src/a/b.tsa:b:c"],"fn":"IsProviderCall","ok":false}
+{"args":["straßetab\tseparated"],"fn":"IsProviderCall","ok":false}
+{"args":["hello world  padded  "],"fn":"IsProviderCall","ok":false}
+{"args":["tab\tseparatedİstanbul"],"fn":"IsProviderCall","ok":false}
+{"args":["./x/**/*.jsonemoji 👍🏽 mix"],"fn":"IsProviderCall","ok":false}
+{"args":["key_name-1a..b"],"fn":"IsProviderCall","ok":false}
+{"args":["a:b:ctab\tseparated"],"fn":"IsProviderCall","ok":false}
+{"args":["hello worldab"],"fn":"IsProviderCall","ok":false}
+{"args":["abkey_name-1"],"fn":"IsProviderCall","ok":false}
+{"args":["tab\tseparatedsrc/a/b.ts"],"fn":"IsProviderCall","ok":false}
+{"args":["line1\nline2key_name-1"],"fn":"IsProviderCall","ok":false}
+{"args":["a:b:c😀"],"fn":"IsProviderCall","ok":false}
+{"args":["éstraße"],"fn":"IsProviderCall","ok":false}
+{"args":["İstanbulsrc/a/b.ts"],"fn":"IsProviderCall","ok":false}
+{"args":["Hello World😀"],"fn":"IsProviderCall","ok":false}
+{"args":["abtrailing."],"fn":"IsProviderCall","ok":false}
+{"args":["﻿bom.leading"],"fn":"IsProviderCall","ok":false}
+{"args":["ékey_name-1"],"fn":"IsProviderCall","ok":false}
+{"args":["a:b:c{name} has {count} items"],"fn":"IsProviderCall","ok":false}
+{"args":["HELLOemoji 👍🏽 mix"],"fn":"IsProviderCall","ok":false}
+{"args":["a😀b😀cİstanbul"],"fn":"IsProviderCall","ok":false}
+{"args":["hellostraße"],"fn":"IsProviderCall","ok":false}
+{"args":[":hello"],"fn":"IsProviderCall","ok":false}
+{"args":["HELLOhello world"],"fn":"IsProviderCall","ok":false}
+{"args":["  padded  hello"],"fn":"IsProviderCall","ok":false}
+{"args":["src/a/b.tssrc/a/b.ts"],"fn":"IsProviderCall","ok":false}
+{"args":["Hello Worldns:key.path"],"fn":"IsProviderCall","ok":false}
+{"args":["abc.leading"],"fn":"IsProviderCall","ok":false}
+{"args":["a:b:c./x/**/*.json"],"fn":"IsProviderCall","ok":false}
+{"args":["éns:key.path"],"fn":"IsProviderCall","ok":false}
+{"args":["😀İstanbul"],"fn":"IsProviderCall","ok":false}
+{"args":["./x/**/*.jsonab"],"fn":"IsProviderCall","ok":false}
+{"args":["{name} has {count} itemsemoji 👍🏽 mix"],"fn":"IsProviderCall","ok":false}
+{"args":["ns:key.pathemoji 👍🏽 mix"],"fn":"IsProviderCall","ok":false}
+{"args":["src/a/b.tskey_name-1"],"fn":"IsProviderCall","ok":false}
+{"args":["aHELLO"],"fn":"IsProviderCall","ok":false}
+{"args":["hello world./x/**/*.json"],"fn":"IsProviderCall","ok":false}
+{"args":["ns:key.patha:b:c"],"fn":"IsProviderCall","ok":false}
+{"args":["tab\tseparated﻿bom"],"fn":"IsProviderCall","ok":false}
+{"args":["a..b  padded  "],"fn":"IsProviderCall","ok":false}
+{"args":["abc日本語のテキスト"],"fn":"IsProviderCall","ok":false}
+{"args":["a.b.c﻿bom"],"fn":"IsProviderCall","ok":false}
+{"args":["line1\nline2Hello World"],"fn":"IsProviderCall","ok":false}
+{"args":["ΣΊΣΥΦΟΣtrailing."],"fn":"IsProviderCall","ok":false}
+{"args":["éé"],"fn":"IsProviderCall","ok":false}
+{"args":["a..bé"],"fn":"IsProviderCall","ok":false}
+{"args":["src/a/b.tsΣΊΣΥΦΟΣ"],"fn":"IsProviderCall","ok":false}
+{"args":[":./x/**/*.json"],"fn":"IsProviderCall","ok":false}
+{"args":["emoji 👍🏽 mix{name} has {count} items"],"fn":"IsProviderCall","ok":false}
+{"args":["trailing.a😀b😀c"],"fn":"IsProviderCall","ok":false}
+{"args":["  padded  HELLO"],"fn":"IsProviderCall","ok":false}
+{"args":["hello worldİstanbul"],"fn":"IsProviderCall","ok":false}
+{"args":["😀  padded  "],"fn":"IsProviderCall","ok":false}
+{"args":["emoji 👍🏽 mixHello World"],"fn":"IsProviderCall","ok":false}
+{"args":["a..bhello"],"fn":"IsProviderCall","ok":false}
+{"args":["hello worldHello World"],"fn":"IsProviderCall","ok":false}
+{"args":["key_name-1tab\tseparated"],"fn":"IsProviderCall","ok":false}
+{"args":["key_name-1./x/**/*.json"],"fn":"IsProviderCall","ok":false}
+{"args":["HELLO  padded  "],"fn":"IsProviderCall","ok":false}
+{"args":["a😀b😀cns:key.path"],"fn":"IsProviderCall","ok":false}
+{"args":["./x/**/*.jsonΣΊΣΥΦΟΣ"],"fn":"IsProviderCall","ok":false}
+{"args":["  padded  tab\tseparated"],"fn":"IsProviderCall","ok":false}
+{"args":["abcHello World"],"fn":"IsProviderCall","ok":false}
+{"args":["key_name-1HELLO"],"fn":"IsProviderCall","ok":false}
+{"args":["ünïcödéline1\nline2"],"fn":"IsProviderCall","ok":false}
+{"args":["trailing.tab\tseparated"],"fn":"IsProviderCall","ok":false}
+{"args":["abemoji 👍🏽 mix"],"fn":"IsProviderCall","ok":false}
+{"args":["日本語のテキストa.b.c"],"fn":"IsProviderCall","ok":false}
+{"args":["a..ba.b.c"],"fn":"IsProviderCall","ok":false}
+{"args":["😀abc"],"fn":"IsProviderCall","ok":false}
+{"args":["trailing.trailing."],"fn":"IsProviderCall","ok":false}
+{"args":[":key_name-1"],"fn":"IsProviderCall","ok":false}
+{"args":["hello worlda..b"],"fn":"IsProviderCall","ok":false}
+{"args":["aa😀b😀c"],"fn":"IsProviderCall","ok":false}
+{"args":["hello worlda:b:c"],"fn":"IsProviderCall","ok":false}
+{"args":["Hello Worldİstanbul"],"fn":"IsProviderCall","ok":false}
+{"args":["line1\nline2emoji 👍🏽 mix"],"fn":"IsProviderCall","ok":false}
+{"args":["ab:"],"fn":"IsProviderCall","ok":false}
+{"args":["straße:"],"fn":"IsProviderCall","ok":false}
+{"args":["İstanbultrailing."],"fn":"IsProviderCall","ok":false}
+{"args":["ns:key.path😀"],"fn":"IsProviderCall","ok":false}
+{"args":["key_name-1trailing."],"fn":"IsProviderCall","ok":false}
+{"args":["./x/**/*.jsona..b"],"fn":"IsProviderCall","ok":false}
+{"args":["İstanbulİstanbul"],"fn":"IsProviderCall","ok":false}
+{"args":["hello worldtrailing."],"fn":"IsProviderCall","ok":false}
+{"args":["a.b.ctrailing."],"fn":"IsProviderCall","ok":false}
+{"args":["trailing.a:b:c"],"fn":"IsProviderCall","ok":false}
+{"args":["héllo wörld"],"fn":"IsProviderCall","ok":false}
+{"args":["👍🏽 thumbs"],"fn":"IsProviderCall","ok":false}
+{"args":["日本語"],"fn":"IsProviderCall","ok":false}
+{"args":["ılık ırmak"],"fn":"IsProviderCall","ok":false}
+{"args":["👨‍👩‍👧 family"],"fn":"IsProviderCall","ok":false}
+{"args":["a b"],"fn":"IsProviderCall","ok":false}
+{"args":["a😀b"],"fn":"IsProviderCall","ok":false}
+{"args":["a²b x½ y①"],"fn":"IsProviderCall","ok":false}
+{"args":["aⅠb Ⅻ"],"fn":"IsProviderCall","ok":false}
+{"args":["a𐐀b 𝐀bc"],"fn":"IsProviderCall","ok":false}
+{"args":["कि ٣٤"],"fn":"IsProviderCall","ok":false}
+{"args":[[{"a":"b"}],false],"fn":"SummarizeEvents","ok":{"requestCount":1,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[],false],"fn":"SummarizeEvents","ok":{"requestCount":0,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[],true],"fn":"SummarizeEvents","ok":{"requestCount":0,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{}],false],"fn":"SummarizeEvents","ok":{"requestCount":1,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{},{}],false],"fn":"SummarizeEvents","ok":{"requestCount":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[null,{"a":"b"}],false],"fn":"SummarizeEvents","ok":{"requestCount":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[null,true],"fn":"SummarizeEvents","ok":{"requestCount":0,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{},null],true],"fn":"SummarizeEvents","ok":{"requestCount":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[null],false],"fn":"SummarizeEvents","ok":{"requestCount":1,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{}],true],"fn":"SummarizeEvents","ok":{"requestCount":1,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{"a":{"b":"c"}},{}],false],"fn":"SummarizeEvents","ok":{"requestCount":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{"a":"b"},{}],true],"fn":"SummarizeEvents","ok":{"requestCount":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{},{},{"a":"b"}],true],"fn":"SummarizeEvents","ok":{"requestCount":3,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{"a":"b"},null],false],"fn":"SummarizeEvents","ok":{"requestCount":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{"a":{"b":"c"}}],false],"fn":"SummarizeEvents","ok":{"requestCount":1,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{"a":{"b":"c"}}],true],"fn":"SummarizeEvents","ok":{"requestCount":1,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{},{"a":{"b":"c"}}],true],"fn":"SummarizeEvents","ok":{"requestCount":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{"a":"b"}],true],"fn":"SummarizeEvents","ok":{"requestCount":1,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[null],true],"fn":"SummarizeEvents","ok":{"requestCount":1,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{"a":{"b":"c"}},null,{"a":{"b":"c"}}],true],"fn":"SummarizeEvents","ok":{"requestCount":3,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[null,{"a":{"b":"c"}},{}],true],"fn":"SummarizeEvents","ok":{"requestCount":3,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{"a":"b"},null,null],false],"fn":"SummarizeEvents","ok":{"requestCount":3,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{"a":"b"},{"a":{"b":"c"}}],false],"fn":"SummarizeEvents","ok":{"requestCount":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[null,{}],true],"fn":"SummarizeEvents","ok":{"requestCount":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{"a":{"b":"c"}},{"a":{"b":"c"}}],false],"fn":"SummarizeEvents","ok":{"requestCount":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[null,false],"fn":"SummarizeEvents","ok":{"requestCount":0,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{"a":"b"},{}],false],"fn":"SummarizeEvents","ok":{"requestCount":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{"a":{"b":"c"}},null,{}],true],"fn":"SummarizeEvents","ok":{"requestCount":3,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{"a":{"b":"c"}},{},{"a":{"b":"c"}}],false],"fn":"SummarizeEvents","ok":{"requestCount":3,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[null,{"a":"b"},{"a":{"b":"c"}}],false],"fn":"SummarizeEvents","ok":{"requestCount":3,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[null,null],false],"fn":"SummarizeEvents","ok":{"requestCount":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{},{},{}],true],"fn":"SummarizeEvents","ok":{"requestCount":3,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{"a":{"b":"c"}},{"a":{"b":"c"}}],true],"fn":"SummarizeEvents","ok":{"requestCount":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"cacheRate":null,"turnsTotal":0,"validTurnsTotal":0,"invalidTurnsTotal":0}}
+{"args":[[{"a":"b"}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[null],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[{"a":{"b":"c"}}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[null,{}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[null,{"a":"b"}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[{"a":"b"},{},{"a":{"b":"c"}}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[{"a":{"b":"c"}},null,{"a":"b"}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[null]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[{"a":"b"},{}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[null,null]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[{"a":{"b":"c"}},{"a":{"b":"c"}}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[{}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[{"a":"b"},{"a":"b"}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[{"a":{"b":"c"}},{"a":{"b":"c"}},{}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[{},{"a":{"b":"c"}},{"a":{"b":"c"}}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[null,{"a":{"b":"c"}}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[{"a":{"b":"c"}},{"a":"b"}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[{"a":"b"},{"a":{"b":"c"}}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[{"a":{"b":"c"}},{}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[{},{"a":{"b":"c"}},{}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[{"a":{"b":"c"}},null]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[{"a":"b"},null,{}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[{"a":"b"},null]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[{},null,{}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[null,null,null]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[{},{"a":{"b":"c"}}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":[[null,{},{"a":"b"}]],"fn":"SummarizeTurns","ok":[0,0,0]}
+{"args":["line1\nline2"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a..b"],"fn":"IsTurnFinalized","ok":false}
+{"args":["key_name-1"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a"],"fn":"IsTurnFinalized","ok":false}
+{"args":["  padded  "],"fn":"IsTurnFinalized","ok":false}
+{"args":["hello world"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ns:key.path"],"fn":"IsTurnFinalized","ok":false}
+{"args":["emoji 👍🏽 mix"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a.b.c"],"fn":"IsTurnFinalized","ok":false}
+{"args":["😀"],"fn":"IsTurnFinalized","ok":false}
+{"args":["line1\nline2src/a/b.ts"],"fn":"IsTurnFinalized","ok":false}
+{"args":["{name} has {count} items"],"fn":"IsTurnFinalized","ok":false}
+{"args":["Hello World"],"fn":"IsTurnFinalized","ok":false}
+{"args":["İstanbulhello"],"fn":"IsTurnFinalized","ok":false}
+{"args":["é"],"fn":"IsTurnFinalized","ok":false}
+{"args":["İstanbul"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a😀b😀c"],"fn":"IsTurnFinalized","ok":false}
+{"args":["src/a/b.tstrailing."],"fn":"IsTurnFinalized","ok":false}
+{"args":["tab\tseparated"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ns:key.pathhello world"],"fn":"IsTurnFinalized","ok":false}
+{"args":[".leading"],"fn":"IsTurnFinalized","ok":false}
+{"args":["﻿bom"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ns:key.patha😀b😀c"],"fn":"IsTurnFinalized","ok":false}
+{"args":["src/a/b.ts"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ünïcödéhello"],"fn":"IsTurnFinalized","ok":false}
+{"args":["hello"],"fn":"IsTurnFinalized","ok":false}
+{"args":["straße"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ΣΊΣΥΦΟΣ"],"fn":"IsTurnFinalized","ok":false}
+{"args":["  padded    padded  "],"fn":"IsTurnFinalized","ok":false}
+{"args":["😀a..b"],"fn":"IsTurnFinalized","ok":false}
+{"args":["HELLO"],"fn":"IsTurnFinalized","ok":false}
+{"args":[""],"fn":"IsTurnFinalized","ok":false}
+{"args":["a:b:c"],"fn":"IsTurnFinalized","ok":false}
+{"args":["./x/**/*.json"],"fn":"IsTurnFinalized","ok":false}
+{"args":["src/a/b.tsünïcödé"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a:b:c﻿bom"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ab"],"fn":"IsTurnFinalized","ok":false}
+{"args":["trailing."],"fn":"IsTurnFinalized","ok":false}
+{"args":["line1\nline2key_name-1"],"fn":"IsTurnFinalized","ok":false}
+{"args":["emoji 👍🏽 mix{name} has {count} items"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ünïcödé"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ékey_name-1"],"fn":"IsTurnFinalized","ok":false}
+{"args":["abca:b:c"],"fn":"IsTurnFinalized","ok":false}
+{"args":[":"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a😀b😀ctab\tseparated"],"fn":"IsTurnFinalized","ok":false}
+{"args":["tab\tseparatedab"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ünïcödé  padded  "],"fn":"IsTurnFinalized","ok":false}
+{"args":["a{name} has {count} items"],"fn":"IsTurnFinalized","ok":false}
+{"args":["line1\nline2HELLO"],"fn":"IsTurnFinalized","ok":false}
+{"args":["  padded  .leading"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ns:key.pathΣΊΣΥΦΟΣ"],"fn":"IsTurnFinalized","ok":false}
+{"args":["aemoji 👍🏽 mix"],"fn":"IsTurnFinalized","ok":false}
+{"args":["Hello Worldabc"],"fn":"IsTurnFinalized","ok":false}
+{"args":["日本語のテキスト"],"fn":"IsTurnFinalized","ok":false}
+{"args":["tab\tseparated{name} has {count} items"],"fn":"IsTurnFinalized","ok":false}
+{"args":["日本語のテキスト{name} has {count} items"],"fn":"IsTurnFinalized","ok":false}
+{"args":["abc"],"fn":"IsTurnFinalized","ok":false}
+{"args":["😀Hello World"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a:"],"fn":"IsTurnFinalized","ok":false}
+{"args":["{name} has {count} items  padded  "],"fn":"IsTurnFinalized","ok":false}
+{"args":["emoji 👍🏽 mix﻿bom"],"fn":"IsTurnFinalized","ok":false}
+{"args":["key_name-1Hello World"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a..b.leading"],"fn":"IsTurnFinalized","ok":false}
+{"args":["  padded  :"],"fn":"IsTurnFinalized","ok":false}
+{"args":["src/a/b.tsabc"],"fn":"IsTurnFinalized","ok":false}
+{"args":["İstanbulé"],"fn":"IsTurnFinalized","ok":false}
+{"args":[".leadinga.b.c"],"fn":"IsTurnFinalized","ok":false}
+{"args":["Hello World:"],"fn":"IsTurnFinalized","ok":false}
+{"args":["HELLOsrc/a/b.ts"],"fn":"IsTurnFinalized","ok":false}
+{"args":["﻿bom😀"],"fn":"IsTurnFinalized","ok":false}
+{"args":["trailing.ab"],"fn":"IsTurnFinalized","ok":false}
+{"args":[":src/a/b.ts"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ns:key.patha:b:c"],"fn":"IsTurnFinalized","ok":false}
+{"args":["aa"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a..babc"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a..b😀"],"fn":"IsTurnFinalized","ok":false}
+{"args":["  padded  ﻿bom"],"fn":"IsTurnFinalized","ok":false}
+{"args":["﻿bomsrc/a/b.ts"],"fn":"IsTurnFinalized","ok":false}
+{"args":["straßea"],"fn":"IsTurnFinalized","ok":false}
+{"args":["﻿bomabc"],"fn":"IsTurnFinalized","ok":false}
+{"args":["straßeHello World"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a﻿bom"],"fn":"IsTurnFinalized","ok":false}
+{"args":["hello worldemoji 👍🏽 mix"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ns:key.pathé"],"fn":"IsTurnFinalized","ok":false}
+{"args":["abca.b.c"],"fn":"IsTurnFinalized","ok":false}
+{"args":[":Hello World"],"fn":"IsTurnFinalized","ok":false}
+{"args":["abΣΊΣΥΦΟΣ"],"fn":"IsTurnFinalized","ok":false}
+{"args":["hello world😀"],"fn":"IsTurnFinalized","ok":false}
+{"args":["aİstanbul"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a.b.ca"],"fn":"IsTurnFinalized","ok":false}
+{"args":["éa:b:c"],"fn":"IsTurnFinalized","ok":false}
+{"args":["😀src/a/b.ts"],"fn":"IsTurnFinalized","ok":false}
+{"args":["straßeabc"],"fn":"IsTurnFinalized","ok":false}
+{"args":["﻿bom日本語のテキスト"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ns:key.patha"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a.b.ca..b"],"fn":"IsTurnFinalized","ok":false}
+{"args":["tab\tseparated﻿bom"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ns:key.pathemoji 👍🏽 mix"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a..bkey_name-1"],"fn":"IsTurnFinalized","ok":false}
+{"args":["abcstraße"],"fn":"IsTurnFinalized","ok":false}
+{"args":["﻿bomline1\nline2"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ns:key.pathline1\nline2"],"fn":"IsTurnFinalized","ok":false}
+{"args":["./x/**/*.json日本語のテキスト"],"fn":"IsTurnFinalized","ok":false}
+{"args":["HELLOabc"],"fn":"IsTurnFinalized","ok":false}
+{"args":["hello worldtab\tseparated"],"fn":"IsTurnFinalized","ok":false}
+{"args":["./x/**/*.jsona..b"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a.b.ctab\tseparated"],"fn":"IsTurnFinalized","ok":false}
+{"args":["é😀"],"fn":"IsTurnFinalized","ok":false}
+{"args":["abc:"],"fn":"IsTurnFinalized","ok":false}
+{"args":["abstraße"],"fn":"IsTurnFinalized","ok":false}
+{"args":["hello worldtrailing."],"fn":"IsTurnFinalized","ok":false}
+{"args":["ΣΊΣΥΦΟΣab"],"fn":"IsTurnFinalized","ok":false}
+{"args":["trailing.a😀b😀c"],"fn":"IsTurnFinalized","ok":false}
+{"args":["éa😀b😀c"],"fn":"IsTurnFinalized","ok":false}
+{"args":[":.leading"],"fn":"IsTurnFinalized","ok":false}
+{"args":["abc  padded  "],"fn":"IsTurnFinalized","ok":false}
+{"args":["ababc"],"fn":"IsTurnFinalized","ok":false}
+{"args":["Hello Worldhello world"],"fn":"IsTurnFinalized","ok":false}
+{"args":["src/a/b.ts日本語のテキスト"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a:b:cline1\nline2"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a.b.ca:b:c"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ns:key.path.leading"],"fn":"IsTurnFinalized","ok":false}
+{"args":["tab\tseparated:"],"fn":"IsTurnFinalized","ok":false}
+{"args":["emoji 👍🏽 mixab"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ns:key.pathabc"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a:b:cé"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a😀b😀cHello World"],"fn":"IsTurnFinalized","ok":false}
+{"args":["helloemoji 👍🏽 mix"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ΣΊΣΥΦΟΣa"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a..bİstanbul"],"fn":"IsTurnFinalized","ok":false}
+{"args":["src/a/b.tsline1\nline2"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a.b.cemoji 👍🏽 mix"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ΣΊΣΥΦΟΣabc"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a😀b😀csrc/a/b.ts"],"fn":"IsTurnFinalized","ok":false}
+{"args":["éHello World"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a.b.cHello World"],"fn":"IsTurnFinalized","ok":false}
+{"args":["trailing.key_name-1"],"fn":"IsTurnFinalized","ok":false}
+{"args":["emoji 👍🏽 mixHello World"],"fn":"IsTurnFinalized","ok":false}
+{"args":["key_name-1abc"],"fn":"IsTurnFinalized","ok":false}
+{"args":["hello world.leading"],"fn":"IsTurnFinalized","ok":false}
+{"args":["İstanbulabc"],"fn":"IsTurnFinalized","ok":false}
+{"args":[".leadingsrc/a/b.ts"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ΣΊΣΥΦΟΣ{name} has {count} items"],"fn":"IsTurnFinalized","ok":false}
+{"args":["Hello Worldstraße"],"fn":"IsTurnFinalized","ok":false}
+{"args":["  padded  {name} has {count} items"],"fn":"IsTurnFinalized","ok":false}
+{"args":["line1\nline2{name} has {count} items"],"fn":"IsTurnFinalized","ok":false}
+{"args":["abİstanbul"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ΣΊΣΥΦΟΣ😀"],"fn":"IsTurnFinalized","ok":false}
+{"args":["{name} has {count} itemsemoji 👍🏽 mix"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ahello world"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ΣΊΣΥΦΟΣhello world"],"fn":"IsTurnFinalized","ok":false}
+{"args":["{name} has {count} items:"],"fn":"IsTurnFinalized","ok":false}
+{"args":["straße日本語のテキスト"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a:b:cabc"],"fn":"IsTurnFinalized","ok":false}
+{"args":["trailing.line1\nline2"],"fn":"IsTurnFinalized","ok":false}
+{"args":[":﻿bom"],"fn":"IsTurnFinalized","ok":false}
+{"args":["﻿boma.b.c"],"fn":"IsTurnFinalized","ok":false}
+{"args":["emoji 👍🏽 mixa.b.c"],"fn":"IsTurnFinalized","ok":false}
+{"args":["日本語のテキストΣΊΣΥΦΟΣ"],"fn":"IsTurnFinalized","ok":false}
+{"args":["key_name-1src/a/b.ts"],"fn":"IsTurnFinalized","ok":false}
+{"args":["aba😀b😀c"],"fn":"IsTurnFinalized","ok":false}
+{"args":[".leading😀"],"fn":"IsTurnFinalized","ok":false}
+{"args":["  padded  İstanbul"],"fn":"IsTurnFinalized","ok":false}
+{"args":["akey_name-1"],"fn":"IsTurnFinalized","ok":false}
+{"args":["key_name-1:"],"fn":"IsTurnFinalized","ok":false}
+{"args":["Hello Worlda.b.c"],"fn":"IsTurnFinalized","ok":false}
+{"args":["hellostraße"],"fn":"IsTurnFinalized","ok":false}
+{"args":["İstanbula😀b😀c"],"fn":"IsTurnFinalized","ok":false}
+{"args":["﻿boma😀b😀c"],"fn":"IsTurnFinalized","ok":false}
+{"args":["😀tab\tseparated"],"fn":"IsTurnFinalized","ok":false}
+{"args":["hello{name} has {count} items"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a:b:cab"],"fn":"IsTurnFinalized","ok":false}
+{"args":["hello world日本語のテキスト"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ünïcödékey_name-1"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a😀b😀c  padded  "],"fn":"IsTurnFinalized","ok":false}
+{"args":["a..bemoji 👍🏽 mix"],"fn":"IsTurnFinalized","ok":false}
+{"args":["emoji 👍🏽 mixstraße"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ab.leading"],"fn":"IsTurnFinalized","ok":false}
+{"args":["aba:b:c"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ns:key.pathsrc/a/b.ts"],"fn":"IsTurnFinalized","ok":false}
+{"args":["hello world﻿bom"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a:b:cİstanbul"],"fn":"IsTurnFinalized","ok":false}
+{"args":["HELLO:"],"fn":"IsTurnFinalized","ok":false}
+{"args":["trailing.日本語のテキスト"],"fn":"IsTurnFinalized","ok":false}
+{"args":["😀emoji 👍🏽 mix"],"fn":"IsTurnFinalized","ok":false}
+{"args":["trailing.abc"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ns:key.path./x/**/*.json"],"fn":"IsTurnFinalized","ok":false}
+{"args":["  padded  a.b.c"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a😀b😀cé"],"fn":"IsTurnFinalized","ok":false}
+{"args":["emoji 👍🏽 mixHELLO"],"fn":"IsTurnFinalized","ok":false}
+{"args":["abchello"],"fn":"IsTurnFinalized","ok":false}
+{"args":["straßeline1\nline2"],"fn":"IsTurnFinalized","ok":false}
+{"args":["straßeemoji 👍🏽 mix"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ"],"fn":"IsTurnFinalized","ok":false}
+{"args":["éab"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ΣΊΣΥΦΟΣ﻿bom"],"fn":"IsTurnFinalized","ok":false}
+{"args":["😀straße"],"fn":"IsTurnFinalized","ok":false}
+{"args":["src/a/b.tsé"],"fn":"IsTurnFinalized","ok":false}
+{"args":["  padded  HELLO"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ΣΊΣΥΦΟΣHELLO"],"fn":"IsTurnFinalized","ok":false}
+{"args":["héllo wörld"],"fn":"IsTurnFinalized","ok":false}
+{"args":["👍🏽 thumbs"],"fn":"IsTurnFinalized","ok":false}
+{"args":["日本語"],"fn":"IsTurnFinalized","ok":false}
+{"args":["ılık ırmak"],"fn":"IsTurnFinalized","ok":false}
+{"args":["👨‍👩‍👧 family"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a b"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a😀b"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a²b x½ y①"],"fn":"IsTurnFinalized","ok":false}
+{"args":["aⅠb Ⅻ"],"fn":"IsTurnFinalized","ok":false}
+{"args":["a𐐀b 𝐀bc"],"fn":"IsTurnFinalized","ok":false}
+{"args":["कि ٣٤"],"fn":"IsTurnFinalized","ok":false}
+{"args":[[{"a":{"b":"c"}}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":1,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[]],"fn":"SummarizeProviderSpend","ok":[]}
+{"args":[[{},null,{}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":3,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[null,null]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[{"a":{"b":"c"}},null,{}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":3,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[{}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":1,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[{"a":"b"},{"a":{"b":"c"}},{}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":3,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[{"a":{"b":"c"}},{"a":{"b":"c"}}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[{"a":"b"},{"a":{"b":"c"}}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[null]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":1,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[{"a":"b"}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":1,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[null,{"a":"b"},null]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":3,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[{"a":{"b":"c"}},{}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[null],"fn":"SummarizeProviderSpend","ok":[]}
+{"args":[[{"a":{"b":"c"}},{"a":"b"}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[{},{"a":"b"},null]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":3,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[{"a":{"b":"c"}},null]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[{},{"a":{"b":"c"}}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[{},{"a":"b"},{"a":"b"}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":3,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[{"a":"b"},null]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[null,{}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[{},{"a":"b"}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[null,{"a":"b"}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[null,{},{}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":3,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[{"a":"b"},{"a":"b"}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[{"a":"b"},{}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[null,{"a":{"b":"c"}}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[{},null]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":2,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[{"a":"b"},{"a":{"b":"c"}},{"a":"b"}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":3,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[{"a":"b"},null,{}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":3,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":[[null,{"a":"b"},{"a":"b"}]],"fn":"SummarizeProviderSpend","ok":[{"station":"unknown","provider":"","providerCalls":3,"inputTokens":0,"outputTokens":0,"cacheReadTokens":0,"cacheWriteTokens":0,"totalTokens":0,"estimatedCostUsd":null}]}
+{"args":["HELLO"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["key_name-1"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ünïcödé"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ünïcödéline1\nline2"],"error":"read usage file: open ünïcödéline1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["line1\nline2"],"error":"read usage file: open line1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["ns:key.path"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["😀"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":[":"],"error":"read usage file: open :: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["abc"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":[":é"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["hello"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["hello world﻿bom"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a😀b😀c"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["hello world"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["Hello World"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["﻿bom"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ab"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["  padded  "],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["tab\tseparated"],"error":"read usage file: open tab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["é"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["trailing."],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ünïcödéa:b:c"],"error":"read usage file: open ünïcödéa:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["ünïcödétrailing."],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["src/a/b.ts"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["emoji 👍🏽 mix"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["straße"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ΣΊΣΥΦΟΣ"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ΣΊΣΥΦΟΣns:key.path"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a..b"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ΣΊΣΥΦΟΣa:b:c"],"error":"read usage file: open ΣΊΣΥΦΟΣa:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["./x/**/*.json"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":[".leading"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":[""],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["{name} has {count} items"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a.b.ca..b"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["日本語のテキスト"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a:b:c"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["日本語のテキストa..b"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a.b.c"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["Hello Worldtab\tseparated"],"error":"read usage file: open Hello Worldtab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["line1\nline2  padded  "],"error":"read usage file: open line1\nline2  padded  : The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["aHELLO"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ünïcödé:"],"error":"read usage file: open ünïcödé:: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["a:b:chello"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":[":emoji 👍🏽 mix"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["abckey_name-1"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["abcHello World"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["./x/**/*.jsontab\tseparated"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ünïcödétab\tseparated"],"error":"read usage file: open ünïcödétab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["İstanbul"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["﻿bomİstanbul"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["emoji 👍🏽 mixtrailing."],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["日本語のテキストab"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a😀b😀cΣΊΣΥΦΟΣ"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["HELLOsrc/a/b.ts"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a..bemoji 👍🏽 mix"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["./x/**/*.json{name} has {count} items"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["日本語のテキストtrailing."],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["src/a/b.ts:"],"error":"read usage file: open src/a/b.ts:: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["a.b.cΣΊΣΥΦΟΣ"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["emoji 👍🏽 mix./x/**/*.json"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["İstanbulhello"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["Hello WorldΣΊΣΥΦΟΣ"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["src/a/b.tsa:b:c"],"error":"read usage file: open src/a/b.tsa:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["emoji 👍🏽 mixline1\nline2"],"error":"read usage file: open emoji 👍🏽 mixline1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["trailing.ab"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["HELLOab"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["{name} has {count} items日本語のテキスト"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["日本語のテキスト:"],"error":"read usage file: open 日本語のテキスト:: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["a😀b😀ca:b:c"],"error":"read usage file: open a😀b😀ca:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["﻿bom.leading"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a..ba"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ΣΊΣΥΦΟΣ  padded  "],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["aba😀b😀c"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ΣΊΣΥΦΟΣemoji 👍🏽 mix"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["src/a/b.tsabc"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ns:key.pathsrc/a/b.ts"],"error":"read usage file: open ns:key.pathsrc/a/b.ts: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["{name} has {count} itemsa..b"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["tab\tseparated😀"],"error":"read usage file: open tab\tseparated😀: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["hellohello"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a:b:cİstanbul"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":[":a😀b😀c"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["akey_name-1"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["hello world.leading"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["tab\tseparatedsrc/a/b.ts"],"error":"read usage file: open tab\tseparatedsrc/a/b.ts: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["ΣΊΣΥΦΟΣ{name} has {count} items"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["straßehello"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["﻿bomline1\nline2"],"error":"read usage file: open ﻿bomline1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["./x/**/*.jsonHELLO"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a😀b😀cline1\nline2"],"error":"read usage file: open a😀b😀cline1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["Hello Worldemoji 👍🏽 mix"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a😀b😀ca.b.c"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a:b:cstraße"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["key_name-1{name} has {count} items"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["abcünïcödé"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":[":line1\nline2"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ab.leading"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["{name} has {count} itemskey_name-1"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a😀b😀cHELLO"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["{name} has {count} itemsline1\nline2"],"error":"read usage file: open {name} has {count} itemsline1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["hello worldé"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":[".leadinghello world"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["😀😀"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a..bHELLO"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ns:key.pathstraße"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a:b:csrc/a/b.ts"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["😀é"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":[":./x/**/*.json"],"error":"read usage file: open :./x/**/*.json: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["line1\nline2a..b"],"error":"read usage file: open line1\nline2a..b: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["Hello Worlda😀b😀c"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a{name} has {count} items"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["trailing.﻿bom"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a:b:cHello World"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["Hello World.leading"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["{name} has {count} itemsa"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":[":abc"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["straße{name} has {count} items"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a..b./x/**/*.json"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["src/a/b.tsünïcödé"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ns:key.pathİstanbul"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["emoji 👍🏽 mixhello"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["./x/**/*.jsonhello"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a.b.cİstanbul"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ΣΊΣΥΦΟΣünïcödé"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["src/a/b.tshello world"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["日本語のテキストns:key.path"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["src/a/b.tsemoji 👍🏽 mix"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["key_name-1a😀b😀c"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["é日本語のテキスト"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a..bkey_name-1"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["😀emoji 👍🏽 mix"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ünïcödéa.b.c"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ünïcödéab"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a..b.leading"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ΣΊΣΥΦΟΣkey_name-1"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["aé"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["emoji 👍🏽 mixé"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["Hello Worlda:b:c"],"error":"read usage file: open Hello Worlda:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["line1\nline2key_name-1"],"error":"read usage file: open line1\nline2key_name-1: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["Hello World日本語のテキスト"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["tab\tseparateda:b:c"],"error":"read usage file: open tab\tseparateda:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["a..bΣΊΣΥΦΟΣ"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["line1\nline2ns:key.path"],"error":"read usage file: open line1\nline2ns:key.path: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["  padded  a..b"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["hello world😀"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["日本語のテキスト.leading"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["😀ab"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["hello./x/**/*.json"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["aa..b"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["abc:"],"error":"read usage file: open abc:: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["a..bhello"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["{name} has {count} items.leading"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["é./x/**/*.json"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ünïcödéa"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["hello worldab"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["src/a/b.tstab\tseparated"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["trailing.日本語のテキスト"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["aline1\nline2"],"error":"read usage file: open aline1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["a.b.c﻿bom"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["😀src/a/b.ts"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["aa:b:c"],"error":"read usage file: open aa:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["  padded  İstanbul"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a.b.chello world"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":[":hello"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["  padded  Hello World"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["日本語のテキストline1\nline2"],"error":"read usage file: open 日本語のテキストline1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["emoji 👍🏽 mixΣΊΣΥΦΟΣ"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["{name} has {count} items﻿bom"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["日本語のテキストa😀b😀c"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["😀line1\nline2"],"error":"read usage file: open 😀line1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["ünïcödékey_name-1"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["./x/**/*.jsoné"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["straßens:key.path"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["Hello Worlda..b"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["src/a/b.tsİstanbul"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["abHello World"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["src/a/b.tsa"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":[".leadingab"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a./x/**/*.json"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["key_name-1Hello World"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a..bns:key.path"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["key_name-1tab\tseparated"],"error":"read usage file: open key_name-1tab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["a:b:ca..b"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["atrailing."],"fn":"LoadRecentRequestCount","ok":0}
+{"args":[":ab"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":[":a.b.c"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":[".leadinga..b"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["key_name-1line1\nline2"],"error":"read usage file: open key_name-1line1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["😀tab\tseparated"],"error":"read usage file: open 😀tab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestCount"}
+{"args":["日本語のテキストemoji 👍🏽 mix"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["HELLOemoji 👍🏽 mix"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":[".leading日本語のテキスト"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["hello worlda.b.c"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["./x/**/*.jsona..b"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["src/a/b.ts😀"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["hello world日本語のテキスト"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["./x/**/*.jsonİstanbul"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["trailing.  padded  "],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["{name} has {count} itemsHello World"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["héllo wörld"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["👍🏽 thumbs"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["日本語"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ılık ırmak"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["👨‍👩‍👧 family"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a b"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a😀b"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a²b x½ y①"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["aⅠb Ⅻ"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["a𐐀b 𝐀bc"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["कि ٣٤"],"fn":"LoadRecentRequestCount","ok":0}
+{"args":["ab"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["./x/**/*.json"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["emoji 👍🏽 mix"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["abc"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":[".leading"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["straße"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["  padded  "],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["😀"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["HELLO"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ünïcödé"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["﻿bom"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ΣΊΣΥΦΟΣ"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["hello"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["trailing."],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a:b:c"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ns:key.patha😀b😀c"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["İstanbul"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ns:key.path"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["tab\tseparated"],"error":"read usage file: open tab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["trailing.﻿bom"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":[":"],"error":"read usage file: open :: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["straßetab\tseparated"],"error":"read usage file: open straßetab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["hello world"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["é"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["😀hello world"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a😀b😀c"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["﻿bom{name} has {count} items"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["tab\tseparated{name} has {count} items"],"error":"read usage file: open tab\tseparated{name} has {count} items: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["line1\nline2"],"error":"read usage file: open line1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["line1\nline2key_name-1"],"error":"read usage file: open line1\nline2key_name-1: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["日本語のテキスト"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["é日本語のテキスト"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["😀a"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["Hello World"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a..b"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["Hello Worlda"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":[":é"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["key_name-1"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ünïcödéHELLO"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a..bsrc/a/b.ts"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a..ba😀b😀c"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["{name} has {count} items"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["tab\tseparatedtrailing."],"error":"read usage file: open tab\tseparatedtrailing.: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":[".leadinghello"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":[""],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a.b.c"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a:b:ckey_name-1"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ünïcödéns:key.path"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["abchello world"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["line1\nline2hello world"],"error":"read usage file: open line1\nline2hello world: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["hello worldtab\tseparated"],"error":"read usage file: open hello worldtab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["key_name-1😀"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":[":./x/**/*.json"],"error":"read usage file: open :./x/**/*.json: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["trailing.  padded  "],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a😀b😀cabc"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["line1\nline2straße"],"error":"read usage file: open line1\nline2straße: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["abckey_name-1"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["Hello Worldstraße"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["tab\tseparatedΣΊΣΥΦΟΣ"],"error":"read usage file: open tab\tseparatedΣΊΣΥΦΟΣ: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":[":abc"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["﻿bomHello World"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ns:key.pathHELLO"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["abctab\tseparated"],"error":"read usage file: open abctab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["Hello Worldhello world"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["  padded  😀"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["HELLO.leading"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["étrailing."],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["abcHELLO"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["日本語のテキスト😀"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["abc  padded  "],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["éa.b.c"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a:b:cstraße"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["src/a/b.ts"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["tab\tseparatedhello world"],"error":"read usage file: open tab\tseparatedhello world: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["hello worlda"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ékey_name-1"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["src/a/b.tsHELLO"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["emoji 👍🏽 mixemoji 👍🏽 mix"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a.b.c日本語のテキスト"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["é./x/**/*.json"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["{name} has {count} itemsab"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["Hello WorldΣΊΣΥΦΟΣ"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["abab"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["😀😀"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["key_name-1trailing."],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["﻿bomhello world"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["tab\tseparatedns:key.path"],"error":"read usage file: open tab\tseparatedns:key.path: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["aa😀b😀c"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ns:key.patha..b"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ns:key.path  padded  "],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["😀日本語のテキスト"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["tab\tseparated﻿bom"],"error":"read usage file: open tab\tseparated﻿bom: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["emoji 👍🏽 mix😀"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ΣΊΣΥΦΟΣline1\nline2"],"error":"read usage file: open ΣΊΣΥΦΟΣline1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["ünïcödétab\tseparated"],"error":"read usage file: open ünïcödétab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["a.b.ca.b.c"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a:b:cline1\nline2"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["emoji 👍🏽 mix./x/**/*.json"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["aa..b"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["Hello Worldtab\tseparated"],"error":"read usage file: open Hello Worldtab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["hello worldtrailing."],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["./x/**/*.jsona😀b😀c"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["emoji 👍🏽 mixünïcödé"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ünïcödéé"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a.b.chello world"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["日本語のテキストa"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["emoji 👍🏽 mixΣΊΣΥΦΟΣ"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["key_name-1ΣΊΣΥΦΟΣ"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["src/a/b.tsstraße"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ΣΊΣΥΦΟΣ﻿bom"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["  padded  trailing."],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a..bkey_name-1"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["line1\nline2line1\nline2"],"error":"read usage file: open line1\nline2line1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["a:b:cemoji 👍🏽 mix"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["key_name-1straße"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["{name} has {count} itemsHELLO"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a:b:c😀"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ns:key.pathΣΊΣΥΦΟΣ"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["line1\nline2.leading"],"error":"read usage file: open line1\nline2.leading: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["a:b:csrc/a/b.ts"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["Hello Worldab"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a..b😀"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["éé"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a:b:ca"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["line1\nline2tab\tseparated"],"error":"read usage file: open line1\nline2tab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["key_name-1tab\tseparated"],"error":"read usage file: open key_name-1tab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["﻿boma.b.c"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":[".leadingstraße"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["日本語のテキストa.b.c"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["key_name-1emoji 👍🏽 mix"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["İstanbulab"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["abcsrc/a/b.ts"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":[":key_name-1"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["İstanbulstraße"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ünïcödéa😀b😀c"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a.b.cns:key.path"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["key_name-1é"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["hello  padded  "],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["{name} has {count} itemsns:key.path"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["trailing.{name} has {count} items"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["straße./x/**/*.json"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["hellotrailing."],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["tab\tseparatedline1\nline2"],"error":"read usage file: open tab\tseparatedline1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["日本語のテキスト{name} has {count} items"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["./x/**/*.json  padded  "],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["trailing.HELLO"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["helloemoji 👍🏽 mix"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["hellosrc/a/b.ts"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["key_name-1{name} has {count} items"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["  padded  key_name-1"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ΣΊΣΥΦΟΣsrc/a/b.ts"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["HELLOΣΊΣΥΦΟΣ"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["line1\nline2a:b:c"],"error":"read usage file: open line1\nline2a:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["ΣΊΣΥΦΟΣa.b.c"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["hello world﻿bom"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ünïcödéhello world"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ünïcödéΣΊΣΥΦΟΣ"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ab.leading"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["abcab"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["emoji 👍🏽 mixa.b.c"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["abca😀b😀c"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["日本語のテキストa:b:c"],"error":"read usage file: open 日本語のテキストa:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["abHELLO"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["tab\tseparatedsrc/a/b.ts"],"error":"read usage file: open tab\tseparatedsrc/a/b.ts: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["HELLOstraße"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":[":ns:key.path"],"error":"read usage file: open :ns:key.path: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["key_name-1a😀b😀c"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a😀b😀c😀"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["emoji 👍🏽 mixhello"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["emoji 👍🏽 mixa:b:c"],"error":"read usage file: open emoji 👍🏽 mixa:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["trailing.straße"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["Hello WorldHello World"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["emoji 👍🏽 mix﻿bom"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["éline1\nline2"],"error":"read usage file: open éline1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["key_name-1a..b"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["src/a/b.tshello"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a😀b😀ca😀b😀c"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["İstanbultab\tseparated"],"error":"read usage file: open İstanbultab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["emoji 👍🏽 mixHello World"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a..ba.b.c"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["hellotab\tseparated"],"error":"read usage file: open hellotab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["hellokey_name-1"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["straßeline1\nline2"],"error":"read usage file: open straßeline1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":[".leadingemoji 👍🏽 mix"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ünïcödéa:b:c"],"error":"read usage file: open ünïcödéa:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["aabc"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["hellons:key.path"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["  padded  a.b.c"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["tab\tseparateda..b"],"error":"read usage file: open tab\tseparateda..b: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["trailing.ns:key.path"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a  padded  "],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ΣΊΣΥΦΟΣhello"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["{name} has {count} itemsa😀b😀c"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["{name} has {count} itemsemoji 👍🏽 mix"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ΣΊΣΥΦΟΣ😀"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ünïcödéa"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a:b:c  padded  "],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["éstraße"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["trailing.:"],"error":"read usage file: open trailing.:: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentTurnEvents"}
+{"args":["héllo wörld"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["👍🏽 thumbs"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["日本語"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["ılık ırmak"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["👨‍👩‍👧 family"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a b"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a😀b"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a²b x½ y①"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["aⅠb Ⅻ"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["a𐐀b 𝐀bc"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["कि ٣٤"],"fn":"LoadRecentTurnEvents","ok":[]}
+{"args":["hello worlda:b:c"],"error":"read usage file: open hello worlda:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["key_name-1"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["ΣΊΣΥΦΟΣ"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["é"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["ns:key.path"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["helloemoji 👍🏽 mix"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a:b:c"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["  padded  "],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["trailing."],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["{name} has {count} items"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["./x/**/*.json"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["😀./x/**/*.json"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["line1\nline2"],"error":"read usage file: open line1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["a..b"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["emoji 👍🏽 mix"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["abc"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a😀b😀cline1\nline2"],"error":"read usage file: open a😀b😀cline1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["ns:key.pathhello"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["straßea..b"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["src/a/b.ts"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["😀"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a😀b😀c"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["straße"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["Hello World"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["日本語のテキスト"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["tab\tseparated"],"error":"read usage file: open tab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["a"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":[":"],"error":"read usage file: open :: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["HELLO"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["hello world"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["ünïcödé"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["ΣΊΣΥΦΟΣhello"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["emoji 👍🏽 mix./x/**/*.json"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a.b.c"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["日本語のテキストa.b.c"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["line1\nline2😀"],"error":"read usage file: open line1\nline2😀: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["tab\tseparatedkey_name-1"],"error":"read usage file: open tab\tseparatedkey_name-1: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["﻿bomsrc/a/b.ts"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["éHello World"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":[""],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["😀key_name-1"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a😀b😀chello"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":[".leading"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["ab日本語のテキスト"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":[".leadingsrc/a/b.ts"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["tab\tseparatedünïcödé"],"error":"read usage file: open tab\tseparatedünïcödé: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["line1\nline2a"],"error":"read usage file: open line1\nline2a: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["abchello world"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["﻿bom"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["日本語のテキストkey_name-1"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a.b.ca..b"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":[":ab"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["İstanbul"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a:b:cünïcödé"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["emoji 👍🏽 mix.leading"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["hello"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["日本語のテキスト  padded  "],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["hello﻿bom"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["ΣΊΣΥΦΟΣünïcödé"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["ünïcödéHello World"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["trailing..leading"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["😀abc"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["ab"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a.b.cHello World"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a.b.c﻿bom"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":[":ΣΊΣΥΦΟΣ"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":[".leadingé"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a😀b😀ca"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["﻿boma..b"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["./x/**/*.json😀"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["😀hello world"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a😀b😀ctab\tseparated"],"error":"read usage file: open a😀b😀ctab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["straßeünïcödé"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a:b:c.leading"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["abcabc"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["aemoji 👍🏽 mix"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["straßeİstanbul"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["HELLOa.b.c"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["😀İstanbul"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":[".leadinga.b.c"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["İstanbulemoji 👍🏽 mix"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["ΣΊΣΥΦΟΣtrailing."],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["hello worldab"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["ab  padded  "],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["key_name-1key_name-1"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["emoji 👍🏽 mixa.b.c"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["﻿bom  padded  "],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["﻿bomtab\tseparated"],"error":"read usage file: open ﻿bomtab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["trailing.tab\tseparated"],"error":"read usage file: open trailing.tab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":[".leadingabc"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["{name} has {count} itemshello"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["abc./x/**/*.json"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["  padded  abc"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["﻿bom{name} has {count} items"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["hello worldkey_name-1"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["HELLO./x/**/*.json"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["./x/**/*.jsonHELLO"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["abc{name} has {count} items"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["  padded  ΣΊΣΥΦΟΣ"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a😀b😀c﻿bom"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["ΣΊΣΥΦΟΣ./x/**/*.json"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["key_name-1Hello World"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["İstanbul.leading"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a..bsrc/a/b.ts"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["akey_name-1"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["line1\nline2emoji 👍🏽 mix"],"error":"read usage file: open line1\nline2emoji 👍🏽 mix: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["straße.leading"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["HELLO﻿bom"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["é😀"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":[".leadinga..b"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["é{name} has {count} items"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["éé"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["hello world.leading"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["日本語のテキストa"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a😀b😀cé"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["hello worldtrailing."],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a😀"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["﻿bom日本語のテキスト"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a😀b😀cemoji 👍🏽 mix"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["tab\tseparateda😀b😀c"],"error":"read usage file: open tab\tseparateda😀b😀c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["abemoji 👍🏽 mix"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a.b.ca😀b😀c"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["hello world  padded  "],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["src/a/b.tsemoji 👍🏽 mix"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["key_name-1  padded  "],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["helloHELLO"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["atab\tseparated"],"error":"read usage file: open atab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":[".leading./x/**/*.json"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["straßea.b.c"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["{name} has {count} itemsns:key.path"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["tab\tseparatedΣΊΣΥΦΟΣ"],"error":"read usage file: open tab\tseparatedΣΊΣΥΦΟΣ: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["abctrailing."],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["key_name-1ns:key.path"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["hello worlda😀b😀c"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a..bé"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["line1\nline2.leading"],"error":"read usage file: open line1\nline2.leading: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["src/a/b.tsstraße"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a:b:ca😀b😀c"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":[".leadingemoji 👍🏽 mix"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["İstanbula.b.c"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["İstanbulHELLO"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["hello world:"],"error":"read usage file: open hello world:: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["tab\tseparatedhello world"],"error":"read usage file: open tab\tseparatedhello world: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["abc😀"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["  padded  ﻿bom"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["hello worldabc"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["./x/**/*.jsonhello"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["src/a/b.tsns:key.path"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["line1\nline2tab\tseparated"],"error":"read usage file: open line1\nline2tab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["aba😀b😀c"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["abca..b"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["helloa"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["é./x/**/*.json"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["key_name-1./x/**/*.json"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["İstanbulabc"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a:b:cabc"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["éa.b.c"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["Hello Worldemoji 👍🏽 mix"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["trailing.emoji 👍🏽 mix"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["HELLOHELLO"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["src/a/b.tsHello World"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["tab\tseparated  padded  "],"error":"read usage file: open tab\tseparated  padded  : The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["aa.b.c"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["line1\nline2key_name-1"],"error":"read usage file: open line1\nline2key_name-1: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["İstanbula"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["é﻿bom"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["aab"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["src/a/b.ts日本語のテキスト"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["./x/**/*.jsonkey_name-1"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["  padded  trailing."],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["éa..b"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["ΣΊΣΥΦΟΣ{name} has {count} items"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["éab"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["line1\nline2a.b.c"],"error":"read usage file: open line1\nline2a.b.c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["😀a:b:c"],"error":"read usage file: open 😀a:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["Hello Worlda😀b😀c"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["straße﻿bom"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a.b.ca:b:c"],"error":"read usage file: open a.b.ca:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["key_name-1a.b.c"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["trailing.a.b.c"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["tab\tseparated{name} has {count} items"],"error":"read usage file: open tab\tseparated{name} has {count} items: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["  padded  .leading"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["{name} has {count} itemsa.b.c"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["./x/**/*.json:"],"error":"read usage file: open ./x/**/*.json:: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":["emoji 👍🏽 mixa"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["abHELLO"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["éa"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["İstanbulsrc/a/b.ts"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a:b:ckey_name-1"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["src/a/b.tstab\tseparated"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["trailing.é"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["trailing.hello"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["Hello World日本語のテキスト"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["İstanbula..b"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["straßestraße"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["hello worldünïcödé"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["emoji 👍🏽 mixkey_name-1"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["tab\tseparatedab"],"error":"read usage file: open tab\tseparatedab: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestDegradedCount"}
+{"args":[":tab\tseparated"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["İstanbulé"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["héllo wörld"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["👍🏽 thumbs"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["日本語"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["ılık ırmak"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["👨‍👩‍👧 family"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a b"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a😀b"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a²b x½ y①"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["aⅠb Ⅻ"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["a𐐀b 𝐀bc"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["कि ٣٤"],"fn":"LoadRecentRequestDegradedCount","ok":0}
+{"args":["{name} has {count} itemsns:key.path"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["key_name-1"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a:b:csrc/a/b.ts"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":[":"],"error":"read usage file: open :: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["İstanbul"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["tab\tseparated"],"error":"read usage file: open tab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["日本語のテキスト"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["😀emoji 👍🏽 mix"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["﻿bom"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a😀b😀c"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["hello"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["abc"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["straße"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a.b.c"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["ns:key.path"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["abkey_name-1"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["line1\nline2straße"],"error":"read usage file: open line1\nline2straße: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["a..b"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["ΣΊΣΥΦΟΣ"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["line1\nline2"],"error":"read usage file: open line1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["a.b.ca"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["ünïcödé"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["Hello World"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["  padded  "],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["﻿bomkey_name-1"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["emoji 👍🏽 mixhello world"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["src/a/b.ts"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["emoji 👍🏽 mix"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["emoji 👍🏽 mixé"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":[".leading{name} has {count} items"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":[".leading"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["trailing."],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":[".leading😀"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["é"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["tab\tseparateda..b"],"error":"read usage file: open tab\tseparateda..b: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["{name} has {count} items"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["  padded  src/a/b.ts"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["Hello Worldtrailing."],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["hello world"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["ab"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["{name} has {count} items./x/**/*.json"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["İstanbula.b.c"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a:b:c"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["日本語のテキストab"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["./x/**/*.json"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["src/a/b.ts:"],"error":"read usage file: open src/a/b.ts:: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["straßeemoji 👍🏽 mix"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":[""],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["😀"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["HELLO"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["emoji 👍🏽 mixa..b"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["helloünïcödé"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["key_name-1ΣΊΣΥΦΟΣ"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a.b.cHello World"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["ΣΊΣΥΦΟΣtrailing."],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["emoji 👍🏽 mix  padded  "],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["src/a/b.tshello world"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["trailing.hello world"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a😀b😀ca:b:c"],"error":"read usage file: open a😀b😀ca:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["İstanbulkey_name-1"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["ns:key.pathé"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["src/a/b.ts.leading"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["ΣΊΣΥΦΟΣ  padded  "],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["HELLOstraße"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["aa.b.c"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["﻿boma.b.c"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["emoji 👍🏽 mixhello"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":[".leadingabc"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["straßeΣΊΣΥΦΟΣ"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["HELLOa.b.c"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a:b:cab"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["emoji 👍🏽 mixns:key.path"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["ünïcödéΣΊΣΥΦΟΣ"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a..b日本語のテキスト"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["src/a/b.tsa😀b😀c"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a:b:cİstanbul"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a..b{name} has {count} items"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["ab日本語のテキスト"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["trailing.:"],"error":"read usage file: open trailing.:: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["line1\nline2日本語のテキスト"],"error":"read usage file: open line1\nline2日本語のテキスト: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["İstanbulΣΊΣΥΦΟΣ"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["Hello Worldhello world"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["İstanbultab\tseparated"],"error":"read usage file: open İstanbultab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["abc.leading"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["abcΣΊΣΥΦΟΣ"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["ünïcödé./x/**/*.json"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["emoji 👍🏽 mixHello World"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["straße{name} has {count} items"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["日本語のテキストİstanbul"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["trailing.line1\nline2"],"error":"read usage file: open trailing.line1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["hello worldİstanbul"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["abcab"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a.b.c./x/**/*.json"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["Hello Worldemoji 👍🏽 mix"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["İstanbulemoji 👍🏽 mix"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":[":ünïcödé"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":[":a:b:c"],"error":"read usage file: open :a:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["Hello Worldkey_name-1"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["Hello Worldhello"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["key_name-1emoji 👍🏽 mix"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["emoji 👍🏽 mixa:b:c"],"error":"read usage file: open emoji 👍🏽 mixa:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":[":Hello World"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["😀abc"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["日本語のテキストstraße"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["HELLOkey_name-1"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["ΣΊΣΥΦΟΣa:b:c"],"error":"read usage file: open ΣΊΣΥΦΟΣa:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["HELLOemoji 👍🏽 mix"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["﻿bom{name} has {count} items"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["HELLOab"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["emoji 👍🏽 mixabc"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a.b.ca😀b😀c"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["ünïcödé  padded  "],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a:b:c😀"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a.b.cΣΊΣΥΦΟΣ"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["{name} has {count} itemsHELLO"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["é日本語のテキスト"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["日本語のテキストa😀b😀c"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["{name} has {count} itemsa😀b😀c"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["ns:key.pathline1\nline2"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["{name} has {count} items{name} has {count} items"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["astraße"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["aünïcödé"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["key_name-1trailing."],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["line1\nline2﻿bom"],"error":"read usage file: open line1\nline2﻿bom: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["straßehello"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["src/a/b.ts😀"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["emoji 👍🏽 mix./x/**/*.json"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["tab\tseparatedtrailing."],"error":"read usage file: open tab\tseparatedtrailing.: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["HELLO日本語のテキスト"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["hello worlda:b:c"],"error":"read usage file: open hello worlda:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["emoji 👍🏽 mix{name} has {count} items"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["trailing.﻿bom"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["日本語のテキストns:key.path"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a😀b😀cünïcödé"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a.b.cünïcödé"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["İstanbulsrc/a/b.ts"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["  padded  a😀b😀c"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["ns:key.pathns:key.path"],"error":"read usage file: open ns:key.pathns:key.path: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["trailing.ΣΊΣΥΦΟΣ"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["abab"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["HELLOΣΊΣΥΦΟΣ"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["😀src/a/b.ts"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a.b.c:"],"error":"read usage file: open a.b.c:: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["abhello"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":[".leading日本語のテキスト"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["HELLOa😀b😀c"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":[":ns:key.path"],"error":"read usage file: open :ns:key.path: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["ünïcödéé"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["ünïcödéa😀b😀c"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["tab\tseparated😀"],"error":"read usage file: open tab\tseparated😀: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["key_name-1ab"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["key_name-1﻿bom"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a:b:chello"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["日本語のテキストa:b:c"],"error":"read usage file: open 日本語のテキストa:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["éhello world"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["abc﻿bom"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":[":a.b.c"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["aHELLO"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["İstanbula:b:c"],"error":"read usage file: open İstanbula:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["abemoji 👍🏽 mix"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["straßeline1\nline2"],"error":"read usage file: open straßeline1\nline2: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":[":src/a/b.ts"],"error":"read usage file: open :src/a/b.ts: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["abc:"],"error":"read usage file: open abc:: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["😀﻿bom"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a😀b😀cemoji 👍🏽 mix"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["line1\nline2hello world"],"error":"read usage file: open line1\nline2hello world: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["ünïcödéabc"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["日本語のテキストabc"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":[":emoji 👍🏽 mix"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["abHello World"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["éİstanbul"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["😀ünïcödé"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["abc日本語のテキスト"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["tab\tseparatedHELLO"],"error":"read usage file: open tab\tseparatedHELLO: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["abcstraße"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a😀b😀cabc"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["  padded  a.b.c"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a:b:cünïcödé"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["trailing.İstanbul"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["abcHello World"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":[".leadingab"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a﻿bom"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["HELLOa..b"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["aab"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":[".leadingtab\tseparated"],"error":"read usage file: open .leadingtab\tseparated: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["ns:key.pathkey_name-1"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["abca:b:c"],"error":"read usage file: open abca:b:c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["  padded  {name} has {count} items"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a😀b😀ca..b"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["line1\nline2a😀b😀c"],"error":"read usage file: open line1\nline2a😀b😀c: The filename, directory name, or volume label syntax is incorrect.","fn":"LoadRecentRequestAbnormalCount"}
+{"args":["./x/**/*.jsonİstanbul"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["﻿bom  padded  "],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["key_name-1src/a/b.ts"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["straßehello world"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["{name} has {count} items  padded  "],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a:b:cΣΊΣΥΦΟΣ"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["./x/**/*.jsontab\tseparated"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["::"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":[".leadingΣΊΣΥΦΟΣ"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["héllo wörld"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["👍🏽 thumbs"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["日本語"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["ılık ırmak"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["👨‍👩‍👧 family"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a b"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a😀b"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a²b x½ y①"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["aⅠb Ⅻ"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["a𐐀b 𝐀bc"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["कि ٣٤"],"fn":"LoadRecentRequestAbnormalCount","ok":0}
+{"args":["abca:b:c"],"error":"write temp usage file: open abca:b:c.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["a"],"fn":"ResetUsageFile","ok":null}
+{"args":["trailing."],"fn":"ResetUsageFile","ok":null}
+{"args":["src/a/b.ts"],"error":"write temp usage file: open src/a/b.ts.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["straße{name} has {count} items"],"fn":"ResetUsageFile","ok":null}
+{"args":["a:b:c"],"error":"write temp usage file: open a:b:c.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["é"],"fn":"ResetUsageFile","ok":null}
+{"args":["a😀b😀ca😀b😀c"],"fn":"ResetUsageFile","ok":null}
+{"args":["line1\nline2HELLO"],"error":"write temp usage file: open line1\nline2HELLO.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["ünïcödé"],"fn":"ResetUsageFile","ok":null}
+{"args":[""],"error":"usage file path is empty","fn":"ResetUsageFile"}
+{"args":["ΣΊΣΥΦΟΣ﻿bom"],"fn":"ResetUsageFile","ok":null}
+{"args":["ΣΊΣΥΦΟΣHELLO"],"fn":"ResetUsageFile","ok":null}
+{"args":["日本語のテキスト"],"fn":"ResetUsageFile","ok":null}
+{"args":["﻿bom"],"fn":"ResetUsageFile","ok":null}
+{"args":["key_name-1abc"],"fn":"ResetUsageFile","ok":null}
+{"args":["Hello World"],"fn":"ResetUsageFile","ok":null}
+{"args":["ΣΊΣΥΦΟΣ"],"fn":"ResetUsageFile","ok":null}
+{"args":["HELLO"],"fn":"ResetUsageFile","ok":null}
+{"args":[":"],"error":"rename usage file: rename :.tmp :: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["  padded  "],"fn":"ResetUsageFile","ok":null}
+{"args":["helloé"],"fn":"ResetUsageFile","ok":null}
+{"args":["abc  padded  "],"fn":"ResetUsageFile","ok":null}
+{"args":["hello"],"fn":"ResetUsageFile","ok":null}
+{"args":["straße"],"fn":"ResetUsageFile","ok":null}
+{"args":[".leading"],"fn":"ResetUsageFile","ok":null}
+{"args":["  padded  ab"],"fn":"ResetUsageFile","ok":null}
+{"args":["a😀b😀c"],"fn":"ResetUsageFile","ok":null}
+{"args":["ünïcödéHello World"],"fn":"ResetUsageFile","ok":null}
+{"args":["trailing.﻿bom"],"fn":"ResetUsageFile","ok":null}
+{"args":["abab"],"fn":"ResetUsageFile","ok":null}
+{"args":["ns:key.path"],"error":"rename usage file: rename ns:key.path.tmp ns:key.path: The parameter is incorrect.","fn":"ResetUsageFile"}
+{"args":["hello world"],"fn":"ResetUsageFile","ok":null}
+{"args":["a..b"],"fn":"ResetUsageFile","ok":null}
+{"args":["a.b.c日本語のテキスト"],"fn":"ResetUsageFile","ok":null}
+{"args":["a.b.c"],"fn":"ResetUsageFile","ok":null}
+{"args":["😀"],"fn":"ResetUsageFile","ok":null}
+{"args":["./x/**/*.json"],"error":"write temp usage file: open ./x/**/*.json.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["{name} has {count} items"],"fn":"ResetUsageFile","ok":null}
+{"args":["HELLOhello world"],"fn":"ResetUsageFile","ok":null}
+{"args":["ünïcödéa.b.c"],"fn":"ResetUsageFile","ok":null}
+{"args":["İstanbul"],"fn":"ResetUsageFile","ok":null}
+{"args":["ab"],"fn":"ResetUsageFile","ok":null}
+{"args":["key_name-1"],"fn":"ResetUsageFile","ok":null}
+{"args":["emoji 👍🏽 mix"],"fn":"ResetUsageFile","ok":null}
+{"args":["trailing.ünïcödé"],"fn":"ResetUsageFile","ok":null}
+{"args":[".leading:"],"error":"rename usage file: rename .leading:.tmp .leading:: The parameter is incorrect.","fn":"ResetUsageFile"}
+{"args":["trailing.İstanbul"],"fn":"ResetUsageFile","ok":null}
+{"args":["line1\nline2"],"error":"write temp usage file: open line1\nline2.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["tab\tseparateda"],"error":"write temp usage file: open tab\tseparateda.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["abc"],"fn":"ResetUsageFile","ok":null}
+{"args":["tab\tseparated"],"error":"write temp usage file: open tab\tseparated.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["ns:key.pathünïcödé"],"error":"rename usage file: rename ns:key.pathünïcödé.tmp ns:key.pathünïcödé: The parameter is incorrect.","fn":"ResetUsageFile"}
+{"args":["abkey_name-1"],"fn":"ResetUsageFile","ok":null}
+{"args":["a:b:c.leading"],"error":"write temp usage file: open a:b:c.leading.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["éünïcödé"],"fn":"ResetUsageFile","ok":null}
+{"args":["ns:key.pathtrailing."],"error":"rename usage file: rename ns:key.pathtrailing..tmp ns:key.pathtrailing.: The parameter is incorrect.","fn":"ResetUsageFile"}
+{"args":["Hello Worldünïcödé"],"fn":"ResetUsageFile","ok":null}
+{"args":["日本語のテキストa..b"],"fn":"ResetUsageFile","ok":null}
+{"args":["é﻿bom"],"fn":"ResetUsageFile","ok":null}
+{"args":["😀key_name-1"],"fn":"ResetUsageFile","ok":null}
+{"args":["ns:key.pathİstanbul"],"error":"rename usage file: rename ns:key.pathİstanbul.tmp ns:key.pathİstanbul: The parameter is incorrect.","fn":"ResetUsageFile"}
+{"args":["line1\nline2tab\tseparated"],"error":"write temp usage file: open line1\nline2tab\tseparated.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["a:b:ca..b"],"error":"write temp usage file: open a:b:ca..b.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["tab\tseparatedhello"],"error":"write temp usage file: open tab\tseparatedhello.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["  padded  hello"],"fn":"ResetUsageFile","ok":null}
+{"args":["{name} has {count} itemsemoji 👍🏽 mix"],"fn":"ResetUsageFile","ok":null}
+{"args":["abns:key.path"],"error":"rename usage file: rename abns:key.path.tmp abns:key.path: The parameter is incorrect.","fn":"ResetUsageFile"}
+{"args":["😀a"],"fn":"ResetUsageFile","ok":null}
+{"args":["hello  padded  "],"fn":"ResetUsageFile","ok":null}
+{"args":["a😀b😀cİstanbul"],"fn":"ResetUsageFile","ok":null}
+{"args":["HELLOabc"],"fn":"ResetUsageFile","ok":null}
+{"args":[":abc"],"error":"rename usage file: rename :abc.tmp :abc: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["Hello World.leading"],"fn":"ResetUsageFile","ok":null}
+{"args":["éİstanbul"],"fn":"ResetUsageFile","ok":null}
+{"args":["éab"],"fn":"ResetUsageFile","ok":null}
+{"args":["a😀"],"fn":"ResetUsageFile","ok":null}
+{"args":["日本語のテキストtab\tseparated"],"error":"write temp usage file: open 日本語のテキストtab\tseparated.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":[":  padded  "],"error":"rename usage file: rename :  padded  .tmp :  padded  : The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["helloa.b.c"],"fn":"ResetUsageFile","ok":null}
+{"args":["éΣΊΣΥΦΟΣ"],"fn":"ResetUsageFile","ok":null}
+{"args":["hello worldkey_name-1"],"fn":"ResetUsageFile","ok":null}
+{"args":["a😀b😀chello"],"fn":"ResetUsageFile","ok":null}
+{"args":["a.b.c:"],"error":"rename usage file: rename a.b.c:.tmp a.b.c:: The parameter is incorrect.","fn":"ResetUsageFile"}
+{"args":[":a..b"],"error":"rename usage file: rename :a..b.tmp :a..b: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["éa..b"],"fn":"ResetUsageFile","ok":null}
+{"args":["a.leading"],"fn":"ResetUsageFile","ok":null}
+{"args":["ünïcödéİstanbul"],"fn":"ResetUsageFile","ok":null}
+{"args":["😀﻿bom"],"fn":"ResetUsageFile","ok":null}
+{"args":[":straße"],"error":"rename usage file: rename :straße.tmp :straße: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["emoji 👍🏽 mixhello world"],"fn":"ResetUsageFile","ok":null}
+{"args":["abctrailing."],"fn":"ResetUsageFile","ok":null}
+{"args":["日本語のテキスト./x/**/*.json"],"error":"write temp usage file: open 日本語のテキスト./x/**/*.json.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["日本語のテキストsrc/a/b.ts"],"error":"write temp usage file: open 日本語のテキストsrc/a/b.ts.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["a.b.c﻿bom"],"fn":"ResetUsageFile","ok":null}
+{"args":["a.b.cHello World"],"fn":"ResetUsageFile","ok":null}
+{"args":["emoji 👍🏽 mixa:b:c"],"error":"write temp usage file: open emoji 👍🏽 mixa:b:c.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["emoji 👍🏽 mixsrc/a/b.ts"],"error":"write temp usage file: open emoji 👍🏽 mixsrc/a/b.ts.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["ΣΊΣΥΦΟΣns:key.path"],"error":"rename usage file: rename ΣΊΣΥΦΟΣns:key.path.tmp ΣΊΣΥΦΟΣns:key.path: The parameter is incorrect.","fn":"ResetUsageFile"}
+{"args":["İstanbulHello World"],"fn":"ResetUsageFile","ok":null}
+{"args":["a.b.cns:key.path"],"error":"rename usage file: rename a.b.cns:key.path.tmp a.b.cns:key.path: The parameter is incorrect.","fn":"ResetUsageFile"}
+{"args":["a😀b😀c.leading"],"fn":"ResetUsageFile","ok":null}
+{"args":["ünïcödékey_name-1"],"fn":"ResetUsageFile","ok":null}
+{"args":["key_name-1ΣΊΣΥΦΟΣ"],"fn":"ResetUsageFile","ok":null}
+{"args":["😀straße"],"fn":"ResetUsageFile","ok":null}
+{"args":["hello worlda"],"fn":"ResetUsageFile","ok":null}
+{"args":["abc:"],"error":"rename usage file: rename abc:.tmp abc:: The parameter is incorrect.","fn":"ResetUsageFile"}
+{"args":["{name} has {count} itemshello"],"fn":"ResetUsageFile","ok":null}
+{"args":["a..bΣΊΣΥΦΟΣ"],"fn":"ResetUsageFile","ok":null}
+{"args":["emoji 👍🏽 mixline1\nline2"],"error":"write temp usage file: open emoji 👍🏽 mixline1\nline2.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["  padded  a😀b😀c"],"fn":"ResetUsageFile","ok":null}
+{"args":["a:b:chello world"],"error":"write temp usage file: open a:b:chello world.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["  padded  a:b:c"],"error":"write temp usage file: open   padded  a:b:c.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["﻿bom./x/**/*.json"],"error":"write temp usage file: open ﻿bom./x/**/*.json.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["a:b:cemoji 👍🏽 mix"],"error":"write temp usage file: open a:b:cemoji 👍🏽 mix.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["hellohello"],"fn":"ResetUsageFile","ok":null}
+{"args":["emoji 👍🏽 mixtab\tseparated"],"error":"write temp usage file: open emoji 👍🏽 mixtab\tseparated.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["﻿bom日本語のテキスト"],"fn":"ResetUsageFile","ok":null}
+{"args":["src/a/b.tskey_name-1"],"error":"write temp usage file: open src/a/b.tskey_name-1.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ"],"fn":"ResetUsageFile","ok":null}
+{"args":["src/a/b.tsa..b"],"error":"write temp usage file: open src/a/b.tsa..b.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["key_name-1:"],"error":"rename usage file: rename key_name-1:.tmp key_name-1:: The parameter is incorrect.","fn":"ResetUsageFile"}
+{"args":["a.b.ckey_name-1"],"fn":"ResetUsageFile","ok":null}
+{"args":["line1\nline2İstanbul"],"error":"write temp usage file: open line1\nline2İstanbul.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["straßehello world"],"fn":"ResetUsageFile","ok":null}
+{"args":["a😀b😀ca:b:c"],"error":"write temp usage file: open a😀b😀ca:b:c.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["aa.b.c"],"fn":"ResetUsageFile","ok":null}
+{"args":["日本語のテキストemoji 👍🏽 mix"],"fn":"ResetUsageFile","ok":null}
+{"args":["ünïcödé.leading"],"fn":"ResetUsageFile","ok":null}
+{"args":["ns:key.pathHello World"],"error":"rename usage file: rename ns:key.pathHello World.tmp ns:key.pathHello World: The parameter is incorrect.","fn":"ResetUsageFile"}
+{"args":["{name} has {count} itemsab"],"fn":"ResetUsageFile","ok":null}
+{"args":["hello worldsrc/a/b.ts"],"error":"write temp usage file: open hello worldsrc/a/b.ts.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["😀{name} has {count} items"],"fn":"ResetUsageFile","ok":null}
+{"args":["a..bhello world"],"fn":"ResetUsageFile","ok":null}
+{"args":["trailing.a:b:c"],"error":"write temp usage file: open trailing.a:b:c.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["İstanbulünïcödé"],"fn":"ResetUsageFile","ok":null}
+{"args":["emoji 👍🏽 mixa😀b😀c"],"fn":"ResetUsageFile","ok":null}
+{"args":["a😀b😀c  padded  "],"fn":"ResetUsageFile","ok":null}
+{"args":["ΣΊΣΥΦΟΣab"],"fn":"ResetUsageFile","ok":null}
+{"args":["﻿bomİstanbul"],"fn":"ResetUsageFile","ok":null}
+{"args":["a:b:cé"],"error":"write temp usage file: open a:b:cé.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":[":😀"],"error":"rename usage file: rename :😀.tmp :😀: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["src/a/b.tstab\tseparated"],"error":"write temp usage file: open src/a/b.tstab\tseparated.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["﻿bomHello World"],"fn":"ResetUsageFile","ok":null}
+{"args":["key_name-1a:b:c"],"error":"write temp usage file: open key_name-1a:b:c.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["emoji 👍🏽 mix:"],"error":"rename usage file: rename emoji 👍🏽 mix:.tmp emoji 👍🏽 mix:: The parameter is incorrect.","fn":"ResetUsageFile"}
+{"args":[".leadingHELLO"],"fn":"ResetUsageFile","ok":null}
+{"args":["{name} has {count} itemsabc"],"fn":"ResetUsageFile","ok":null}
+{"args":["hello worldstraße"],"fn":"ResetUsageFile","ok":null}
+{"args":["{name} has {count} itemsline1\nline2"],"error":"write temp usage file: open {name} has {count} itemsline1\nline2.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["ünïcödésrc/a/b.ts"],"error":"write temp usage file: open ünïcödésrc/a/b.ts.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":[".leading😀"],"fn":"ResetUsageFile","ok":null}
+{"args":["  padded  HELLO"],"fn":"ResetUsageFile","ok":null}
+{"args":["tab\tseparateda..b"],"error":"write temp usage file: open tab\tseparateda..b.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["./x/**/*.jsoné"],"error":"write temp usage file: open ./x/**/*.jsoné.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["hello.leading"],"fn":"ResetUsageFile","ok":null}
+{"args":["src/a/b.tsHELLO"],"error":"write temp usage file: open src/a/b.tsHELLO.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["src/a/b.tsünïcödé"],"error":"write temp usage file: open src/a/b.tsünïcödé.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["Hello World  padded  "],"fn":"ResetUsageFile","ok":null}
+{"args":["aline1\nline2"],"error":"write temp usage file: open aline1\nline2.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["éns:key.path"],"error":"rename usage file: rename éns:key.path.tmp éns:key.path: The parameter is incorrect.","fn":"ResetUsageFile"}
+{"args":["straßea😀b😀c"],"fn":"ResetUsageFile","ok":null}
+{"args":["{name} has {count} itemsünïcödé"],"fn":"ResetUsageFile","ok":null}
+{"args":["a:b:c:"],"error":"write temp usage file: open a:b:c:.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":[".leadinghello"],"fn":"ResetUsageFile","ok":null}
+{"args":["日本語のテキストab"],"fn":"ResetUsageFile","ok":null}
+{"args":["日本語のテキストabc"],"fn":"ResetUsageFile","ok":null}
+{"args":["straße﻿bom"],"fn":"ResetUsageFile","ok":null}
+{"args":["abcsrc/a/b.ts"],"error":"write temp usage file: open abcsrc/a/b.ts.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["HELLOns:key.path"],"error":"rename usage file: rename HELLOns:key.path.tmp HELLOns:key.path: The parameter is incorrect.","fn":"ResetUsageFile"}
+{"args":["a..ba.b.c"],"fn":"ResetUsageFile","ok":null}
+{"args":["hello worldİstanbul"],"fn":"ResetUsageFile","ok":null}
+{"args":["é.leading"],"fn":"ResetUsageFile","ok":null}
+{"args":["key_name-1HELLO"],"fn":"ResetUsageFile","ok":null}
+{"args":["HELLO./x/**/*.json"],"error":"write temp usage file: open HELLO./x/**/*.json.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["trailing.ΣΊΣΥΦΟΣ"],"fn":"ResetUsageFile","ok":null}
+{"args":["İstanbulΣΊΣΥΦΟΣ"],"fn":"ResetUsageFile","ok":null}
+{"args":["😀hello world"],"fn":"ResetUsageFile","ok":null}
+{"args":["ans:key.path"],"error":"rename usage file: rename ans:key.path.tmp ans:key.path: The parameter is incorrect.","fn":"ResetUsageFile"}
+{"args":["tab\tseparatedé"],"error":"write temp usage file: open tab\tseparatedé.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["key_name-1a😀b😀c"],"fn":"ResetUsageFile","ok":null}
+{"args":["key_name-1a..b"],"fn":"ResetUsageFile","ok":null}
+{"args":["src/a/b.tsns:key.path"],"error":"write temp usage file: open src/a/b.tsns:key.path.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["src/a/b.ts.leading"],"error":"write temp usage file: open src/a/b.ts.leading.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["a.b.c  padded  "],"fn":"ResetUsageFile","ok":null}
+{"args":["abcab"],"fn":"ResetUsageFile","ok":null}
+{"args":["emoji 👍🏽 mix{name} has {count} items"],"fn":"ResetUsageFile","ok":null}
+{"args":["./x/**/*.jsonhello"],"error":"write temp usage file: open ./x/**/*.jsonhello.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["a:b:ctab\tseparated"],"error":"write temp usage file: open a:b:ctab\tseparated.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["😀hello"],"fn":"ResetUsageFile","ok":null}
+{"args":[".leadingΣΊΣΥΦΟΣ"],"fn":"ResetUsageFile","ok":null}
+{"args":["ΣΊΣΥΦΟΣstraße"],"fn":"ResetUsageFile","ok":null}
+{"args":["key_name-1a.b.c"],"fn":"ResetUsageFile","ok":null}
+{"args":["  padded  ΣΊΣΥΦΟΣ"],"fn":"ResetUsageFile","ok":null}
+{"args":["Hello WorldΣΊΣΥΦΟΣ"],"fn":"ResetUsageFile","ok":null}
+{"args":["trailing.{name} has {count} items"],"fn":"ResetUsageFile","ok":null}
+{"args":["ab.leading"],"fn":"ResetUsageFile","ok":null}
+{"args":["İstanbulemoji 👍🏽 mix"],"fn":"ResetUsageFile","ok":null}
+{"args":["hellosrc/a/b.ts"],"error":"write temp usage file: open hellosrc/a/b.ts.tmp: The system cannot find the path specified.","fn":"ResetUsageFile"}
+{"args":["a..bline1\nline2"],"error":"write temp usage file: open a..bline1\nline2.tmp: The filename, directory name, or volume label syntax is incorrect.","fn":"ResetUsageFile"}
+{"args":["héllo wörld"],"fn":"ResetUsageFile","ok":null}
+{"args":["👍🏽 thumbs"],"fn":"ResetUsageFile","ok":null}
+{"args":["日本語"],"fn":"ResetUsageFile","ok":null}
+{"args":["ılık ırmak"],"fn":"ResetUsageFile","ok":null}
+{"args":["👨‍👩‍👧 family"],"fn":"ResetUsageFile","ok":null}
+{"args":["a b"],"fn":"ResetUsageFile","ok":null}
+{"args":["a😀b"],"fn":"ResetUsageFile","ok":null}
+{"args":["a²b x½ y①"],"fn":"ResetUsageFile","ok":null}
+{"args":["aⅠb Ⅻ"],"fn":"ResetUsageFile","ok":null}
+{"args":["a𐐀b 𝐀bc"],"fn":"ResetUsageFile","ok":null}
+{"args":["कि ٣٤"],"fn":"ResetUsageFile","ok":null}
