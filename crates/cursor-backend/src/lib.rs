@@ -1,12 +1,11 @@
-//! The local backend Cursor talks to (Go `internal/backend`).
-//!
-//! So far only the Connect protocol layer is ported.
+//! Cursor 和 Grok Build 的本地服务、会话及模型请求处理。
 
 #![forbid(unsafe_code)]
 
 pub mod actor;
 pub mod agentsmd;
 pub mod app_error;
+mod append_sequence;
 pub mod asset_enrichment;
 pub mod await_shell;
 pub mod background_shells;

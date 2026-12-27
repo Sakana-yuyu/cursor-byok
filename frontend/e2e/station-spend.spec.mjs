@@ -15,6 +15,21 @@ async function openSpend(page, path, providerSpend, overrides = {}) {
 // 会话分析页的站点消耗默认收起，断言明细前先展开。
 const expandSpend = (page) => page.getByRole("button", { name: /^站点消耗/ }).click();
 
+test("未计价渠道不显示零花费，明确的零价仍可展示", async ({ page }) => {
+  await openSpend(page, "/", [spend("未定价模型", "a", null), spend("免费模型", "b", 0)]);
+  await expect(page.getByText("未计价", { exact: true })).toBeVisible();
+  await expect(page.getByText("USD 0", { exact: true })).toBeVisible();
+  await expect(page.getByText("USD 未计价", { exact: true })).toHaveCount(0);
+});
+
+test("默认桌面宽度下请求日志可直接读到最右侧时间列", async ({ page }) => {
+  await page.setViewportSize({ width: 1134, height: 768 });
+  await openSpend(page, "/request-metrics", []);
+  const table = page.getByRole("table");
+  await expect(table.getByText("时间 / 耗时", { exact: true })).toBeVisible();
+  expect(await table.evaluate((el) => el.scrollWidth <= el.parentElement.clientWidth + 1)).toBe(true);
+});
+
 function mutations(page) {
   return page.evaluate(() => JSON.parse(localStorage.getItem("cursor-byok.browser-preview.calls") || "[]")
     .filter(({ name }) => ["ClearProviderSpend", "ResetUsageMetrics"].includes(name)));

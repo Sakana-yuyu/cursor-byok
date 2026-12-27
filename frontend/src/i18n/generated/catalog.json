@@ -1189,7 +1189,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 271,
+          "line": 277,
           "column": 16
         }
       ]
@@ -1290,7 +1290,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 382,
+          "line": 388,
           "column": 124
         }
       ]
@@ -1615,7 +1615,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 316,
+          "line": 322,
           "column": 125
         }
       ]
@@ -2288,12 +2288,12 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 379,
+          "line": 385,
           "column": 84
         },
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 380,
+          "line": 386,
           "column": 20
         }
       ]
@@ -2605,7 +2605,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 190,
+          "line": 196,
           "column": 16
         }
       ]
@@ -3413,7 +3413,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 383,
+          "line": 389,
           "column": 83
         }
       ]
@@ -3965,7 +3965,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 274,
+          "line": 280,
           "column": 125
         }
       ]
@@ -6025,7 +6025,7 @@
         },
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 167,
+          "line": 173,
           "column": 68
         },
         {
@@ -7186,7 +7186,7 @@
         },
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 345,
+          "line": 351,
           "column": 64
         }
       ]
@@ -7364,7 +7364,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 305,
+          "line": 311,
           "column": 25
         }
       ]
@@ -7680,8 +7680,8 @@
       "refs": [
         {
           "file": "src/components/GrokBuildPicker.vue",
-          "line": 297,
-          "column": 1
+          "line": 296,
+          "column": 13
         }
       ]
     },
@@ -7817,7 +7817,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 271,
+          "line": 277,
           "column": 16
         }
       ]
@@ -8423,7 +8423,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 267,
+          "line": 273,
           "column": 21
         }
       ]
@@ -9043,12 +9043,12 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 313,
+          "line": 319,
           "column": 153
         },
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 361,
+          "line": 367,
           "column": 144
         }
       ]
@@ -11599,12 +11599,12 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 253,
+          "line": 259,
           "column": 66
         },
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 360,
+          "line": 366,
           "column": 125
         },
         {
@@ -12085,7 +12085,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 305,
+          "line": 311,
           "column": 25
         }
       ]
@@ -14795,7 +14795,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 255,
+          "line": 261,
           "column": 67
         }
       ]
@@ -15034,7 +15034,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 301,
+          "line": 307,
           "column": 127
         }
       ]
@@ -16674,7 +16674,7 @@
         },
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 186,
+          "line": 192,
           "column": 16
         }
       ]
@@ -17240,7 +17240,7 @@
         },
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 310,
+          "line": 316,
           "column": 20
         }
       ]
@@ -17515,7 +17515,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 267,
+          "line": 273,
           "column": 21
         }
       ]
@@ -19107,7 +19107,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 192,
+          "line": 198,
           "column": 18
         }
       ]
@@ -19783,7 +19783,7 @@
         },
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 167,
+          "line": 173,
           "column": 30
         },
         {
@@ -20136,7 +20136,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 195,
+          "line": 201,
           "column": 16
         }
       ]
@@ -20634,7 +20634,7 @@
         },
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 167,
+          "line": 173,
           "column": 46
         },
         {
@@ -20966,7 +20966,7 @@
         },
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 167,
+          "line": 173,
           "column": 85
         },
         {
@@ -21048,7 +21048,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 206,
+          "line": 212,
           "column": 61
         }
       ]
@@ -21325,7 +21325,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 365,
+          "line": 371,
           "column": 108
         }
       ]
@@ -21564,8 +21564,8 @@
       "refs": [
         {
           "file": "src/components/GrokBuildPicker.vue",
-          "line": 307,
-          "column": 1
+          "line": 306,
+          "column": 11
         }
       ]
     },
@@ -21940,7 +21940,7 @@
         },
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 310,
+          "line": 316,
           "column": 20
         }
       ]
@@ -22183,7 +22183,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 343,
+          "line": 349,
           "column": 76
         }
       ]
@@ -23113,7 +23113,7 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 368,
+          "line": 374,
           "column": 102
         },
         {
@@ -24205,8 +24205,8 @@
       "refs": [
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 153,
-          "column": 38
+          "line": 158,
+          "column": 35
         },
         {
           "file": "src/views/MetricsDetail.vue",
@@ -25490,7 +25490,7 @@
         },
         {
           "file": "src/components/StationSpendCard.vue",
-          "line": 182,
+          "line": 188,
           "column": 53
         },
         {

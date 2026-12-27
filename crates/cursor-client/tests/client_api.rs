@@ -2,6 +2,92 @@ use cursor_client::ClientService;
 use serde_json::json;
 
 #[tokio::test]
+async fn live_usage_reaches_home_range_chart_and_request_details_before_shutdown() {
+    let root = std::env::temp_dir().join(format!("cursor-live-usage-{}", std::process::id()));
+    let client = ClientService::new(&root).unwrap();
+    let usage = client.backend().service().usage();
+    usage.reset().unwrap();
+    for event in [
+        json!({"kind":"provider_call","event_id":"one","status":"completed","model":"alpha","at":"2024-01-01T00:00:00Z","input_tokens":12,"output_tokens":3,"cache_read_tokens":4,"cache_write_tokens":2,"usage_present":true,"provider":"openai","base_url":"http://localhost:9600/v1","group_name":"本地渠道"}),
+        json!({"kind":"turn_finalized","event_id":"turn-1","status":"completed","at":"2024-01-01T00:01:00Z","input_tokens":12,"output_tokens":3}),
+        json!({"kind":"provider_call","event_id":"two","status":"provider_error","at":"2024-01-01T02:00:00Z","model":"beta","error_code":"unavailable","degraded":"test"}),
+        json!({"kind":"turn_finalized","event_id":"turn-2","status":"failed","at":"2024-01-01T02:01:00Z"}),
+    ] {
+        usage
+            .upsert_event(serde_json::from_value(event).unwrap())
+            .unwrap();
+    }
+    let home = client
+        .invoke("GetHomeMetricsSummary", vec![])
+        .await
+        .unwrap();
+    assert_eq!(home["providerCallsTotal"], 2);
+    assert_eq!(home["turnsTotal"], 2);
+    assert_eq!(home["validTurnsTotal"], 1);
+    assert_eq!(home["invalidTurnsTotal"], 1);
+    assert_eq!(home["requestTokensTotal"], 21);
+    assert_eq!(home["promptTokensTotal"], 18);
+    assert_eq!(home["cacheHitRate"], 0.25);
+    let start = 1_704_067_200_000i64;
+    let end = start + 2 * 3_600_000;
+    let range = vec![json!(start), json!(end), json!("alpha")];
+    let summary = client
+        .invoke("GetMetricsRangeSummary", range.clone())
+        .await
+        .unwrap();
+    assert_eq!(summary["requestCount"], 1);
+    assert_eq!(summary["totalTokens"], 21);
+    assert_eq!(summary["turnsTotal"], 1);
+    assert_eq!(summary["cacheRate"], 0.25);
+    let events = client
+        .invoke("GetProviderEvents", range.clone())
+        .await
+        .unwrap();
+    assert_eq!(events.as_array().unwrap().len(), 1);
+    assert_eq!(events[0]["totalTokens"], 21);
+    assert_eq!(events[0]["at"], "2024-01-01T00:00:00Z");
+    assert_eq!(events[0]["logicalModel"], "");
+    let chart = client
+        .invoke("GetMetricsTokenBuckets", range)
+        .await
+        .unwrap();
+    assert_eq!(chart.as_array().unwrap().len(), 2);
+    assert_eq!(chart[0]["at"], "2024-01-01T00:00:00Z");
+    assert_eq!(chart[0]["totalTokens"], 21);
+    assert_eq!(chart[1]["requestCount"], 0);
+    assert!(chart[1]["cacheRate"].is_null());
+    let station = client
+        .invoke("GetProviderSpendSummary", vec![json!(start), json!(end)])
+        .await
+        .unwrap();
+    assert_eq!(station[0]["station"], "本地渠道");
+    assert_eq!(station[0]["providerCalls"], 1);
+    assert_eq!(station[0]["totalTokens"], 21);
+    let page = client
+        .invoke("GetRecentRequestMetrics", vec![json!(1), json!(0)])
+        .await
+        .unwrap();
+    assert_eq!(page[0]["eventId"], "two");
+    assert_eq!(page[0]["degraded"], "test");
+    for (method, expected) in [
+        ("GetRecentRequestMetricsCount", 2),
+        ("GetRecentRequestMetricsAbnormalCount", 1),
+        ("GetRecentRequestMetricsDegradedCount", 1),
+    ] {
+        assert_eq!(client.invoke(method, vec![]).await.unwrap(), expected);
+    }
+    let empty = client
+        .invoke(
+            "GetProviderEvents",
+            vec![json!(start), json!(end), json!("beta")],
+        )
+        .await
+        .unwrap();
+    assert_eq!(empty, json!([]));
+    let _ = std::fs::remove_dir_all(root);
+}
+
+#[tokio::test]
 async fn model_draft_uses_inference_and_rejects_auth_failures() {
     use std::io::{BufRead, BufReader, Write};
     use std::time::{Duration, Instant};

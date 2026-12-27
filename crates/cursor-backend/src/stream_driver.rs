@@ -5,8 +5,8 @@
 //! touches the store, the provider and the client stream.
 
 use std::collections::HashMap;
-use std::sync::{Arc, Mutex, MutexGuard};
-use std::time::SystemTime;
+use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
+use std::time::{Instant, SystemTime};
 
 use prost::Message as _;
 use rand::RngCore as _;
@@ -81,6 +81,16 @@ impl<T: ProviderLauncher + ?Sized> ProviderLauncher for Arc<T> {
     }
 }
 
+/// 只保留统计展示所需的渠道信息，不保留密钥、请求头及可能带凭证的路径或参数。
+struct ChannelInfo {
+    model: String,
+    provider: String,
+    group_name: String,
+    origin: String,
+    started: Instant,
+    first_event_ms: i64,
+}
+
 /// A provider pass ready to run. `stream_request` is the provider-neutral
 /// request; the flat fields are the facts the driver and tests most often
 /// need. `emit` and `done` post back to the stream actor with this pass's
@@ -98,6 +108,8 @@ pub struct ProviderStart {
     pub prompt_anchor_message_count: i64,
     pub stream_request: StreamRequest,
     actor: Actor<StreamCommand, String>,
+    channel: Arc<OnceLock<ChannelInfo>>,
+    wake_driver: Option<tokio::sync::mpsc::Sender<()>>,
 }
 
 impl Clone for ProviderStart {
@@ -115,22 +127,58 @@ impl Clone for ProviderStart {
             prompt_anchor_message_count: self.prompt_anchor_message_count,
             stream_request: self.stream_request.clone(),
             actor: self.actor.clone(),
+            channel: Arc::clone(&self.channel),
+            wake_driver: self.wake_driver.clone(),
         }
     }
 }
 
 impl ProviderStart {
+    pub(crate) fn note_channel(
+        &self,
+        channel: &crate::model::channel::ResolvedChannel,
+        started: Instant,
+    ) {
+        self.channel.get_or_init(|| ChannelInfo {
+            model: channel.model.clone(),
+            provider: channel.provider.clone(),
+            group_name: channel.group_name.clone(),
+            origin: url::Url::parse(&channel.base_url)
+                .ok()
+                .filter(|url| matches!(url.scheme(), "http" | "https"))
+                .map(|url| url.origin().ascii_serialization())
+                .unwrap_or_default(),
+            started,
+            first_event_ms: started.elapsed().as_millis() as i64,
+        });
+    }
+
+    fn wake(&self) {
+        // 通知只代表有待处理工作，具体内容和顺序由请求队列保留。
+        if let Some(tx) = &self.wake_driver {
+            let _ = tx.try_send(());
+        }
+    }
+
     /// Tells the actor of an event and waits until it has been taken in:
     /// the provider is outside the actor, so nothing it waits for can be
     /// the actor itself, and the wait keeps the events in order.
     pub async fn emit(&self, event: ProviderEvent) -> Result<(), crate::actor::Interrupted> {
+        let needs_driver = matches!(
+            event,
+            ProviderEvent::ToolInvocation(_) | ProviderEvent::ProviderError(_)
+        );
         self.actor
             .post_wait(StreamCommand::Provider {
                 token: self.token,
                 event,
             })
             .await
-            .map_err(|_| crate::actor::Interrupted)
+            .map_err(|_| crate::actor::Interrupted)?;
+        if needs_driver {
+            self.wake();
+        }
+        Ok(())
     }
 
     /// Tells the actor the pass ended and waits until it has been taken in,
@@ -142,7 +190,9 @@ impl ProviderStart {
                 model_call_id: self.model_call_id.clone(),
                 awaiting_user,
             })
-            .await
+            .await?;
+        self.wake();
+        Ok(())
     }
 }
 
@@ -154,10 +204,11 @@ struct PreparedPass {
     anchor_count: i64,
 }
 
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Default)]
 struct PassMeta {
     estimated_prompt_tokens: i64,
     anchor_count: i64,
+    channel: Arc<OnceLock<ChannelInfo>>,
 }
 
 #[derive(Default)]
@@ -181,6 +232,8 @@ pub struct StreamDriver<L> {
     launcher: L,
     config: DriverConfig,
     state: Mutex<DriverState>,
+    wake_driver: Option<tokio::sync::mpsc::Sender<()>>,
+    draining: tokio::sync::Mutex<()>,
 }
 
 impl<L: ProviderLauncher> StreamDriver<L> {
@@ -200,7 +253,57 @@ impl<L: ProviderLauncher> StreamDriver<L> {
             launcher,
             config,
             state: Mutex::new(DriverState::default()),
+            wake_driver: None,
+            draining: tokio::sync::Mutex::new(()),
         }
+    }
+
+    /// 客户端等待回复时不会继续发消息，渠道结束后需要独立消费队列并等待检查点确认。
+    pub(crate) fn start_live(
+        mut self,
+        actor: Actor<StreamCommand, String>,
+        requests: Arc<Mutex<Requests>>,
+    ) -> Arc<Self> {
+        let (tx, mut rx) = tokio::sync::mpsc::channel(1);
+        self.wake_driver = Some(tx);
+        let driver = Arc::new(self);
+        let weak = Arc::downgrade(&driver);
+        tokio::spawn(async move {
+            let mut timed_revision = None;
+            while rx.recv().await.is_some() {
+                let Some(driver) = weak.upgrade() else { break };
+                if driver.drain(&actor, &requests).await.is_err() {
+                    let _ = driver
+                        .broker
+                        .fail(&driver.request_id, "internal", "处理模型回复失败");
+                    break;
+                }
+                if let Some(revision) = driver.pending_terminal_revision()
+                    && timed_revision != Some(revision)
+                {
+                    timed_revision = Some(revision);
+                    let weak = weak.clone();
+                    tokio::spawn(async move {
+                        tokio::time::sleep(crate::checkpoint::BLOB_WRITE_TIMEOUT).await;
+                        if let Some(driver) = weak.upgrade() {
+                            let _guard = driver.draining.lock().await;
+                            if driver.pending_terminal_revision() == Some(revision) {
+                                let _ = driver.checkpoint_blobs_timed_out();
+                            }
+                        }
+                    });
+                }
+            }
+        });
+        driver
+    }
+
+    fn pending_terminal_revision(&self) -> Option<u64> {
+        self.state()
+            .blob_sync
+            .pending()
+            .filter(|item| !item.terminal.is_none())
+            .map(|item| item.revision)
     }
 
     pub fn usage(&self) -> &Arc<UsageStore> {
@@ -231,8 +334,10 @@ impl<L: ProviderLauncher> StreamDriver<L> {
         actor: &Actor<StreamCommand, String>,
         requests: &Arc<Mutex<Requests>>,
     ) -> Result<(), String> {
+        // 客户端追加请求和渠道回调可能同时到达，同一轮只允许一个队列消费者。
+        let _guard = self.draining.lock().await;
         loop {
-            let (run, done, provider, outbound, drive_provider, complete) = {
+            let (run, done, provider, outbound, drive_provider, complete, failure) = {
                 let mut requests = requests.lock().unwrap_or_else(|e| e.into_inner());
                 (
                     std::mem::take(&mut requests.run),
@@ -241,8 +346,21 @@ impl<L: ProviderLauncher> StreamDriver<L> {
                     std::mem::take(&mut requests.outbound),
                     std::mem::take(&mut requests.drive_provider),
                     std::mem::take(&mut requests.complete),
+                    requests.provider_failure.take(),
                 )
             };
+            if let Some(completion) = failure {
+                self.record_provider_usage(&completion, "provider_error", "")?;
+                self.record_turn_finalized(&completion, "failed")?;
+                return self
+                    .broker
+                    .fail(
+                        &self.request_id,
+                        "unavailable",
+                        "模型渠道请求失败，请在助手中测试所选渠道并检查配置",
+                    )
+                    .map_err(|error| error.to_string());
+            }
             if run.is_empty()
                 && done.is_empty()
                 && provider.is_empty()
@@ -412,18 +530,29 @@ impl<L: ProviderLauncher> StreamDriver<L> {
     }
 
     async fn prepare_provider(&self, actor: &Actor<StreamCommand, String>) -> Result<bool, String> {
-        let Some((status, active, conversation_id, model_id, model_name, mode, latest_user_text)) =
-            self.broker.with(&self.request_id, |s| {
-                (
-                    s.status,
-                    s.provider_active,
-                    s.conversation_id.clone(),
-                    s.selected.model_id.clone(),
-                    s.selected.model_name.clone(),
-                    s.mode,
-                    s.latest_user_text.clone(),
-                )
-            })
+        let Some((
+            status,
+            active,
+            conversation_id,
+            model_id,
+            model_name,
+            thinking,
+            requested_window,
+            mode,
+            latest_user_text,
+        )) = self.broker.with(&self.request_id, |s| {
+            (
+                s.status,
+                s.provider_active,
+                s.conversation_id.clone(),
+                s.selected.model_id.clone(),
+                s.selected.model_name.clone(),
+                s.selected.thinking_effort.clone(),
+                s.selected.context_window_tokens,
+                s.mode,
+                s.latest_user_text.clone(),
+            )
+        })
         else {
             return Ok(false);
         };
@@ -456,7 +585,7 @@ impl<L: ProviderLauncher> StreamDriver<L> {
             configured_from_channel: self.config.configured_from_channel,
             context_window,
             estimated_prompt_tokens: estimated,
-            thinking_effort: "",
+            thinking_effort: &thinking,
             recovery_floor,
         });
         let max_tokens = budget.max_tokens;
@@ -466,7 +595,6 @@ impl<L: ProviderLauncher> StreamDriver<L> {
         }
         let model_call_id = Self::model_call_id();
         let anchor_count = messages.len() as i64;
-        let thinking = String::new();
         let request = StreamRequest {
             model_call_id: model_call_id.clone(),
             model_id: model_id.clone(),
@@ -481,7 +609,7 @@ impl<L: ProviderLauncher> StreamDriver<L> {
             messages,
             context_window_tokens: context_window,
             resolved_context_window_tokens: context_window,
-            requested_context_window_tokens: 0,
+            requested_context_window_tokens: i64::from(requested_window),
             output_safety_tokens: crate::recovery::OUTPUT_SAFETY_TOKENS,
             tools,
             ..StreamRequest::default()
@@ -516,11 +644,13 @@ impl<L: ProviderLauncher> StreamDriver<L> {
         let Some(prepared) = self.state().prepared.remove(&pass.model_call_id) else {
             return;
         };
+        let channel = Arc::new(OnceLock::new());
         self.state().passes.insert(
             pass.model_call_id.clone(),
             PassMeta {
                 estimated_prompt_tokens: prepared.estimated_prompt_tokens,
                 anchor_count: prepared.anchor_count,
+                channel: Arc::clone(&channel),
             },
         );
         self.launcher.start(ProviderStart {
@@ -536,6 +666,8 @@ impl<L: ProviderLauncher> StreamDriver<L> {
             prompt_anchor_message_count: prepared.anchor_count,
             stream_request: prepared.request,
             actor: actor.clone(),
+            channel,
+            wake_driver: self.wake_driver.clone(),
         });
     }
 
@@ -543,7 +675,7 @@ impl<L: ProviderLauncher> StreamDriver<L> {
         self.state()
             .passes
             .get(model_call_id)
-            .copied()
+            .cloned()
             .unwrap_or_default()
     }
 
@@ -599,6 +731,17 @@ impl<L: ProviderLauncher> StreamDriver<L> {
         if status.trim() == "provider_error" && event.error_code.trim().is_empty() {
             event.error_code = "provider_error".into();
         }
+        if let Some(info) = self.pass_meta(&completion.model_call_id).channel.get() {
+            if !info.model.is_empty() {
+                event.model.clone_from(&info.model);
+                event.provider_model.clone_from(&info.model);
+            }
+            event.provider.clone_from(&info.provider);
+            event.group_name.clone_from(&info.group_name);
+            event.base_url.clone_from(&info.origin);
+            event.ttft_ms = info.first_event_ms;
+            event.duration_ms = info.started.elapsed().as_millis() as i64;
+        }
         self.usage.upsert_event(event.clone())?;
         if completion.conversation_id.trim().is_empty() {
             return Ok(());
@@ -638,7 +781,7 @@ impl<L: ProviderLauncher> StreamDriver<L> {
         if !usage.has_any() || completion.conversation_id.trim().is_empty() {
             return Ok(());
         }
-        let update = TokenStateUpdate {
+        let mut update = TokenStateUpdate {
             usage: &usage,
             anchor_count: if estimated { 0 } else { meta.anchor_count },
             context_window_tokens: clamp_to_u32(self.config.context_window_tokens),
@@ -649,6 +792,9 @@ impl<L: ProviderLauncher> StreamDriver<L> {
         };
         self.store
             .update_meta(&completion.conversation_id, |conversation| {
+                if conversation.token_details_max_tokens > 0 {
+                    update.context_window_tokens = conversation.token_details_max_tokens;
+                }
                 token_usage::apply_token_state(conversation, &update);
                 Ok(())
             })
@@ -874,6 +1020,9 @@ impl<L: ProviderLauncher> StreamDriver<L> {
         if queued.checkpointing {
             self.broker
                 .set_phase(&self.request_id, Phase::Checkpointing);
+            if let Some(tx) = &self.wake_driver {
+                let _ = tx.try_send(());
+            }
         }
         for write in &queued.writes {
             let blob = &projection.blobs[write.index];
@@ -988,6 +1137,14 @@ impl<L: ProviderLauncher> StreamDriver<L> {
     /// Go `failTerminalCheckpointSync`.
     fn fail_checkpoint_sync(&self, cause: &str) -> Result<(), String> {
         self.broker.set_phase(&self.request_id, Phase::Failed);
+        if let Some(completion) = self.broker.with(&self.request_id, |s| PendingCompletion {
+            conversation_id: s.conversation_id.clone(),
+            request_id: s.request_id.clone(),
+            turn_seq: s.turn_seq,
+            ..Default::default()
+        }) {
+            let _ = self.record_turn_finalized(&completion, "failed");
+        }
         // Go follows the failure with `finishConversationTurn`, releasing the
         // conversation's owner so what queues behind it advances: that queue
         // is the service layer's, which is not ported yet.

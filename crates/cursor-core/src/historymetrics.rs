@@ -31,7 +31,7 @@ fn ev_bool(event: &Value, key: &str) -> bool {
 }
 
 /// Port of `cacheRate` (`internal/historymetrics/report.go:70`): read / (input + read [+ write]).
-fn cache_rate(input: i64, read: i64, write: i64, include_cache_write: bool) -> Option<f64> {
+pub fn cache_rate(input: i64, read: i64, write: i64, include_cache_write: bool) -> Option<f64> {
     let mut denominator = input + read;
     if include_cache_write {
         denominator += write;

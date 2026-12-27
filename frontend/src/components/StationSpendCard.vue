@@ -133,12 +133,18 @@ function balanceGroupRemaining(group) {
   return "—";
 }
 
+// 未配置价格的渠道返回 null，转换成数字前要与明确返回的零价分开。
+function hasEstimate(value) {
+  return value != null && String(value).trim() !== "" && Number.isFinite(Number(value));
+}
+
 const currencyTotals = computed(() => {
   const totals = new Map();
   for (const row of rows.value) {
+    if (!hasEstimate(row?.estimatedCostUsd)) continue;
     const cost = Number(row?.estimatedCostUsd);
     const currency = String(row?.currency || "").trim();
-    if (!currency || !Number.isFinite(cost)) continue;
+    if (!currency) continue;
     totals.set(currency, (totals.get(currency) || 0) + cost);
   }
   return [...totals.entries()].map(([currency, total]) => ({ currency, total }));
@@ -149,8 +155,8 @@ function formatNumber(value) {
   return Number(value || 0).toLocaleString();
 }
 function formatCost(value) {
+  if (!hasEstimate(value)) return "未计价";
   const cost = Number(value);
-  if (!Number.isFinite(cost)) return "未计价";
   if (cost === 0) return "0";
   // 避免极小花费被截断为 0，自适应精度
   const decimals = cost >= 1 ? 2 : cost >= 0.01 ? 4 : 6;
@@ -372,7 +378,7 @@ onBeforeUnmount(() => {
           <div
             v-for="(row, index) in rows"
             :key="`${row.station || ''}-${row.provider || ''}-${index}`"
-            class="flex min-h-[50px] min-w-0 items-center gap-2 bg-[var(--bg-card)] px-[10px] py-[8px] transition-colors hover:bg-[var(--bg-hover)]"
+            class="flex min-h-[50px] min-w-0 items-center gap-2 bg-[var(--bg-card)] px-[10px] py-[8px] transition-colors last:odd:col-span-full hover:bg-[var(--bg-hover)]"
           >
             <span class="size-2 shrink-0 rounded-full bg-[var(--text-faint)]" />
             <div class="min-w-0 flex-1">
@@ -384,8 +390,8 @@ onBeforeUnmount(() => {
               </div>
             </div>
             <div class="shrink-0 text-right tabular-nums" style="font-family: var(--font-num)">
-              <div :class="Number.isFinite(Number(row.estimatedCostUsd)) ? 'text-[14px] font-semibold text-[#6ee7a5]' : 'text-[12px] text-[var(--text-faint)]'">
-                {{ row.currency ? `${row.currency} ${formatCost(row.estimatedCostUsd)}` : formatCost(row.estimatedCostUsd) }}
+              <div :class="hasEstimate(row.estimatedCostUsd) ? 'text-[14px] font-semibold text-[#6ee7a5]' : 'text-[12px] text-[var(--text-faint)]'">
+                {{ row.currency && hasEstimate(row.estimatedCostUsd) ? `${row.currency} ${formatCost(row.estimatedCostUsd)}` : formatCost(row.estimatedCostUsd) }}
               </div>
               <div v-if="row.pricingSource" class="mt-0.5 text-[12px] text-[var(--text-faint)]">
                 {{ pricingSourceLabel(row.pricingSource) }}

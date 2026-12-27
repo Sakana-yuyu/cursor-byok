@@ -183,22 +183,26 @@ impl ProviderLauncher for RouterProviderLauncher {
                 }
             });
 
+            let started = std::time::Instant::now();
             let result = router
                 .stream(
                     &start.stream_request,
                     Duration::ZERO,
-                    |_channel, model_event| {
+                    |channel, model_event| {
+                        start.note_channel(channel, started);
                         let _ = tx.send(model_event_to_provider_event(model_event));
                     },
                 )
                 .await;
 
-            if let Err(err) = result {
-                let _ = tx.send(ProviderEvent::ProviderError(Some(err.to_string())));
+            if result.is_err() {
+                let _ = tx.send(ProviderEvent::ProviderError(None));
             }
             drop(tx);
             let _ = forward_task.await;
-            let _ = start.done(false).await;
+            if result.is_ok() {
+                let _ = start.done(false).await;
+            }
         });
     }
 }

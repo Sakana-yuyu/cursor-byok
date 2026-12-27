@@ -521,6 +521,20 @@ impl ClientService {
                 .unwrap_or_default()
                 .to_string()
         };
+        let metrics = || -> Result<_, String> {
+            let doc = self.backend.service().usage().snapshot()?;
+            let include_write = self
+                .configs
+                .current()
+                .home_metrics
+                .include_cache_write_in_hit_rate;
+            Ok(historymetrics::Metrics::new(doc, include_write))
+        };
+        let metric_filter = || historymetrics::Filter {
+            start_ms: arg(0).as_i64().unwrap_or_default(),
+            end_ms: arg(1).as_i64().unwrap_or_default(),
+            model: arg_str(2),
+        };
 
         match method {
             // Core proxy & config lifecycle
@@ -860,59 +874,23 @@ impl ClientService {
                 to_val(autostart::set_enabled(enabled)?)
             }
 
-            // MetricsService
-            "GetHomeMetricsSummary" => {
-                let inc = self
-                    .configs
-                    .current()
-                    .home_metrics
-                    .include_cache_write_in_hit_rate;
-                to_val(historymetrics::load_home_metrics_summary(
-                    &self.usage_path(),
-                    inc,
-                ))
-            }
-            "GetMetricsRangeSummary" => {
-                let inc = self
-                    .configs
-                    .current()
-                    .home_metrics
-                    .include_cache_write_in_hit_rate;
-                to_val(historymetrics::load_home_metrics_summary(
-                    &self.usage_path(),
-                    inc,
-                ))
-            }
+            // 统计页和首页读取同一批次，时间范围左闭右开。
+            "GetHomeMetricsSummary" => to_val(metrics()?.home()),
+            "GetMetricsRangeSummary" => to_val(metrics()?.range(&metric_filter())),
             "GetMetricsTokenBuckets" => {
-                to_val(historymetrics::load_token_buckets(&self.usage_path()))
+                to_val(metrics()?.buckets(&metric_filter(), arg(3).as_i64().unwrap_or(1))?)
             }
-            "GetProviderSpendSummary" => to_val(historymetrics::load_provider_spend_summary(
-                &self.usage_path(),
-            )),
+            "GetProviderSpendSummary" => to_val(metrics()?.stations(&metric_filter())?),
             "GetLocalCacheStats" => Ok(json!({ "entries": 0, "hits": 0, "bytes": 0 })),
             "GetRecentRequestMetrics" => {
                 let limit = arg(0).as_u64().unwrap_or(100) as usize;
                 let offset = arg(1).as_u64().unwrap_or(0) as usize;
-                to_val(historymetrics::load_recent_request_metrics(
-                    &self.usage_path(),
-                    limit,
-                    offset,
-                ))
+                to_val(metrics()?.events(&historymetrics::Filter::default(), limit, offset))
             }
-            "GetRecentRequestMetricsCount" => to_val(historymetrics::count_recent_request_metrics(
-                &self.usage_path(),
-            )),
-            "GetRecentRequestMetricsAbnormalCount" => to_val(
-                historymetrics::count_abnormal_request_metrics(&self.usage_path()),
-            ),
-            "GetRecentRequestMetricsDegradedCount" => to_val(
-                historymetrics::count_degraded_request_metrics(&self.usage_path()),
-            ),
-            "GetProviderEvents" => to_val(historymetrics::load_recent_request_metrics(
-                &self.usage_path(),
-                100,
-                0,
-            )),
+            "GetRecentRequestMetricsCount" => to_val(metrics()?.count()),
+            "GetRecentRequestMetricsAbnormalCount" => to_val(metrics()?.abnormal_count()),
+            "GetRecentRequestMetricsDegradedCount" => to_val(metrics()?.degraded_count()),
+            "GetProviderEvents" => to_val(metrics()?.events(&metric_filter(), 0, 0)),
             "ResetUsageMetrics" => {
                 self.backend.service().reset_usage_metrics()?;
                 Ok(json!({ "ok": true }))

@@ -146,10 +146,25 @@ impl BackendHost {
 
         let router = self.router();
         let (shutdown_tx, shutdown_rx) = oneshot::channel::<()>();
+        let usage = Arc::clone(self.service.usage());
         let task = tokio::spawn(async move {
             let _ = axum::serve(listener, router)
                 .with_graceful_shutdown(async move {
-                    let _ = shutdown_rx.await;
+                    // 小批次也需及时持久化，关闭服务时由服务层执行最后一次写入。
+                    let mut shutdown = shutdown_rx;
+                    loop {
+                        tokio::select! {
+                            _ = &mut shutdown => break,
+                            _ = tokio::time::sleep(Duration::from_secs(2)) => {
+                                if usage.pending_len() != 0 {
+                                    let store = Arc::clone(&usage);
+                                    if !matches!(tokio::task::spawn_blocking(move || store.flush()).await, Ok(Ok(()))) {
+                                        eprintln!("统计记录写入失败，将在下一批重试");
+                                    }
+                                }
+                            }
+                        }
+                    }
                 })
                 .await;
         });

@@ -126,6 +126,7 @@ pub struct Document {
     pub updated_at: Timestamp,
     pub totals: Totals,
     pub daily: Option<Vec<Daily>>,
+    #[serde(alias = "events")]
     pub recent_events: Option<Vec<Event>>,
 }
 
@@ -249,7 +250,7 @@ impl Document {
     }
 
     /// The events newest first, with the events' index by id.
-    fn events(&self) -> &[Event] {
+    pub fn events(&self) -> &[Event] {
         self.recent_events.as_deref().unwrap_or_default()
     }
 
@@ -286,7 +287,7 @@ impl Document {
     }
 }
 
-fn read_document(path: &Path) -> Result<Document, String> {
+pub fn read_document(path: &Path) -> Result<Document, String> {
     let body = match std::fs::read(path) {
         Ok(body) => body,
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
@@ -343,6 +344,16 @@ impl UsageStore {
 
     pub fn pending_len(&self) -> usize {
         self.pending().len()
+    }
+
+    /// 使用与落盘相同的去重逻辑，刷新时立即看到尚在批次中的请求。
+    pub fn snapshot(&self) -> Result<Document, String> {
+        let pending = self.pending();
+        let mut doc = read_document(&self.path)?;
+        if !pending.is_empty() {
+            doc.record(pending.clone());
+        }
+        Ok(doc)
     }
 
     /// Queues an event; the last write of an id wins.

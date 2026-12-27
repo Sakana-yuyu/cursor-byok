@@ -139,6 +139,8 @@ pub struct Requests {
     /// Turns whose completion everything waited for is answered: the driver
     /// completes them as Go `completeSuccessfulTurn` does.
     pub complete: Vec<PendingCompletion>,
+    /// 渠道异常需独立结算，避免后续的完成消息覆盖错误。
+    pub provider_failure: Option<PendingCompletion>,
 }
 
 /// The end of a pass, as far as the actor took it.
@@ -261,6 +263,26 @@ impl Handler<StreamCommand, String> for StreamHandler {
                         return Ok(());
                     }
                     match event {
+                        // 渠道返回的错误正文可能包含认证信息，客户端只接收可操作的错误说明。
+                        ProviderEvent::ProviderError(_) => {
+                            let (conversation_id, turn_seq) = self.identity();
+                            self.broker.with(&self.request_id, |stream| {
+                                stream.provider_active = false;
+                                stream.phase = Phase::Failed;
+                            });
+                            self.requests
+                                .lock()
+                                .unwrap_or_else(|e| e.into_inner())
+                                .provider_failure = Some(PendingCompletion {
+                                conversation_id,
+                                request_id: self.request_id.clone(),
+                                turn_seq,
+                                model_call_id: self.runtime.pass.model_call_id.clone(),
+                                usage: self.runtime.pass.usage.clone(),
+                                ..Default::default()
+                            });
+                            Ok(())
+                        }
                         ProviderEvent::PartialToolCall {
                             call_id,
                             call,

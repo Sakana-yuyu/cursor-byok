@@ -31,10 +31,328 @@ async fn call_stream(base: &str, method: &str, message: impl Message) -> Vec<(u8
     let mut decoder = Decoder::default();
     decoder.push(&response.bytes().await.unwrap());
     let mut frames = Vec::new();
-    while let Some((flags, data)) = decoder.next(4096).unwrap() {
+    while let Some((flags, data)) = decoder.next(1024 * 1024).unwrap() {
         frames.push((flags, data.to_vec()));
     }
     frames
+}
+
+async fn append_agent_message(
+    base: &str,
+    id: &str,
+    seq: i64,
+    message: cursor_proto::agent::v1::agent_client_message::Message,
+) {
+    use cursor_proto::{agent::v1::AgentClientMessage, aiserver::v1 as api};
+    let payload = api::BidiAppendRequest {
+        request_id: Some(api::BidiRequestId {
+            request_id: id.into(),
+        }),
+        append_seqno: seq,
+        data_binary: AgentClientMessage {
+            message: Some(message),
+        }
+        .encode_to_vec(),
+        ..Default::default()
+    };
+    let resp = reqwest::Client::builder()
+        .no_proxy()
+        .build()
+        .unwrap()
+        .post(format!("{base}/aiserver.v1.BidiService/BidiAppend"))
+        .header("content-type", "application/proto")
+        .header("x-cursor-client-app", "glass")
+        .timeout(std::time::Duration::from_secs(5))
+        .body(payload.encode_to_vec())
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(resp.status(), 200, "{}", resp.text().await.unwrap());
+}
+
+#[tokio::test]
+async fn bidi_append_waits_for_missing_packets_and_discards_late_retries() {
+    use cursor_proto::aiserver::v1 as api;
+    let root = std::env::temp_dir().join(format!("cursor-order-{:032x}", rand::random::<u128>()));
+    let host = BackendHost::new(
+        &root,
+        Arc::new(ConfigManager::in_memory(default_config())),
+        None,
+    )
+    .unwrap();
+    let make_packet = |id: &str, seq| api::BidiAppendRequest {
+        request_id: Some(api::BidiRequestId {
+            request_id: id.into(),
+        }),
+        append_seqno: seq,
+        ..Default::default()
+    };
+    let service = host.service();
+    let later = make_packet("one", 2);
+    let mut waiting = Box::pin(service.handle_bidi_append(&later));
+    assert!(
+        futures_util::poll!(waiting.as_mut()).is_pending(),
+        "缺少首包时第二包不可抢先处理"
+    );
+    service
+        .handle_bidi_append(&make_packet("two", 1))
+        .await
+        .unwrap();
+    service
+        .handle_bidi_append(&make_packet("one", 0))
+        .await
+        .unwrap();
+    assert!(futures_util::poll!(waiting.as_mut()).is_pending());
+    service
+        .handle_bidi_append(&make_packet("one", 1))
+        .await
+        .unwrap();
+    tokio::time::timeout(std::time::Duration::from_secs(1), waiting)
+        .await
+        .unwrap()
+        .unwrap();
+    let mut stale = make_packet("one", 1);
+    stale.data = "invalid".into();
+    service
+        .handle_bidi_append(&stale)
+        .await
+        .expect("旧序号应在解析前丢弃");
+    stale.append_seqno = 3;
+    assert!(service.handle_bidi_append(&stale).await.is_err());
+    service
+        .handle_bidi_append(&make_packet("one", 4))
+        .await
+        .unwrap();
+    let _ = std::fs::remove_dir_all(root);
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum ChatCase {
+    Success,
+    Unauthorized,
+    BlobRejected,
+    BlobTimeout,
+}
+
+#[tokio::test]
+async fn grok_build_chat_routes_selected_model_and_completes_after_blob_acks() {
+    check_grok_chat(ChatCase::Success).await;
+}
+
+#[tokio::test]
+async fn grok_build_chat_sanitizes_an_upstream_authentication_error() {
+    check_grok_chat(ChatCase::Unauthorized).await;
+}
+
+#[tokio::test]
+async fn grok_build_chat_rejects_failed_checkpoint_ack() {
+    check_grok_chat(ChatCase::BlobRejected).await;
+}
+
+#[tokio::test]
+async fn grok_build_chat_times_out_a_missing_checkpoint_ack() {
+    check_grok_chat(ChatCase::BlobTimeout).await;
+}
+
+async fn check_grok_chat(case: ChatCase) {
+    use axum::{Router, body::Bytes, http::StatusCode, routing::post};
+    use cursor_proto::agent::v1::{
+        self as agent, agent_client_message::Message as Client,
+        agent_server_message::Message as Server, conversation_action::Action,
+        kv_client_message::Message::SetBlobResult,
+    };
+    let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
+    let upstream = Router::new().route("/v1/chat/completions", post(move |body: Bytes| async move {
+        tx.send(serde_json::from_slice::<serde_json::Value>(&body).unwrap()).unwrap();
+        if case == ChatCase::Unauthorized {
+            return (StatusCode::UNAUTHORIZED, [("content-type", "text/plain")], "sensitive-fake-detail");
+        }
+        (StatusCode::OK, [("content-type", "text/event-stream")], concat!(
+            "data: {\"choices\":[{\"index\":0,\"delta\":{\"content\":\"local-reply\"}}]}\n\n",
+            "data: {\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":10,\"completion_tokens\":5}}\n\n",
+            "data: [DONE]\n\n"
+        ))
+    }));
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let mut cfg = default_config();
+    cfg.backend_listen_addr = "127.0.0.1:0".into();
+    cfg.routing.mode = "local".into();
+    cfg.routing.grok_build_model_id = "test-choice".into();
+    cfg.routing.grok_build_effort = "low".into();
+    cfg.model_adapters = vec![ModelAdapterConfig {
+        id: "test-choice".into(),
+        source: "third_party".into(),
+        kind: "openai".into(),
+        base_url: format!("http://{}/v1", listener.local_addr().unwrap()),
+        display_name: "本地验证".into(),
+        model_id: "test-upstream".into(),
+        reasoning_effort: "high".into(),
+        context_window_tokens: 64000,
+        api_key: "local-only".into(),
+        tooltip_data: "Local".into(),
+        ..Default::default()
+    }];
+    let task = tokio::spawn(async move { axum::serve(listener, upstream).await.unwrap() });
+    let root = std::env::temp_dir().join(format!(
+        "cursor-chat-{case:?}-{:032x}",
+        rand::random::<u128>()
+    ));
+    let host = BackendHost::new(&root, Arc::new(ConfigManager::in_memory(cfg)), None).unwrap();
+    let base = format!("http://{}", host.start().await.unwrap());
+    let id = "chat-grok";
+    let action = Action::UserMessageAction(agent::UserMessageAction {
+        user_message: Some(agent::UserMessage {
+            message_id: "first".into(),
+            text: "local-question".into(),
+            mode: agent::AgentMode::Agent as i32,
+            ..Default::default()
+        }),
+        ..Default::default()
+    });
+    let run = Client::RunRequest(agent::AgentRunRequest {
+        conversation_id: Some("local-roundtrip".into()),
+        requested_model: Some(agent::RequestedModel {
+            model_id: "client-choice".into(),
+            ..Default::default()
+        }),
+        action: Some(agent::ConversationAction {
+            action: Some(action),
+            ..Default::default()
+        }),
+        ..Default::default()
+    });
+    if case == ChatCase::Success {
+        // 首次响应丢失时客户端会并发重发同一条消息。
+        tokio::join!(
+            append_agent_message(&base, id, 1, run.clone()),
+            append_agent_message(&base, id, 1, run.clone())
+        );
+    } else {
+        append_agent_message(&base, id, 1, run.clone()).await;
+    }
+    let mut replies = 0;
+    let mut seq = 1;
+    let mut eof = false;
+    let mut failure = None;
+    for i in 0..12 {
+        let frames = call_stream(
+            &base,
+            "RunPoll",
+            BidiPollRequest {
+                request_id: Some(BidiRequestId {
+                    request_id: id.into(),
+                }),
+                start_request: Some(i == 0),
+            },
+        )
+        .await;
+        for (flags, frame) in frames {
+            if flags == END_STREAM {
+                let end: serde_json::Value = serde_json::from_slice(&frame).unwrap();
+                if let Some(error) = end.get("error") {
+                    failure = Some(error.clone());
+                }
+                continue;
+            }
+            let part = BidiPollResponse::decode(frame.as_slice()).unwrap();
+            if part.eof == Some(true) {
+                eof = true;
+                break;
+            }
+            let msg = agent::AgentServerMessage::decode(hex::decode(part.data).unwrap().as_slice())
+                .unwrap();
+            if msg == cursor_backend::events::text_delta("local-reply") {
+                replies += 1;
+            }
+            if let Some(Server::KvServerMessage(kv)) = msg.message {
+                if case == ChatCase::BlobTimeout {
+                    continue;
+                }
+                let error = (case == ChatCase::BlobRejected && replies > 0).then(|| agent::Error {
+                    message: "sensitive-fake-detail".into(),
+                });
+                seq += 1;
+                append_agent_message(
+                    &base,
+                    id,
+                    seq,
+                    Client::KvClientMessage(agent::KvClientMessage {
+                        id: kv.id,
+                        message: Some(SetBlobResult(agent::SetBlobResult { error })),
+                    }),
+                )
+                .await;
+            }
+        }
+        if eof || failure.is_some() {
+            break;
+        }
+    }
+    let body = rx.try_recv().expect("本地渠道应收到请求");
+    assert_eq!(body["model"], "test-upstream");
+    assert_eq!(body["reasoning_effort"], "low");
+    assert_eq!(body["stream"], true);
+    assert!(body["messages"].to_string().contains("local-question"));
+    assert!(rx.try_recv().is_err(), "一次对话不应重复请求渠道");
+    assert!(host.service().broker().active_requests().is_empty());
+    let usage = host.service().usage().snapshot().unwrap();
+    assert_eq!(usage.totals.provider_calls, 1);
+    assert_eq!(usage.totals.turns_total, 1);
+    assert_eq!(
+        usage.totals.valid_turns_total,
+        i64::from(case == ChatCase::Success)
+    );
+    assert_eq!(
+        usage.totals.invalid_turns_total,
+        i64::from(case != ChatCase::Success)
+    );
+    let channel = usage
+        .events()
+        .iter()
+        .find(|event| event.kind == "provider_call")
+        .unwrap();
+    if case == ChatCase::Unauthorized {
+        assert_eq!(channel.status, "provider_error");
+    } else {
+        assert_eq!(channel.provider, "openai");
+        assert_eq!(channel.model, "test-upstream");
+        assert_eq!(channel.logical_model, "本地验证");
+        assert!(channel.base_url.starts_with("http://127.0.0.1:"));
+        assert!(!channel.base_url.contains("/v1"));
+        assert!(channel.duration_ms >= channel.ttft_ms);
+    }
+    assert!(
+        !serde_json::to_string(&usage)
+            .unwrap()
+            .contains("sensitive-fake-detail")
+    );
+    assert_eq!(replies, i32::from(case != ChatCase::Unauthorized));
+    if case == ChatCase::Success {
+        assert_eq!(failure, None);
+        assert!(seq > 1, "对话需同步检查点");
+        assert!(eof, "收到检查点确认后必须结束本轮");
+        append_agent_message(&base, id, 1, run).await;
+        assert!(host.service().broker().active_requests().is_empty());
+        let saved = host
+            .service()
+            .store()
+            .load("local-roundtrip")
+            .unwrap()
+            .unwrap();
+        assert_eq!(saved.token_details_max_tokens, 64000);
+    } else {
+        assert!(!eof, "失败的对话不应以正常 EOF 结束");
+        let error = failure.expect("渠道或检查点失败后需发送错误");
+        assert!(!error.to_string().contains("sensitive-fake-detail"));
+        if case == ChatCase::Unauthorized {
+            assert_eq!(error["code"], "unavailable");
+        } else {
+            assert_eq!(error["code"], "internal");
+        }
+    }
+    host.stop().await;
+    task.abort();
+    let _ = std::fs::remove_dir_all(root);
 }
 
 #[tokio::test]

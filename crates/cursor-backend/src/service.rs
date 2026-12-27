@@ -17,6 +17,7 @@ use cursor_proto::aiserver::v1::{
 };
 
 use crate::actor::Actor;
+use crate::append_sequence::AppendSequences;
 use crate::background_shells::BackgroundShellRegistry;
 use crate::broker::{Broker, Event, Subscription};
 use crate::codebase_index::CodebaseIndexStore;
@@ -51,6 +52,8 @@ struct StreamHandle<L: ProviderLauncher> {
     requests: Arc<Mutex<Requests>>,
     driver: Arc<StreamDriver<L>>,
 }
+
+type StreamMap<L> = HashMap<String, Arc<StreamHandle<Arc<L>>>>;
 
 /// Non-sensitive model summary exposed to the VS Code / Cursor extension contract.
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
@@ -95,7 +98,8 @@ pub struct ForwarderService<L: ProviderLauncher + 'static = RouterProviderLaunch
     background_shells: Arc<BackgroundShellRegistry>,
     delegation_scheduler: Arc<DelegationScheduler<String>>,
     launcher: Arc<L>,
-    streams: Mutex<HashMap<String, Arc<StreamHandle<Arc<L>>>>>,
+    streams: Arc<Mutex<StreamMap<L>>>,
+    append_sequences: AppendSequences,
     recent_workspace_root: RwLock<String>,
 }
 
@@ -192,12 +196,24 @@ impl<L: ProviderLauncher + 'static> ForwarderService<L> {
                 Box::pin(async { delegation_scheduler::TaskResult::default() })
             }),
         ));
+        let broker = Broker::new();
+        let streams = Arc::new(Mutex::new(HashMap::new()));
+        let weak = Arc::downgrade(&streams);
+        broker.on_removed(move |removed| {
+            // 在最后一个订阅者退出、保留期结束后一起释放会话及后台接收任务。
+            if let Some(streams) = weak.upgrade() {
+                streams
+                    .lock()
+                    .unwrap_or_else(|e| e.into_inner())
+                    .remove(&removed.request_id);
+            }
+        });
         Ok(Self {
             history_root,
             configs,
             store,
             usage,
-            broker: Broker::new(),
+            broker,
             run_queue: Arc::new(Mutex::new(RunQueue::new())),
             parent_links: Arc::new(Mutex::new(ChildParentLinkRegistry::default())),
             codebase_index,
@@ -206,7 +222,8 @@ impl<L: ProviderLauncher + 'static> ForwarderService<L> {
             background_shells: Arc::new(BackgroundShellRegistry::default()),
             delegation_scheduler,
             launcher,
-            streams: Mutex::new(HashMap::new()),
+            streams,
+            append_sequences: AppendSequences::default(),
             recent_workspace_root: RwLock::new(String::new()),
         })
     }
@@ -370,6 +387,22 @@ impl<L: ProviderLauncher + 'static> ForwarderService<L> {
         if request_id.is_empty() {
             return Err("request_id is required".into());
         }
+        // 未提供正序号的旧版客户端仍可直接追加。缺包时限时等待，避免阻塞后续独立请求。
+        let _ticket = if req.append_seqno > 0 {
+            let ticket = tokio::time::timeout(
+                std::time::Duration::from_secs(30),
+                self.append_sequences
+                    .acquire(request_id, req.append_seqno as u64),
+            )
+            .await
+            .map_err(|_| "等待前一条客户端消息超时")?;
+            if ticket.is_none() {
+                return Ok(BidiAppendResponse {});
+            }
+            ticket
+        } else {
+            None
+        };
         let appended =
             protocol::decode_append(&req.data, &req.data_binary).map_err(|e| e.to_string())?;
         if let Some(message) = appended.message {
@@ -400,12 +433,17 @@ impl<L: ProviderLauncher + 'static> ForwarderService<L> {
             return Err("request_id is required".into());
         }
 
-        // Handle KV / checkpoint blob responses directly on the driver if present.
+        // 只确认实际写入成功的检查点，读取结果不能代替写入确认。
         if let Some(cursor_proto::agent::v1::agent_client_message::Message::KvClientMessage(kv)) =
             &message.message
         {
-            if let Some(handle) = self.existing_stream(request_id) {
-                handle.driver.answer_blob(kv.id, None)?;
+            if let Some(cursor_proto::agent::v1::kv_client_message::Message::SetBlobResult(result)) =
+                &kv.message
+                && let Some(handle) = self.existing_stream(request_id)
+            {
+                handle
+                    .driver
+                    .answer_blob(kv.id, result.error.as_ref().map(|_| "客户端拒绝写入检查点"))?;
             }
             return Ok(());
         }
@@ -453,9 +491,14 @@ impl<L: ProviderLauncher + 'static> ForwarderService<L> {
             _ => {}
         }
 
-        // Decode inbound intent using the ported `service_intent` chain.
+        // BidiAppend 和 Run 共用消息体，按实际的 protobuf 分支解析意图。
         let intent_seams = ServiceIntentSeams { service: self };
-        let mut intent = decode_inbound_intent(request_id, &message, "bidi", &intent_seams)?;
+        let mut intent = decode_inbound_intent(
+            request_id,
+            &message,
+            protocol::message_kind(&message),
+            &intent_seams,
+        )?;
 
         // Track recent workspace root from request context if available.
         if let Some(rc) = &intent.request_context
@@ -500,12 +543,22 @@ impl<L: ProviderLauncher + 'static> ForwarderService<L> {
                     apply_grok_selection(&self.configs.current(), &mut intent)?;
                 }
                 let plan = self.build_turn_plan(&mut intent, false)?;
-                let handle = self.ensure_stream(request_id, grok);
+                let handle = self.ensure_stream(request_id, grok, &intent.model_id);
+                let turn_seq = plan.turn_seq;
                 handle
                     .actor
                     .post_wait(StreamCommand::Run(Box::new(plan)))
                     .await
                     .map_err(|e| format!("{e:?}"))?;
+                // 运行命令打开会话后、渠道请求生成前，保留本轮用户选择。
+                self.broker.with(request_id, |state| {
+                    if state.turn_seq == turn_seq {
+                        state.selected.thinking_effort = intent.thinking_effort;
+                        state.selected.context_window_tokens =
+                            intent.requested_context_window_tokens;
+                        state.selected.max_mode = intent.max_mode;
+                    }
+                });
                 handle.driver.drain(&handle.actor, &handle.requests).await?;
                 Ok(())
             }
@@ -592,7 +645,12 @@ impl<L: ProviderLauncher + 'static> ForwarderService<L> {
             .cloned()
     }
 
-    fn ensure_stream(&self, request_id: &str, grok: bool) -> Arc<StreamHandle<Arc<L>>> {
+    fn ensure_stream(
+        &self,
+        request_id: &str,
+        grok: bool,
+        model_id: &str,
+    ) -> Arc<StreamHandle<Arc<L>>> {
         let mut guard = self.streams.lock().unwrap_or_else(|e| e.into_inner());
         if let Some(existing) = guard.get(request_id) {
             return Arc::clone(existing);
@@ -612,24 +670,31 @@ impl<L: ProviderLauncher + 'static> ForwarderService<L> {
             delegation: None,
         };
         let actor = Actor::spawn(handler);
+        let channels = self.configs.resolve_channels(model_id);
+        let max_tokens = channels.first().map_or(0, |channel| channel.max_tokens);
         let driver_config = DriverConfig {
             compiler: DefaultCompiler {
                 today: String::new(),
                 sections: Default::default(),
             },
-            context_window_tokens: crate::token_usage::DEFAULT_RESOLVED_CONTEXT_WINDOW_TOKENS,
-            configured_max_tokens: 0,
-            configured_from_channel: false,
+            context_window_tokens: channels
+                .first()
+                .map(|channel| channel.context_window_tokens)
+                .filter(|window| *window > 0)
+                .unwrap_or(crate::token_usage::DEFAULT_RESOLVED_CONTEXT_WINDOW_TOKENS),
+            configured_max_tokens: max_tokens,
+            configured_from_channel: max_tokens > 0,
             has_grok_build_profile: grok,
         };
-        let driver = Arc::new(StreamDriver::new(
+        let driver = StreamDriver::new(
             request_id.to_string(),
             Arc::clone(&self.store),
             Arc::clone(&self.usage),
             self.broker.clone(),
             Arc::clone(&self.launcher),
             driver_config,
-        ));
+        )
+        .start_live(actor.clone(), Arc::clone(&requests));
         let handle = Arc::new(StreamHandle {
             actor,
             requests,

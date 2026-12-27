@@ -427,8 +427,8 @@ onUnmounted(() => {
       </Button>
     </div>
 
-    <div class="min-h-0 flex-1 overflow-auto border border-[var(--border-1)] bg-[var(--bg-card)]">
-      <table class="w-full min-w-[960px] border-collapse text-left text-sm">
+    <div class="request-table-container min-h-0 flex-1 overflow-auto border border-[var(--border-1)] bg-[var(--bg-card)]">
+      <table class="w-full min-w-[780px] border-collapse text-left text-sm">
         <thead class="sticky top-0 z-10 bg-[var(--bg-card)] text-xs text-[var(--text-secondary)]">
           <tr class="border-b border-[var(--border-1)]">
             <th class="px-3 py-2 font-medium">模型 / 供应商</th>
@@ -551,3 +551,24 @@ onUnmounted(() => {
     </div>
   </div>
 </template>
+
+<style scoped>
+.request-table-container {
+  container-type: inline-size;
+}
+
+/* 主窗口有侧栏，独立明细窗口没有，按表格实际可用宽度调整。 */
+@container (max-width: 960px) {
+  th, td {
+    padding-inline: 7px;
+  }
+
+  th {
+    white-space: nowrap;
+  }
+
+  td:first-child:not([colspan]) {
+    max-width: 230px;
+  }
+}
+</style>
