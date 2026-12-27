@@ -1,12 +1,14 @@
-## v1.0.31
+## v1.0.32
 
-v1.0.29 用户可以直接更新。v1.0.30 在发布前发现了小上下文模型的首轮对话问题，未向客户端推送。
+v1.0.29 用户可以直接更新。v1.0.30 和 v1.0.31 是未向客户端推送的候选版本。这次发布包含首轮对话和窄窗口底栏的修复。
 
 ### Grok Build 3.36.4
 
 - 首页和设置页显示所选安装包的版本。Windows 可通过 `grok-build.cmd` 或 `cursor.cmd` 找到客户端，也可以在设置中指定安装目录或 `Cursor.exe`。
 - 适配输入框右下角的 Grok 4.7 模型入口。原版 Windows x64 和 ARM64 在原生菜单锁定时提供可搜索的本地菜单。
 - 统计页修复缓存率标题和时间标签重叠。Windows 窗口支持拖动、最小化、还原及独立关闭请求明细。
+- 缩小窗口时，底栏根据侧栏和文字占用的空间把次要链接收成图标。仍可切换语言、检查更新和查看下载进度。将鼠标停在图标上可查看操作名称。
+- 切换语言后，窗口按钮、侧栏和模型选择器的读屏名称与悬停提示会同步更新，无需重启。
 - 启动或重启客户端时，如果服务未启动、安装路径无效、代理证书不可用或客户端仍在运行，弹窗会提示下一步操作。
 - 修复 Windows 32 位安装包在部分构建环境中出现的中文乱码，安装后的主程序名为 `Cursor助手.exe`。
 - 修复工具描述中的 JSON 缩进被计入上下文、导致部分 32K 模型首轮对话失败的问题。最终发给模型的请求仍受上下文上限约束。
@@ -26,10 +28,10 @@ v1.0.29 用户可以直接更新。v1.0.30 在发布前发现了小上下文模�
 
 Windows 在「设置 → 系统 → 关于」查看系统类型，按操作系统位数和处理器架构选包。macOS 在「关于本机」查看芯片或处理器，M 系列选 Apple Silicon。Linux 可运行 `uname -m`，显示 `x86_64` 时选 Linux 64 位。
 
-- **Windows 64 位**　`cursor-byok-1.0.31-windows-x64-installer.exe`（安装版）或 `cursor-byok-1.0.31-windows-x64.zip`（绿色版）
-- **Windows 64 位 Rust 独立版**　`cursor-byok-1.0.31-rust-windows-x64.exe`（需要 WebView2，另附同名 `.sha256` 校验文件）
-- **Windows ARM64**　`cursor-byok-1.0.31-windows-arm64-installer.exe` 或 `cursor-byok-1.0.31-windows-arm64.zip`
-- **Windows 32 位**　`cursor-byok-1.0.31-windows-x32-installer.exe` 或 `cursor-byok-1.0.31-windows-x32.zip`
-- **macOS Apple Silicon**　`cursor-byok-1.0.31-macos-arm64.dmg` 或 `cursor-byok-1.0.31-macos-arm64.tar.gz`
-- **macOS Intel**　`cursor-byok-1.0.31-macos-x64.dmg` 或 `cursor-byok-1.0.31-macos-x64.tar.gz`
-- **Linux 64 位**　`cursor-byok-1.0.31-linux-x64.tar.gz`
+- **Windows 64 位**　`cursor-byok-1.0.32-windows-x64-installer.exe`（安装版）或 `cursor-byok-1.0.32-windows-x64.zip`（绿色版）
+- **Windows 64 位 Rust 独立版**　`cursor-byok-1.0.32-rust-windows-x64.exe`（需要 WebView2，另附同名 `.sha256` 校验文件）
+- **Windows ARM64**　`cursor-byok-1.0.32-windows-arm64-installer.exe` 或 `cursor-byok-1.0.32-windows-arm64.zip`
+- **Windows 32 位**　`cursor-byok-1.0.32-windows-x32-installer.exe` 或 `cursor-byok-1.0.32-windows-x32.zip`
+- **macOS Apple Silicon**　`cursor-byok-1.0.32-macos-arm64.dmg` 或 `cursor-byok-1.0.32-macos-arm64.tar.gz`
+- **macOS Intel**　`cursor-byok-1.0.32-macos-x64.dmg` 或 `cursor-byok-1.0.32-macos-x64.tar.gz`
+- **Linux 64 位**　`cursor-byok-1.0.32-linux-x64.tar.gz`

@@ -1,10 +1,10 @@
 # Go → Rust 重构进度
 
-原版保留 Go 后端和 Wails 桌面壳。Rust 版使用 Tauri v2 和同一套 Vue 前端，v1.0.31 起单独提供 Windows x64 可执行文件。现有六个平台的自动更新通道继续分发原版。
+原版保留 Go 后端和 Wails 桌面壳。Rust 版使用 Tauri v2 和同一套 Vue 前端，v1.0.32 起单独提供 Windows x64 可执行文件。现有六个平台的自动更新通道继续分发原版。
 
 ## 安装和切换
 
-1. 安装 Windows WebView2 运行时，下载同一发布页的 `cursor-byok-1.0.31-rust-windows-x64.exe` 和同名 `.sha256` 文件，通过 `Get-FileHash -Algorithm SHA256` 核对文件。
+1. 安装 Windows WebView2 运行时，下载同一发布页的 `cursor-byok-1.0.32-rust-windows-x64.exe` 和同名 `.sha256` 文件，通过 `Get-FileHash -Algorithm SHA256` 核对文件。
 2. 保存任务，正常关闭客户端和原助手，避免同时监听相同端口。启动 Rust 版，在「模型」页配置自己的提供商和模型。点击「测试」会向该提供商发送短推理请求，可能产生费用。
 3. 在首页选择资料和本地模型，启动服务，再从助手启动 Grok Build。官方账号、订阅和登录状态由原客户端维护。Rust 版的选模入口在助手内，原生窗口仍可能显示官方名称。
 4. 需要回退时，退出 Rust 版和由它启动的客户端，再打开原版。默认数据目录分别为 `%USERPROFILE%\.cursor-byok-rust` 和 `%USERPROFILE%\.cursor-local-assistant-v2`，不会自动导入账号、密钥或覆盖原版配置。设置 `CURSOR_BYOK_HOME` 时，沿用该目录下的 `.cursor-local-assistant-v2`，请为并行测试指定不同的临时目录。

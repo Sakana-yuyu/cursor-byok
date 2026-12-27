@@ -294,9 +294,9 @@ const cursorStatusText = computed(() => {
   <div class="flex h-screen w-screen overflow-hidden">
     <div
       class="fixed top-0 h-[40px] z-9999"
-      @mousedown.left.self="startWindowDragging"
       :class="sidebarWidthClass"
       style="--wails-draggable: drag"
+      @mousedown.left.self="startWindowDragging"
     />
 
     <AppSidebar
@@ -307,9 +307,9 @@ const cursorStatusText = computed(() => {
     <div class="flex h-full min-w-0 flex-1 flex-col overflow-hidden">
       <header
         class="relative flex h-[40px] min-h-0 w-full shrink-0 items-center justify-between px-[16px]"
-        @mousedown.left.self="startWindowDragging"
         style="--wails-draggable: drag"
         :class="{ '!justify-center': !isWindows, 'px-[76px] pr-[52px]': isMacOS }"
+        @mousedown.left.self="startWindowDragging"
       >
         <div
           class="pointer-events-none absolute inset-x-0 top-0 flex h-full items-center justify-center font-[family-name:var(--font-num)] text-[12px] tracking-[0.14em] text-[var(--text-faint)]"
@@ -422,18 +422,21 @@ const cursorStatusText = computed(() => {
 
       <footer
         v-if="showFooter"
-        class="flex h-[40px] shrink-0 items-stretch border-t border-[var(--border-1)] bg-[var(--bg-app)] font-[family-name:var(--font-num)] text-[12px] text-[var(--text-secondary)]"
+        class="status-bar flex h-[40px] shrink-0 items-stretch border-t border-[var(--border-1)] bg-[var(--bg-app)] font-[family-name:var(--font-num)] text-[12px] text-[var(--text-secondary)]"
       >
         <div
-          class="flex shrink-0 items-center gap-[8px] border-r border-[var(--border-1)] px-[14px]"
+          class="flex min-w-0 items-center gap-[8px] border-r border-[var(--border-1)] px-[14px]"
           :title="gatewayStatusText"
           aria-live="polite"
         >
-          <i class="size-[7px] shrink-0 rounded-full" :style="{ backgroundColor: gatewayStatusColor }" />
-          <span class="tracking-[0.08em]">{{ gatewayStatusText }}</span>
+          <i
+            class="size-[7px] shrink-0 rounded-full"
+            :style="{ backgroundColor: gatewayStatusColor }"
+          />
+          <span class="status-text">{{ gatewayStatusText }}</span>
         </div>
         <div
-          class="flex shrink-0 items-center gap-[8px] border-r border-[var(--border-1)] px-[14px]"
+          class="flex min-w-0 items-center gap-[8px] border-r border-[var(--border-1)] px-[14px]"
           :title="[cursorStatusText, appState.cursorVersion].filter(Boolean).join(' · ')"
           aria-live="polite"
         >
@@ -441,7 +444,7 @@ const cursorStatusText = computed(() => {
             class="size-[7px] shrink-0 rounded-full"
             :style="{ backgroundColor: cursorRunningKnown ? (cursorRunning ? '#10AD5D' : '#5f5f5f') : '#5f5f5f' }"
           />
-          <span class="tracking-[0.08em]">{{ cursorStatusText }}</span>
+          <span class="status-text">{{ cursorStatusText }}</span>
         </div>
         <div
           v-if="proxyBadgeText"
@@ -450,52 +453,31 @@ const cursorStatusText = computed(() => {
           aria-live="polite"
         >
           <span class="icon-[mdi--wifi] text-[14px]" />
-          <span class="truncate">{{ proxyBadgeText }}</span>
+          <span class="proxy-label">{{ proxyBadgeText }}</span>
         </div>
         <button
           v-if="!updateViewState.footerDownloading"
           type="button"
+          title="检查更新"
           class="flex shrink-0 cursor-pointer items-center gap-[6px] border-r border-[var(--border-1)] px-[14px] transition-colors duration-150 hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] disabled:opacity-50"
           :disabled="updateViewState.footerBusy"
           @click="handleCheckForUpdates"
         >
           <span>{{ updateViewState.footerVersionLabel }}</span>
-          <span class="text-[var(--text-faint)]">检查更新</span>
-        </button>
-        <button
-          type="button"
-          class="flex shrink-0 cursor-pointer items-center gap-[6px] border-r border-[var(--border-1)] px-[14px] transition-colors duration-150 hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
-          @click="handleOpenUsageDocs"
-        >
-          <span class="icon-[mdi--file-document-outline] text-[14px]" />
-          <span>使用教程</span>
-        </button>
-        <button
-          v-if="localizedAuthorInfo"
-          type="button"
-          class="flex shrink-0 cursor-pointer items-center gap-[6px] border-r border-[var(--border-1)] px-[14px] transition-colors duration-150 hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
-          @click="handleOpenAuthorHome"
-        >
-          <span class="icon-[ant-design--bilibili-outlined] text-[13px]" />
-          <span>{{ localizedAuthorInfo.buttonText }}</span>
-        </button>
-        <button
-          type="button"
-          title="GitHub"
-          class="flex shrink-0 cursor-pointer items-center gap-[6px] border-r border-[var(--border-1)] px-[14px] transition-colors duration-150 hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
-          @click="handleOpenGitHubRepo"
-        >
-          <span class="icon-[mdi--github] text-[14px]" />
-          <span>GitHub</span>
+          <span class="update-label text-[var(--text-faint)]">检查更新</span>
+          <span
+            class="update-icon icon-[mdi--update] hidden text-[15px]"
+            aria-hidden="true"
+          />
         </button>
         <div
-          v-if="updateViewState.footerDownloading"
-          class="flex min-w-0 flex-1 items-center gap-[10px] border-l border-[var(--border-1)] px-[14px]"
+          v-else
+          class="update-progress flex shrink-0 items-center gap-[10px] border-r border-[var(--border-1)] px-[14px]"
         >
           <span class="shrink-0">{{ updateViewState.footerVersionLabel }}</span>
           <div class="center-row min-w-0 gap-[8px]">
             <div
-              class="h-[6px] w-[120px] overflow-hidden bg-[var(--bg-hover)]"
+              class="progress-track h-[6px] w-[120px] overflow-hidden bg-[var(--bg-hover)]"
             >
               <div
                 class="h-full bg-[var(--brand)]"
@@ -507,7 +489,34 @@ const cursorStatusText = computed(() => {
             }}</span>
           </div>
         </div>
-        <div class="ml-auto flex shrink-0 items-stretch">
+        <div class="footer-links flex min-w-[108px] flex-1 items-stretch">
+          <button
+            type="button"
+            title="使用教程"
+            @click="handleOpenUsageDocs"
+          >
+            <span class="icon-[mdi--file-document-outline] text-[14px]" />
+            <span class="guide-label">使用教程</span>
+          </button>
+          <button
+            v-if="localizedAuthorInfo"
+            type="button"
+            :title="localizedAuthorInfo.buttonText"
+            @click="handleOpenAuthorHome"
+          >
+            <span class="icon-[ant-design--bilibili-outlined] text-[13px]" />
+            <span class="link-label">{{ localizedAuthorInfo.buttonText }}</span>
+          </button>
+          <button
+            type="button"
+            title="GitHub"
+            @click="handleOpenGitHubRepo"
+          >
+            <span class="icon-[mdi--github] text-[14px]" />
+            <span class="link-label">GitHub</span>
+          </button>
+        </div>
+        <div class="flex shrink-0 items-stretch">
           <span
             class="flex items-center border-l border-[var(--border-1)] px-[14px] tabular-nums tracking-[0.08em] text-[var(--text-secondary)]"
             :title="'当前时间'"
@@ -524,3 +533,54 @@ const cursorStatusText = computed(() => {
     </div>
   </div>
 </template>
+
+<style scoped>
+/* 侧栏宽度、代理和语言都会影响可用空间，依据容器而非屏幕宽度收起文字。 */
+.status-bar {
+  container: status-bar / inline-size;
+}
+
+.status-text {
+  @apply line-clamp-2 leading-[16px] tracking-[0.08em];
+}
+
+.footer-links {
+  container: footer-links / inline-size;
+}
+
+.footer-links button {
+  @apply flex min-w-[36px] shrink-0 cursor-pointer items-center justify-center gap-[6px] border-r border-[var(--border-1)] px-[10px] transition-colors duration-150 hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)];
+}
+
+/* 图标模式保留原有键盘操作、辅助功能名称和悬停提示。 */
+@container footer-links (max-width: 380px) {
+  .link-label { @apply sr-only; }
+}
+
+@container footer-links (max-width: 288px) {
+  .guide-label { @apply sr-only; }
+}
+
+@container status-bar (max-width: 1320px) {
+  .status-bar > :is(button, [aria-live], .update-progress) { padding-inline: 9px; }
+  .status-text { letter-spacing: normal; }
+  .proxy-label { @apply sr-only; }
+}
+
+@container status-bar (max-width: 900px) {
+  .update-label { @apply sr-only; }
+  .update-icon { display: inline-block; }
+  .update-progress {
+    position: relative;
+    gap: 6px;
+    padding-bottom: 4px;
+  }
+  .progress-track {
+    position: absolute;
+    inset-inline: 9px;
+    bottom: 4px;
+    width: auto;
+    height: 3px;
+  }
+}
+</style>

@@ -222,4 +222,7 @@ export function localizedTemplate(id, fallback, args = []) {
 export function installI18nRuntime(app) {
   app.config.globalProperties.$ls = localized;
   app.config.globalProperties.$lt = localizedTemplate;
+  // Vue 按同一对象引用比较属性。渲染时读取译文才能跟踪语言变化，并保留空值的移除语义。
+  app.config.globalProperties.$localizedAttr = (value) =>
+    value instanceof LocalizedText ? value.toString() : value;
 }

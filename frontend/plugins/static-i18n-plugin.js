@@ -21,6 +21,8 @@ const TEMPLATE_HELPERS = {
   localized: "$ls",
   localizedTemplate: "$lt",
 };
+// 只处理展示文字的属性。表单值、事件和其他组件参数仍按原类型传递。
+const TEXT_ATTRIBUTES = new Set(["aria-label", "title", "placeholder", "alt"]);
 const RUNTIME_IMPORT = "@/i18n/runtime";
 const BABEL_PLUGINS = [
   "jsx",
@@ -546,10 +548,12 @@ function transformVueTemplate(templateCode, filePath, rootDir, options = {}) {
         resolveLoc(node),
       );
       records.push(record);
+      const value = `$ls(${toSingleQuotedLiteral(record.id)}, ${toSingleQuotedLiteral(record.source)})`;
+      const expression = TEXT_ATTRIBUTES.has(node.name) ? `$localizedAttr(${value})` : value;
       replacements.push({
         start: node.loc.start.offset,
         end: node.loc.end.offset,
-        text: `:${node.name}="$ls(${toSingleQuotedLiteral(record.id)}, ${toSingleQuotedLiteral(record.source)})"`,
+        text: `:${node.name}="${expression}"`,
       });
       return;
     }
@@ -557,25 +561,23 @@ function transformVueTemplate(templateCode, filePath, rootDir, options = {}) {
     if (
       node.type === 4 &&
       typeof node.content === "string" &&
-      containsHan(node.content) &&
       parent &&
       ((parent.type === 5) || (parent.type === 7 && parent.exp === node))
     ) {
-      const transformed = translateTemplateExpression(
-        node.content,
-        filePath,
-        rootDir,
-        resolveLoc(node),
-      );
-      if (!transformed.changed) {
-        return;
+      const textAttribute = parent.name === "bind" && parent.arg?.isStatic && TEXT_ATTRIBUTES.has(parent.arg.content);
+      // item.label 这类绑定本身不含中文，但可能引用脚本中缓存的翻译对象。
+      // 无需改写表达式时沿用源串，避免把 HTML 实体解码后再次插入属性。
+      let expression = node.loc.source;
+      if (containsHan(node.content)) {
+        const transformed = translateTemplateExpression(node.content, filePath, rootDir, resolveLoc(node));
+        records.push(...transformed.records);
+        if (transformed.changed) expression = transformed.code;
       }
-
-      records.push(...transformed.records);
+      if (!textAttribute && expression === node.loc.source) return;
       replacements.push({
         start: node.loc.start.offset,
         end: node.loc.end.offset,
-        text: transformed.code,
+        text: textAttribute ? `$localizedAttr(${expression})` : expression,
       });
     }
   });

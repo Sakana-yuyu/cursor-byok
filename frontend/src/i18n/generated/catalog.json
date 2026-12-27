@@ -6402,7 +6402,7 @@
         },
         {
           "file": "src/layouts/MainLayout.vue",
-          "line": 517,
+          "line": 526,
           "column": 13
         }
       ]
@@ -13206,8 +13206,13 @@
       "refs": [
         {
           "file": "src/layouts/MainLayout.vue",
-          "line": 463,
-          "column": 50
+          "line": 461,
+          "column": 11
+        },
+        {
+          "file": "src/layouts/MainLayout.vue",
+          "line": 467,
+          "column": 63
         },
         {
           "file": "src/state/updateViewState.js",
@@ -14423,7 +14428,7 @@
       "refs": [
         {
           "file": "src/layouts/MainLayout.vue",
-          "line": 513,
+          "line": 522,
           "column": 21
         }
       ]
@@ -26351,8 +26356,13 @@
       "refs": [
         {
           "file": "src/layouts/MainLayout.vue",
-          "line": 471,
-          "column": 17
+          "line": 495,
+          "column": 13
+        },
+        {
+          "file": "src/layouts/MainLayout.vue",
+          "line": 499,
+          "column": 39
         }
       ]
     },
