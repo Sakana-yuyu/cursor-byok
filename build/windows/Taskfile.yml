@@ -41,18 +41,15 @@ tasks:
         vars:
           ARCH:
             ref: .ARCH
-      - go build {{.BUILD_FLAGS}} -o "{{.OUTPUT}}"
-      - cmd: powershell Remove-item *.syso
+      # 资源生成器在宿主执行，只有最终程序使用目标系统和架构。
+      - GOOS=windows GOARCH={{.ARCH | default ARCH}} CGO_ENABLED=0 go build {{.BUILD_FLAGS}} -o "{{.OUTPUT}}"
+      - cmd: powershell -NoProfile -Command "Remove-Item -LiteralPath 'wails_windows_{{.ARCH | default ARCH}}.syso'"
         platforms: [windows]
-      - cmd: rm -f *.syso
+      - cmd: rm -f "wails_windows_{{.ARCH | default ARCH}}.syso"
         platforms: [darwin, linux]
     vars:
       OUTPUT: '{{.OUTPUT | default (printf "%s/%s.exe" .BIN_DIR .APP_NAME)}}'
       BUILD_FLAGS: '{{if eq .DEV "true"}}{{if .EXTRA_TAGS}}-tags {{.EXTRA_TAGS}} {{end}}-buildvcs=false -gcflags=all="-l" -ldflags="-X cursor/internal/buildinfo.Version={{.APP_VERSION}} -X cursor/internal/buildinfo.Commit={{.GIT_COMMIT}}"{{else}}-tags production{{if .EXTRA_TAGS}},{{.EXTRA_TAGS}}{{end}} -trimpath -buildvcs=false -ldflags="-w -s -H windowsgui -X cursor/internal/buildinfo.Version={{.APP_VERSION}} -X cursor/internal/buildinfo.Commit={{.GIT_COMMIT}}"{{end}}'
-    env:
-      GOOS: windows
-      CGO_ENABLED: 0
-      GOARCH: '{{.ARCH | default ARCH}}'
 
   package:
     summary: 打包 Windows 安装程序
@@ -67,9 +64,11 @@ tasks:
     internal: true
     dir: build
     cmds:
-      - wails3 generate syso -arch {{.ARCH}} -icon windows/icon.ico -manifest windows/wails.exe.manifest -info windows/info.json -out ../wails_windows_{{.ARCH}}.syso
+      - go run ../scripts/release windows-resources -config config.yml -out {{.RESOURCE_DIR}}
+      - wails3 generate syso -arch {{.ARCH}} -icon windows/icon.ico -manifest {{.RESOURCE_DIR}}/wails.exe.manifest -info {{.RESOURCE_DIR}}/info.json -out ../wails_windows_{{.ARCH}}.syso
     vars:
       ARCH: '{{.ARCH | default ARCH}}'
+      RESOURCE_DIR: '../bin/windows-resources/{{.ARCH}}'
 
   create:nsis:installer:
     summary: 生成 NSIS 安装包

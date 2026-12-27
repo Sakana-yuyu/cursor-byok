@@ -63,12 +63,14 @@ var legacyPlatformAlias = map[string]string{
 
 func main() {
 	if len(os.Args) < 2 {
-		exitf("usage: go run ./scripts/release <version|notes|manifest> [flags]")
+		exitf("usage: go run ./scripts/release <version|windows-resources|notes|manifest> [flags]")
 	}
 
 	switch os.Args[1] {
 	case "version":
 		runVersion(os.Args[2:])
+	case "windows-resources":
+		runWindowsResources(os.Args[2:])
 	case "notes":
 		runNotes(os.Args[2:])
 	case "manifest":

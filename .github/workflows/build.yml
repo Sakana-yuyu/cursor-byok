@@ -277,7 +277,7 @@ jobs:
           CGO_ENABLED: '0'
         run: go test -tags production -count=1 github.com/wailsapp/go-webview2/pkg/combridge ./internal/app
 
-      - name: 核对 Windows 安装包的中文产品名和版本
+      - name: 核对 Windows 安装包的中文产品名和版本及 ZIP 内主程序
         if: startsWith(matrix.target, 'windows')
         shell: pwsh
         run: |
@@ -290,6 +290,26 @@ jobs:
             throw "安装包名称或版本有误，实际为 $($info.ProductName) $($info.ProductVersion)"
           }
           Write-Host "$($info.ProductName) $($info.ProductVersion)"
+
+          # 安装包和应用内版本正确时，ZIP 中的 Windows 文件属性仍可能回退到旧版。
+          $archives = @(Get-ChildItem -LiteralPath bin -File -Filter 'windows-*.zip')
+          if ($archives.Count -ne 1) { throw '未找到唯一的 Windows 更新包' }
+          $platform = $archives[0].BaseName
+          $dest = Join-Path $env:RUNNER_TEMP "verify-$platform"
+          Expand-Archive -LiteralPath $archives[0].FullName -DestinationPath $dest
+          $app = Get-Item -LiteralPath "$dest/$platform.exe"
+          $props = $app.VersionInfo
+          $fixed = [version]"$version.0"
+          if ($props.FileVersionRaw -ne $fixed -or $props.ProductVersionRaw -ne $fixed -or
+              $props.FileVersion -cne $version -or $props.ProductVersion -cne $version -or
+              $props.ProductName -cne 'Cursor助手') {
+            throw "更新包中的程序属性不符 $platform $($props.FileVersionRaw) $($props.ProductVersionRaw)"
+          }
+          $payload = Get-FileHash -LiteralPath "bin/cursor-byok-$platform.exe"
+          if ($payload.Hash -ne (Get-FileHash -LiteralPath $app.FullName).Hash) {
+            throw '安装包使用的主程序与 ZIP 中的主程序不一致'
+          }
+          Write-Host "$platform $($props.ProductName) $($props.FileVersionRaw) $($payload.Hash)"
 
       - name: Self-sign Windows binaries
         if: matrix.target == 'windows'
@@ -640,8 +660,9 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes-file release-notes.md
+            gh release upload "$TAG" publish/* --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes-file release-notes.md --draft=false
           else
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes-file release-notes.md
+            # 由 GitHub CLI 在草稿中上传全部附件，上传结束后再公开更新入口。
+            gh release create "$TAG" publish/* --verify-tag --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes-file release-notes.md
           fi
-          gh release upload "$TAG" publish/* --repo "$GITHUB_REPOSITORY" --clobber

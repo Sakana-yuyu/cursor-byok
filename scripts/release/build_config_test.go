@@ -199,11 +199,20 @@ func TestRustWindowsReleaseAssets(t *testing.T) {
 			uploaded = strings.Contains(step.With["path"], "-rust-windows-x64.exe") && step.With["if-no-files-found"] == "error"
 		}
 	}
+	uploadsOnCreate := false
 	for _, step := range workflow.Jobs["release"].Steps {
+		for _, line := range strings.Split(step.Run, "\n") {
+			if strings.HasPrefix(strings.TrimSpace(line), "gh release create ") {
+				uploadsOnCreate = strings.Contains(line, "--verify-tag") && strings.Contains(line, "publish/*")
+			}
+		}
 		if strings.Contains(step.Run, "./scripts/release manifest") {
 			published = strings.Contains(step.Run, "cursor-byok-${VERSION}-rust-windows-x64.exe") &&
 				strings.Contains(step.Run, ".sha256") && strings.Contains(step.Run, "sha256sum")
 		}
+	}
+	if !uploadsOnCreate {
+		t.Fatal("新版本需在创建时附上全部文件，避免客户端读到无更新清单的发布页")
 	}
 	if !built || !uploaded || !published {
 		t.Fatalf("Rust 独立包发布缺少环节，构建=%t，上传=%t，核验并发布=%t", built, uploaded, published)
