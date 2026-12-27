@@ -13,6 +13,8 @@ use crate::history::HistoryEntry;
 /// The terminal code of a turn that could not fit its context after
 /// compaction.
 pub const COMPACTION_OVERFLOW_TERMINAL_CODE: &str = "context_overflow_after_compaction";
+pub(crate) const CONTEXT_OVERFLOW_MESSAGE: &str =
+    "当前输入无法安全压缩到所选上下文范围，请选择更大的 Context 档位或减少本次输入。";
 
 /// What kind of failure a cause is, where it changes the message.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -57,10 +59,7 @@ pub fn normalize_stream_failure(
         options.code = Some("configuration_invalid");
         options.kind = Some("configuration");
         options.disposition = Some("blocked");
-        options.user_message = Some(
-            "当前输入无法安全压缩到所选上下文范围，请选择更大的 Context 档位或减少本次输入。"
-                .into(),
-        );
+        options.user_message = Some(CONTEXT_OVERFLOW_MESSAGE.into());
     } else if special == Special::BudgetInvalid {
         options.code = Some("configuration_invalid");
         options.kind = Some("configuration");

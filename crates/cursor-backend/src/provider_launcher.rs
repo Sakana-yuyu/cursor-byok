@@ -6,8 +6,9 @@ use std::time::Duration;
 use tokio::sync::mpsc;
 
 use crate::config::ConfigManager;
+use crate::model::budget::BudgetError;
 use crate::model::channel::ResolvedChannel;
-use crate::model::router::{Resolver, Router};
+use crate::model::router::{Resolver, RouteError, Router};
 use crate::model::send;
 use crate::model::types::ModelEvent;
 use crate::pass::{OPENAI_RESPONSES_SOURCE, ThinkingDone};
@@ -195,8 +196,20 @@ impl ProviderLauncher for RouterProviderLauncher {
                 )
                 .await;
 
-            if result.is_err() {
-                let _ = tx.send(ProviderEvent::ProviderError(None));
+            if let Err(error) = &result {
+                // 只有本地有类型的超限错误会走这个分支，不能根据上游正文判断是否已发出请求。
+                let event = match error {
+                    RouteError::Send { source, .. }
+                        if matches!(
+                            source.as_ref(),
+                            send::SendError::Budget(BudgetError::Exceeded { .. })
+                        ) =>
+                    {
+                        ProviderEvent::ContextWindowExceeded
+                    }
+                    _ => ProviderEvent::ProviderError(None),
+                };
+                let _ = tx.send(event);
             }
             drop(tx);
             let _ = forward_task.await;

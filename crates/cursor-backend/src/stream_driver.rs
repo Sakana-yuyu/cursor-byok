@@ -31,13 +31,13 @@ use crate::runtime_summary::build_turn_summary_text;
 use crate::service_cancel_effects::Outbound;
 use crate::service_run_effects::RunRequest;
 use crate::stream_handler::{
-    BeginProviderPass, DoneRequest, ProviderPass, Requests, StreamCommand,
+    BeginProviderPass, DoneRequest, ProviderFailure, ProviderPass, Requests, StreamCommand,
 };
 use crate::token_breakdown::checkpoint_breakdown;
 use crate::token_usage::{self, TokenStateUpdate, TurnUsage, clamp_to_u32, turn_event_id};
 use crate::turn::PendingCompletion;
 use crate::turn_completion::{completed_entry, finish_after_checkpoint};
-use crate::turn_failure::COMPACTION_OVERFLOW_TERMINAL_CODE;
+use crate::turn_failure::CONTEXT_OVERFLOW_MESSAGE;
 use crate::usage_store::{Event as UsageEvent, KIND_TURN, UsageStore};
 
 const OUTPUT_TRUNCATED_CODE: &str = "output_truncated";
@@ -166,7 +166,9 @@ impl ProviderStart {
     pub async fn emit(&self, event: ProviderEvent) -> Result<(), crate::actor::Interrupted> {
         let needs_driver = matches!(
             event,
-            ProviderEvent::ToolInvocation(_) | ProviderEvent::ProviderError(_)
+            ProviderEvent::ToolInvocation(_)
+                | ProviderEvent::ProviderError(_)
+                | ProviderEvent::ContextWindowExceeded
         );
         self.actor
             .post_wait(StreamCommand::Provider {
@@ -349,7 +351,10 @@ impl<L: ProviderLauncher> StreamDriver<L> {
                     requests.provider_failure.take(),
                 )
             };
-            if let Some(completion) = failure {
+            if let Some(failure) = failure {
+                let ProviderFailure::Upstream(completion) = failure else {
+                    return self.fail_context_window();
+                };
                 self.record_provider_usage(&completion, "provider_error", "")?;
                 self.record_turn_finalized(&completion, "failed")?;
                 return self
@@ -589,8 +594,8 @@ impl<L: ProviderLauncher> StreamDriver<L> {
             recovery_floor,
         });
         let max_tokens = budget.max_tokens;
-        if let Err(cause) = output_budget::validate_request(context_window, estimated, max_tokens) {
-            self.fail_stream(COMPACTION_OVERFLOW_TERMINAL_CODE, &cause)?;
+        if output_budget::validate_request(context_window, estimated, max_tokens).is_err() {
+            self.fail_context_window()?;
             return Ok(false);
         }
         let model_call_id = Self::model_call_id();
@@ -1134,8 +1139,16 @@ impl<L: ProviderLauncher> StreamDriver<L> {
         }
     }
 
-    /// Go `failTerminalCheckpointSync`.
+    fn fail_context_window(&self) -> Result<(), String> {
+        self.fail_without_checkpoint("resource_exhausted", CONTEXT_OVERFLOW_MESSAGE)
+    }
+
     fn fail_checkpoint_sync(&self, cause: &str) -> Result<(), String> {
+        self.fail_without_checkpoint("checkpoint_sync_error", cause)
+    }
+
+    /// 本地拦截或写入确认失败时，只结算失败轮次，不再发起新的写入确认。
+    fn fail_without_checkpoint(&self, code: &str, cause: &str) -> Result<(), String> {
         self.broker.set_phase(&self.request_id, Phase::Failed);
         if let Some(completion) = self.broker.with(&self.request_id, |s| PendingCompletion {
             conversation_id: s.conversation_id.clone(),
@@ -1145,11 +1158,8 @@ impl<L: ProviderLauncher> StreamDriver<L> {
         }) {
             let _ = self.record_turn_finalized(&completion, "failed");
         }
-        // Go follows the failure with `finishConversationTurn`, releasing the
-        // conversation's owner so what queues behind it advances: that queue
-        // is the service layer's, which is not ported yet.
         self.broker
-            .fail(&self.request_id, "checkpoint_sync_error", cause)
+            .fail(&self.request_id, code, cause)
             .map_err(|error| error.to_string())
     }
 

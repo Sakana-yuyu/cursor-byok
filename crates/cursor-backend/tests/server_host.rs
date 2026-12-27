@@ -129,6 +129,8 @@ async fn bidi_append_waits_for_missing_packets_and_discards_late_retries() {
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum ChatCase {
     Success,
+    ContextTooSmall,
+    WireTooLarge,
     Unauthorized,
     BlobRejected,
     BlobTimeout,
@@ -136,25 +138,40 @@ enum ChatCase {
 
 #[tokio::test]
 async fn grok_build_chat_routes_selected_model_and_completes_after_blob_acks() {
-    check_grok_chat(ChatCase::Success).await;
+    check_grok_chat(ChatCase::Success, 64_000).await;
+}
+
+#[tokio::test]
+async fn grok_build_first_turn_fits_a_32k_window_with_agent_tools() {
+    check_grok_chat(ChatCase::Success, 32_768).await;
+}
+
+#[tokio::test]
+async fn grok_build_tiny_window_rejects_before_provider_call() {
+    check_grok_chat(ChatCase::ContextTooSmall, 8192).await;
+}
+
+#[tokio::test]
+async fn grok_build_rejects_oversized_final_body_before_provider_call() {
+    check_grok_chat(ChatCase::WireTooLarge, 32_768).await;
 }
 
 #[tokio::test]
 async fn grok_build_chat_sanitizes_an_upstream_authentication_error() {
-    check_grok_chat(ChatCase::Unauthorized).await;
+    check_grok_chat(ChatCase::Unauthorized, 64_000).await;
 }
 
 #[tokio::test]
 async fn grok_build_chat_rejects_failed_checkpoint_ack() {
-    check_grok_chat(ChatCase::BlobRejected).await;
+    check_grok_chat(ChatCase::BlobRejected, 64_000).await;
 }
 
 #[tokio::test]
 async fn grok_build_chat_times_out_a_missing_checkpoint_ack() {
-    check_grok_chat(ChatCase::BlobTimeout).await;
+    check_grok_chat(ChatCase::BlobTimeout, 64_000).await;
 }
 
-async fn check_grok_chat(case: ChatCase) {
+async fn check_grok_chat(case: ChatCase, window: u32) {
     use axum::{Router, body::Bytes, http::StatusCode, routing::post};
     use cursor_proto::agent::v1::{
         self as agent, agent_client_message::Message as Client,
@@ -187,11 +204,18 @@ async fn check_grok_chat(case: ChatCase) {
         display_name: "本地验证".into(),
         model_id: "test-upstream".into(),
         reasoning_effort: "high".into(),
-        context_window_tokens: 64000,
+        context_window_tokens: i64::from(window),
         api_key: "local-only".into(),
         tooltip_data: "Local".into(),
         ..Default::default()
     }];
+    if case == ChatCase::WireTooLarge {
+        // 仅最终请求包含的额外参数也必须受上下文上限约束。
+        cfg.model_adapters[0].open_ai_extra_params_enabled = true;
+        cfg.model_adapters[0].open_ai_extra_params_json =
+            serde_json::json!({"metadata":{"data":"sensitive-fake-detail".repeat(5000)}})
+                .to_string();
+    }
     let task = tokio::spawn(async move { axum::serve(listener, upstream).await.unwrap() });
     let root = std::env::temp_dir().join(format!(
         "cursor-chat-{case:?}-{:032x}",
@@ -288,7 +312,25 @@ async fn check_grok_chat(case: ChatCase) {
             break;
         }
     }
-    let body = rx.try_recv().expect("本地渠道应收到请求");
+    if matches!(case, ChatCase::ContextTooSmall | ChatCase::WireTooLarge) {
+        let error = failure.expect("真实超限应返回明确的错误");
+        assert!(!error.to_string().contains("sensitive-fake-detail"));
+        assert_eq!(error["code"], "resource_exhausted", "{error}");
+        assert!(error["message"].as_str().unwrap().contains("上下文"));
+        assert!(rx.try_recv().is_err(), "真实超限不应发送渠道请求");
+        assert_eq!(replies, 0);
+        assert!(host.service().broker().active_requests().is_empty());
+        let usage = host.service().usage().snapshot().unwrap();
+        assert_eq!(usage.totals.provider_calls, 0);
+        assert_eq!(usage.totals.invalid_turns_total, 1);
+        host.stop().await;
+        task.abort();
+        let _ = std::fs::remove_dir_all(root);
+        return;
+    }
+    let body = rx
+        .try_recv()
+        .unwrap_or_else(|_| panic!("本地渠道未收到请求，窗口 {window}，终止状态 {failure:?}"));
     assert_eq!(body["model"], "test-upstream");
     assert_eq!(body["reasoning_effort"], "low");
     assert_eq!(body["stream"], true);
@@ -339,7 +381,7 @@ async fn check_grok_chat(case: ChatCase) {
             .load("local-roundtrip")
             .unwrap()
             .unwrap();
-        assert_eq!(saved.token_details_max_tokens, 64000);
+        assert_eq!(saved.token_details_max_tokens, window);
     } else {
         assert!(!eof, "失败的对话不应以正常 EOF 结束");
         let error = failure.expect("渠道或检查点失败后需发送错误");

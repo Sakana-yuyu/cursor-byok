@@ -119,11 +119,13 @@ pub fn fit_request(request: &mut StreamRequest) -> Result<(), BudgetError> {
             }
         }
     }
-    input += request
-        .tools
-        .iter()
-        .map(|tool| text_tokens(tool))
-        .sum::<i64>();
+    for tool in &request.tools {
+        // 工具描述的源文件带缩进，协议层会紧凑序列化。只改变预估，不改写工具或放宽最终检查。
+        input += match serde_json::from_str::<Value>(tool) {
+            Ok(value) => text_tokens(&go_json::encode(&value)),
+            Err(_) => text_tokens(tool),
+        };
+    }
     let anthropic = request.provider == "anthropic";
     let mut output = request.max_tokens;
     if anthropic {

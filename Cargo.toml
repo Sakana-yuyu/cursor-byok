@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/*"]
 
 [workspace.package]
-version = "1.0.30"
+version = "1.0.31"
 edition = "2024"
 license-file = "LICENSE"
 publish = false

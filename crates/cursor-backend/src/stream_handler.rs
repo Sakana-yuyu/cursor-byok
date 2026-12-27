@@ -123,6 +123,13 @@ pub struct ProviderPass {
     pub pass_count: u32,
 }
 
+/// 区分尚未发送的本地拦截和渠道已经收到的请求。
+#[derive(Debug)]
+pub enum ProviderFailure {
+    ContextWindowExceeded,
+    Upstream(PendingCompletion),
+}
+
 /// What the stream's actor asked others to do, taken by the driver.
 #[derive(Debug, Default)]
 pub struct Requests {
@@ -140,7 +147,7 @@ pub struct Requests {
     /// completes them as Go `completeSuccessfulTurn` does.
     pub complete: Vec<PendingCompletion>,
     /// 渠道异常需独立结算，避免后续的完成消息覆盖错误。
-    pub provider_failure: Option<PendingCompletion>,
+    pub provider_failure: Option<ProviderFailure>,
 }
 
 /// The end of a pass, as far as the actor took it.
@@ -264,23 +271,28 @@ impl Handler<StreamCommand, String> for StreamHandler {
                     }
                     match event {
                         // 渠道返回的错误正文可能包含认证信息，客户端只接收可操作的错误说明。
-                        ProviderEvent::ProviderError(_) => {
-                            let (conversation_id, turn_seq) = self.identity();
+                        ProviderEvent::ProviderError(_) | ProviderEvent::ContextWindowExceeded => {
                             self.broker.with(&self.request_id, |stream| {
                                 stream.provider_active = false;
                                 stream.phase = Phase::Failed;
                             });
+                            let failure = if matches!(event, ProviderEvent::ContextWindowExceeded) {
+                                ProviderFailure::ContextWindowExceeded
+                            } else {
+                                let (conversation_id, turn_seq) = self.identity();
+                                ProviderFailure::Upstream(PendingCompletion {
+                                    conversation_id,
+                                    request_id: self.request_id.clone(),
+                                    turn_seq,
+                                    model_call_id: self.runtime.pass.model_call_id.clone(),
+                                    usage: self.runtime.pass.usage.clone(),
+                                    ..Default::default()
+                                })
+                            };
                             self.requests
                                 .lock()
                                 .unwrap_or_else(|e| e.into_inner())
-                                .provider_failure = Some(PendingCompletion {
-                                conversation_id,
-                                request_id: self.request_id.clone(),
-                                turn_seq,
-                                model_call_id: self.runtime.pass.model_call_id.clone(),
-                                usage: self.runtime.pass.usage.clone(),
-                                ..Default::default()
-                            });
+                                .provider_failure = Some(failure);
                             Ok(())
                         }
                         ProviderEvent::PartialToolCall {

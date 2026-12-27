@@ -15,6 +15,39 @@ import (
 	legacyruntime "cursor/internal/runtime"
 )
 
+func TestToolBudgetCountsOnlySerializedJSON(t *testing.T) {
+	spaces := strings.Repeat(" ", 4096)
+	compact := `{"type":"function","function":{"name":"read","description":"a  b"}}`
+	for _, tc := range []struct {
+		name, tool string
+		over       bool
+	}{
+		{"紧凑描述", compact, false},
+		{"只增加缩进", "{\n" + spaces + compact[1:], false},
+		{"保留描述内空格", strings.Replace(compact, "a  b", spaces, 1), true},
+		{"解析失败仍按原始内容估算", "{x" + spaces + "x}", true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			req := StreamRequest{
+				ContextWindowTokens: 1024, MaxTokens: 128,
+				RequestKnobs: map[string]any{},
+				Tools:        []json.RawMessage{json.RawMessage(tc.tool)},
+			}
+			err := validateContextInput(&req)
+			var overflow *ContextBudgetExceededError
+			if errors.As(err, &overflow) != tc.over || (!tc.over && err != nil) {
+				t.Fatalf("工具描述预检不符，预期超限=%v，结果=%v", tc.over, err)
+			}
+			if !tc.over && req.RequestKnobs["estimated_input_tokens"] != int64(256)+EstimateContextTextTokens(compact) {
+				t.Fatal("缩进不应改变请求估算值")
+			}
+			if string(req.Tools[0]) != tc.tool {
+				t.Fatal("估算不能改写工具描述")
+			}
+		})
+	}
+}
+
 func TestRouterContextBudgetLimitsSurviveMaxMode(t *testing.T) {
 	for _, tc := range []struct {
 		name, model                          string

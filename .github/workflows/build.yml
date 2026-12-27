@@ -226,6 +226,18 @@ jobs:
           if (-not $installer -or $installer.Length -le 0) { throw 'Windows x64 NSIS installer was not produced or is empty' }
           Write-Host "Produced $($installer.FullName)"
 
+      - name: 构建并验证 Rust Windows x64 独立版
+        if: matrix.target == 'windows' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+        shell: pwsh
+        env:
+          CARGO_BUILD_JOBS: '3'
+        run: |
+          # 复用刚完成构建的前端产物，不在原版 ZIP 中混入第二个入口。
+          ./scripts/release/build-rust-windows.ps1 -UseExistingFrontend
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test --release --locked -p cursor-backend --test server_host --test model
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Build Windows arm64 package
         if: matrix.target == 'windows-arm64'
         shell: pwsh
@@ -431,6 +443,16 @@ jobs:
             bin/windows-x64.zip
             bin/cursor-byok-windows-x64-installer.exe
 
+      - name: 上传 Rust Windows x64 独立版及校验文件
+        if: matrix.target == 'windows' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+        uses: actions/upload-artifact@v4
+        with:
+          name: rust-windows-x64
+          if-no-files-found: error
+          path: |
+            bin/release/*/cursor-byok-*-rust-windows-x64.exe
+            bin/release/*/cursor-byok-*-rust-windows-x64.exe.sha256
+
       - name: Upload Windows arm64 artifact
         if: matrix.target == 'windows-arm64'
         uses: actions/upload-artifact@v4
@@ -556,6 +578,12 @@ jobs:
           copy_asset "cursor-byok-${VERSION}-macos-x64.tar.gz" "cursor-byok-${VERSION}-macos-x64.tar.gz"
           copy_asset "macos-arm64.dmg" "cursor-byok-${VERSION}-macos-arm64.dmg"
           copy_asset "macos-x64.dmg" "cursor-byok-${VERSION}-macos-x64.dmg"
+
+          # Rust 独立版只作为发布附件，原版的自动更新清单仍指向原有归档。
+          rust_name="cursor-byok-${VERSION}-rust-windows-x64.exe"
+          copy_asset "$rust_name" "$rust_name"
+          copy_asset "$rust_name.sha256" "$rust_name.sha256"
+          (cd publish && sha256sum "$rust_name" | cmp - "$rust_name.sha256")
 
           go run ./scripts/release manifest \
             -config ./build/config.yml \

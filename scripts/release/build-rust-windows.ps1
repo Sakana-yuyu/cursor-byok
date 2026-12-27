@@ -47,7 +47,8 @@ try {
     if ($hash -ne (Get-FileHash -Algorithm SHA256 -LiteralPath $source.FullName).Hash) {
         throw '复制后的文件校验失败'
     }
-    "$hash  $name" | Set-Content -LiteralPath "$destination.sha256" -Encoding utf8NoBOM
+    # 发布任务在 Linux 上复核完整校验行，固定使用 LF。
+    "$hash  $name`n" | Set-Content -LiteralPath "$destination.sha256" -Encoding utf8NoBOM -NoNewline
     Write-Output "$destination  SHA256 $hash"
 } finally {
     Pop-Location

@@ -68,6 +68,8 @@ pub enum ProviderEvent {
     },
     /// The provider failed; `None` when it gave no reason.
     ProviderError(Option<String>),
+    /// 本地预检拒绝了请求，尚未调用渠道。
+    ContextWindowExceeded,
 }
 
 /// Why an event could not be applied.
@@ -149,6 +151,9 @@ pub fn apply(
         }
         ProviderEvent::ProviderError(cause) => Err(ApplyError::ProviderTerminal(
             cause.unwrap_or_else(|| "provider error".into()),
+        )),
+        ProviderEvent::ContextWindowExceeded => Err(ApplyError::ProviderTerminal(
+            crate::turn_failure::CONTEXT_OVERFLOW_MESSAGE.into(),
         )),
     }
 }

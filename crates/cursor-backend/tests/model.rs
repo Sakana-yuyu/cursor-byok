@@ -597,6 +597,85 @@ fn openai_responses_matches_go() {
 }
 
 #[test]
+fn agent_budget_uses_the_sent_tool_schema_size() {
+    use cursor_backend::model::budget::fit_request;
+    use cursor_backend::model::openai_chat;
+    use cursor_backend::model::types::{Message, StreamRequest};
+    use cursor_backend::prompt_compile::{load_tools, system_prompt};
+    use cursor_proto::agent::v1::AgentMode;
+
+    let (tools, _) = load_tools(AgentMode::Agent, "").unwrap();
+    let system = system_prompt(AgentMode::Agent, "", "本地演示模型").unwrap();
+    let mut request = StreamRequest {
+        model_id: "demo-fast-v1".into(),
+        provider_model_id: "demo-fast-v1".into(),
+        provider: "openai".into(),
+        base_url: "http://127.0.0.1:53972/v1".into(),
+        messages: vec![
+            Message {
+                role: "system".into(),
+                content: system,
+                ..Default::default()
+            },
+            Message {
+                role: "user".into(),
+                content: "local-ui-roundtrip".into(),
+                ..Default::default()
+            },
+        ],
+        tools,
+        context_window_tokens: 32_768,
+        resolved_context_window_tokens: 32_768,
+        output_safety_tokens: 1024,
+        max_tokens: 4096,
+        ..Default::default()
+    };
+    let sent = openai_chat::prepare(&request, "", None).expect("最终协议请求应当在上限内");
+    let body: Value = serde_json::from_str(&sent.body).unwrap();
+    assert!(
+        body["tools"]
+            .as_array()
+            .is_some_and(|tools| !tools.is_empty())
+    );
+    let original_tools = request.tools.clone();
+    fit_request(&mut request).expect("预检不应因工具描述缩进而拒绝已通过协议层检查的请求");
+    assert_eq!(request.context_window_tokens, 32_768);
+    assert_eq!(request.tools, original_tools);
+    let after = openai_chat::prepare(&request, "", None).unwrap();
+    let after: Value = serde_json::from_str(&after.body).unwrap();
+    assert_eq!(after["tools"], body["tools"]);
+}
+
+#[test]
+fn tool_budget_keeps_content_and_rejects_real_overflow() {
+    use cursor_backend::model::budget::{BudgetError, fit_request};
+    use cursor_backend::model::types::StreamRequest;
+
+    let compact = r#"{"type":"function","function":{"name":"read","description":"a  b"}}"#;
+    let spaces = " ".repeat(4096);
+    for (tool, over) in [
+        (compact.to_owned(), false),
+        (compact.replacen('{', &format!("{{\n{spaces}"), 1), false),
+        (compact.replace("a  b", &spaces), true),
+        (format!("{{x{spaces}x}}"), true),
+    ] {
+        let mut request = StreamRequest {
+            context_window_tokens: 1024,
+            max_tokens: 128,
+            tools: vec![tool.clone()],
+            ..Default::default()
+        };
+        let result = fit_request(&mut request);
+        if over {
+            assert!(matches!(result, Err(BudgetError::Exceeded { .. })));
+        } else {
+            assert_eq!(result, Ok(()));
+        }
+        assert_eq!(request.tools, [tool]);
+    }
+}
+
+#[test]
 fn context_budget_matches_go() {
     use cursor_backend::model::budget::fit_request;
     use cursor_backend::model::types::StreamRequest;

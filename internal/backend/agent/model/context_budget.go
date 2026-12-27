@@ -92,7 +92,12 @@ func validateContextInput(req *StreamRequest) error {
 		}
 	}
 	for _, tool := range req.Tools {
-		input += EstimateContextTextTokens(string(tool))
+		// 按 RawMessage 写入请求时的紧凑形式估算，保留字符串内空白。最终请求体仍独立校验。
+		encoded, err := json.Marshal(tool)
+		if err != nil {
+			encoded = tool
+		}
+		input += EstimateContextTextTokens(string(encoded))
 	}
 	output := req.MaxTokens
 	if req.Provider == "anthropic" {

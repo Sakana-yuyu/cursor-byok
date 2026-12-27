@@ -150,6 +150,49 @@ func TestDarwinArchitectureVerification(t *testing.T) {
 	}
 }
 
+func TestRustWindowsReleaseAssets(t *testing.T) {
+	data, err := os.ReadFile(filepath.Join("..", "..", ".github", "workflows", "build.yml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var workflow struct {
+		Jobs map[string]struct {
+			Steps []struct {
+				If   string            `yaml:"if"`
+				Run  string            `yaml:"run"`
+				Uses string            `yaml:"uses"`
+				With map[string]string `yaml:"with"`
+			} `yaml:"steps"`
+		} `yaml:"jobs"`
+	}
+	if err := yaml.Unmarshal(data, &workflow); err != nil {
+		t.Fatal(err)
+	}
+	var built, uploaded, published bool
+	for _, step := range workflow.Jobs["build"].Steps {
+		if strings.Contains(step.Run, "scripts/release/build-rust-windows.ps1") {
+			built = strings.Contains(step.If, "matrix.target == 'windows'") && strings.Contains(step.If, "refs/tags/v")
+		}
+		if strings.HasPrefix(step.Uses, "actions/upload-artifact@") && step.With["name"] == "rust-windows-x64" {
+			uploaded = strings.Contains(step.With["path"], "-rust-windows-x64.exe") && step.With["if-no-files-found"] == "error"
+		}
+	}
+	for _, step := range workflow.Jobs["release"].Steps {
+		if strings.Contains(step.Run, "./scripts/release manifest") {
+			published = strings.Contains(step.Run, "cursor-byok-${VERSION}-rust-windows-x64.exe") &&
+				strings.Contains(step.Run, ".sha256") && strings.Contains(step.Run, "sha256sum")
+		}
+	}
+	if !built || !uploaded || !published {
+		t.Fatalf("Rust 独立包发布缺少环节，构建=%t，上传=%t，核验并发布=%t", built, uploaded, published)
+	}
+	for _, asset := range releaseAssets {
+		if strings.Contains(asset.platform, "rust") || asset.suffix == ".exe" {
+			t.Fatalf("原版自动更新清单不能选择独立程序 %s", asset.platform)
+		}
+	}
+}
+
 func TestMacOSReleaseUsesHostProtocAndAvailableIntelRunner(t *testing.T) {
 	data, err := os.ReadFile(filepath.Join("..", "..", ".github", "workflows", "build.yml"))
 	if err != nil {
