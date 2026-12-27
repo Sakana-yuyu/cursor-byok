@@ -224,16 +224,19 @@ func TestRustWindowsReleaseAssets(t *testing.T) {
 	}
 }
 
-func TestMacOSReleaseChecksArchitectureOnEachHost(t *testing.T) {
+func TestMacOSReleaseChecksBothTargetsOnOneHost(t *testing.T) {
 	data, err := os.ReadFile(filepath.Join("..", "..", ".github", "workflows", "build.yml"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	var workflow struct {
 		Jobs map[string]struct {
-			Needs  yaml.Node                  `yaml:"needs"`
-			RunsOn string                     `yaml:"runs-on"`
-			Steps  []struct{ Run, If string } `yaml:"steps"`
+			Needs  yaml.Node `yaml:"needs"`
+			RunsOn string    `yaml:"runs-on"`
+			Steps  []struct {
+				Run, If, Uses string
+				With          map[string]string `yaml:"with"`
+			} `yaml:"steps"`
 		} `yaml:"jobs"`
 	}
 	if err := yaml.Unmarshal(data, &workflow); err != nil {
@@ -261,33 +264,47 @@ func TestMacOSReleaseChecksArchitectureOnEachHost(t *testing.T) {
 				continue
 			}
 			matched++
-			if entry.Runner != "macos-15" || entry.ProtocAsset != "protoc-29.3-osx-universal_binary.zip" {
-				t.Fatalf("%s 未使用可在两种宿主上运行的编译工具：%+v", entry.Target, entry)
+			if entry.Target != "darwin-both" || entry.Runner != "macos-26" || entry.ProtocAsset != "protoc-29.3-osx-universal_binary.zip" {
+				t.Errorf("两种目标共用 macOS 26 机器和通用 protoc，实际 %+v", entry)
 			}
 		}
 	}
-	if matched != 2 {
-		t.Fatalf("应包含两个 macOS 目标，实际 %d", matched)
+	if matched != 1 {
+		t.Fatalf("一次完整构建只能申请一台 Mac，实际 %d", matched)
 	}
 	build := workflow.Jobs["build"]
 	var deps []string
 	if err := build.Needs.Decode(&deps); err != nil || strings.Join(deps, ",") != "resolve-matrix,verify" {
 		t.Fatalf("构建应依赖矩阵与验证，不能被单独的 Mac 作业阻塞，实际 %v", deps)
 	}
-	if !strings.Contains(build.RunsOn, "github.run_attempt > 1") || !strings.Contains(build.RunsOn, "macos-15-intel") {
+	if !strings.Contains(build.RunsOn, "github.run_attempt > 1") || !strings.Contains(build.RunsOn, "macos-26-intel") {
 		t.Fatal("手动重跑 Mac 作业时应支持更换宿主")
 	}
-	checked := false
+	checked, packaged := false, false
+	uploads := map[string]int{}
 	for _, step := range build.Steps {
 		if strings.Contains(step.Run, "TestDarwinArchitectureVerification") && step.If == "startsWith(matrix.target, 'darwin-')" {
 			checked = true
 		}
-		if strings.Contains(step.Run, "build:darwin:") && !checked {
-			t.Fatal("打包前缺失原生架构校验")
+		if strings.Contains(step.Run, "build:darwin:") {
+			if !checked {
+				t.Fatal("打包前缺失原生架构校验")
+			}
+			packaged = strings.Contains(step.Run, "for ARCH_NAME in amd64 arm64; do") &&
+				strings.Contains(step.Run, "release:build:macos:${ARCH_NAME}") &&
+				strings.Contains(step.Run, "macos-${ARCH_NAME/amd64/x64}")
+		}
+		name := step.With["name"]
+		if (name == "macos-x64" || name == "macos-arm64") && strings.HasPrefix(step.Uses, "actions/upload-artifact@") {
+			expected := "bin/" + name + ".dmg\nbin/release/*/*-" + name + ".tar.gz"
+			if !packaged || step.With["if-no-files-found"] != "error" || strings.TrimSpace(step.With["path"]) != expected {
+				t.Fatalf("未将 %s 的镜像和更新包单独完整上传", name)
+			}
+			uploads[name]++
 		}
 	}
-	if !checked {
-		t.Fatal("macOS 打包作业内应直接调用原生架构校验")
+	if uploads["macos-arm64"] != 1 || uploads["macos-x64"] != 1 {
+		t.Fatalf("两种架构应各有一份独立归档，实际 %v", uploads)
 	}
 }
 

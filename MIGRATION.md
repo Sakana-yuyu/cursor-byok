@@ -25,7 +25,7 @@ pwsh -File ./scripts/release/build-rust-windows.ps1
 
 已针对当前源码重新生成绑定并构建 `frontend/dist` 时，可加 `-UseExistingFrontend`。Cargo 依赖已在本地缓存时可加 `-Offline`。脚本核对版本和前端资源，在 `bin/release/版本号` 输出 EXE 及摘要文件。原版自动升级清单不包含独立版。
 
-推送到 `main` 时，Windows x64 构建会复用前端资源，执行 Rust 桌面打包与模型、服务端回归测试，上传独立的 `rust-windows-x64` 构建产物。两个 macOS 打包任务各自在打包前用原生工具验证架构，Windows 和 Linux 无需等待 Mac。Mac 首次使用 Apple Silicon，若托管机分配失败，可手动重跑失败的任务改用 Intel。两种机器均使用同一版本的通用 protoc。
+推送到 `main` 时，Windows x64 构建会复用前端资源，执行 Rust 桌面打包与模型、服务端回归测试，上传独立的 `rust-windows-x64` 构建产物。macOS 在一台 macOS 26 机器上先用原生工具验证架构，再顺序构建 x64 和 ARM64。两种架构分别上传镜像和更新包，Windows 和 Linux 无需等待 Mac。Mac 首次使用 Apple Silicon，若托管机分配失败，可手动重跑失败的任务改用 Intel。两种机器均使用同一版本的通用 protoc。
 
 ### 发布与重跑
 
