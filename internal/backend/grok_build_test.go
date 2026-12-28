@@ -162,7 +162,9 @@ func TestGrokBuildRejectsInvalidRequests(t *testing.T) {
 	stream := connect.NewClient[agentv1.AgentClientMessage, agentv1.AgentServerMessage](client, grokTestAPI+"/agent.v1.AgentService/Run").CallBidiStream(ctx)
 	defer stream.CloseResponse()
 	defer stream.CloseRequest()
-	if err := stream.Send(&agentv1.AgentClientMessage{}); err != nil {
+	// 服务端可能在首帧写完前就拒绝请求。Connect 此时在 Send 返回包装过的 EOF，
+	// 仍须从 Receive 取得并核对真实的 RPC 错误，不能把断流本身当作拒绝成功。
+	if err := stream.Send(&agentv1.AgentClientMessage{}); err != nil && !errors.Is(err, io.EOF) {
 		t.Fatal(err)
 	}
 	if _, err := stream.Receive(); connect.CodeOf(err) != connect.CodeInvalidArgument {
