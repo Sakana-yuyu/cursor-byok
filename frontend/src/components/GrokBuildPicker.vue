@@ -106,8 +106,10 @@ function keyDown(event) {
 }
 
 onMounted(() => {
+  if (props.menu.trigger) return;
   document.addEventListener("keydown", keyDown);
   root.value?.focus({ preventScroll: true });
+  if (props.menu.showModels) open("models", true);
 });
 onBeforeUnmount(() => {
   clearTimeout(hoverTimer);
@@ -116,7 +118,21 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+  <button
+    v-if="menu.trigger"
+    type="button"
+    class="trigger"
+    :class="{ dark: menu.dark }"
+    aria-label="Grok Build 本地模型"
+    aria-haspopup="menu"
+    :title="automatic ? menu.defaultName : active?.name"
+    @click="choose('open')"
+  >
+    <span>{{ automatic ? menu.defaultName || 'Auto' : active?.name || '重新选模' }}</span>
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+  </button>
   <div
+    v-else
     class="picker"
     :class="{ dark: menu.dark, above: menu.above, leftward: menu.left, expanded: page }"
     @pointerdown.self="choose('dismiss')"
@@ -339,6 +355,25 @@ onBeforeUnmount(() => {
   overflow: hidden;
   background: transparent;
 }
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 0 6px;
+  border: 1px solid #c7d8cd;
+  border-radius: 7px;
+  color: #225637;
+  background: #f1f8f3;
+  font: 500 12px/1.2 "Segoe UI", "Microsoft YaHei", sans-serif;
+  cursor: pointer;
+}
+.trigger.dark { border-color: #385344; background: #20362b; color: #b1e8c6; }
+.trigger:hover { border-color: #32a663; }
+.trigger span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.trigger svg { flex: none; }
 .picker {
   --paper: #fff;
   --ink: #222;

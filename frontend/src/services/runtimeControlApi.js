@@ -19,6 +19,7 @@ import {
   RevokeMCPServerTrust,
 } from "@bindings/cursor/internal/bridge/proxyservice.js";
 import { saveDelegationConfig as saveDelegationConfigBinding, invokeOperation } from "@/services/clientApi";
+import { isTauriRuntime, invokeTauriDesktop } from "@/services/runtimeAdapter";
 
 const DEFAULT_SUPERVISION = {
   enabled: false,
@@ -119,13 +120,15 @@ function normalizeDelegationTaskSnapshot(snapshot) {
 }
 
 export function getDelegationTaskSnapshots() {
-  return invokeOperation("GetDelegationTaskSnapshots", null, () => GetDelegationTaskSnapshots()).then((items) => (
+  const method = "GetDelegationTaskSnapshots";
+  return invokeOperation(method, null, () => isTauriRuntime ? invokeTauriDesktop(method) : GetDelegationTaskSnapshots()).then((items) => (
     Array.isArray(items) ? items.map((item) => normalizeDelegationTaskSnapshot(item)) : []
   ));
 }
 
 export function cancelDelegationTask(taskID) {
-  return invokeOperation("CancelDelegationTask", [taskID], () => CancelDelegationTask(taskID));
+  const method = "CancelDelegationTask";
+  return invokeOperation(method, [taskID], () => isTauriRuntime ? invokeTauriDesktop(method, [taskID]) : CancelDelegationTask(taskID));
 }
 
 export function getMCPRuntimeServers(workspaceRoot = "") {

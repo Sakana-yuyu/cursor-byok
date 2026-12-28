@@ -9,7 +9,7 @@ use serde::Serialize;
 use sha2::{Digest as _, Sha256};
 
 #[cfg(windows)]
-use std::os::windows::process::CommandExt;
+use cursor_grok_windows::request_editor_close as close_editor;
 
 #[cfg(windows)]
 fn from_search_path(search: &std::ffi::OsStr) -> Option<PathBuf> {
@@ -146,23 +146,15 @@ pub fn has_grok_build_profile() -> bool {
 }
 
 /// Returns whether Cursor appears to be currently running.
-pub fn is_cursor_running() -> bool {
+pub fn is_cursor_running(manual: &str) -> bool {
     #[cfg(target_os = "windows")]
     {
-        Command::new("tasklist")
-            .creation_flags(0x08000000)
-            .args(["/FI", "IMAGENAME eq Cursor.exe", "/NH"])
-            .output()
-            .ok()
-            .map(|o| {
-                String::from_utf8_lossy(&o.stdout)
-                    .to_ascii_lowercase()
-                    .contains("cursor.exe")
-            })
-            .unwrap_or(false)
+        resolve_cursor_path(manual)
+            .is_some_and(|path| cursor_grok_windows::has_editor_window(&path))
     }
     #[cfg(not(target_os = "windows"))]
     {
+        let _ = manual;
         Command::new("pgrep")
             .args(["-x", "Cursor"])
             .status()
@@ -174,6 +166,7 @@ pub fn is_cursor_running() -> bool {
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LaunchResult {
+    pub pid: u32,
     pub was_running: bool,
     pub killed: bool,
     pub relaunched: bool,
@@ -214,64 +207,65 @@ pub fn launch_command(
     Ok(cmd)
 }
 
-#[cfg(windows)]
-fn close_editor(path: &Path) -> Result<bool, String> {
-    // 只请求关闭目标安装路径的主窗口。未保存或取消关闭时保留现场。
-    let script = r#"
-        $ErrorActionPreference = 'Stop'
-        $windows = @(Get-Process -Name Cursor -ErrorAction SilentlyContinue |
-            Where-Object { $_.Path -eq $env:BYOK_EDITOR_PATH -and $_.MainWindowHandle -ne 0 })
-        if (!$windows.Count) { exit 2 }
-        foreach ($window in $windows) { if (!$window.CloseMainWindow()) { exit 3 } }
-        foreach ($window in $windows) { if (!$window.WaitForExit(12000)) { exit 4 } }
-    "#;
-    let result = Command::new("powershell.exe")
-        .args(["-NoProfile", "-NonInteractive", "-Command", script])
-        .env("BYOK_EDITOR_PATH", path)
-        .creation_flags(0x08000000)
-        .status()
-        .map_err(|e| format!("无法请求关闭客户端：{e}"))?;
-    match result.code() {
-        Some(0) => Ok(true),
-        Some(2) if !is_cursor_running() => Ok(false),
-        _ => Err("客户端仍在运行，请保存工作并完全退出后再启动。".into()),
-    }
-}
-
 #[cfg(not(windows))]
 fn close_editor(_path: &Path) -> Result<bool, String> {
-    if is_cursor_running() {
+    if is_cursor_running("") {
         return Err("请先保存工作并正常退出客户端，再从助手启动。".into());
     }
     Ok(false)
 }
 
-pub fn launch_cursor(
-    manual: &str,
-    workspace: &str,
-    proxy: Option<(std::net::SocketAddr, &Path)>,
-    restart: bool,
-) -> Result<LaunchResult, String> {
-    let path = resolve_cursor_path(manual).ok_or_else(|| {
+pub fn launch_path(manual: &str) -> Result<PathBuf, String> {
+    resolve_cursor_path(manual).ok_or_else(|| {
         if manual.trim().is_empty() {
-            "未检测到 Cursor 安装路径，请在设置中选择客户端"
+            "未检测到 Cursor 安装路径，请在设置中选择客户端".into()
         } else {
-            "指定的 Cursor 路径无效，请检查安装位置"
+            "指定的 Cursor 路径无效，请检查安装位置".into()
         }
-    })?;
-    let mut cmd = launch_command(&path, workspace, proxy)?;
-    let was_running = restart && close_editor(&path)?;
-    let mut child = cmd.spawn().map_err(|e| format!("启动客户端失败：{e}"))?;
-    std::thread::spawn(move || {
-        let _ = child.wait();
-    });
-    Ok(LaunchResult {
-        was_running,
-        killed: false,
-        relaunched: true,
-        cursor_path: path,
-        details: vec![],
     })
+}
+
+/// 等用户保存和关闭客户端时不持有助手生命周期锁，真正创建进程前再检查退出状态。
+pub struct PreparedLaunch {
+    command: Command,
+    path: PathBuf,
+    was_running: bool,
+}
+
+impl PreparedLaunch {
+    pub fn prepare(
+        path: PathBuf,
+        workspace: &str,
+        proxy: Option<(std::net::SocketAddr, &Path)>,
+        restart: bool,
+    ) -> Result<Self, String> {
+        let command = launch_command(&path, workspace, proxy)?;
+        let was_running = restart && close_editor(&path)?;
+        Ok(Self {
+            command,
+            path,
+            was_running,
+        })
+    }
+
+    pub fn spawn(mut self) -> Result<LaunchResult, String> {
+        let mut child = self
+            .command
+            .spawn()
+            .map_err(|e| format!("启动客户端失败：{e}"))?;
+        let pid = child.id();
+        std::thread::spawn(move || {
+            let _ = child.wait();
+        });
+        Ok(LaunchResult {
+            pid,
+            was_running: self.was_running,
+            killed: false,
+            relaunched: true,
+            cursor_path: self.path,
+            details: vec![],
+        })
+    }
 }
 /// Returns a deterministic, anonymized device ID derived from machine hostname + username.
 pub fn get_device_id() -> String {

@@ -41,13 +41,28 @@ func (c choice) apply(ctx context.Context, now view, models Source) bool {
 }
 
 var mainTitle = regexp.MustCompile(`^Grok Build( [0-9]+(\.[0-9]+){1,3})?$`)
+var getAncestor = user32.NewProc("GetAncestor")
+
+// WebView2 搜索框与选项会把前台临时交给渲染子窗口。只沿父子关系回溯，独立对话框不能代替宿主。
+func rootWindow(h w32.HWND) w32.HWND {
+	if h == 0 {
+		return 0
+	}
+	const gaRoot = 2
+	root, _, _ := getAncestor.Call(uintptr(h), gaRoot)
+	return w32.HWND(root)
+}
+
+func foregroundRoot() w32.HWND {
+	return rootWindow(w32.GetForegroundWindow())
+}
 
 func matchesMainWindow(expected, pid uint32, class, title string) bool {
 	return expected != 0 && expected == pid && class == "Chrome_WidgetWin_1" && mainTitle.MatchString(title)
 }
 
 func foreground(pid uint32) w32.HWND {
-	h := w32.GetForegroundWindow()
+	h := foregroundRoot()
 	var actual uint32
 	if h == 0 {
 		return 0
@@ -108,7 +123,7 @@ func watch(ctx context.Context, h windows.Handle, pid uint32, models Source, mor
 			return
 		case selection = <-button.choices:
 			// 跨进程切换焦点时会短暂没有前台窗口，待焦点稳定后重新验证进程、会话和菜单。
-			for attempt := 0; attempt < 5 && w32.GetForegroundWindow() == 0; attempt++ {
+			for attempt := 0; attempt < 5 && foregroundRoot() == 0; attempt++ {
 				select {
 				case <-ctx.Done():
 					return
@@ -160,7 +175,7 @@ func watch(ctx context.Context, h windows.Handle, pid uint32, models Source, mor
 func (a *automation) inspect(host w32.HWND, models Source) view {
 	bounds := rectangle(w32.GetWindowRect(host))
 	items, ok := a.controls(host, treeDescendants)
-	if !ok || host != w32.GetForegroundWindow() || bounds != rectangle(w32.GetWindowRect(host)) {
+	if !ok || host != foregroundRoot() || bounds != rectangle(w32.GetWindowRect(host)) {
 		return view{}
 	}
 	place, ok := locate(bounds, items)

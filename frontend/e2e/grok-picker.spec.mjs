@@ -8,6 +8,26 @@ const models = ["gpt-6.1-sol", "gpt-6.2-sol", "deepseek-v4.1-flash-1017"].map((n
 }));
 const data = { token: "test-1", left: false, dark: false, above: false, chat: true, current: -1, models };
 
+test("输入框入口在副屏实测尺寸内显示有效模型，点击后可以搜索并选择", async ({ page }) => {
+  await prepare(page, "zh-CN", 183, 24);
+  await page.evaluate((detail) => window.dispatchEvent(new CustomEvent("grok-picker:open", { detail })), {
+    ...data, trigger: true, defaultName: models[1].name,
+  });
+  const button = page.getByRole("button", { name: "Grok Build 本地模型" });
+  await expect(button).toHaveText(models[1].name);
+  await expect(button).toBeVisible();
+  expect(await button.boundingBox()).toEqual({ x: 0, y: 0, width: 183, height: 24 });
+  await button.click();
+  await expectAction(page, "open");
+  await page.setViewportSize({ width: 496, height: 362 });
+  await open(page, { token: "after-click", left: true, dark: true, showModels: true });
+  await expect(page.getByRole("textbox")).toBeFocused();
+  await expect(page.getByRole("menuitemradio")).toHaveCount(4);
+  await page.getByRole("textbox").fill("deepseek");
+  await page.getByRole("textbox").press("Enter");
+  await expectAction(page, "model", 2, -1, "after-click");
+});
+
 async function open(page, options = {}) {
   await page.evaluate((detail) => window.dispatchEvent(new CustomEvent("grok-picker:open", { detail })), { ...data, ...options });
   await expect(page.locator(".primary")).toBeVisible();

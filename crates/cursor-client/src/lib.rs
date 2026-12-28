@@ -9,6 +9,7 @@ use std::collections::HashMap;
 use std::fs;
 use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, RwLock};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -95,6 +96,8 @@ pub struct ClientService {
     proxy_listen_addr: RwLock<String>,
     service_last_error: RwLock<String>,
     lifecycle: tokio::sync::Mutex<()>,
+    launching: tokio::sync::Mutex<()>,
+    quitting: AtomicBool,
     installation: cursorcapabilities::CursorCapabilities,
     net_proxy: Arc<NetProxyResolver>,
     mirror: Arc<MirrorRecorder>,
@@ -166,6 +169,8 @@ impl ClientService {
             ca_error: RwLock::new(ca_err),
             proxy: Mutex::new(None),
             lifecycle: tokio::sync::Mutex::new(()),
+            launching: tokio::sync::Mutex::new(()),
+            quitting: AtomicBool::new(false),
             installation: cursorcapabilities::scan(),
             net_proxy,
             mirror,
@@ -195,14 +200,22 @@ impl ClientService {
         &self.backend
     }
 
+    fn proxy_running(&self) -> bool {
+        self.proxy
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .is_some()
+    }
+
+    /// 对话选模轮询只需判断本地服务，不重复探测安装目录和系统代理。
+    pub fn service_running(&self) -> bool {
+        self.backend.is_running() && self.proxy_running()
+    }
+
     pub fn get_state(&self) -> ProxyState {
         let cfg = self.configs.current();
         let backend_running = self.backend.is_running();
-        let proxy_running = self
-            .proxy
-            .lock()
-            .unwrap_or_else(|e| e.into_inner())
-            .is_some();
+        let proxy_running = self.proxy_running();
         let proxy_addr = self
             .proxy_listen_addr
             .read()
@@ -247,8 +260,24 @@ impl ClientService {
         }
     }
 
+    pub fn begin_shutdown(&self) {
+        self.quitting.store(true, Ordering::Release);
+    }
+
+    pub fn is_quitting(&self) -> bool {
+        self.quitting.load(Ordering::Acquire)
+    }
+
+    fn check_active(&self) -> Result<(), String> {
+        if self.is_quitting() {
+            return Err("助手正在退出，已取消启动".into());
+        }
+        Ok(())
+    }
+
     pub async fn start_proxy(&self) -> Result<ProxyState, String> {
         let _guard = self.lifecycle.lock().await;
+        self.check_active()?;
         // 代理端口失败时后端已经回滚。保留整次启动的结果，供首页刷新或切换语言后显示。
         let result = self.ensure_started().await;
         *self
@@ -339,13 +368,15 @@ impl ClientService {
         manual: String,
         restart: bool,
     ) -> Result<cursor::LaunchResult, String> {
-        let _guard = self.lifecycle.lock().await;
-        let state = self.get_state();
+        self.check_active()?;
+        let _launch = self
+            .launching
+            .try_lock()
+            .map_err(|_| "客户端正在启动，请稍候")?;
+        let path = cursor::launch_path(&manual)?;
         let local = self.configs.routes_locally();
-        if local && !state.service_running {
-            return Err("请先启动本地服务，再从助手启动客户端".into());
-        }
         let addr = if local {
+            let state = self.start_proxy().await?;
             Some(
                 state
                     .proxy_listen_addr
@@ -356,16 +387,27 @@ impl ClientService {
             None
         };
         let ca = self.app_home.join("ca.crt");
-        tokio::task::spawn_blocking(move || {
-            cursor::launch_cursor(
-                &manual,
+        self.check_active()?;
+        let prepared = tokio::task::spawn_blocking(move || {
+            cursor::PreparedLaunch::prepare(
+                path,
                 &workspace,
                 addr.map(|a| (a, ca.as_path())),
                 restart,
             )
         })
         .await
-        .map_err(|e| e.to_string())?
+        .map_err(|e| e.to_string())??;
+        let _guard = self.lifecycle.lock().await;
+        self.check_active()?;
+        let state = self.get_state();
+        if local != self.configs.routes_locally()
+            || addr
+                .is_some_and(|a| !state.service_running || state.proxy_listen_addr != a.to_string())
+        {
+            return Err("启动期间连接设置已改变，请重新启动客户端".into());
+        }
+        prepared.spawn()
     }
     pub fn mirror_capture_status(&self) -> MirrorCaptureStatus {
         self.mirror.status()
@@ -742,6 +784,15 @@ impl ClientService {
             }
 
             // Delegation
+            "GetDelegationTaskSnapshots" => {
+                let mut tasks = self.backend.service().delegation_task_snapshots();
+                // 调度器按入队先后返回，首页只显示最近几项。
+                tasks.reverse();
+                to_val(tasks)
+            }
+            "CancelDelegationTask" => {
+                to_val(self.backend.service().cancel_delegation_task(&arg_str(0)))
+            }
             "GetDelegationConfig" => to_val(self.configs.get_delegation_config()),
             "SaveDelegationConfig" => {
                 let d: DelegationConfig =
@@ -948,11 +999,14 @@ impl ClientService {
                     .map(|p| p.to_string_lossy().into_owned())
                     .unwrap_or_default(),
             ),
-            "IsCursorRunning" => to_val(
-                tokio::task::spawn_blocking(cursor::is_cursor_running)
-                    .await
-                    .map_err(|e| e.to_string())?,
-            ),
+            "IsCursorRunning" => {
+                let manual = arg_str(0);
+                to_val(
+                    tokio::task::spawn_blocking(move || cursor::is_cursor_running(&manual))
+                        .await
+                        .map_err(|e| e.to_string())?,
+                )
+            }
             "LaunchCursor" | "RestartCursor" => to_val(
                 self.launch(arg_str(0), arg_str(1), method == "RestartCursor")
                     .await?,

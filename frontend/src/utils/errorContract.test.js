@@ -58,6 +58,13 @@ test("启动本地服务时识别两端的端口冲突，不把地址或端口�
       assert.ok(err.userMessage.includes(addr));
       assert.match(err.userMessage, /释放.*端口/);
       assert.equal(serviceErrorMessage(raw), err.userMessage);
+      for (const operation of ["LaunchCursor", "RestartCursor"]) {
+        for (const prefix of ["", "启动 Cursor 失败: 启动本地代理失败: "]) {
+          const launch = normalizeClientError(prefix + raw, { operation });
+          assert.equal(launch.code, "local_address_in_use");
+          assert.equal(launch.userMessage, err.userMessage);
+        }
+      }
       assert.notEqual(normalizeClientError(raw, { operation: "TestModel" }).code, err.code);
     }
   }

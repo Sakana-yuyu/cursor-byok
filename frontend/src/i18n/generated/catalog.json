@@ -3222,7 +3222,7 @@
         },
         {
           "file": "src/services/clientApi.js",
-          "line": 672,
+          "line": 678,
           "column": 66
         }
       ]
@@ -4124,7 +4124,7 @@
       "refs": [
         {
           "file": "src/services/runtimeAdapter.js",
-          "line": 151,
+          "line": 163,
           "column": 26
         }
       ]
@@ -4537,8 +4537,8 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 463,
-          "column": 15
+          "line": 464,
+          "column": 1
         }
       ]
     },
@@ -4992,8 +4992,8 @@
       "refs": [
         {
           "file": "src/components/GrokBuildProfileSwitch.vue",
-          "line": 83,
-          "column": 1
+          "line": 82,
+          "column": 9
         }
       ]
     },
@@ -5505,12 +5505,12 @@
       "refs": [
         {
           "file": "src/components/GrokBuildPicker.vue",
-          "line": 209,
+          "line": 225,
           "column": 9
         },
         {
           "file": "src/components/GrokBuildPicker.vue",
-          "line": 213,
+          "line": 229,
           "column": 15
         }
       ]
@@ -5599,7 +5599,7 @@
         },
         {
           "file": "src/services/clientApi.js",
-          "line": 505,
+          "line": 508,
           "column": 99
         }
       ]
@@ -6298,8 +6298,8 @@
         },
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 580,
-          "column": 11
+          "line": 581,
+          "column": 1
         }
       ]
     },
@@ -6777,8 +6777,8 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 758,
-          "column": 13
+          "line": 759,
+          "column": 1
         }
       ]
     },
@@ -7716,8 +7716,8 @@
       "refs": [
         {
           "file": "src/components/GrokBuildPicker.vue",
-          "line": 296,
-          "column": 13
+          "line": 313,
+          "column": 1
         }
       ]
     },
@@ -8033,7 +8033,7 @@
       "refs": [
         {
           "file": "src/components/GrokBuildPicker.vue",
-          "line": 155,
+          "line": 171,
           "column": 7
         }
       ]
@@ -8162,7 +8162,7 @@
         },
         {
           "file": "src/services/clientApi.js",
-          "line": 387,
+          "line": 390,
           "column": 24
         }
       ]
@@ -8227,8 +8227,8 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 611,
-          "column": 17
+          "line": 612,
+          "column": 1
         }
       ]
     },
@@ -8517,7 +8517,7 @@
         },
         {
           "file": "src/services/clientApi.js",
-          "line": 593,
+          "line": 596,
           "column": 128
         }
       ]
@@ -10214,8 +10214,8 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 563,
-          "column": 67
+          "line": 564,
+          "column": 1
         }
       ]
     },
@@ -13992,7 +13992,12 @@
       "refs": [
         {
           "file": "src/components/GrokBuildPicker.vue",
-          "line": 175,
+          "line": 131,
+          "column": 14
+        },
+        {
+          "file": "src/components/GrokBuildPicker.vue",
+          "line": 191,
           "column": 13
         }
       ]
@@ -14824,8 +14829,8 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 732,
-          "column": 11
+          "line": 733,
+          "column": 1
         }
       ]
     },
@@ -15183,7 +15188,7 @@
       "refs": [
         {
           "file": "src/services/clientApi.js",
-          "line": 199,
+          "line": 202,
           "column": 37
         }
       ]
@@ -15224,12 +15229,12 @@
       "refs": [
         {
           "file": "src/components/GrokBuildPicker.vue",
-          "line": 233,
+          "line": 249,
           "column": 13
         },
         {
           "file": "src/components/GrokBuildPicker.vue",
-          "line": 234,
+          "line": 250,
           "column": 13
         }
       ]
@@ -16910,8 +16915,8 @@
       "refs": [
         {
           "file": "src/components/GrokBuildProfileSwitch.vue",
-          "line": 89,
-          "column": 1
+          "line": 88,
+          "column": 9
         }
       ]
     },
@@ -18529,8 +18534,8 @@
       "refs": [
         {
           "file": "src/components/GrokBuildProfileSwitch.vue",
-          "line": 119,
-          "column": 1
+          "line": 118,
+          "column": 7
         }
       ]
     },
@@ -18915,8 +18920,8 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 560,
-          "column": 76
+          "line": 561,
+          "column": 1
         }
       ]
     },
@@ -20533,8 +20538,8 @@
         },
         {
           "file": "src/views/Home.vue",
-          "line": 469,
-          "column": 15
+          "line": 470,
+          "column": 1
         }
       ]
     },
@@ -20760,12 +20765,12 @@
       "refs": [
         {
           "file": "src/components/GrokBuildPicker.vue",
-          "line": 191,
+          "line": 207,
           "column": 15
         },
         {
           "file": "src/components/GrokBuildPicker.vue",
-          "line": 205,
+          "line": 221,
           "column": 20
         }
       ]
@@ -20864,12 +20869,12 @@
         },
         {
           "file": "src/components/GrokBuildPicker.vue",
-          "line": 171,
+          "line": 187,
           "column": 15
         },
         {
           "file": "src/components/GrokBuildPicker.vue",
-          "line": 205,
+          "line": 221,
           "column": 20
         },
         {
@@ -21617,8 +21622,8 @@
       "refs": [
         {
           "file": "src/components/GrokBuildPicker.vue",
-          "line": 306,
-          "column": 11
+          "line": 323,
+          "column": 1
         }
       ]
     },
@@ -23873,8 +23878,8 @@
       "refs": [
         {
           "file": "src/components/GrokBuildProfileSwitch.vue",
-          "line": 76,
-          "column": 1
+          "line": 75,
+          "column": 52
         },
         {
           "file": "src/components/GrokBuildProfileSwitch.vue",
@@ -23902,8 +23907,8 @@
       "refs": [
         {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
-          "line": 619,
-          "column": 17
+          "line": 620,
+          "column": 1
         }
       ]
     },
@@ -23914,7 +23919,7 @@
       "refs": [
         {
           "file": "src/components/GrokBuildPicker.vue",
-          "line": 239,
+          "line": 255,
           "column": 13
         }
       ]
@@ -24407,14 +24412,19 @@
           "column": 11
         },
         {
+          "file": "src/components/GrokBuildPicker.vue",
+          "line": 126,
+          "column": 5
+        },
+        {
           "file": "src/components/settings/categories/CursorServiceSettings.vue",
           "line": 682,
           "column": 9
         },
         {
           "file": "src/views/Home.vue",
-          "line": 457,
-          "column": 58
+          "line": 458,
+          "column": 1
         }
       ]
     },

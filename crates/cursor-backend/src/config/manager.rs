@@ -1,6 +1,7 @@
 //! Hot-reloading configuration manager (Go `internal/backend/server/config/manager.go`).
 
-use std::collections::VecDeque;
+use cursor_core::runtime::GrokBuildChoice;
+use std::collections::{HashMap, VecDeque};
 use std::fs;
 use std::path::Path;
 use std::sync::{Arc, Mutex, RwLock};
@@ -33,6 +34,8 @@ fn file_stamp(path: &Path) -> Option<FileStamp> {
 /// Thread-safe, hot-reloading view over `config.yaml`.
 pub struct ConfigManager {
     store: Option<Store>,
+    pub(super) writes: Mutex<()>,
+    pub(super) grok_chats: Mutex<HashMap<(String, String), GrokBuildChoice>>,
     current: RwLock<Config>,
     last_stamp: Mutex<Option<FileStamp>>,
     subscribers: Mutex<Vec<Subscriber>>,
@@ -55,6 +58,8 @@ impl ConfigManager {
         let stamp = file_stamp(store.path());
         Ok(Self {
             store: Some(store),
+            writes: Mutex::default(),
+            grok_chats: Mutex::default(),
             current: RwLock::new(cfg),
             last_stamp: Mutex::new(stamp),
             subscribers: Mutex::new(Vec::new()),
@@ -67,6 +72,8 @@ impl ConfigManager {
     pub fn in_memory(config: Config) -> Self {
         Self {
             store: None,
+            writes: Mutex::default(),
+            grok_chats: Mutex::default(),
             current: RwLock::new(config),
             last_stamp: Mutex::new(None),
             subscribers: Mutex::new(Vec::new()),
@@ -89,6 +96,7 @@ impl ConfigManager {
         let Some(store) = self.store.as_ref() else {
             return Ok(self.current());
         };
+        let _guard = self.writes.lock().unwrap_or_else(|e| e.into_inner());
         let cfg = store.load()?;
         let stamp = file_stamp(store.path());
         *self.current.write().unwrap_or_else(|e| e.into_inner()) = cfg.clone();
@@ -98,6 +106,29 @@ impl ConfigManager {
 
     /// Normalizes, persists, and broadcasts a new configuration.
     pub fn save(&self, config: &Config) -> Result<Config, ConfigError> {
+        let guard = self.writes.lock().unwrap_or_else(|e| e.into_inner());
+        let saved = self.save_locked(config)?;
+        drop(guard);
+        self.notify(&saved);
+        Ok(saved)
+    }
+
+    // 对话菜单只更新对应资料的默认渠道，和普通保存、热重载共用写锁。
+    pub(super) fn snapshot_locked(&self) -> Option<Config> {
+        if self.store.as_ref().is_some_and(|store| {
+            *self.last_stamp.lock().unwrap_or_else(|e| e.into_inner()) != file_stamp(store.path())
+        }) {
+            return None;
+        }
+        Some(
+            self.current
+                .read()
+                .unwrap_or_else(|e| e.into_inner())
+                .clone(),
+        )
+    }
+
+    pub(super) fn save_locked(&self, config: &Config) -> Result<Config, ConfigError> {
         let saved = match self.store.as_ref() {
             Some(store) => {
                 let normalized = store.save(config)?;
@@ -108,7 +139,6 @@ impl ConfigManager {
             None => super::normalize(config)?,
         };
         *self.current.write().unwrap_or_else(|e| e.into_inner()) = saved.clone();
-        self.notify(&saved);
         Ok(saved)
     }
 
@@ -222,6 +252,7 @@ impl ConfigManager {
         let Some(store) = self.store.as_ref() else {
             return;
         };
+        let guard = self.writes.lock().unwrap_or_else(|e| e.into_inner());
         let stamp = file_stamp(store.path());
         {
             let last = self.last_stamp.lock().unwrap_or_else(|e| e.into_inner());
@@ -232,11 +263,12 @@ impl ConfigManager {
         if let Ok(reloaded) = store.load() {
             *self.current.write().unwrap_or_else(|e| e.into_inner()) = reloaded.clone();
             *self.last_stamp.lock().unwrap_or_else(|e| e.into_inner()) = stamp;
+            drop(guard);
             self.notify(&reloaded);
         }
     }
 
-    fn notify(&self, config: &Config) {
+    pub(super) fn notify(&self, config: &Config) {
         let listeners: Vec<Subscriber> = self
             .subscribers
             .lock()

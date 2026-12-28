@@ -2,6 +2,21 @@ use cursor_client::ClientService;
 use serde_json::json;
 
 #[tokio::test]
+async fn home_delegation_poll_and_cancel_work_before_start() {
+    let dir = std::env::temp_dir().join(format!("cursor-home-tasks-{}", std::process::id()));
+    let client = ClientService::new(&dir).unwrap();
+    let tasks = client.invoke("GetDelegationTaskSnapshots", vec![]).await;
+    assert_eq!(tasks.unwrap(), json!([]));
+    let canceled = client
+        .invoke("CancelDelegationTask", vec![json!("unknown")])
+        .await;
+    assert_eq!(canceled.unwrap(), json!(false));
+    assert!(!client.service_running());
+    drop(client);
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+#[tokio::test]
 async fn live_usage_reaches_home_range_chart_and_request_details_before_shutdown() {
     let root = std::env::temp_dir().join(format!("cursor-live-usage-{}", std::process::id()));
     let client = ClientService::new(&root).unwrap();
@@ -200,6 +215,50 @@ async fn saving_other_preferences_keeps_explicit_tab_destination() {
         .await
         .unwrap();
     assert!(client.load_user_config().tab_server.base_url.is_empty());
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[tokio::test]
+async fn launch_starts_local_services_and_shutdown_releases_both_ports() {
+    use std::net::TcpListener;
+    let dir = std::env::temp_dir().join(format!("cursor-quit-{}", std::process::id()));
+    let client = ClientService::new(&dir).unwrap();
+    let mut cfg = client.load_user_config();
+    let backend = TcpListener::bind("127.0.0.1:0").unwrap();
+    let proxy = TcpListener::bind("127.0.0.1:0").unwrap();
+    cfg.backend_listen_addr = backend.local_addr().unwrap().to_string();
+    cfg.proxy_listen_addr = proxy.local_addr().unwrap().to_string();
+    client.save_user_config(cfg.clone()).unwrap();
+    // 用无效可执行文件检验启动前的就绪检查，不能真的启动本机编辑器。
+    let target = dir.join("Cursor.exe");
+    std::fs::write(&target, b"not executable").unwrap();
+    let args = vec![json!(""), json!(target)];
+    drop(backend);
+    let err = client
+        .invoke("LaunchCursor", args.clone())
+        .await
+        .unwrap_err();
+    assert!(err.contains("已被占用"), "{err}");
+    assert!(!client.get_state().backend_running);
+    drop(proxy);
+    assert!(client.invoke("LaunchCursor", args.clone()).await.is_err());
+    assert!(client.get_state().service_running);
+    let pending = std::net::TcpStream::connect(&cfg.proxy_listen_addr).unwrap();
+    client.begin_shutdown();
+    assert!(
+        client
+            .invoke("LaunchCursor", args)
+            .await
+            .unwrap_err()
+            .contains("退出")
+    );
+    assert!(client.start_proxy().await.is_err());
+    client.stop_proxy().await.unwrap();
+    drop(pending);
+    assert!(!client.get_state().service_running);
+    drop(TcpListener::bind(&cfg.backend_listen_addr).unwrap());
+    drop(TcpListener::bind(&cfg.proxy_listen_addr).unwrap());
+    drop(client);
     std::fs::remove_dir_all(dir).unwrap();
 }
 

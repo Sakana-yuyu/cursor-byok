@@ -197,6 +197,7 @@ func Run(resources EmbeddedResources) error {
 	app := application.New(application.Options{
 		Name:        appName,
 		Description: appName,
+		Transport:   &desktopTransport{application.NewHTTPTransport()},
 		Services: []application.Service{
 			application.NewService(proxyService),
 			application.NewService(metricsService),
@@ -338,7 +339,7 @@ func Run(resources EmbeddedResources) error {
 	windowService.SetMainWindow(window)
 	quitting := false
 	window.RegisterHook(events.Common.WindowClosing, func(e *application.WindowEvent) {
-		if quitting {
+		if quitting || app.Context().Err() != nil {
 			return
 		}
 		if windowService.GetMainWindowCloseAction() == "quit" {
@@ -395,7 +396,7 @@ func Run(resources EmbeddedResources) error {
 	})
 	menu.AddSeparator()
 	quitItem := menu.Add(i18n.T(i18n.DefaultLocale, "tray.quit")).OnClick(func(ctx *application.Context) {
-		proxyService.ShutdownForQuit()
+		// 先取消应用上下文，所有退出入口统一由 OnShutdown 停服和还原设置。
 		app.Quit()
 	})
 

@@ -169,6 +169,9 @@ func (m *Manager) checkNow(manual bool) {
 	defer cancel()
 
 	info, err := m.fetchUpdateInfo(ctx)
+	if m.ctx.Err() != nil {
+		return
+	}
 	if err != nil {
 		logger.Errorf("检查更新失败: %v", err)
 		m.setState(StateError, nil, "")
@@ -188,6 +191,13 @@ func (m *Manager) checkNow(manual bool) {
 	downloadCtx, downloadCancel := context.WithTimeout(m.ctx, downloadTimeout)
 	defer downloadCancel()
 	archivePath, err := m.downloadUpdate(downloadCtx, info)
+	if m.ctx.Err() != nil {
+		// 退出与下载完成可能同时发生，尚未交给安装流程的临时包由本次请求回收。
+		if err == nil && archivePath != "" {
+			_ = os.Remove(archivePath)
+		}
+		return
+	}
 	if err != nil {
 		logger.Errorf("下载更新失败: %v", err)
 		m.setState(StateError, info, "")

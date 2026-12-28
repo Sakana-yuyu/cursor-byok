@@ -869,8 +869,8 @@ func (s *WindowService) DetectCursorPath(manualPath string) string {
 	case "windows":
 		// 优先解析 PATH 中 cursor 启动脚本指向的真实 Cursor.exe（跳过 .cmd/.bat 本身，
 		// 直接执行会弹 cmd 窗口）。解析不到再回退常规安装路径。
-		if path := findCursorExecutableOnPath(); path != "" {
-			candidates = append(candidates, path)
+		if path := validExecutablePath(findCursorExecutableOnPath()); path != "" {
+			return path
 		}
 		candidates = append(candidates,
 			filepath.Join(os.Getenv("LOCALAPPDATA"), "Programs", "Cursor", "Cursor.exe"),
@@ -880,7 +880,6 @@ func (s *WindowService) DetectCursorPath(manualPath string) string {
 			filepath.Join(os.Getenv("PROGRAMFILES(X86)"), "Cursor", "Cursor.exe"),
 			filepath.Join(os.Getenv("ProgramW6432"), "Cursor", "Cursor.exe"),
 		)
-		candidates = append(candidates, cursorRegistryCandidates()...)
 	case "darwin":
 		candidates = append(candidates, "/Applications/Cursor.app/Contents/MacOS/Cursor")
 	case "linux":
@@ -894,6 +893,12 @@ func (s *WindowService) DetectCursorPath(manualPath string) string {
 		)
 	}
 	for _, candidate := range candidates {
+		if path := validExecutablePath(candidate); path != "" {
+			return path
+		}
+	}
+	// 只有常用位置都不存在时才查询注册表，避免每次刷新状态都启动三个 reg 进程。
+	for _, candidate := range cursorRegistryCandidates() {
 		if path := validExecutablePath(candidate); path != "" {
 			return path
 		}
@@ -956,7 +961,7 @@ func (s *WindowService) RestartCursor(workspaceDir, manualPath string) (CursorRe
 	if cursor.HasGrokBuildProfile() || hasGrokBuildEngine(cursorPath) {
 		editor = "Grok Build"
 	}
-	wasRunning := client.IsCursorProcessRunning()
+	wasRunning := cursorRunningAt(cursorPath)
 	result.WasRunning = wasRunning
 	if wasRunning {
 		appendDetail("正在请求关闭 " + editor)
@@ -969,12 +974,12 @@ func (s *WindowService) RestartCursor(workspaceDir, manualPath string) (CursorRe
 		// 轮询等待 Cursor 完全退出，避免在新进程启动前旧进程仍占用资源。
 		deadline := time.Now().Add(cursorRestartKillTimeout)
 		for time.Now().Before(deadline) {
-			if !client.IsCursorProcessRunning() {
+			if !cursorRunningAt(cursorPath) {
 				break
 			}
 			time.Sleep(300 * time.Millisecond)
 		}
-		if client.IsCursorProcessRunning() {
+		if cursorRunningAt(cursorPath) {
 			logger.Errorf("restart cursor: cursor still running after %s", cursorRestartKillTimeout)
 			result.Details = details
 			return result, fmt.Errorf("%s 未能在 %s 内退出，请检查未保存的工作并手动退出后重试", editor, cursorRestartKillTimeout)
@@ -1001,6 +1006,6 @@ func (s *WindowService) RestartCursor(workspaceDir, manualPath string) (CursorRe
 
 // IsCursorRunning 探测 Cursor 进程是否正在运行。供前端在恢复官方登录态等
 // 「完全退出后重新打开才生效」的场景，决定是否需要引导用户重启 Cursor。
-func (s *WindowService) IsCursorRunning() bool {
-	return client.IsCursorProcessRunning()
+func (s *WindowService) IsCursorRunning(manualPath string) bool {
+	return cursorRunningAt(s.DetectCursorPath(manualPath))
 }

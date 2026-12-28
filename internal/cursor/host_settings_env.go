@@ -111,8 +111,9 @@ func SetSystemNodeExtraCACerts(caCertPath string) error {
 	applied := hostEnvValue{Present: true, Value: caCertPath}
 	prepareEnv(process, &s.Process, applied)
 	userApplied := applied
+	var user hostEnvValue
 	if hostEnv.HasUser() {
-		user, err := hostEnv.LookupUser()
+		user, err = hostEnv.LookupUser()
 		if err != nil {
 			return err
 		}
@@ -123,12 +124,13 @@ func SetSystemNodeExtraCACerts(caCertPath string) error {
 	if err := writeHostJSON(envSnapshotPath(path), s); err != nil {
 		return fmt.Errorf("保存环境接管快照失败: %w", err)
 	}
-	if !s.Process.Released {
+	// 继承的值可能已经一致，保留首次快照，但不重复写入或通知桌面。
+	if !s.Process.Released && process != applied {
 		if err := hostEnv.WriteProcess(applied); err != nil {
 			return err
 		}
 	}
-	if s.User != nil && !s.User.Released {
+	if s.User != nil && !s.User.Released && user != userApplied {
 		if err := hostEnv.WriteUser(userApplied); err != nil {
 			return err
 		}
@@ -156,7 +158,7 @@ func ClearSystemNodeExtraCACerts() error {
 	}
 	var errs []error
 	process, err := hostEnv.LookupProcess()
-	if err == nil && envOwned(process, s.Process) {
+	if err == nil && process != s.Process.Original && envOwned(process, s.Process) {
 		err = hostEnv.WriteProcess(s.Process.Original)
 	}
 	if err != nil {
@@ -164,7 +166,7 @@ func ClearSystemNodeExtraCACerts() error {
 	}
 	if s.User != nil {
 		user, err := hostEnv.LookupUser()
-		if err == nil && envOwned(user, s.User) {
+		if err == nil && user != s.User.Original && envOwned(user, s.User) {
 			err = hostEnv.WriteUser(s.User.Original)
 		}
 		if err != nil {

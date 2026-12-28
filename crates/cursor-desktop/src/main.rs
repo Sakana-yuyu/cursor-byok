@@ -3,6 +3,9 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![forbid(unsafe_code)]
 
+#[cfg(windows)]
+mod grok_picker;
+
 use std::path::PathBuf;
 use std::process::Command;
 use std::sync::Arc;
@@ -16,6 +19,8 @@ use tauri::{
 };
 
 struct DesktopState {
+    #[cfg(windows)]
+    picker: grok_picker::Picker,
     client: Arc<ClientService>,
     editor_context: std::sync::Mutex<Value>,
 }
@@ -34,6 +39,11 @@ fn open_system_target(target: &str) -> Result<(), String> {
         .map_err(|e| e.to_string())
 }
 
+// 仅通知一次。配置由有权限的窗口自行刷新，避免把渠道凭据广播给选模窗口。
+fn notify_config_changed(app: &tauri::AppHandle) {
+    let _ = app.emit("user-config:changed", true);
+}
+
 #[tauri::command]
 async fn invoke_desktop_method(
     app: tauri::AppHandle,
@@ -42,6 +52,17 @@ async fn invoke_desktop_method(
     method: String,
     args: Vec<Value>,
 ) -> Result<Value, String> {
+    #[cfg(windows)]
+    if window.label().starts_with("grok-picker-") {
+        if method == "GrokPickerAction" {
+            return state
+                .picker
+                .action(window.label(), args.first().unwrap_or(&Value::Null));
+        }
+        if method != "OpenModelConfigWindow" {
+            return Err("选模窗口不支持此操作".into());
+        }
+    }
     // 原生操作必须作用于调用窗口，子窗口不能关闭、移动或最小化主窗口。
     let action = match method.as_str() {
         "WindowMinimise" => Some(window.minimize()),
@@ -72,6 +93,7 @@ async fn invoke_desktop_method(
     }
     match method.as_str() {
         "CloseApplication" => {
+            state.client.begin_shutdown();
             app.exit(0);
             return Ok(json!({ "ok": true }));
         }
@@ -195,13 +217,21 @@ async fn invoke_desktop_method(
         _ => {}
     }
 
-    let result = state.client.invoke(&method, args).await?;
+    let result = state.client.invoke(&method, args).await;
+    if matches!(method.as_str(), "LaunchCursor" | "RestartCursor") {
+        let _ = app.emit("proxy:state", state.client.get_state());
+        #[cfg(windows)]
+        if let Ok(launch) = &result {
+            state.picker.launch(&app, &state.client, launch);
+        }
+    }
+    let result = result?;
     match method.as_str() {
         "StartProxy" | "StopProxy" | "RepairProxySettings" => {
             let _ = app.emit("proxy:state", state.client.get_state());
         }
         "SaveUserConfig" | "ExecuteConfigProfileApply" => {
-            let _ = app.emit("user-config:changed", &result);
+            notify_config_changed(&app);
         }
         "TestModelAdapter" => {
             let _ = app.emit("model-adapter-test:updated", &result);
@@ -248,6 +278,8 @@ fn main() {
 
     let app = tauri::Builder::default()
         .manage(DesktopState {
+            #[cfg(windows)]
+            picker: grok_picker::Picker::default(),
             client,
             editor_context: std::sync::Mutex::new(Value::Null),
         })
@@ -256,9 +288,14 @@ fn main() {
                 && let tauri::WindowEvent::CloseRequested { api, .. } = event
             {
                 let settings = client_for_window.load_desktop_settings();
-                if settings.close_action.eq_ignore_ascii_case("tray") {
+                if !client_for_window.is_quitting() {
                     api.prevent_close();
-                    let _ = window.hide();
+                    if settings.close_action.eq_ignore_ascii_case("quit") {
+                        client_for_window.begin_shutdown();
+                        window.app_handle().exit(0);
+                    } else {
+                        let _ = window.hide();
+                    }
                 }
             }
         })
@@ -288,6 +325,7 @@ fn main() {
                         }
                     }
                     "quit" => {
+                        app.state::<DesktopState>().client.begin_shutdown();
                         app.exit(0);
                     }
                     _ => {}
@@ -300,6 +338,7 @@ fn main() {
 
     app.run(move |_app_handle, event| {
         if matches!(event, RunEvent::Exit) {
+            client_for_exit.begin_shutdown();
             let client = Arc::clone(&client_for_exit);
             tauri::async_runtime::block_on(async move {
                 let _ = client.stop_proxy().await;

@@ -22,7 +22,19 @@ type popupPanel struct {
 }
 
 func (p *popupPanel) handle() w32.HWND {
+	if p.win == nil {
+		return 0
+	}
 	return w32.HWND(uintptr(p.win.NativeWindow()))
+}
+
+// 新建的 WebView2 即使尚未显示，也可能在加载时短暂取得焦点。
+// 只有此次点击的宿主与菜单之间可以交接焦点，切到其他程序仍然取消。
+func panelHasFocus(foreground, host, panel w32.HWND) bool {
+	if foreground != host && foreground != panel {
+		foreground = rootWindow(foreground)
+	}
+	return foreground != 0 && (foreground == host || foreground == panel)
 }
 
 func (b *nativeButton) preparePanel() {
@@ -84,6 +96,7 @@ func (b *nativeButton) popup() {
 	if b.open || !b.view.current() || !w32.IsWindowVisible(b.hwnd) {
 		return
 	}
+	// 用户点击后才创建面板，避免预加载隐藏窗口夺走输入框焦点。
 	b.preparePanel()
 	if b.panel == nil {
 		return
@@ -102,7 +115,7 @@ func (b *nativeButton) showPanel() {
 	info := w32.MONITORINFO{}
 	info.CbSize = uint32(unsafe.Sizeof(info))
 	h := p.handle()
-	if b.hwnd == 0 || h == 0 || !w32.IsWindow(h) || w32.GetForegroundWindow() != b.view.host ||
+	if b.hwnd == 0 || h == 0 || !w32.IsWindow(h) || !panelHasFocus(w32.GetForegroundWindow(), b.view.host, h) ||
 		!w32.GetMonitorInfo(w32.MonitorFromRect(button, w32.MONITOR_DEFAULTTONEAREST), &info) {
 		b.closePanel(false)
 		return
@@ -115,6 +128,7 @@ func (b *nativeButton) showPanel() {
 	data := panelSnapshot(b.view.menu, b.view.chat != "")
 	data.Token, data.Above, data.Left, data.Dark = p.token, above, left, b.dark
 	p.win.EmitEvent("grok-picker:open", data)
+	p.opened = time.Now()
 	p.win.Show()
 	p.win.Focus()
 	w32.InvalidateRect(b.hwnd, nil, false)
@@ -127,7 +141,7 @@ func (b *nativeButton) closePanel(restore bool) {
 	}
 	b.open = false
 	p.token = ""
-	if restore && w32.GetForegroundWindow() == p.handle() && w32.IsWindowVisible(b.view.host) {
+	if restore && foregroundRoot() == p.handle() && w32.IsWindowVisible(b.view.host) {
 		w32.SetForegroundWindow(b.view.host)
 	}
 	p.win.Hide()
@@ -146,12 +160,12 @@ func (b *nativeButton) checkPanel() {
 		return
 	}
 	if !p.ready {
-		if time.Since(p.opened) > 4*time.Second || w32.GetForegroundWindow() != b.view.host {
+		if time.Since(p.opened) > 4*time.Second || !panelHasFocus(w32.GetForegroundWindow(), b.view.host, p.handle()) {
 			b.closePanel(false)
 		}
 		return
 	}
-	if time.Since(p.opened) > 220*time.Millisecond && w32.GetForegroundWindow() != p.handle() {
+	if time.Since(p.opened) > 220*time.Millisecond && foregroundRoot() != p.handle() {
 		b.closePanel(false)
 	}
 }
@@ -161,7 +175,7 @@ func (b *nativeButton) handlePanel(a panelAction) {
 		b.closePanel(true)
 		return
 	}
-	if w32.GetForegroundWindow() != b.panel.handle() {
+	if foregroundRoot() != b.panel.handle() {
 		b.closePanel(false)
 		return
 	}

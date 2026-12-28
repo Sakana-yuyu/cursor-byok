@@ -15,6 +15,13 @@ function assetReferences(html) {
 }
 
 const html = await readFile(path.join(distRoot, "index.html"), "utf8");
+// 两个入口都已通过 @wailsio/runtime 初始化桥接。再次加载外部脚本会覆盖已注册的事件。
+const pickerHtml = await readFile(path.join(distRoot, "grok-picker.html"), "utf8");
+for (const [page, contents] of [["index.html", html], ["grok-picker.html", pickerHtml]]) {
+  if (assetReferences(contents).some((ref) => ref.split(/[?#]/, 1)[0] === "/wails/runtime.js")) {
+    throw new Error(page + " 重复加载了 Wails 运行时，已注册的菜单和服务状态事件将丢失");
+  }
+}
 const eagerEditorAssets = assetReferences(html).filter((reference) => (
   path.basename(reference).toLowerCase().includes("md-editor")
 ));

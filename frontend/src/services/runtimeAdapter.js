@@ -126,6 +126,18 @@ export const runtimeBrowser = isBrowserPreview
 export const runtimeIsWindows = isBrowserPreview
   ? false
   : typeof navigator !== "undefined" && /Windows/i.test(navigator.userAgent);
+export const supportsGrokChatPicker = !isTauriRuntime || runtimeIsWindows;
+
+// 选模面板是独立的隐藏窗口，必须等监听器注册成功后再通知后台首次绘制。
+export async function listenGrokPicker(callback) {
+  const api = window.__TAURI_INTERNALS__;
+  const handler = api.transformCallback((event) => callback(event.payload));
+  await api.invoke("plugin:event|listen", {
+    event: "grok-picker:open",
+    target: { kind: "WebviewWindow", label: tauriLabel },
+    handler,
+  });
+}
 export const runtimeIsMacOS =
   typeof navigator !== "undefined" && /Macintosh/i.test(navigator.userAgent);
 

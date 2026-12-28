@@ -15,7 +15,7 @@ func newCursorProcessRuntime(windows *WindowService) cursoraccount.CursorRuntime
 }
 
 func (runtime cursorProcessRuntime) Running() bool {
-	return runtime.windows != nil && runtime.windows.IsCursorRunning()
+	return runtime.windows != nil && runtime.windows.IsCursorRunning("")
 }
 
 func (runtime cursorProcessRuntime) Stop(context.Context) error {

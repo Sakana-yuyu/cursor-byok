@@ -65,6 +65,13 @@ type ProxyState struct {
 func (s *ProxyService) StartProxy() (ProxyState, error) {
 	s.lifecycleMu.Lock()
 	defer s.lifecycleMu.Unlock()
+	if s.quitting.Load() {
+		return s.GetState(), errors.New("助手正在退出，已取消启动")
+	}
+	// 启动按钮可能正好赶上后台自启动。在锁内复查，避免重复应用宿主环境。
+	if state := s.GetState(); state.BackendRunning && state.ProxyRunning && state.CursorSettingsApplied {
+		return state, nil
+	}
 	phaseStart := time.Now()
 	logPhase := func(name string) {
 		logger.Infof("startup phase=%s elapsed=%s", name, time.Since(phaseStart).Round(time.Millisecond))
@@ -326,8 +333,13 @@ func (s *ProxyService) emitState() {
 	app.Event.Emit("proxy:state", state)
 }
 
-// ShutdownForQuit 用于处理与 ShutdownForQuit 相关的逻辑。
+// ShutdownForQuit 禁止新的启动请求，等当前操作收尾后只清理一次。
 func (s *ProxyService) ShutdownForQuit() {
+	s.quitting.Store(true)
+	s.quitOnce.Do(s.shutdownForQuit)
+}
+
+func (s *ProxyService) shutdownForQuit() {
 	s.lifecycleMu.Lock()
 	defer s.lifecycleMu.Unlock()
 	ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)

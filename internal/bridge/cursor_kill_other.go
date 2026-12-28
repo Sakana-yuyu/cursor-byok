@@ -6,7 +6,11 @@ import (
 	"fmt"
 	"os/exec"
 	"runtime"
+
+	"cursor/internal/client"
 )
+
+func cursorRunningAt(_ string) bool { return client.IsCursorProcessRunning() }
 
 // closeCursorProcesses 向现有 Cursor 进程发送退出信号。
 // darwin 进程名为 Cursor，linux 为 cursor；pkill -x 精确匹配进程名。

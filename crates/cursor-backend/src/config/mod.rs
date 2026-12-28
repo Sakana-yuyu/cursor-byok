@@ -4,6 +4,7 @@
 
 mod adapters;
 mod delegation;
+mod grok_menu;
 mod manager;
 mod store;
 mod types;
@@ -12,6 +13,7 @@ use std::net::IpAddr;
 use std::path::{Component, Path, PathBuf};
 
 pub use adapters::normalize_model_adapters;
+pub use grok_menu::grok_menu;
 pub use manager::{ConfigManager, adapter_to_channels};
 pub use store::Store;
 pub use types::*;

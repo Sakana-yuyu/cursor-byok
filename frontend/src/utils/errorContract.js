@@ -73,8 +73,8 @@ export function serviceErrorMessage(error) {
 // 两个桌面端的启动错误仍以文本返回。只匹配已知原因，路径和系统报错不进入弹窗。
 function clientLaunchError(operation, text) {
   const blocked = { kind: "configuration", disposition: "blocked" };
-  if (operation === "StartProxy") {
-    const message = listenConflictMessage(text);
+  if (["StartProxy", "LaunchCursor", "RestartCursor"].includes(operation)) {
+    const message = listenConflictMessage(text.replace(/^(?:启动 Cursor 失败: )?(?:启动本地代理失败: )?/, ""));
     if (message) return { ...blocked, code: "local_address_in_use", message };
   }
   if (operation !== "LaunchCursor" && operation !== "RestartCursor") return;

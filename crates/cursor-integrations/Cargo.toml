@@ -25,6 +25,7 @@ tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "process
 url.workspace = true
 
 [target.'cfg(windows)'.dependencies]
+cursor-grok-windows = { path = "../cursor-grok-windows" }
 winreg = "0.56"
 
 [dev-dependencies]

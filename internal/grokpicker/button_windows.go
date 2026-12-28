@@ -75,7 +75,7 @@ func (b *nativeButton) hide() {
 }
 
 func (v view) current() bool {
-	return v.host != 0 && time.Since(v.seen) < time.Second && w32.GetForegroundWindow() == v.host && w32.IsWindowVisible(v.host) && w32.IsWindowEnabled(v.host) && rectangle(w32.GetWindowRect(v.host)) == v.bounds
+	return v.host != 0 && time.Since(v.seen) < time.Second && foregroundRoot() == v.host && w32.IsWindowVisible(v.host) && w32.IsWindowEnabled(v.host) && rectangle(w32.GetWindowRect(v.host)) == v.bounds
 }
 
 func (b *nativeButton) refresh(next view, failed bool) {
@@ -125,7 +125,6 @@ func (b *nativeButton) refresh(next view, failed bool) {
 	if redraw {
 		w32.InvalidateRect(b.hwnd, nil, false)
 	}
-	b.preparePanel()
 }
 
 func buttonMessage(hwnd w32.HWND, msg uint32, w, l uintptr) uintptr {

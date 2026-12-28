@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"path/filepath"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"cursor/internal/agentops"
@@ -55,6 +56,9 @@ type ProxyService struct {
 	// lifecycleMu serializes start/stop transitions so a Cursor launch cannot
 	// observe a partially started proxy while the automatic startup is running.
 	lifecycleMu sync.Mutex
+	// 退出是终态，排队中的自动启动不能在宿主设置还原后重新接管。
+	quitting atomic.Bool
+	quitOnce sync.Once
 
 	// mu 表示当前声明中的 mu。
 	mu sync.RWMutex

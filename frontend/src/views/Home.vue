@@ -13,7 +13,7 @@ import { useGuidedTour } from "@/composables/useGuidedTour";
 import { appState, appViewState, DEBUG_LOG_WARNING_BYTES, getCursorManualPath, openLocalLogsDirectory, exportLogsAction, repairProxyAction, restartCursorAction, isCursorRunningAction, repairCACorruptionAction, offerDefenderExclusionAction, getDefenderExclusionStateAction, dismissDefenderExclusionAction, saveRoutingMode, syncServiceState, refreshDebugLogUsage, toUserError, toggleService } from "@/state/appState";
 import { purgeAllHistoryDebugLogs } from "@/services/runtimeControlApi";
 import { getCARepairStatus, launchCursor, openRequestMetricsWindow } from "@/services/clientApi";
-import { isBrowserPreview, isTauriRuntime } from "@/services/runtimeAdapter";
+import { isBrowserPreview, isTauriRuntime, supportsGrokChatPicker } from "@/services/runtimeAdapter";
 import { serviceErrorMessage } from "@/utils/errorContract";
 import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
@@ -83,7 +83,7 @@ function handleMetricsRefresh() {
   void stationSpendCard.value?.refresh?.();
 }
 
-async function showActionError(title, error) { await showModal({ title, content: String(error || "服务错误").trim() || "服务错误" }); }
+async function showActionError(title, error) { await showModal({ title, content: String(error || "服务错误").trim() || "服务错误", showCancel: false }); }
 async function handleToggleService() {
   if (appState.grokBuildDetected && appState.proxyRunning && (await isCursorRunningAction()).running) {
     const confirmed = await showModal({
@@ -145,7 +145,7 @@ async function handleDirectModeChange(enabled) { if (enabled && !(await showModa
   }
   message.success(enabled ? "已切换到官方上游模式" : "已切换到本地服务模式"); }
 async function handleLaunchCursor() {
-  if (launchingCursor.value) return;
+  if (launchingCursor.value || restartingCursor.value) return;
   launchingCursor.value = true;
   try {
     if (appState.grokBuildDetected && !directModeEnabled.value && (await isCursorRunningAction()).running) {
@@ -409,13 +409,13 @@ void maybePromptDefenderExclusion().catch(() => {});
                 <div class="inline-flex shrink-0 cursor-pointer items-stretch border border-[var(--border-2)]">
                   <button
                     type="button"
-                    :disabled="launchingCursor"
+                    :disabled="launchingCursor || restartingCursor"
                     class="inline-flex min-h-[28px] items-center gap-[6px] bg-[var(--bg-card)] px-[10px] text-[13px] text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-hover)] disabled:cursor-not-allowed disabled:opacity-60"
                     @click.stop="handleLaunchCursor"
                   ><span class="icon-[mdi--cursor-default-outline] text-[15px]" />{{ launchingCursor ? "启动中..." : launchLabel }}</button>
                   <button
                     type="button"
-                    :disabled="restartingCursor"
+                    :disabled="launchingCursor || restartingCursor"
                     :aria-label="appState.grokBuildDetected ? 'Grok Build 操作' : 'Cursor 操作'"
                     class="inline-flex min-h-[28px] items-center border-l border-[var(--border-2)] bg-[var(--bg-card)] px-[6px] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] disabled:cursor-not-allowed disabled:opacity-60"
                   ><span class="icon-[mdi--chevron-down] text-[13px]" /></button>
@@ -458,7 +458,7 @@ void maybePromptDefenderExclusion().catch(() => {});
               Grok Build 本地模型
             </div>
             <div
-              v-if="!isTauriRuntime && (appState.grokBuildProfile === 'local' || appState.grokBuildChatPicker)"
+              v-if="supportsGrokChatPicker && (appState.grokBuildProfile === 'local' || appState.grokBuildChatPicker)"
               class="mt-1 text-xs leading-5 text-[#b5b5b5]"
             >
               从助手启动 Grok Build，点击输入框右下角的模型名。原生菜单锁定时，Windows 版会在原位置提供可搜索的本地菜单。

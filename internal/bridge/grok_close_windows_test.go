@@ -32,17 +32,25 @@ func TestGrokBuildGracefulWindowsClose(t *testing.T) {
 	closed := func(h w32.HWND) bool {
 		return w32.PeekMessage(&w32.MSG{}, h, w32.WM_CLOSE, w32.WM_CLOSE, w32.PM_REMOVE)
 	}
-	if err := requestGrokBuildClose(filepath.Join(t.TempDir(), "Cursor.exe")); err == nil || closed(main) {
+	otherPath := filepath.Join(t.TempDir(), "Cursor.exe")
+	if hasGrokBuildWindow(otherPath) || requestGrokBuildClose(otherPath) == nil || closed(main) {
 		t.Fatal("不能请求关闭路径不同的进程")
 	}
 	exe, err := os.Executable()
 	if err != nil {
 		t.Fatal(err)
 	}
+	if !hasGrokBuildWindow(exe) || closed(main) {
+		t.Fatal("运行状态检查必须只读，不得请求关闭")
+	}
 	if err := requestGrokBuildClose(exe); err != nil {
 		t.Fatal(err)
 	}
 	if !closed(main) || closed(main) || closed(other) || closed(hidden) {
 		t.Fatal("应只给可见的 Grok Build 主窗口发一次正常关闭请求")
+	}
+	w32.ShowWindow(main, w32.SW_HIDE)
+	if hasGrokBuildWindow(exe) {
+		t.Fatal("只有后台进程、普通窗口或隐藏窗口时不应提示重启 Grok Build")
 	}
 }

@@ -540,7 +540,9 @@ impl<L: ProviderLauncher + 'static> ForwarderService<L> {
             }
             "run" | "prewarm" => {
                 if grok {
-                    apply_grok_selection(&self.configs.current(), &mut intent)?;
+                    let cfg = self.configs.current();
+                    let selected = self.configs.grok_override(&cfg, &intent.conversation_id);
+                    apply_grok_selection(&cfg, &mut intent, selected.as_ref())?;
                 }
                 let plan = self.build_turn_plan(&mut intent, false)?;
                 let handle = self.ensure_stream(request_id, grok, &intent.model_id);
@@ -755,7 +757,7 @@ impl<L: ProviderLauncher + 'static> ForwarderService<L> {
 
     /// Cancels a delegated worker by its task ID.
     pub fn cancel_delegation_task(&self, task_id: &str) -> bool {
-        self.delegation_scheduler.cancel(task_id).is_ok()
+        self.delegation_scheduler.cancel_if_active(task_id)
     }
 
     /// Gracefully shuts down active streams, run queue, and delegation scheduler.
@@ -851,12 +853,18 @@ pub fn heartbeat_server_message() -> AgentServerMessage {
 fn apply_grok_selection(
     cfg: &crate::config::Config,
     intent: &mut InboundIntent,
+    chat_choice: Option<&cursor_core::runtime::GrokBuildChoice>,
 ) -> Result<(), String> {
     let route = &cfg.routing;
     if route.mode != "local" {
         return Ok(());
     }
-    let (selected, effort) = if route.grok_build_profile == "local" {
+    let (selected, effort) = if let Some(choice) = chat_choice {
+        if !crate::config::grok_menu(cfg).accepts(choice) {
+            return Err("Grok Build 对话所选模型或推理强度不可用，请重新选择".into());
+        }
+        (&choice.id, &choice.effort)
+    } else if route.grok_build_profile == "local" {
         (
             &route.grok_build_local_model_id,
             &route.grok_build_local_effort,
@@ -911,19 +919,29 @@ mod grok_selection_tests {
             requested_context_window_tokens: 200000,
             ..Default::default()
         };
-        apply_grok_selection(&cfg, &mut intent).unwrap();
+        apply_grok_selection(&cfg, &mut intent, None).unwrap();
         assert_eq!(intent.model_id, "account-model");
         assert_eq!(intent.requested_context_window_tokens, 64000);
         cfg.routing.grok_build_profile = "local".into();
-        apply_grok_selection(&cfg, &mut intent).unwrap();
+        apply_grok_selection(&cfg, &mut intent, None).unwrap();
         assert_eq!(intent.model_id, "local-model");
+        let choice = cursor_core::runtime::GrokBuildChoice {
+            id: "account-model".into(),
+            effort: "low".into(),
+        };
+        apply_grok_selection(&cfg, &mut intent, Some(&choice)).unwrap();
+        assert_eq!(intent.model_id, "account-model");
+        assert_eq!(intent.thinking_effort, "low");
+        cfg.model_adapters[0].disabled = true;
+        assert!(apply_grok_selection(&cfg, &mut intent, Some(&choice)).is_err());
+        cfg.model_adapters[0].disabled = false;
         cfg.model_adapters[1].disabled = true;
-        assert!(apply_grok_selection(&cfg, &mut intent).is_err());
+        assert!(apply_grok_selection(&cfg, &mut intent, None).is_err());
         cfg.model_adapters.pop();
-        assert!(apply_grok_selection(&cfg, &mut intent).is_err());
+        assert!(apply_grok_selection(&cfg, &mut intent, None).is_err());
         cfg.routing.mode = "upstream".into();
         intent.model_id = "client-model".into();
-        apply_grok_selection(&cfg, &mut intent).unwrap();
+        apply_grok_selection(&cfg, &mut intent, None).unwrap();
         assert_eq!(intent.model_id, "client-model");
     }
 }

@@ -218,6 +218,28 @@ func injectHostEnvironment(t *testing.T, f *fakeHostEnvironment) {
 	hostEnv = f
 	t.Cleanup(func() { hostEnv = old })
 }
+func TestHostEnvironmentAvoidsRedundantNotifications(t *testing.T) {
+	for _, preconfigured := range []bool{false, true} {
+		isolateHostSettings(t)
+		f := &fakeHostEnvironment{userEnabled: true}
+		if preconfigured {
+			f.process = hostEnvValue{Present: true, Value: "app"}
+			f.user = hostEnvValue{Present: true, Value: "app", Kind: hostUserEnvKind()}
+		}
+		injectHostEnvironment(t, f)
+		requireHostNoError(t, SetSystemNodeExtraCACerts("app"))
+		requireHostNoError(t, SetSystemNodeExtraCACerts("app"))
+		requireHostNoError(t, ClearSystemNodeExtraCACerts())
+		expected := 4 // 进程、用户环境各写一次、还原一次。
+		if preconfigured {
+			expected = 0
+		}
+		if f.writes != expected {
+			t.Fatalf("预设=%t，环境写入次数 %d，期望 %d", preconfigured, f.writes, expected)
+		}
+	}
+}
+
 func TestHostEnvironmentTwoLayersRestore(t *testing.T) {
 	for _, original := range []hostEnvValue{{}, {Present: true, Value: ""}, {Present: true, Value: "process-original"}} {
 		t.Run(original.Value+string(rune(48+boolInt(original.Present))), func(t *testing.T) {

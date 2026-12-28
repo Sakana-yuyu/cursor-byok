@@ -68,13 +68,20 @@ func (systemHostEnvironment) WriteUser(v hostEnvValue) (writeErr error) {
 }
 
 func notifyHostEnvironmentChanged() {
-	// Explorer must refresh its environment before launching a new Cursor process.
-	// A hung desktop window must not block settings restoration indefinitely.
+	// HWND_BROADCAST 的超时逐窗累计，持有生命周期锁时会拖住启动、退出。
+	// 助手启动的进程直接继承新环境，只需通知负责后续手动启动的 Explorer。
+	user32 := windows.NewLazySystemDLL("user32.dll")
+	class := windows.StringToUTF16("Shell_TrayWnd")
+	tray, _, _ := user32.NewProc("FindWindowW").Call(uintptr(unsafe.Pointer(&class[0])), 0)
+	runtime.KeepAlive(class)
+	if tray == 0 {
+		return
+	}
 	name := windows.StringToUTF16("Environment")
 	var result uintptr
-	_, _, _ = windows.NewLazySystemDLL("user32.dll").NewProc("SendMessageTimeoutW").Call(
-		0xffff, 0x001a, 0, uintptr(unsafe.Pointer(&name[0])),
-		0x0002, 1000, uintptr(unsafe.Pointer(&result)),
+	_, _, _ = user32.NewProc("SendMessageTimeoutW").Call(
+		tray, 0x001a, 0, uintptr(unsafe.Pointer(&name[0])),
+		0x0002, 500, uintptr(unsafe.Pointer(&result)),
 	)
 	runtime.KeepAlive(name)
 }

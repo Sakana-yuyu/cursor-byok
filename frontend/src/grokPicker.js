@@ -1,11 +1,12 @@
 import { createApp, h, shallowRef } from "vue";
 import GrokBuildPicker from "@/components/GrokBuildPicker.vue";
 import { installI18nRuntime, prepareInitialLocale } from "@/i18n/runtime";
-import { runtimeEvents } from "@/services/runtimeAdapter";
+import { invokeTauriDesktop, isTauriRuntime, listenGrokPicker, runtimeEvents } from "@/services/runtimeAdapter";
 
 const opened = shallowRef(null);
 
 function send(action) {
+  if (isTauriRuntime) return invokeTauriDesktop("GrokPickerAction", [action]);
   const raw = JSON.stringify(action);
   if (import.meta.env.MODE === "browser-preview") {
     window.dispatchEvent(new CustomEvent("grok-picker:action", { detail: raw }));
@@ -17,8 +18,11 @@ function send(action) {
 function select(action) {
   const current = opened.value;
   if (!current) return;
-  opened.value = null;
-  send({ ...action, token: current.token });
+  if (!isTauriRuntime) opened.value = null;
+  const sent = send({ ...action, token: current.token });
+  if (isTauriRuntime && action.kind === "more") {
+    void sent.then(() => invokeTauriDesktop("OpenModelConfigWindow"));
+  }
 }
 
 async function mount() {
@@ -32,10 +36,14 @@ async function mount() {
   installI18nRuntime(app);
   app.mount("#picker");
 
-  if (import.meta.env.MODE === "browser-preview") {
+  if (isTauriRuntime) {
+    await listenGrokPicker((data) => {
+      opened.value = { ...data, showModels: !data.trigger, dark: window.matchMedia("(prefers-color-scheme: dark)").matches };
+    });
+  } else if (import.meta.env.MODE === "browser-preview") {
     window.addEventListener("grok-picker:open", (e) => { opened.value = e.detail; });
   } else {
-    runtimeEvents.On("grok-picker:open", (e) => { opened.value = e.data; });
+    runtimeEvents.On("grok-picker:open", (e) => { opened.value = { ...e.data, showModels: true }; });
   }
   send({ kind: "ready" });
 }

@@ -110,6 +110,9 @@ func (s *WindowService) launchEditor(path, workspaceDir string) error {
 		if err != nil {
 			return err
 		}
+		if app != nil && app.Context().Err() != nil {
+			return errors.New("助手正在退出，已取消启动")
+		}
 		if env := grokLaunchEnv(path, proxyURL, appdata.CACertFilePath(), os.Environ()); env != nil {
 			cmd := exec.Command(path)
 			cmd.Env = env

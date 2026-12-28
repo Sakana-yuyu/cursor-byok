@@ -1,0 +1,6 @@
+{
+  "identifier": "grok-picker",
+  "description": "对话选模面板只订阅本窗口的模型菜单事件",
+  "windows": ["grok-picker-*"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

@@ -14,7 +14,12 @@ try {
   page.on("pageerror", (error) => errors.push(error.message));
   await page.addInitScript(() => {
     window.chrome ??= {};
-    window.chrome.webview = { postMessage() {} };
+    window.runtimeReadyCount = 0;
+    window.chrome.webview = {
+      postMessage(message) {
+        if (message === "wails:runtime:ready") window.runtimeReadyCount++;
+      },
+    };
   });
   await page.route("**/*", async (route) => {
     const request = route.request();
@@ -31,6 +36,7 @@ try {
     if (pathname === "/grok-picker.html" || /^\/assets\/[A-Za-z0-9_-]+\.(js|css)$/.test(pathname)) {
       return route.fulfill({ path: fileURLToPath(new URL(pathname.slice(1), base)) });
     }
+    if (pathname === "/wails/runtime.js") errors.push("选模窗口加载了第二份 Wails 运行时");
     return route.fulfill({ status: 404, body: "" });
   });
   const first = page.waitForRequest((r) => r.url().endsWith("/wails/runtime") && r.postData()?.includes("grok-picker:action"));
@@ -38,6 +44,8 @@ try {
   await first;
   await page.waitForLoadState("networkidle");
   assert.deepEqual(actions, [{ kind: "ready" }]);
+  assert.equal(await page.evaluate(() => window.runtimeReadyCount), 1);
+  assert.deepEqual(errors, []);
   const open = async (token, current) => {
     await page.evaluate((data) => window._wails.dispatchWailsEvent({ name: "grok-picker:open", data }), {
       token, current, chat: true, above: true, dark: false, left: false,
@@ -46,7 +54,8 @@ try {
     await page.locator(".primary").waitFor();
   };
   await open("local-1", -1);
-  await page.locator(".primary button").first().click();
+  await page.getByRole("textbox").waitFor();
+  assert.equal(await page.getByRole("menuitemradio").count(), 3);
   await page.getByRole("textbox").fill("demo-2");
   await page.keyboard.press("Enter");
   await page.waitForLoadState("networkidle");

@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 import Select from "@/components/ui/Select.vue";
-import { isTauriRuntime } from "@/services/runtimeAdapter";
+import { supportsGrokChatPicker } from "@/services/runtimeAdapter";
 import { useMessage } from "@/composables/useMessage";
 import { appState, saveGrokBuildChatPicker, saveGrokBuildModel, toUserError } from "@/state/appState";
 import { MODEL_SOURCE_THIRD_PARTY } from "@/utils/modelAdapter";
@@ -11,7 +11,7 @@ const message = useMessage();
 const busy = ref(false);
 const locked = computed(() => props.disabled || busy.value || appState.configSaving);
 const localProfile = computed(() => appState.grokBuildProfile === "local");
-const inChat = computed(() => isTauriRuntime || localProfile.value || appState.grokBuildChatPicker);
+const inChat = computed(() => !supportsGrokChatPicker || localProfile.value || appState.grokBuildChatPicker);
 const selected = computed(() => localProfile.value ? appState.grokBuildLocalModelID : appState.grokBuildModelID);
 const modes = [
   { id: false, label: "助手选模", icon: "icon-[mdi--monitor]" },
@@ -50,7 +50,7 @@ async function saveSelection(save, value, current) {
 <template>
   <div class="flex max-w-full flex-wrap items-center justify-end gap-2">
     <div
-      v-if="!localProfile && !isTauriRuntime"
+      v-if="!localProfile && supportsGrokChatPicker"
       role="group"
       aria-label="选模方式"
       class="flex max-w-full rounded-lg border border-[#414141] bg-[#191919] p-0.5"

@@ -800,7 +800,7 @@ pub struct GrokBuildChoice {
     pub effort: String,
 }
 
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct GrokBuildMenu {
     pub enabled: bool,
     pub profile: String,

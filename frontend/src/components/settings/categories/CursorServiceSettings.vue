@@ -22,7 +22,7 @@ import {
   toUserError,
 } from "@/state/appState";
 import { autoMatchContextWindows, applyTerminalEnvironment, detectCursorPath, getTerminalEnvironmentStatus, installTerminalDependency, TERMINAL_INSTALL_PROGRESS_EVENT } from "@/services/clientApi";
-import { isBrowserPreview, isTauriRuntime, runtimeEvents } from "@/services/runtimeAdapter";
+import { isBrowserPreview, isTauriRuntime, runtimeEvents, supportsGrokChatPicker } from "@/services/runtimeAdapter";
 import { computed, onMounted, onUnmounted, reactive, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 
@@ -680,7 +680,7 @@ onUnmounted(() => {
       <SettingsRow
         v-if="routeModeDraft === 'local'"
         label="Grok Build 本地模型"
-        :description="!isTauriRuntime && (appState.grokBuildProfile === 'local' || appState.grokBuildChatPicker)
+        :description="supportsGrokChatPicker && (appState.grokBuildProfile === 'local' || appState.grokBuildChatPicker)
           ? '从助手启动 Grok Build，点击输入框右下角的模型名。原生菜单锁定时，Windows 版会在原位置提供可搜索的本地菜单。'
           : '新一轮对话使用所选模型。客户端可能仍显示官方名称。'"
       >

@@ -19,4 +19,6 @@ tauri = { version = "2", features = ["tray-icon"] }
 tokio = { version = "1", features = ["rt-multi-thread", "sync"] }
 
 [target.'cfg(windows)'.dependencies]
+cursor-grok-windows = { path = "../cursor-grok-windows" }
+cursor-integrations = { path = "../cursor-integrations" }
 rfd = { version = "0.18", default-features = false }

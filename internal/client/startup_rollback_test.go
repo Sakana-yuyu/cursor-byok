@@ -249,6 +249,20 @@ func TestStartProxyBackupFailureStopsNewBackend(t *testing.T) {
 	}
 }
 
+func TestQuitRejectsDelayedAutoStart(t *testing.T) {
+	s, settingsPath, _ := startupTestService(t, startupTestAddress(t))
+	// 即使回归到旧逻辑，也只会在临时配置校验处返回，不能修改系统证书。
+	if err := os.WriteFile(settingsPath, []byte("{broken"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	s.ShutdownForQuit()
+	s.ShutdownForQuit()
+	state, err := s.StartProxy()
+	if err == nil || !strings.Contains(err.Error(), "退出") || state.BackendRunning || state.ProxyRunning {
+		t.Fatalf("退出后仍进入启动流程，err=%v", err)
+	}
+}
+
 func TestStopWithoutTakeoverPreservesHostSettingsAndAccount(t *testing.T) {
 	s, settingsPath, statePath := startupTestService(t, startupTestAddress(t))
 	original := []byte(`{"http.proxy":"http://company:8080","editor.fontSize":16}`)

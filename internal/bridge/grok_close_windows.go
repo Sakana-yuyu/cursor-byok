@@ -8,13 +8,39 @@ import (
 	"strings"
 	"unsafe"
 
+	"cursor/internal/client"
+	"cursor/internal/cursor"
+
 	"github.com/wailsapp/wails/v3/pkg/w32"
 	"golang.org/x/sys/windows"
 )
 
 type grokCloseRequest struct {
 	executable string
+	probe      bool
+	found      bool
 	sent       int
+}
+
+func cursorRunningAt(executable string) bool {
+	if cursor.HasGrokBuildProfile() || hasGrokBuildEngine(executable) {
+		return hasGrokBuildWindow(executable)
+	}
+	return client.IsCursorProcessRunning()
+}
+
+// 与重启共用同一组路径、窗口可见性、标题条件，避免把渲染进程或其他安装当成已启动。
+func hasGrokBuildWindow(exe string) bool {
+	if strings.TrimSpace(exe) == "" {
+		return false
+	}
+	path, err := filepath.Abs(exe)
+	if err != nil {
+		return false
+	}
+	request := &grokCloseRequest{executable: path, probe: true}
+	_ = windows.EnumWindows(grokCloseCallback, unsafe.Pointer(request))
+	return request.found
 }
 
 // 只向选定安装目录的可见主窗口发 WM_CLOSE。客户端处理保存对话框、取消退出和任务清理。
@@ -38,7 +64,14 @@ var grokCloseCallback = windows.NewCallback(func(hwnd windows.HWND, request *gro
 		return 1
 	}
 	title := strings.TrimSpace(w32.GetWindowText(w))
-	if (title == "Grok Build" || strings.HasPrefix(title, "Grok Build ")) && w32.PostMessage(w, w32.WM_CLOSE, 0, 0) {
+	if title != "Grok Build" && !strings.HasPrefix(title, "Grok Build ") {
+		return 1
+	}
+	if request.probe {
+		request.found = true
+		return 0
+	}
+	if w32.PostMessage(w, w32.WM_CLOSE, 0, 0) {
 		request.sent++
 	}
 	return 1

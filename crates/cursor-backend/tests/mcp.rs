@@ -138,8 +138,26 @@ fn scenarios_match_go() {
             }
             "scope" => {
                 let raw = s(&row["raw"]);
-                assert_eq!(normalize_runtime_scope(&raw), s(&row["out"]), "{at}");
-                assert_eq!(runtime_entry_key(&raw, " ID "), s(&row["key"]), "{at}");
+                let expected = |field: &str| {
+                    let recorded = s(&row[field]);
+                    // Go 样本录制于 E 盘。只有省略盘符的根路径随测试目录切换盘符。
+                    #[cfg(windows)]
+                    if let Some((_, path)) = raw.split_once(':') {
+                        let path = std::path::Path::new(path.trim());
+                        if path.has_root() && !path.is_absolute() {
+                            let root = std::path::absolute("/").unwrap();
+                            let root = root.to_string_lossy().replace('\\', "/").to_lowercase();
+                            return recorded.replacen(
+                                "workspace:e:/",
+                                &format!("workspace:{root}"),
+                                1,
+                            );
+                        }
+                    }
+                    recorded
+                };
+                assert_eq!(normalize_runtime_scope(&raw), expected("out"), "{at}");
+                assert_eq!(runtime_entry_key(&raw, " ID "), expected("key"), "{at}");
             }
             "transport" => {
                 let raw = s(&row["raw"]);
